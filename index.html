@@ -1,1 +1,320 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoRozlicz PRO</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    h1 { font-size: 20px; margin: 0 0 4px 0; }
+    .sub { font-size: 12px; color: #38bdf8; margin-bottom: 10px; min-height: 18px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    label { display: block; font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
+    input {
+      width: 100%;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 9px 8px;
+      font-size: 15px;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      width: 100%;
+    }
+    .b-amber { background: #d97706; }
+    .b-green { background: #059669; }
+    .b-blue { background: #2563eb; }
+    .b-gray { background: #334155; }
+    .b-red { background: #991b1b; }
+    .pill { background: #0f172a; color: #cbd5e1; border: 1px solid #475569; }
+    .pill.active { background: #2563eb; color: #ffffff; border-color: #60a5fa; }
+    .banner {
+      background: #1e293b;
+      border-left: 4px solid #f59e0b;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .row-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #334155;
+      font-size: 13px;
+    }
+    .muted { color: #94a3b8; font-size: 11px; }
+    .total-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .csv-box {
+      width: 100%;
+      min-height: 90px;
+      margin-top: 8px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 11px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <h1>AutoRozlicz PRO</h1>
+  <div id="statusSub" class="sub">Kliknij dowolny przycisk, aby sprawdzić reakcję</div>
 
+  <div class="grid2">
+    <button class="b-amber" type="button" onclick="uiLoad()">Wczytaj stan</button>
+    <button class="b-green" type="button" onclick="uiSave()">Zapisz stan</button>
+  </div>
+  <div class="grid2">
+    <button class="b-blue" type="button" onclick="uiConfirm()">Zatwierdź</button>
+    <button class="b-gray" type="button" onclick="uiCsv()">Eksport CSV</button>
+  </div>
+
+  <div class="card">
+    <label>Punkt</label>
+    <div class="grid3">
+      <button id="pt-pobierowo" class="pill active" type="button" onclick="uiPoint('pobierowo','Kino Pobierowo')">Pobierowo</button>
+      <button id="pt-wladyslawowo" class="pill" type="button" onclick="uiPoint('wladyslawowo','Kino Władysławowo')">Władysławowo</button>
+      <button id="pt-kolobrzeg" class="pill" type="button" onclick="uiPoint('kolobrzeg','Kino Kołobrzeg')">Kołobrzeg</button>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <label for="seasonInput">Sezon</label>
+        <input id="seasonInput" type="text" value="Sezon 2026">
+      </div>
+      <div>
+        <label for="daysInput">Dni</label>
+        <input id="daysInput" type="number" value="7">
+      </div>
+    </div>
+
+    <label>Wybierz automat</label>
+    <div class="grid2">
+      <button id="m-Teddy To Go" class="pill m-btn active" type="button" onclick="uiMachine('Teddy To Go')">Teddy To Go</button>
+      <button id="m-Speed Win" class="pill m-btn" type="button" onclick="uiMachine('Speed Win')">Speed Win</button>
+      <button id="m-Sky Carnival" class="pill m-btn" type="button" onclick="uiMachine('Sky Carnival')">Sky Carnival</button>
+      <button id="m-Lucky Star" class="pill m-btn" type="button" onclick="uiMachine('Lucky Star')">Lucky Star</button>
+      <button id="m-Łapa" class="pill m-btn" type="button" onclick="uiMachine('Łapa')">Łapa</button>
+      <button id="m-Cymbergaj" class="pill m-btn" type="button" onclick="uiMachine('Cymbergaj')">Cymbergaj</button>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <label for="machineNameInput">Aktywny / własny automat</label>
+        <input id="machineNameInput" type="text" value="Teddy To Go">
+      </div>
+      <div>
+        <label for="rateInput">Stawka / mnożnik</label>
+        <input id="rateInput" type="number" step="0.01" value="1" oninput="uiCalc()">
+      </div>
+    </div>
+  </div>
+
+  <div id="modeBanner" class="banner">Tryb: liczniki początkowe</div>
+
+  <div class="card">
+    <div class="grid2">
+      <div>
+        <label for="meterStart">Licznik początkowy</label>
+        <input id="meterStart" type="number" inputmode="numeric" placeholder="0" oninput="uiCalc()">
+      </div>
+      <div>
+        <label for="meterEnd">Licznik końcowy</label>
+        <input id="meterEnd" type="number" inputmode="numeric" placeholder="0" oninput="uiCalc()">
+      </div>
+    </div>
+
+    <div style="margin-bottom:8px;">
+      <label for="diffPreview">Różnica / wynik</label>
+      <input id="diffPreview" type="text" readonly value="0">
+    </div>
+
+    <div class="grid2">
+      <button class="b-gray" type="button" onclick="uiMode()">Przełącz widok</button>
+      <button class="b-red" type="button" onclick="uiReset()">Zeruj punkt</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div id="listTitle" style="font-weight:700; margin-bottom:6px;">Zestawienie: Kino Pobierowo</div>
+    <div id="recordsList"><div class="muted">Brak zatwierdzonych wpisów dla tego punktu.</div></div>
+    <div id="pointTotal" class="total-box">Suma punktu: 0</div>
+    <textarea id="csvOutput" class="csv-box hidden" readonly></textarea>
+  </div>
+
+  <script>
+    var st = {
+      pointId: "pobierowo",
+      pointName: "Kino Pobierowo",
+      season: "Sezon 2026",
+      days: 7,
+      mode: "start",
+      machine: "Teddy To Go",
+      records: { pobierowo: [], wladyslawowo: [], kolobrzeg: [] }
+    };
+
+    function msg(t) {
+      var el = document.getElementById("statusSub");
+      if (el) el.textContent = t;
+    }
+
+    function uiCalc() {
+      var s = parseFloat(document.getElementById("meterStart").value) || 0;
+      var e = parseFloat(document.getElementById("meterEnd").value) || 0;
+      var r = parseFloat(document.getElementById("rateInput").value);
+      if (isNaN(r)) r = 1;
+      var res = (e - s) * r;
+      document.getElementById("diffPreview").value = String(res);
+      return { s: s, e: e, r: r, res: res };
+    }
+
+    function uiPaint() {
+      var ids = ["pobierowo", "wladyslawowo", "kolobrzeg"];
+      for (var i = 0; i < ids.length; i++) {
+        var b = document.getElementById("pt-" + ids[i]);
+        if (b) b.className = "pill" + (st.pointId === ids[i] ? " active" : "");
+      }
+      var mList = ["Teddy To Go", "Speed Win", "Sky Carnival", "Lucky Star", "Łapa", "Cymbergaj"];
+      for (var j = 0; j < mList.length; j++) {
+        var mb = document.getElementById("m-" + mList[j]);
+        if (mb) mb.className = "pill m-btn" + (st.machine === mList[j] ? " active" : "");
+      }
+      document.getElementById("machineNameInput").value = st.machine;
+      document.getElementById("listTitle").textContent = "Zestawienie: " + st.pointName;
+      document.getElementById("modeBanner").textContent =
+        st.mode === "end" ? "Tryb: liczniki końcowe" :
+        st.mode === "summary" ? "Tryb: podsumowanie punktu" :
+        "Tryb: liczniki początkowe";
+
+      var arr = st.records[st.pointId] || [];
+      var listEl = document.getElementById("recordsList");
+      var sum = 0;
+      if (!arr.length) {
+        listEl.innerHTML = '<div class="muted">Brak zatwierdzonych wpisów dla tego punktu.</div>';
+      } else {
+        var h = "";
+        for (var k = 0; k < arr.length; k++) {
+          sum += Number(arr[k].res) || 0;
+          h += '<div class="row-item"><div><strong>' + arr[k].machine + '</strong><div class="muted">' +
+            arr[k].s + ' -> ' + arr[k].e + ' (x' + arr[k].r + ')</div></div><div><strong>' + arr[k].res + '</strong></div></div>';
+        }
+        listEl.innerHTML = h;
+      }
+      document.getElementById("pointTotal").textContent = "Suma punktu (" + arr.length + "): " + sum;
+    }
+
+    function uiPoint(id, name) {
+      st.pointId = id;
+      st.pointName = name;
+      if (!st.records[id]) st.records[id] = [];
+      uiPaint();
+      msg("Wybrano punkt: " + name);
+    }
+
+    function uiMachine(m) {
+      st.machine = m;
+      uiPaint();
+      msg("Wybrano automat: " + m);
+    }
+
+    function uiMode() {
+      st.mode = st.mode === "start" ? "end" : (st.mode === "end" ? "summary" : "start");
+      uiPaint();
+      msg("Zmieniono tryb");
+    }
+
+    function uiConfirm() {
+      var m = (document.getElementById("machineNameInput").value || st.machine || "Automat").trim();
+      var c = uiCalc();
+      if (!st.records[st.pointId]) st.records[st.pointId] = [];
+      st.records[st.pointId].push({ machine: m, s: c.s, e: c.e, r: c.r, res: c.res });
+      uiSave();
+      uiPaint();
+      msg("Zatwierdzono: " + m + " = " + c.res);
+    }
+
+    function uiReset() {
+      st.records[st.pointId] = [];
+      document.getElementById("meterStart").value = "";
+      document.getElementById("meterEnd").value = "";
+      uiCalc();
+      uiSave();
+      uiPaint();
+      msg("Wyzerowano punkt");
+    }
+
+    function uiSave() {
+      st.season = document.getElementById("seasonInput").value || "Sezon 2026";
+      st.days = parseInt(document.getElementById("daysInput").value, 10) || 7;
+      try { window.name = "ROZLICZ_V3:" + JSON.stringify(st); } catch (e) {}
+      try { localStorage.setItem("ROZLICZ_V3", JSON.stringify(st)); } catch (e) {}
+      msg("Zapisano stan");
+    }
+
+    function uiLoad() {
+      var raw = "";
+      try { raw = localStorage.getItem("ROZLICZ_V3") || ""; } catch (e) {}
+      if (!raw) {
+        try { if (window.name && window.name.indexOf("ROZLICZ_V3:") === 0) raw = window.name.slice(11); } catch (e) {}
+      }
+      if (raw) {
+        try {
+          st = JSON.parse(raw);
+          document.getElementById("seasonInput").value = st.season || "Sezon 2026";
+          document.getElementById("daysInput").value = st.days || 7;
+          uiPaint();
+          msg("Wczytano stan");
+          return;
+        } catch (e) {}
+      }
+      msg("Brak zapisanego stanu");
+    }
+
+    function uiCsv() {
+      var arr = st.records[st.pointId] || [];
+      var lines = ["Punkt;Sezon;Dni;Automat;Start;Koniec;Stawka;Wynik"];
+      for (var i = 0; i < arr.length; i++) {
+        lines.push([st.pointName, st.season, st.days, arr[i].machine, arr[i].s, arr[i].e, arr[i].r, arr[i].res].join(";"));
+      }
+      var box = document.getElementById("csvOutput");
+      box.className = "csv-box";
+      box.value = lines.join("\n");
+      msg("Wygenerowano CSV");
+    }
+  </script>
+</body>
+</html>
