@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Gold APP">
+  <title>AutoRozlicz PRO V4</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      padding-bottom: 48px;
+    }
+    h1 { font-size: 20px; margin: 0 0 4px 0; }
+    .sub { font-size: 12px; color: #94a3b8; margin-bottom: 10px; line-height: 1.35; }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .settlement-card {
+      background: #132238;
+      border: 1px solid #38bdf8;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .year-card {
+      background: #172554;
+      border: 1px solid #60a5fa;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .label { font-size: 12px; color: #cbd5e1; margin-bottom: 5px; display: block; font-weight: 600; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .grid4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+    .point-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 8px; }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      background: #334155;
+      cursor: pointer;
+    }
+    button.active { background: #2563eb; box-shadow: 0 0 0 2px #60a5fa; }
+    button.saved-mark { border-left: 4px solid #22c55e; }
+    button.phase-active { background: #0284c7; box-shadow: 0 0 0 2px #7dd3fc; }
+    button.pick-selected { background: #15803d; box-shadow: 0 0 0 2px #4ade80; }
+    .b-green { background: #16a34a; }
+    .b-blue { background: #2563eb; }
+    .b-cyan { background: #0891b2; }
+    .b-indigo { background: #4338ca; }
+    .b-slate { background: #475569; }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 15px;
+    }
+    input::placeholder { color: #64748b; }
+    input.highlight {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 1px #38bdf8;
+    }
+    input[readonly] {
+      opacity: 0.92;
+      background: #162032;
+    }
+    .add-box {
+      background: #0f172a;
+      border: 1px solid #38bdf8;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .check-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #162032;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      flex-shrink: 0;
+      accent-color: #22c55e;
+    }
+    .meter-box {
+      background: #162032;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .meter-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sub-counter-box {
+      background: #0f172a;
+      border: 1px solid #2b3a52;
+      border-radius: 8px;
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+    .sub-counter-box:last-child { margin-bottom: 0; }
+    .tier-box {
+      background: #0f172a;
+      border: 1px solid #2b3a52;
+      border-radius: 8px;
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+    .tier-box:last-child { margin-bottom: 0; }
+    .tier-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #93c5fd;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .mode-banner {
+      border-left: 4px solid #f59e0b;
+      background: #172033;
+      padding: 9px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .mode-banner strong { display: block; font-size: 14px; margin-bottom: 2px; color: #fbbf24; }
+    .conflict-box {
+      background: #3b1808;
+      border: 1px solid #f97316;
+      color: #ffedd5;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    .conflict-title {
+      font-weight: 800;
+      color: #fdba74;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .stat-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid #263b59;
+      font-size: 14px;
+    }
+    .stat-line:last-of-type { border-bottom: none; }
+    .net-box {
+      background: #052e16;
+      border: 1px solid #22c55e;
+      color: #dcfce7;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .history-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 9px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #cbd5e1;
+    }
+    .history-box strong { color: #7dd3fc; display: block; margin-bottom: 3px; }
+    .row-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 6px;
+      border-bottom: 1px solid #334155;
+      font-size: 13px;
+      gap: 8px;
+    }
+    .row-item:last-child { border-bottom: none; }
+    .row-main { flex: 1; cursor: pointer; }
+    .del-btn {
+      background: #7f1d1d;
+      color: #fecaca;
+      padding: 6px 9px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+    .sum-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <h1>AutoRozlicz PRO <span class="sub" style="font-weight:600;">V4</span></h1>
+  <div id="statusSub" class="sub">Gotowe</div>
+
+  <div class="card">
+    <div class="grid4" style="margin-bottom: 0;">
+      <button class="b-green" type="button" onclick="uiDownloadCsv()">Zapisz CSV</button>
+      <button class="b-slate" type="button" onclick="triggerCsvImport()">Wczytaj CSV</button>
+      <button class="b-cyan" type="button" onclick="runSettlementSummary()">Podlicz</button>
+      <button class="b-indigo" type="button" onclick="toggleYearSummary()">Rok</button>
+    </div>
+    <input id="csvFileInput" type="file" accept=".csv,text/csv" class="hidden" onchange="handleCsvFile(event)">
+  </div>
+
+  <div id="yearSummaryCard" class="year-card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+      <strong style="font-size:16px; color:#bfdbfe;">Podsumowanie roku kalendarzowego</strong>
+      <button class="b-slate" style="padding:6px 10px; font-size:12px;" type="button" onclick="toggleYearSummary(false)">Zamknij</button>
+    </div>
+    <div class="grid2" style="align-items:end;">
+      <div>
+        <span class="label">Wybierz rok</span>
+        <select id="yearSelect" onchange="paintYearSummary()"></select>
+      </div>
+      <div class="sub" id="yearStatsMeta" style="margin:0;">0 wpisów · 0 punktów</div>
+    </div>
+    <div class="stat-line">
+      <span>Obrót łączny (wszystkie punkty):</span>
+      <strong id="yrTurnover">0</strong>
+    </div>
+    <div class="stat-line">
+      <span>Suma wydanych nagród:</span>
+      <strong id="yrPrizesCount">0 szt.</strong>
+    </div>
+    <div class="stat-line">
+      <span>Koszt nagród łącznie:</span>
+      <strong id="yrPrizesCost">0</strong>
+    </div>
+    <div class="net-box">
+      <span>ROK NA CZYSTO:</span>
+      <span id="yrNetProfit">0</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="label">Punkt</span>
+    <div class="point-row">
+      <select id="pointSelect" onchange="selectPoint(this.value)"></select>
+      <button class="b-blue" type="button" onclick="toggleAddBox('point')">+ Punkt</button>
+    </div>
+
+    <div id="addPointBox" class="add-box hidden">
+      <span class="label">Nazwa nowego punktu</span>
+      <input id="newPointInput" type="text" placeholder="Np. Dąbki" style="margin-bottom:8px;">
+
+      <span class="label">Odhacz automaty, które będą w tym punkcie:</span>
+      <div id="newPointMachineChecks" class="check-list"></div>
+
+      <span class="label">Dodatkowy automat ręcznie (opcjonalnie)</span>
+      <input id="newPointExtraMachineInput" type="text" placeholder="Np. Nowy automat" style="margin-bottom:8px;">
+
+      <div class="grid2" style="margin-bottom:0;">
+        <button class="b-green" type="button" onclick="confirmAddPoint()">Dodaj punkt</button>
+        <button class="b-slate" type="button" onclick="toggleAddBox('point', false)">Anuluj</button>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <span class="label">Rok rozliczenia</span>
+        <input id="yearInput" type="number" placeholder="2026" onchange="onYearChange()">
+      </div>
+      <div>
+        <span class="label">Data wpisu</span>
+        <input id="dateInput" type="date" onchange="onDateChange()">
+      </div>
+    </div>
+
+    <span class="label">Etap liczników</span>
+    <div class="grid2" style="margin-bottom: 0;">
+      <button id="phaseStartBtn" type="button" onclick="setPhase('start')">Początek sezonu</button>
+      <button id="phaseEndBtn" type="button" onclick="setPhase('end')">Rozliczenie / koniec</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+      <span class="label" style="margin:0;">Automaty w punkcie (zielony = zapisany w roku)</span>
+      <button class="b-blue" style="padding:7px 12px; font-size:12px;" type="button" onclick="toggleAddBox('machine')">+ Automat</button>
+    </div>
+
+    <div id="addMachineBox" class="add-box hidden">
+      <span class="label">Dopisz automat ręcznie do wybranego punktu</span>
+      <input id="newMachineInput" type="text" placeholder="Nazwa automatu" style="margin-bottom:8px;">
+      <div class="grid2" style="margin-bottom:0;">
+        <button class="b-green" type="button" onclick="confirmAddMachine()">Dodaj automat</button>
+        <button class="b-slate" type="button" onclick="toggleAddBox('machine', false)">Anuluj</button>
+      </div>
+    </div>
+
+    <div id="machineButtons" class="grid2"></div>
+
+    <div class="grid2">
+      <div>
+        <span class="label">Nazwa automatu</span>
+        <input id="machineNameInput" type="text" onchange="onMachineNameChange()">
+      </div>
+      <div>
+        <span class="label">Mnożnik impulsów</span>
+        <input id="pulseMultInput" type="number" step="0.01" placeholder="1" oninput="recalc()" onchange="recalcAndSave()">
+      </div>
+    </div>
+
+    <div id="modeBanner" class="mode-banner">
+      <strong id="modeTitle">Tryb: początek sezonu</strong>
+      <span id="modeDesc">Wpisz stany początkowe liczników.</span>
+    </div>
+
+    <!-- Standardowy podwójny licznik (mechaniczny + elektroniczny) -->
+    <div id="standardMetersWrap">
+      <div class="meter-box">
+        <div class="meter-title">
+          <span>Licznik mechaniczny</span>
+          <span id="mechDiffLabel" class="sub" style="margin:0;">różnica: 0</span>
+        </div>
+        <div class="grid2" style="margin-bottom:0;">
+          <div>
+            <span class="label">Mech. Start</span>
+            <input id="mechStartInput" type="number" placeholder="0" oninput="recalc()" onchange="recalcAndSave()">
+          </div>
+          <div>
+            <span class="label">Mech. Koniec</span>
+            <input id="mechEndInput" type="number" placeholder="0" oninput="recalc()" onchange="recalcAndSave()">
+          </div>
+        </div>
+      </div>
+
+      <div class="meter-box">
+        <div class="meter-title">
+          <span>Licznik elektroniczny</span>
+          <span id="elecDiffLabel" class="sub" style="margin:0;">różnica: 0</span>
+        </div>
+        <div class="grid2" style="margin-bottom:0;">
+          <div>
+            <span class="label">Elektr. Start</span>
+            <input id="elecStartInput" type="number" placeholder="0" oninput="recalc()" onchange="recalcAndSave()">
+          </div>
+          <div>
+            <span class="label">Elektr. Koniec</span>
+            <input id="elecEndInput" type="number" placeholder="0" oninput="recalc()" onchange="recalcAndSave()">
+          </div>
+        </div>
+      </div>
+
+      <div id="conflictBox" class="conflict-box hidden">
+        <span id="conflictTitle" class="conflict-title">Różne przyrosty — zaznacz „X”, który przyjąć:</span>
+        <div class="grid2" style="margin-bottom:0;">
+          <button id="pickMechBtn" type="button" onclick="chooseConflictMeter('mech')">[ ] Mechaniczny</button>
+          <button id="pickElecBtn" type="button" onclick="chooseConflictMeter('elec')">[ ] Elektroniczny</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wielolicznikowy (Lucky Star: 2 liczniki, Hello Kitty łapka: 4 liczniki) -->
+    <div id="multiMetersWrap" class="meter-box hidden">
+      <div class="meter-title">
+        <span id="multiMetersTitle">Liczniki automatu</span>
+        <span id="multiMetersDiffLabel" class="sub" style="margin:0;">suma różnic: 0</span>
+      </div>
+      <div id="multiMetersList"></div>
+    </div>
+
+    <!-- Sekcja nagród -->
+    <div id="prizesSectionBox" class="meter-box">
+      <div class="meter-title">
+        <span>Nagrody (wspólne dla automatu)</span>
+        <span id="prizesCostLabel" class="sub" style="margin:0;">razem: 0 szt. · koszt: 0</span>
+      </div>
+
+      <div id="singlePrizeBox" class="grid2" style="margin-bottom:0;">
+        <div>
+          <span class="label">Sztuki</span>
+          <input id="prizesCountInput" type="number" min="0" placeholder="0" oninput="recalc()" onchange="recalcAndSave()">
+        </div>
+        <div>
+          <span class="label">Wartość</span>
+          <input id="prizeValueInput" type="number" step="0.01" min="0" placeholder="0" oninput="recalc()" onchange="recalcAndSave()">
+        </div>
+      </div>
+
+      <div id="multiPrizeBox" class="hidden">
+        <div id="tierBox1" class="tier-box">
+          <span class="tier-label">Nagroda niska</span>
+          <div class="grid2" style="margin-bottom:0;">
+            <div>
+              <span class="label">Sztuki</span>
+              <input id="p1CountInput" type="number" min="0" placeholder="0" oninput="recalc()" onchange="recalcAndSave()">
+            </div>
+            <div>
+              <span class="label">Wartość</span>
+              <input id="p1ValInput" type="number" step="0.01" min="0" placeholder="0" oninput="recalc()" onchange="recalcAndSave()">
+            </div>
+          </div>
+        </div>
+        <div id="tierBox2" class="tier-box">
+          <span class="tier-label">Nagroda średnia</span>
+          <div class="grid2" style="margin-bottom:0;">
+            <div>
+              <span class="label">Sztuki</span>
+              <input id="p2CountInput" type="number" min="0" placeholder="0" oninput="recalc()" onchange="recalcAndSave()">
+            </div>
+            <div>
+              <span class="label">Wartość</span>
+              <input id="p2ValInput" type="number" step="0.01" min="0" placeholder="0" oninput="recalc()" onchange="recalcAndSave()">
+            </div>
+          </div>
+        </div>
+        <div id="tierBox3" class="tier-box">
+          <span class="tier-label">Nagroda wysoka</span>
+          <div class="grid2" style="margin-bottom:0;">
+            <div>
+              <span class="label">Sztuki</span>
+              <input id="p3CountInput" type="number" min="0" placeholder="0" oninput="recalc()" onchange="recalcAndSave()">
+            </div>
+            <div>
+              <span class="label">Wartość</span>
+              <input id="p3ValInput" type="number" step="0.01" min="0" oninput="recalc()" onchange="recalcAndSave()">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <span class="label">Przyjęty</span>
+        <input id="acceptedInput" type="text" placeholder="0" readonly>
+      </div>
+      <div>
+        <span class="label">Na czysto</span>
+        <input id="resultInput" type="text" placeholder="0" readonly>
+      </div>
+    </div>
+
+    <button class="b-blue" style="width:100%;" type="button" onclick="uiConfirm(true)">Zapisz rozliczenie i następny</button>
+  </div>
+
+  <div id="settlementCard" class="settlement-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <div id="settlementTitle" style="font-size:17px; font-weight:800; color:#7dd3fc;">Rozliczenie: Pobierowo</div>
+      <span id="settlementCount" class="sub" style="margin:0;">0 wpisów</span>
+    </div>
+    <div class="stat-line">
+      <span>Obrót ze wszystkich automatów:</span>
+      <strong id="setTurnover">0</strong>
+    </div>
+    <div class="stat-line">
+      <span>Suma nagród:</span>
+      <strong id="setPrizesCount">0 szt.</strong>
+    </div>
+    <div class="stat-line">
+      <span>Koszt nagród:</span>
+      <strong id="setPrizesCost">0</strong>
+    </div>
+    <div class="net-box">
+      <span>ZAROBEK NA CZYSTO:</span>
+      <span id="setNetProfit">0</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div id="summaryTitle" style="font-size: 16px; font-weight: 700; margin-bottom: 6px;">Zestawienie: Pobierowo</div>
+    <div id="machineHistoryBox" class="history-box hidden"></div>
+    <div id="recordsList"></div>
+    <div id="pointSumBox" class="sum-box">Zarobek punktu (0): 0</div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "ROZLICZ_PRO_LITE_V4";
+    const DEFAULT_POINTS = ["Pobierowo", "Władysławowo", "Kołobrzeg"];
+
+    // Konfiguracja automatów: mult = mnożnik impulsów, prizeTiers = 0 (bez nagród), 1, 2 lub 3, counters = lista dodatkowych liczników
+    const MACHINE_SPECS = {
+      "Teddy To Go":      { mult: 1, prizeTiers: 1, counters: null },
+      "Speed Win":        { mult: 1, prizeTiers: 1, counters: null },
+      "Sky Carnival":     { mult: 1, prizeTiers: 1, counters: null },
+      "Pink Date":        { mult: 1, prizeTiers: 1, counters: null },
+      "Łapa":             { mult: 1, prizeTiers: 1, counters: null },
+      "Lucky Star":       { mult: 1, prizeTiers: 3, counters: ["Lewy", "Prawy"] },
+      "Hello Kitty łapka":{ mult: 1, prizeTiers: 2, counters: ["Górny lewy", "Górny prawy", "Dolny lewy", "Dolny prawy"] },
+      "Happy Moment":     { mult: 5, prizeTiers: 3, counters: null },
+      "Fancy Toyland":    { mult: 1, prizeTiers: 3, counters: null },
+      "Gift Wheel":       { mult: 1, prizeTiers: 3, counters: null },
+      "Supershop":        { mult: 5, prizeTiers: 2, counters: null },
+      "Bokser":           { mult: 1, prizeTiers: 0, counters: null },
+      "Bujak":            { mult: 5, prizeTiers: 0, counters: null },
+      "Cymbergaj":        { mult: 1, prizeTiers: 0, counters: null },
+      "Zbijak":           { mult: 1, prizeTiers: 0, counters: null }
+    };
+
+    const CATALOG_MACHINES = Object.keys(MACHINE_SPECS);
+
+    let st = {
+      points: DEFAULT_POINTS.slice(),
+      catalogMachines: CATALOG_MACHINES.slice(),
+      pointName: "Pobierowo",
+      year: new Date().getFullYear(),
+      entryDate: "",
+      phase: "start",
+      pointMachines: {
+        "Pobierowo": CATALOG_MACHINES.slice(),
+        "Władysławowo": CATALOG_MACHINES.slice(),
+        "Kołobrzeg": CATALOG_MACHINES.slice()
+      },
+      activeMachine: "Teddy To Go",
+      pulseMult: "",
+      mechStart: "",
+      mechEnd: "",
+      elecStart: "",
+      elecEnd: "",
+      conflictChoice: "",
+      subCounters: [],
+      prizesCount: "",
+      prizeValue: "",
+      p1Count: "",
+      p1Val: "",
+      p2Count: "",
+      p2Val: "",
+      p3Count: "",
+      p3Val: "",
+      lastKnownEnd: {},
+      records: {
+        "Pobierowo": [],
+        "Władysławowo": [],
+        "Kołobrzeg": []
+      }
+    };
+
+    function todayDateStr() {
+      const d = new Date();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return d.getFullYear() + "-" + m + "-" + day;
+    }
+
+    function shortDayMonth(isoDate) {
+      const parts = String(isoDate || "").split("-");
+      if (parts.length === 3) return parts[2] + "." + parts[1];
+      return isoDate || "";
+    }
+
+    function numVal(v) {
+      if (v === "" || v === null || v === undefined) return 0;
+      const n = Number(String(v).replace(",", "."));
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function cleanNum(n) {
+      return Number((Number(n) || 0).toFixed(2));
+    }
+
+    function blankIfZero(v) {
+      if (v === "" || v === null || v === undefined) return "";
+      const n = numVal(v);
+      return n === 0 ? "" : String(n);
+    }
+
+    function getMachineSpec(name) {
+      const clean = String(name || "").trim().toLowerCase();
+      const foundKey = Object.keys(MACHINE_SPECS).find(k => k.toLowerCase() === clean);
+      if (foundKey) return MACHINE_SPECS[foundKey];
+      return { mult: 1, prizeTiers: 1, counters: null };
+    }
+
+    function ensureCatalogHasMachine(name) {
+      const clean = String(name || "").trim();
+      if (!clean) return;
+      if (!st.catalogMachines.some(m => m.toLowerCase() === clean.toLowerCase())) {
+        st.catalogMachines.push(clean);
+      }
+    }
+
+    function ensurePointStructure(pName) {
+      if (!pName) return;
+      if (!st.points.includes(pName)) {
+        st.points.push(pName);
+      }
+      if (!Array.isArray(st.pointMachines[pName])) {
+        st.pointMachines[pName] = CATALOG_MACHINES.slice();
+      }
+      if (!Array.isArray(st.records[pName])) {
+        st.records[pName] = [];
+      }
+    }
+
+    function getMachinesForPoint(pName) {
+      ensurePointStructure(pName);
+      return st.pointMachines[pName];
+    }
+
+    function msg(text) {
+      document.getElementById("statusSub").textContent = text;
+    }
+
+    function saveState(toastText) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+      } catch (e) {}
+      if (toastText) msg(toastText);
+    }
+
+    function paintNewPointChecklist() {
+      const wrap = document.getElementById("newPointMachineChecks");
+      wrap.innerHTML = "";
+      const allAvailable = Array.from(new Set([].concat(CATALOG_MACHINES, st.catalogMachines || [])));
+      allAvailable.forEach(m => {
+        const label = document.createElement("label");
+        label.className = "check-item";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.value = m;
+        cb.checked = true;
+        const span = document.createElement("span");
+        span.textContent = m;
+        label.appendChild(cb);
+        label.appendChild(span);
+        wrap.appendChild(label);
+      });
+    }
+
+    function toggleAddBox(type, forceState) {
+      const boxId = type === "point" ? "addPointBox" : "addMachineBox";
+      const box = document.getElementById(boxId);
+      const nextOpen = typeof forceState === "boolean" ? forceState : box.classList.contains("hidden");
+      box.classList.toggle("hidden", !nextOpen);
+      if (nextOpen) {
+        if (type === "point") {
+          document.getElementById("newPointInput").value = "";
+          document.getElementById("newPointExtraMachineInput").value = "";
+          paintNewPointChecklist();
+          document.getElementById("newPointInput").focus();
+        } else {
+          const inp = document.getElementById("newMachineInput");
+          inp.value = "";
+          inp.focus();
+        }
+      }
+    }
+
+    function confirmAddPoint() {
+      const name = (document.getElementById("newPointInput").value || "").trim();
+      if (!name) {
+        msg("Wpisz nazwę punktu");
+        return;
+      }
+
+      const checked = Array.from(document.querySelectorAll("#newPointMachineChecks input[type='checkbox']:checked"))
+        .map(cb => cb.value);
+      const extraName = (document.getElementById("newPointExtraMachineInput").value || "").trim();
+      if (extraName) {
+        ensureCatalogHasMachine(extraName);
+        if (!checked.some(m => m.toLowerCase() === extraName.toLowerCase())) {
+          checked.push(extraName);
+        }
+      }
+
+      ensurePointStructure(name);
+      st.pointMachines[name] = checked;
+      st.pointName = name;
+      st.activeMachine = checked[0] || "";
+      toggleAddBox("point", false);
+      prepareMachineForm(st.activeMachine);
+      saveState("Dodano punkt: " + name + " (" + checked.length + " automatów)");
+      uiPaint();
+    }
+
+    function confirmAddMachine() {
+      const inp = document.getElementById("newMachineInput");
+      const name = (inp.value || "").trim();
+      if (!name) {
+        msg("Wpisz nazwę automatu");
+        return;
+      }
+      ensureCatalogHasMachine(name);
+      const list = getMachinesForPoint(st.pointName);
+      if (!list.some(m => m.toLowerCase() === name.toLowerCase())) {
+        list.push(name);
+      }
+      st.activeMachine = name;
+      toggleAddBox("machine", false);
+      prepareMachineForm(name);
+      saveState("Dodano automat w punkcie " + st.pointName + ": " + name);
+      uiPaint();
+    }
+
+    function calcMeterDiff(startVal, endVal) {
+      const s = numVal(startVal);
+      const e = numVal(endVal);
+      if (e <= 0 || e < s) return 0;
+      return e - s;
+    }
+
+    function hasMeterActivity(startVal, endVal) {
+      return numVal(startVal) > 0 || numVal(endVal) > 0;
+    }
+
+    function computePrizeSummary(data) {
+      const mName = data.machine || data.activeMachine;
+      const spec = getMachineSpec(mName);
+      if (spec.prizeTiers === 0) {
+        return { totalCount: 0, totalCost: 0 };
+      }
+      if (spec.prizeTiers >= 2) {
+        const c1 = numVal(data.p1Count);
+        const v1 = numVal(data.p1Val);
+        const c2 = numVal(data.p2Count);
+        const v2 = numVal(data.p2Val);
+        const c3 = spec.prizeTiers >= 3 ? numVal(data.p3Count) : 0;
+        const v3 = spec.prizeTiers >= 3 ? numVal(data.p3Val) : 0;
+        return {
+          totalCount: c1 + c2 + c3,
+          totalCost: cleanNum(c1 * v1 + c2 * v2 + c3 * v3)
+        };
+      }
+      const c1 = numVal(data.prizesCount);
+      const v1 = numVal(data.prizeValue);
+      return {
+        totalCount: c1,
+        totalCost: cleanNum(c1 * v1)
+      };
+    }
+
+    function computeRowNumbers(data) {
+      const mName = data.machine || data.activeMachine;
+      const spec = getMachineSpec(mName);
+      const rawMult = data.pulseMult;
+      const mult = (rawMult === "" || rawMult === undefined || rawMult === null) ? spec.mult : numVal(rawMult);
+
+      let chosenRaw = 0;
+      let sourceLabel = "Brak liczników";
+      let hasConflict = false;
+      let requiresSelection = false;
+      let mechDiff = 0;
+      let elecDiff = 0;
+
+      if (Array.isArray(spec.counters) && spec.counters.length > 0) {
+        const subs = Array.isArray(data.subCounters) ? data.subCounters : [];
+        let sumDiff = 0;
+        let activeCount = 0;
+        spec.counters.forEach((label, idx) => {
+          const item = subs[idx] || { start: "", end: "" };
+          const d = calcMeterDiff(item.start, item.end);
+          if (hasMeterActivity(item.start, item.end)) activeCount++;
+          sumDiff += d;
+        });
+        chosenRaw = sumDiff;
+        sourceLabel = activeCount > 0 ? spec.counters.length + " liczniki (suma: " + sumDiff + ")" : "Brak liczników";
+      } else {
+        mechDiff = calcMeterDiff(data.mechStart, data.mechEnd);
+        elecDiff = calcMeterDiff(data.elecStart, data.elecEnd);
+        const mechActive = hasMeterActivity(data.mechStart, data.mechEnd);
+        const elecActive = hasMeterActivity(data.elecStart, data.elecEnd);
+        const choice = data.conflictChoice || "";
+
+        if (mechActive && elecActive) {
+          if (mechDiff === elecDiff) {
+            chosenRaw = mechDiff;
+            sourceLabel = "Przyrost zgodny (" + mechDiff + ")";
+          } else {
+            hasConflict = true;
+            if (choice === "mech") {
+              chosenRaw = mechDiff;
+              sourceLabel = "[X] Mechaniczny";
+            } else if (choice === "elec") {
+              chosenRaw = elecDiff;
+              sourceLabel = "[X] Elektroniczny";
+            } else {
+              requiresSelection = true;
+              sourceLabel = "Wymagany wybór [X]";
+            }
+          }
+        } else if (mechActive) {
+          chosenRaw = mechDiff;
+          sourceLabel = "Mechaniczny";
+        } else if (elecActive) {
+          chosenRaw = elecDiff;
+          sourceLabel = "Elektroniczny";
+        }
+      }
+
+      const accepted = requiresSelection ? 0 : cleanNum(chosenRaw * mult);
+      const prizes = computePrizeSummary(data);
+      const finalRes = requiresSelection ? 0 : cleanNum(accepted - prizes.totalCost);
+
+      return {
+        mechDiff,
+        elecDiff,
+        chosenRaw,
+        accepted,
+        prizesCount: prizes.totalCount,
+        prizesCost: prizes.totalCost,
+        finalRes,
+        sourceLabel,
+        hasConflict,
+        requiresSelection
+      };
+    }
+
+    function getRecordsForPointAndYear(pointName, yearVal) {
+      const yr = Number(yearVal) || st.year;
+      return (st.records[pointName] || []).filter(item => Number(item.year) === yr);
+    }
+
+    function computePointTotals(pointName, yearVal) {
+      const arr = getRecordsForPointAndYear(pointName, yearVal);
+      let turnover = 0;
+      let prizesCount = 0;
+      let prizesCost = 0;
+      arr.forEach(item => {
+        const calc = computeRowNumbers(item);
+        turnover += calc.accepted;
+        prizesCount += calc.prizesCount;
+        prizesCost += calc.prizesCost;
+      });
+      turnover = cleanNum(turnover);
+      prizesCost = cleanNum(prizesCost);
+      return {
+        count: arr.length,
+        turnover,
+        prizesCount,
+        prizesCost,
+        netProfit: cleanNum(turnover - prizesCost)
+      };
+    }
+
+    function renderDynamicMachineSections() {
+      const spec = getMachineSpec(st.activeMachine);
+      const isMultiCounter = Array.isArray(spec.counters) && spec.counters.length > 0;
+
+      document.getElementById("standardMetersWrap").classList.toggle("hidden", isMultiCounter);
+      document.getElementById("multiMetersWrap").classList.toggle("hidden", !isMultiCounter);
+
+      if (isMultiCounter) {
+        document.getElementById("multiMetersTitle").textContent = "Liczniki: " + st.activeMachine + " (" + spec.counters.length + " szt.)";
+        const list = document.getElementById("multiMetersList");
+        list.innerHTML = "";
+        spec.counters.forEach((label, idx) => {
+          const cur = (st.subCounters && st.subCounters[idx]) ? st.subCounters[idx] : { start: "", end: "" };
+          const box = document.createElement("div");
+          box.className = "sub-counter-box";
+
+          const title = document.createElement("div");
+          title.className = "meter-title";
+          const diff = calcMeterDiff(cur.start, cur.end);
+          title.innerHTML = "<span>" + escapeHtml(label) + "</span><span id='subDiff_" + idx + "' class='sub' style='margin:0;'>różnica: " + diff + "</span>";
+          box.appendChild(title);
+
+          const grid = document.createElement("div");
+          grid.className = "grid2";
+          grid.style.marginBottom = "0";
+
+          const colS = document.createElement("div");
+          colS.innerHTML = "<span class='label'>Start</span>";
+          const inpS = document.createElement("input");
+          inpS.type = "number";
+          inpS.placeholder = "0";
+          inpS.value = blankIfZero(cur.start);
+          inpS.oninput = () => {
+            st.subCounters[idx].start = inpS.value;
+            recalc();
+          };
+          inpS.onchange = () => {
+            st.subCounters[idx].start = inpS.value;
+            recalcAndSave();
+          };
+          colS.appendChild(inpS);
+
+          const colE = document.createElement("div");
+          colE.innerHTML = "<span class='label'>Koniec</span>";
+          const inpE = document.createElement("input");
+          inpE.type = "number";
+          inpE.placeholder = "0";
+          inpE.value = blankIfZero(cur.end);
+          inpE.oninput = () => {
+            st.subCounters[idx].end = inpE.value;
+            recalc();
+          };
+          inpE.onchange = () => {
+            st.subCounters[idx].end = inpE.value;
+            recalcAndSave();
+          };
+          colE.appendChild(inpE);
+
+          grid.appendChild(colS);
+          grid.appendChild(colE);
+          box.appendChild(grid);
+          list.appendChild(box);
+        });
+      }
+
+      const prizesSection = document.getElementById("prizesSectionBox");
+      prizesSection.classList.toggle("hidden", spec.prizeTiers === 0);
+      if (spec.prizeTiers > 0) {
+        const isMultiTier = spec.prizeTiers >= 2;
+        document.getElementById("singlePrizeBox").classList.toggle("hidden", isMultiTier);
+        document.getElementById("multiPrizeBox").classList.toggle("hidden", !isMultiTier);
+        if (isMultiTier) {
+          document.getElementById("tierBox3").classList.toggle("hidden", spec.prizeTiers < 3);
+        }
+      }
+    }
+
+    function prepareMachineForm(machineName) {
+      const spec = getMachineSpec(machineName);
+      const lastKey = st.pointName + "::" + machineName;
+      const lastEnd = st.lastKnownEnd[lastKey] || null;
+
+      st.pulseMult = spec.mult === 1 ? "" : String(spec.mult);
+      st.conflictChoice = "";
+      st.prizesCount = "";
+      st.prizeValue = "";
+      st.p1Count = "";
+      st.p1Val = "";
+      st.p2Count = "";
+      st.p2Val = "";
+      st.p3Count = "";
+      st.p3Val = "";
+
+      if (Array.isArray(spec.counters) && spec.counters.length > 0) {
+        st.mechStart = "";
+        st.mechEnd = "";
+        st.elecStart = "";
+        st.elecEnd = "";
+        st.subCounters = spec.counters.map((label, idx) => {
+          const prevVal = lastEnd && Array.isArray(lastEnd.subs) ? lastEnd.subs[idx] : "";
+          return { label, start: blankIfZero(prevVal), end: "" };
+        });
+      } else {
+        st.subCounters = [];
+        st.mechStart = lastEnd ? blankIfZero(lastEnd.mech) : "";
+        st.mechEnd = "";
+        st.elecStart = lastEnd ? blankIfZero(lastEnd.elec) : "";
+        st.elecEnd = "";
+      }
+
+      syncInputsFromState();
+      recalc();
+    }
+
+    function syncInputsFromState() {
+      const spec = getMachineSpec(st.activeMachine);
+      document.getElementById("yearInput").value = st.year || new Date().getFullYear();
+      document.getElementById("dateInput").value = st.entryDate || todayDateStr();
+      document.getElementById("machineNameInput").value = st.activeMachine || "";
+      const multInput = document.getElementById("pulseMultInput");
+      multInput.placeholder = String(spec.mult);
+      multInput.value = st.pulseMult === "" ? "" : String(st.pulseMult);
+
+      document.getElementById("mechStartInput").value = blankIfZero(st.mechStart);
+      document.getElementById("mechEndInput").value = blankIfZero(st.mechEnd);
+      document.getElementById("elecStartInput").value = blankIfZero(st.elecStart);
+      document.getElementById("elecEndInput").value = blankIfZero(st.elecEnd);
+
+      document.getElementById("prizesCountInput").value = blankIfZero(st.prizesCount);
+      document.getElementById("prizeValueInput").value = blankIfZero(st.prizeValue);
+      document.getElementById("p1CountInput").value = blankIfZero(st.p1Count);
+      document.getElementById("p1ValInput").value = blankIfZero(st.p1Val);
+      document.getElementById("p2CountInput").value = blankIfZero(st.p2Count);
+      document.getElementById("p2ValInput").value = blankIfZero(st.p2Val);
+      document.getElementById("p3CountInput").value = blankIfZero(st.p3Count);
+      document.getElementById("p3ValInput").value = blankIfZero(st.p3Val);
+
+      renderDynamicMachineSections();
+    }
+
+    function updateConflictUi(calc) {
+      const box = document.getElementById("conflictBox");
+      if (!calc.hasConflict) {
+        box.classList.add("hidden");
+        return;
+      }
+      box.classList.remove("hidden");
+      document.getElementById("conflictTitle").textContent =
+        "Różne przyrosty (mech. " + calc.mechDiff + " vs elektr. " + calc.elecDiff + ") — zaznacz „X”:";
+      const mechBtn = document.getElementById("pickMechBtn");
+      const elecBtn = document.getElementById("pickElecBtn");
+      mechBtn.textContent = (st.conflictChoice === "mech" ? "[X]" : "[ ]") + " Mechaniczny (" + calc.mechDiff + ")";
+      elecBtn.textContent = (st.conflictChoice === "elec" ? "[X]" : "[ ]") + " Elektroniczny (" + calc.elecDiff + ")";
+      mechBtn.classList.toggle("pick-selected", st.conflictChoice === "mech");
+      elecBtn.classList.toggle("pick-selected", st.conflictChoice === "elec");
+    }
+
+    function chooseConflictMeter(which) {
+      st.conflictChoice = which;
+      recalc();
+      saveState("Wybrano [X]: " + (which === "mech" ? "Mechaniczny" : "Elektroniczny"));
+    }
+
+    function recalc() {
+      const spec = getMachineSpec(st.activeMachine);
+      st.pulseMult = document.getElementById("pulseMultInput").value.trim();
+
+      if (Array.isArray(spec.counters) && spec.counters.length > 0) {
+        spec.counters.forEach((label, idx) => {
+          const item = st.subCounters[idx] || { start: "", end: "" };
+          const el = document.getElementById("subDiff_" + idx);
+          if (el) el.textContent = "różnica: " + calcMeterDiff(item.start, item.end);
+        });
+      } else {
+        st.mechStart = document.getElementById("mechStartInput").value.trim();
+        st.mechEnd = document.getElementById("mechEndInput").value.trim();
+        st.elecStart = document.getElementById("elecStartInput").value.trim();
+        st.elecEnd = document.getElementById("elecEndInput").value.trim();
+
+        const mechDiff = calcMeterDiff(st.mechStart, st.mechEnd);
+        const elecDiff = calcMeterDiff(st.elecStart, st.elecEnd);
+        if (!hasMeterActivity(st.mechStart, st.mechEnd) || !hasMeterActivity(st.elecStart, st.elecEnd) || mechDiff === elecDiff) {
+          st.conflictChoice = "";
+        }
+      }
+
+      if (spec.prizeTiers > 0) {
+        st.prizesCount = document.getElementById("prizesCountInput").value.trim();
+        st.prizeValue = document.getElementById("prizeValueInput").value.trim();
+        st.p1Count = document.getElementById("p1CountInput").value.trim();
+        st.p1Val = document.getElementById("p1ValInput").value.trim();
+        st.p2Count = document.getElementById("p2CountInput").value.trim();
+        st.p2Val = document.getElementById("p2ValInput").value.trim();
+        st.p3Count = document.getElementById("p3CountInput").value.trim();
+        st.p3Val = document.getElementById("p3ValInput").value.trim();
+      }
+
+      const calc = computeRowNumbers(Object.assign({}, st, { machine: st.activeMachine }));
+      document.getElementById("mechDiffLabel").textContent = "różnica: " + calc.mechDiff;
+      document.getElementById("elecDiffLabel").textContent = "różnica: " + calc.elecDiff;
+      document.getElementById("multiMetersDiffLabel").textContent = "suma różnic: " + calc.chosenRaw;
+      document.getElementById("prizesCostLabel").textContent = "razem: " + calc.prizesCount + " szt. · koszt: " + calc.prizesCost;
+      document.getElementById("acceptedInput").value = calc.accepted === 0 ? "" : String(calc.accepted);
+      document.getElementById("resultInput").value = calc.finalRes === 0 ? "" : String(calc.finalRes);
+      updateConflictUi(calc);
+    }
+
+    function recalcAndSave() {
+      recalc();
+      saveState();
+    }
+
+    function onYearChange() {
+      const y = Number(document.getElementById("yearInput").value) || new Date().getFullYear();
+      st.year = y;
+      if (st.entryDate && st.entryDate.length === 10) {
+        st.entryDate = String(y) + st.entryDate.slice(4);
+        document.getElementById("dateInput").value = st.entryDate;
+      }
+      prepareMachineForm(st.activeMachine);
+      saveState();
+      uiPaint();
+    }
+
+    function onDateChange() {
+      const d = document.getElementById("dateInput").value || todayDateStr();
+      st.entryDate = d;
+      if (d.length >= 4) {
+        st.year = Number(d.slice(0, 4)) || st.year;
+        document.getElementById("yearInput").value = st.year;
+      }
+      saveState();
+      uiPaint();
+    }
+
+    function onMachineNameChange() {
+      st.activeMachine = document.getElementById("machineNameInput").value.trim() || "Automat";
+      ensureCatalogHasMachine(st.activeMachine);
+      const list = getMachinesForPoint(st.pointName);
+      if (!list.includes(st.activeMachine)) {
+        list.push(st.activeMachine);
+      }
+      prepareMachineForm(st.activeMachine);
+      saveState();
+      uiPaint();
+    }
+
+    function selectPoint(point) {
+      ensurePointStructure(point);
+      st.pointName = point;
+      const machines = getMachinesForPoint(point);
+      if (!machines.includes(st.activeMachine)) {
+        st.activeMachine = machines[0] || "";
+      }
+      prepareMachineForm(st.activeMachine);
+      saveState();
+      uiPaint();
+    }
+
+    function selectMachine(machine) {
+      st.activeMachine = machine;
+      prepareMachineForm(machine);
+      saveState();
+      uiPaint();
+    }
+
+    function setPhase(phase) {
+      st.phase = phase;
+      saveState();
+      uiPaintPhase();
+    }
+
+    function updateLastKnownEndForEntry(pointName, entry) {
+      const spec = getMachineSpec(entry.machine);
+      const key = pointName + "::" + entry.machine;
+      if (Array.isArray(spec.counters) && spec.counters.length > 0) {
+        const subs = spec.counters.map((_, idx) => {
+          const item = (entry.subCounters && entry.subCounters[idx]) || { start: 0, end: 0 };
+          return numVal(item.end) > 0 ? numVal(item.end) : numVal(item.start);
+        });
+        st.lastKnownEnd[key] = { subs };
+      } else {
+        const mNext = numVal(entry.mechEnd) > 0 ? numVal(entry.mechEnd) : numVal(entry.mechStart);
+        const eNext = numVal(entry.elecEnd) > 0 ? numVal(entry.elecEnd) : numVal(entry.elecStart);
+        st.lastKnownEnd[key] = { mech: mNext, elec: eNext };
+      }
+    }
+
+    function buildMachineHistoryText(pointName, machineName, yearVal) {
+      const rows = getRecordsForPointAndYear(pointName, yearVal)
+        .filter(r => r.machine === machineName);
+      if (rows.length === 0) return "";
+
+      const spec = getMachineSpec(machineName);
+      if (Array.isArray(spec.counters) && spec.counters.length > 0) {
+        const parts = spec.counters.map((label, idx) => {
+          const first = (rows[0].subCounters && rows[0].subCounters[idx]) || { start: 0, end: 0 };
+          const chain = [String(numVal(first.start))];
+          rows.forEach(r => {
+            const sc = (r.subCounters && r.subCounters[idx]) || { start: 0, end: 0 };
+            if (numVal(sc.end) > 0) chain.push(shortDayMonth(r.date) + ": " + numVal(sc.end));
+          });
+          return label + " — start: " + chain.join(" · ");
+        });
+        return parts.join(" | ");
+      }
+
+      const useElec = rows.some(r => r.conflictChoice === "elec" || (numVal(r.mechStart) === 0 && numVal(r.mechEnd) === 0 && (numVal(r.elecStart) > 0 || numVal(r.elecEnd) > 0)));
+      const initVal = useElec ? numVal(rows[0].elecStart) : numVal(rows[0].mechStart);
+      const chain = ["Licznik początkowy: " + initVal];
+      rows.forEach(r => {
+        const endVal = useElec ? numVal(r.elecEnd) : numVal(r.mechEnd);
+        if (endVal > 0) {
+          chain.push(shortDayMonth(r.date) + ": " + endVal);
+        }
+      });
+      return chain.join(" · ");
+    }
+
+    function uiConfirm(advanceNext) {
+      recalc();
+      const machine = (document.getElementById("machineNameInput").value || "").trim() || st.activeMachine || "Automat";
+      const spec = getMachineSpec(machine);
+      const calc = computeRowNumbers(Object.assign({}, st, { machine }));
+      if (calc.requiresSelection) {
+        msg("Zaznacz [X] mechaniczny lub elektroniczny przed zapisem");
+        return;
+      }
+
+      ensurePointStructure(st.pointName);
+      const entryDate = st.entryDate || todayDateStr();
+      const entryYear = Number(st.year) || Number(entryDate.slice(0, 4)) || new Date().getFullYear();
+      const multUsed = st.pulseMult === "" ? spec.mult : numVal(st.pulseMult);
+
+      const entry = {
+        id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        year: entryYear,
+        date: entryDate,
+        machine,
+        pulseMult: multUsed,
+        mechStart: numVal(st.mechStart),
+        mechEnd: numVal(st.mechEnd),
+        elecStart: numVal(st.elecStart),
+        elecEnd: numVal(st.elecEnd),
+        conflictChoice: st.conflictChoice,
+        subCounters: Array.isArray(spec.counters)
+          ? spec.counters.map((label, idx) => ({
+              label,
+              start: numVal(st.subCounters[idx] && st.subCounters[idx].start),
+              end: numVal(st.subCounters[idx] && st.subCounters[idx].end)
+            }))
+          : [],
+        prizesCount: calc.prizesCount,
+        prizeValue: spec.prizeTiers === 1 ? numVal(st.prizeValue) : 0,
+        p1Count: spec.prizeTiers >= 2 ? numVal(st.p1Count) : 0,
+        p1Val: spec.prizeTiers >= 2 ? numVal(st.p1Val) : 0,
+        p2Count: spec.prizeTiers >= 2 ? numVal(st.p2Count) : 0,
+        p2Val: spec.prizeTiers >= 2 ? numVal(st.p2Val) : 0,
+        p3Count: spec.prizeTiers >= 3 ? numVal(st.p3Count) : 0,
+        p3Val: spec.prizeTiers >= 3 ? numVal(st.p3Val) : 0,
+        sourceLabel: calc.sourceLabel
+      };
+
+      st.records[st.pointName].push(entry);
+      updateLastKnownEndForEntry(st.pointName, entry);
+
+      if (advanceNext) {
+        const pointList = getMachinesForPoint(st.pointName);
+        const curIdx = pointList.indexOf(machine);
+        if (curIdx >= 0 && curIdx + 1 < pointList.length) {
+          st.activeMachine = pointList[curIdx + 1];
+        }
+      }
+
+      prepareMachineForm(st.activeMachine);
+      saveState("Zapisano rozliczenie: " + machine + " (" + entryDate + ")");
+      uiPaint();
+    }
+
+    function runSettlementSummary() {
+      recalc();
+      saveState();
+      uiPaintSettlement();
+      const totals = computePointTotals(st.pointName, st.year);
+      msg("Podliczono " + st.pointName + " (" + st.year + ") — na czysto: " + totals.netProfit);
+    }
+
+    function deleteRecordById(id) {
+      st.records[st.pointName] = (st.records[st.pointName] || []).filter(i => i.id !== id);
+      saveState("Usunięto wpis");
+      uiPaint();
+    }
+
+    function toggleYearSummary(forceState) {
+      const card = document.getElementById("yearSummaryCard");
+      const open = typeof forceState === "boolean" ? forceState : card.classList.contains("hidden");
+      card.classList.toggle("hidden", !open);
+      if (open) {
+        paintYearSelector();
+        paintYearSummary();
+      }
+    }
+
+    function paintYearSelector() {
+      const sel = document.getElementById("yearSelect");
+      const years = new Set([Number(st.year) || new Date().getFullYear()]);
+      Object.values(st.records || {}).forEach(arr => {
+        (arr || []).forEach(r => {
+          if (r.year) years.add(Number(r.year));
+        });
+      });
+      const sorted = Array.from(years).sort((a, b) => b - a);
+      const prevSelected = Number(sel.value) || Number(st.year);
+      sel.innerHTML = "";
+      sorted.forEach(y => {
+        const opt = document.createElement("option");
+        opt.value = String(y);
+        opt.textContent = "Rok " + y;
+        opt.selected = y === prevSelected;
+        sel.appendChild(opt);
+      });
+    }
+
+    function paintYearSummary() {
+      const sel = document.getElementById("yearSelect");
+      const targetYear = Number(sel.value) || Number(st.year);
+      let turnover = 0;
+      let prizesCount = 0;
+      let prizesCost = 0;
+      let entriesCount = 0;
+      const activePoints = new Set();
+
+      st.points.forEach(pName => {
+        const arr = getRecordsForPointAndYear(pName, targetYear);
+        if (arr.length > 0) activePoints.add(pName);
+        arr.forEach(item => {
+          const calc = computeRowNumbers(item);
+          turnover += calc.accepted;
+          prizesCount += calc.prizesCount;
+          prizesCost += calc.prizesCost;
+          entriesCount++;
+        });
+      });
+
+      turnover = cleanNum(turnover);
+      prizesCost = cleanNum(prizesCost);
+      const net = cleanNum(turnover - prizesCost);
+
+      document.getElementById("yearStatsMeta").textContent = entriesCount + " wpisów · " + activePoints.size + " punktów";
+      document.getElementById("yrTurnover").textContent = String(turnover);
+      document.getElementById("yrPrizesCount").textContent = prizesCount + " szt.";
+      document.getElementById("yrPrizesCost").textContent = String(prizesCost);
+      document.getElementById("yrNetProfit").textContent = String(net);
+    }
+
+    function buildCsvData() {
+      const dateStr = todayDateStr();
+      const lines = [
+        "Data;Punkt;Rok;Automat;Mech_Start;Mech_Koniec;Elektr_Start;Elektr_Koniec;Mnoznik;Kwota_Automat;Nagrody_Szt;Niska_Szt;Niska_Wart;Srednia_Szt;Srednia_Wart;Wysoka_Szt;Wysoka_Wart;Koszt_Nagrod;Na_Czysto;Zrodlo;Dodatkowe_Liczniki;Historia_Licznika"
+      ];
+
+      st.points.forEach(pName => {
+        ensurePointStructure(pName);
+        const arr = st.records[pName] || [];
+        const configuredMachines = getMachinesForPoint(pName);
+        const recordedNames = new Set(arr.map(r => r.machine));
+
+        arr.forEach(row => {
+          const calc = computeRowNumbers(row);
+          const subSerialized = Array.isArray(row.subCounters)
+            ? row.subCounters.map(sc => sc.label + ":" + numVal(sc.start) + "->" + numVal(sc.end)).join("|")
+            : "";
+          const hist = buildMachineHistoryText(pName, row.machine, row.year);
+          lines.push([
+            row.date || dateStr, pName, row.year || st.year, row.machine,
+            row.mechStart ?? 0, row.mechEnd ?? 0, row.elecStart ?? 0, row.elecEnd ?? 0,
+            row.pulseMult ?? 1, calc.accepted, calc.prizesCount,
+            row.p1Count ?? 0, row.p1Val ?? 0, row.p2Count ?? 0, row.p2Val ?? 0, row.p3Count ?? 0, row.p3Val ?? 0,
+            calc.prizesCost, calc.finalRes, calc.sourceLabel, subSerialized, hist
+          ].join(";"));
+        });
+
+        configuredMachines.forEach(mName => {
+          if (!recordedNames.has(mName)) {
+            lines.push([
+              dateStr, pName, st.year, mName,
+              0, 0, 0, 0, getMachineSpec(mName).mult, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "Punkt / automat", "", ""
+            ].join(";"));
+          }
+        });
+
+        if (arr.length === 0 && configuredMachines.length === 0) {
+          lines.push([
+            dateStr, pName, st.year, "",
+            0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "Tylko punkt", "", ""
+          ].join(";"));
+        }
+      });
+
+      const fileName = "wszystkie_punkty_" + dateStr + ".csv";
+      return { csvText: lines.join("\n"), fileName };
+    }
+
+    function uiDownloadCsv() {
+      const data = buildCsvData();
+      const blob = new Blob(["\uFEFF" + data.csvText], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = data.fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      msg("Zapisano plik: " + data.fileName);
+    }
+
+    function triggerCsvImport() {
+      document.getElementById("csvFileInput").value = "";
+      document.getElementById("csvFileInput").click();
+    }
+
+    function handleCsvFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const text = String(e.target.result || "").replace(/^\uFEFF/, "");
+        const rows = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        if (rows.length < 2) {
+          msg("Plik CSV jest pusty");
+          return;
+        }
+        const sep = rows[0].includes(";") ? ";" : ",";
+        const seenMachinesByPoint = {};
+        let imported = 0;
+        let lastPoint = st.pointName;
+
+        for (let i = 1; i < rows.length; i++) {
+          const cols = rows[i].split(sep);
+          if (cols.length < 8) continue;
+          const date = cols[0].trim() || todayDateStr();
+          const pName = cols[1].trim() || st.pointName;
+          const yr = Number(cols[2]) || Number(date.slice(0, 4)) || st.year;
+          const machine = cols[3].trim();
+          const spec = getMachineSpec(machine);
+          const mechStart = numVal(cols[4]);
+          const mechEnd = numVal(cols[5]);
+          const elecStart = numVal(cols[6]);
+          const elecEnd = numVal(cols[7]);
+          const pulseMult = numVal(cols[8]) || spec.mult;
+          const p1Count = numVal(cols[11]);
+          const p1Val = numVal(cols[12]);
+          const p2Count = numVal(cols[13]);
+          const p2Val = numVal(cols[14]);
+          const p3Count = numVal(cols[15]);
+          const p3Val = numVal(cols[16]);
+          const prizesCount = spec.prizeTiers === 0 ? 0 : (numVal(cols[10]) || (p1Count + p2Count + p3Count));
+          const prizeValue = spec.prizeTiers === 1 ? p1Val : 0;
+          const srcText = String(cols[19] || "").toLowerCase();
+          const conflictChoice = srcText.includes("mechaniczny") ? "mech" : (srcText.includes("elektroniczny") ? "elec" : "");
+
+          let subCounters = [];
+          const subRaw = String(cols[20] || "").trim();
+          if (subRaw && Array.isArray(spec.counters)) {
+            const parts = subRaw.split("|");
+            subCounters = spec.counters.map((label, idx) => {
+              const p = parts[idx] || "";
+              const range = p.includes(":") ? p.split(":")[1] : p;
+              const nums = range.split("->");
+              return { label, start: numVal(nums[0]), end: numVal(nums[1]) };
+            });
+          }
+
+          ensurePointStructure(pName);
+          if (!seenMachinesByPoint[pName]) seenMachinesByPoint[pName] = [];
+
+          if (machine) {
+            ensureCatalogHasMachine(machine);
+            if (!seenMachinesByPoint[pName].some(m => m.toLowerCase() === machine.toLowerCase())) {
+              seenMachinesByPoint[pName].push(machine);
+            }
+            const hasSubData = subCounters.some(sc => sc.start > 0 || sc.end > 0);
+            const hasData = mechStart > 0 || mechEnd > 0 || elecStart > 0 || elecEnd > 0 || prizesCount > 0 || hasSubData;
+            if (hasData) {
+              const calc = computeRowNumbers({
+                machine, mechStart, mechEnd, elecStart, elecEnd, pulseMult, conflictChoice,
+                subCounters, prizesCount, prizeValue, p1Count, p1Val, p2Count, p2Val, p3Count, p3Val
+              });
+              const entry = {
+                id: Date.now() + "_" + i + "_" + Math.random().toString(36).slice(2, 5),
+                year: yr, date, machine, pulseMult, mechStart, mechEnd, elecStart, elecEnd, conflictChoice,
+                subCounters,
+                prizesCount: calc.prizesCount, prizeValue,
+                p1Count, p1Val, p2Count, p2Val, p3Count, p3Val,
+                sourceLabel: calc.sourceLabel
+              };
+              st.records[pName].push(entry);
+              updateLastKnownEndForEntry(pName, entry);
+            }
+          }
+
+          lastPoint = pName;
+          imported++;
+        }
+
+        Object.keys(seenMachinesByPoint).forEach(pName => {
+          st.pointMachines[pName] = seenMachinesByPoint[pName];
+        });
+
+        st.pointName = lastPoint;
+        const pMachines = getMachinesForPoint(st.pointName);
+        if (!pMachines.includes(st.activeMachine)) {
+          st.activeMachine = pMachines[0] || "";
+        }
+        prepareMachineForm(st.activeMachine);
+        saveState("Wczytano " + imported + " pozycji z pliku");
+        uiPaint();
+      };
+      reader.readAsText(file, "UTF-8");
+    }
+
+    function uiPaintPoints() {
+      const sel = document.getElementById("pointSelect");
+      sel.innerHTML = "";
+      st.points.forEach(p => {
+        ensurePointStructure(p);
+        const opt = document.createElement("option");
+        opt.value = p;
+        const count = getRecordsForPointAndYear(p, st.year).length;
+        opt.textContent = count > 0 ? p + " (" + count + ")" : p;
+        opt.selected = p === st.pointName;
+        sel.appendChild(opt);
+      });
+    }
+
+    function uiPaintMachines() {
+      const wrap = document.getElementById("machineButtons");
+      wrap.innerHTML = "";
+      const machines = getMachinesForPoint(st.pointName);
+      const savedSet = new Set(getRecordsForPointAndYear(st.pointName, st.year).map(item => item.machine));
+      machines.forEach(m => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = m;
+        if (st.activeMachine === m) btn.classList.add("active");
+        if (savedSet.has(m)) btn.classList.add("saved-mark");
+        btn.onclick = () => selectMachine(m);
+        wrap.appendChild(btn);
+      });
+    }
+
+    function uiPaintPhase() {
+      document.getElementById("phaseStartBtn").classList.toggle("phase-active", st.phase === "start");
+      document.getElementById("phaseEndBtn").classList.toggle("phase-active", st.phase === "end");
+      const title = document.getElementById("modeTitle");
+      const desc = document.getElementById("modeDesc");
+      const ms = document.getElementById("mechStartInput");
+      const me = document.getElementById("mechEndInput");
+      const es = document.getElementById("elecStartInput");
+      const ee = document.getElementById("elecEndInput");
+
+      if (st.phase === "start") {
+        title.textContent = "Tryb: początek sezonu";
+        desc.textContent = "Wpisz stany początkowe liczników.";
+        ms.classList.add("highlight"); es.classList.add("highlight");
+        me.classList.remove("highlight"); ee.classList.remove("highlight");
+      } else {
+        title.textContent = "Tryb: rozliczenie / koniec";
+        desc.textContent = "Wpisz stany końcowe i nagrody (poprzedni koniec podpowiada się jako Start).";
+        me.classList.add("highlight"); ee.classList.add("highlight");
+        ms.classList.remove("highlight"); es.classList.remove("highlight");
+      }
+    }
+
+    function uiPaintSettlement() {
+      const totals = computePointTotals(st.pointName, st.year);
+      document.getElementById("settlementTitle").textContent = "Rozliczenie: " + st.pointName + " (" + st.year + ")";
+      document.getElementById("settlementCount").textContent = totals.count + " wpisów";
+      document.getElementById("setTurnover").textContent = String(totals.turnover);
+      document.getElementById("setPrizesCount").textContent = totals.prizesCount + " szt.";
+      document.getElementById("setPrizesCost").textContent = String(totals.prizesCost);
+      document.getElementById("setNetProfit").textContent = String(totals.netProfit);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function uiPaintSummary() {
+      document.getElementById("summaryTitle").textContent = "Zestawienie: " + st.pointName + " (" + st.year + ")";
+      const histBox = document.getElementById("machineHistoryBox");
+      const histText = buildMachineHistoryText(st.pointName, st.activeMachine, st.year);
+      if (histText) {
+        histBox.classList.remove("hidden");
+        histBox.innerHTML = "<strong>Przebieg licznika — " + escapeHtml(st.activeMachine) + ":</strong>" + escapeHtml(histText);
+      } else {
+        histBox.classList.add("hidden");
+      }
+
+      const listWrap = document.getElementById("recordsList");
+      listWrap.innerHTML = "";
+      const arr = getRecordsForPointAndYear(st.pointName, st.year);
+      const totals = computePointTotals(st.pointName, st.year);
+
+      if (arr.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "sub";
+        empty.textContent = "Brak zapisanych rozliczeń w tym punkcie dla roku " + st.year + ".";
+        listWrap.appendChild(empty);
+      } else {
+        arr.forEach(item => {
+          const calc = computeRowNumbers(item);
+          const row = document.createElement("div");
+          row.className = "row-item";
+
+          const left = document.createElement("div");
+          left.className = "row-main";
+          left.onclick = () => selectMachine(item.machine);
+          left.innerHTML =
+            "<strong>" + escapeHtml(item.machine) + "</strong> <span class='sub' style='margin:0'>(" + escapeHtml(item.date) + ")</span>" +
+            "<br><span class='sub' style='margin:0'>" +
+            "Obrót: " + calc.accepted +
+            " | Nagrody: " + calc.prizesCount + " szt. (" + calc.prizesCost + ")" +
+            " | " + escapeHtml(calc.sourceLabel) +
+            "</span>";
+
+          const right = document.createElement("div");
+          right.style.display = "flex";
+          right.style.alignItems = "center";
+          right.style.gap = "8px";
+
+          const val = document.createElement("strong");
+          val.textContent = String(calc.finalRes);
+
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "del-btn";
+          del.textContent = "Usuń";
+          del.onclick = () => deleteRecordById(item.id);
+
+          right.appendChild(val);
+          right.appendChild(del);
+          row.appendChild(left);
+          row.appendChild(right);
+          listWrap.appendChild(row);
+        });
+      }
+
+      document.getElementById("pointSumBox").textContent =
+        "Zarobek punktu (" + totals.count + "): " + totals.netProfit +
+        " (Obrót: " + totals.turnover + " - Nagrody: " + totals.prizesCost + ")";
+    }
+
+    function loadSaved() {
+      st.entryDate = todayDateStr();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          st = Object.assign({}, st, parsed, {
+            points: Array.isArray(parsed.points) && parsed.points.length ? parsed.points : DEFAULT_POINTS.slice(),
+            catalogMachines: Array.from(new Set([].concat(CATALOG_MACHINES, parsed.catalogMachines || []))),
+            pointMachines: Object.assign({}, st.pointMachines, parsed.pointMachines || {}),
+            lastKnownEnd: Object.assign({}, parsed.lastKnownEnd || {}),
+            records: Object.assign({}, st.records, parsed.records || {})
+          });
+        }
+      } catch (e) {}
+      if (!st.entryDate) st.entryDate = todayDateStr();
+      if (!st.year) st.year = Number(st.entryDate.slice(0, 4)) || new Date().getFullYear();
+
+      ensurePointStructure(st.pointName);
+      const pMachines = getMachinesForPoint(st.pointName);
+      if (!pMachines.includes(st.activeMachine)) {
+        st.activeMachine = pMachines[0] || "";
+      }
+      prepareMachineForm(st.activeMachine);
+      uiPaint();
+    }
+
+    function uiPaint() {
+      uiPaintPoints();
+      uiPaintMachines();
+      uiPaintPhase();
+      uiPaintSettlement();
+      uiPaintSummary();
+      if (!document.getElementById("yearSummaryCard").classList.contains("hidden")) {
+        paintYearSelector();
+        paintYearSummary();
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", loadSaved);
+  </script>
+</body>
+</html>
