@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Gold APP">
+  <title>AutoRozlicz PRO V10.1</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      padding-bottom: 48px;
+    }
+    h1 { font-size: 20px; margin: 0 0 4px 0; }
+    .sub { font-size: 12px; color: #94a3b8; margin-bottom: 10px; line-height: 1.35; }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .settlement-card {
+      background: #132238;
+      border: 1px solid #38bdf8;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .year-card {
+      background: #172554;
+      border: 1px solid #60a5fa;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .label { font-size: 11px; color: #cbd5e1; margin-bottom: 4px; display: block; font-weight: 600; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+    .grid4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+    .point-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 8px; }
+    .name-confirm-row { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; margin-bottom: 8px; align-items: center; }
+    button {
+      position: relative;
+      overflow: hidden;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      background: #334155;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+    button.active { background: #2563eb; box-shadow: 0 0 0 2px #60a5fa; }
+    button.saved-mark { border-left: 4px solid #22c55e; }
+    button.phase-active { background: #0284c7; box-shadow: 0 0 0 2px #7dd3fc; }
+    button.pick-btn {
+      background: #1e293b;
+      border: 2px solid #64748b;
+      color: #f1f5f9;
+      padding: 12px 10px;
+      line-height: 1.3;
+    }
+    button.pick-btn-stock {
+      border-color: #38bdf8;
+      background: #0c2438;
+    }
+    button.pick-btn-counter {
+      border-color: #c084fc;
+      background: #221338;
+    }
+    button.pick-selected {
+      background: #16a34a !important;
+      border: 2px solid #86efac !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.45);
+    }
+    .hold-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 4px;
+      width: 0%;
+      background: #38bdf8;
+      transition: width 50ms linear;
+      pointer-events: none;
+    }
+    .b-green { background: #16a34a; }
+    .b-blue { background: #2563eb; }
+    .b-cyan { background: #0891b2; }
+    .b-indigo { background: #4338ca; }
+    .b-amber { background: #b45309; }
+    .b-slate { background: #475569; }
+    input, select {
+      width: 100%;
+      padding: 9px 8px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 14px;
+    }
+    input::placeholder { color: #64748b; }
+    input.highlight {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 1px #38bdf8;
+    }
+    input[readonly] {
+      opacity: 0.92;
+      background: #162032;
+    }
+    .add-box {
+      background: #0f172a;
+      border: 1px solid #38bdf8;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .quick-action-box {
+      background: #0f172a;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 9px;
+      margin-top: 8px;
+    }
+    .prize-counter-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+    .point-adj-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 9px;
+      margin-bottom: 8px;
+    }
+    .check-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #162032;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      flex-shrink: 0;
+      accent-color: #22c55e;
+    }
+    .meter-box {
+      background: #162032;
+      border: 1px solid #33
