@@ -4,8 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Gold APP">
-  <title>AutoRozlicz PRO V20.31</title>
+  <title>AutoRozlicz PRO V20.35</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -715,6 +720,27 @@
     .client-tbl tr.client-tot-row td { background: #132238; color: #4ade80; font-weight: 800; }
     .client-tbl tr.client-calc-row td { background: #0b1c30; color: #e2e8f0; font-weight: 700; }
     .client-tbl tr.client-calc-final td { background: #052e16; color: #4ade80; font-weight: 800; }
+    #printReport { display: none; }
+    @media print {
+      body > *:not(#printReport) { display: none !important; }
+      @page { size: A4; margin: 8mm; }
+      #printReport { display: block !important; color: #000; background: #fff; font-family: -apple-system, Arial, sans-serif; font-size: 10px; padding: 0; }
+      #printReport .machines-grid { column-count: 2; column-gap: 8px; }
+      #printReport h1 { font-size: 18px; margin: 0 0 2px; }
+      #printReport h2 { font-size: 14px; margin: 14px 0 4px; border-bottom: 2px solid #000; padding-bottom: 2px; }
+      #printReport h3 { font-size: 11px; margin: 0; padding: 3px 5px; background: #222; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      #printReport table { width: 100%; border-collapse: collapse; margin: 0; }
+      #printReport td, #printReport th { border: 0; border-bottom: 1px dotted #666; padding: 2px 5px; line-height: 1.25; color: #000; background: transparent; vertical-align: top; font-weight: 400; }
+      #printReport tr:nth-child(even) td, #printReport tr:nth-child(even) th { background: #efefef; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      #printReport th:first-child, #printReport td:first-child { text-align: left; font-weight: 700; width: 48%; }
+      #printReport td:last-child { text-align: right; }
+      #printReport .machine-block { break-inside: avoid; page-break-inside: avoid; margin-bottom: 8px; border: 1.5px solid #222; }
+      #printReport .summary-block { break-inside: avoid; margin-top: 10px; }
+      #printReport .summary-block td:first-child { width: 70%; }
+      #printReport .summary-block table { border: 1.5px solid #222; }
+      #printReport .client-tot-row td, #printReport .client-calc-final td { font-weight: 800; background: #eee; }
+      #printReport .pr-final { font-size: 14px; font-weight: 800; border: 2px solid #000; padding: 6px; margin-top: 8px; }
+    }
     .edit-btn { background: #0369a1; color: #e0f2fe; padding: 8px 11px; font-size: 12px; border-radius: 8px; }
     .del-btn { background: #7f1d1d; color: #fecaca; padding: 8px 11px; font-size: 12px; border-radius: 8px; min-width: 66px; }
     .sum-box { background: #0f172a; border: 1px solid #38bdf8; border-radius: 8px; padding: 10px; margin-top: 8px; font-weight: 700; font-size: 13px; line-height: 1.45; }
@@ -735,7 +761,7 @@
   </style>
 </head>
 <body>
-  <h1>AutoRozlicz PRO <span class="sub" style="font-weight:600;">V20.31</span></h1>
+  <h1>AutoRozlicz PRO <span class="sub" style="font-weight:600;">V20.35</span></h1>
   <div id="statusSub" class="sub">Gotowe</div>
   <div id="csvAgeBar" class="warn-card-banner" style="position:sticky; top:0; z-index:20; margin:0 0 10px 0;"></div>
 
@@ -754,6 +780,7 @@
       <button class="b-cyan" type="button" onclick="safeRun(runSettlementSummary)">Podlicz</button>
       <button class="b-indigo" type="button" onclick="safeRun(() => toggleYearSummary())">Rok</button>
     </div>
+    <button class="b-slate" style="width:100%; margin-top:6px; padding:9px; font-size:12px;" type="button" onclick="safeRun(uiSendCsvMail)">✉ Wyślij kopię CSV (mail / udostępnij)</button>
     <div id="undoCsvWrap" class="hidden" style="margin-top:6px;">
       <button class="b-amber" style="width:100%; padding:8px; font-size:12px;" type="button" onclick="safeRun(undoCsvImport)">Cofnij ostatnie wczytanie CSV</button>
     </div>
@@ -1223,6 +1250,7 @@
   </div>
 
   <div id="settlementCard" class="settlement-card hidden">
+    <button class="b-indigo" style="width:100%; margin-bottom:8px; padding:11px; font-size:13px;" type="button" onclick="safeRun(printPointReport)">📄 Raport punktu do PDF / druku (wszystkie automaty + podsumowanie)</button>
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px;">
       <div style="font-size:17px; font-weight:800; color:#7dd3fc;">
         <span id="settlementTitle">Rozliczenie: Kino Kołobrzeg</span>
@@ -1329,7 +1357,9 @@
     </div>
   </div>
 
-  <script>
+  <div id="printReport"></div>
+<button id="nextFieldBtn" type="button" style="display:none; position:fixed; right:10px; z-index:9999; padding:12px 18px; border-radius:14px; border:2px solid #7dd3fc; background:#0369a1; color:#fff; font-size:15px; font-weight:800; box-shadow:0 4px 14px rgba(0,0,0,.5);">Następne pole ▶</button>
+<script>
     const STORAGE_KEY = "ROZLICZ_PRO_LITE_V20_02";
     const CSV_BACKUP_KEY = "ROZLICZ_PRO_BACKUP_BEFORE_CSV";
     const FALLBACK_STORAGE_KEYS = [];
@@ -4751,7 +4781,7 @@
       editingRecordId = null;
       rebuildLastKnownFromRecords();
       prepareMachineForm(st.activeMachine);
-      const text = "Zakończono sezon " + yr + " w punkcie " + pt + ". Zdjęto automatów: " + items.length + ".";
+      const text = "Zakończono sezon " + yr + " w punkcie " + pt + ". Zdjęto automatów: " + items.length + ". Zapisz teraz CSV!";
       saveState(text);
       uiPaint();
       return { ok: true, text };
@@ -5311,7 +5341,7 @@
       metaRow[0] = "__meta__";
       metaRow[headers.indexOf("typ_wpisu")] = "meta";
       metaRow[headers.indexOf("stanowiska_json")] = JSON.stringify({
-        v: "V20.31", savedAt: new Date().toISOString(), registry: st.registry, points: st.points, ownPoints: st.ownPoints,
+        v: "V20.35", savedAt: new Date().toISOString(), registry: st.registry, points: st.points, ownPoints: st.ownPoints,
         catalogMachines: st.catalogMachines, customSpecs: st.customSpecs, machineSerials: st.machineSerials,
         pointSlotSerials: st.pointSlotSerials, pointMachines: st.pointMachines, seasonClosed: st.seasonClosed
       });
@@ -5415,6 +5445,70 @@
         }
       } catch (e) {}
       uiDownloadCsv();
+    }
+
+    function uiSendCsvMail() {
+      const csvStr = buildCsvString();
+      const fileName = "AutoRozlicz_" + timestampFileStr() + ".csv";
+      const file = new File([csvStr], fileName, { type: "text/csv" });
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: "Kopia AutoRozlicz " + timestampFileStr(), text: "Kopia zapasowa AutoRozlicz (CSV)." })
+          .then(() => { markCsvSaved(); msg("Wysłano / zapisano kopię CSV: " + fileName); })
+          .catch(err => { msg(err && err.name === "AbortError" ? "Anulowano wysyłanie CSV" : "Nie udało się udostępnić — użyj „Zapisz CSV”"); });
+      } else { uiDownloadCsv(); msg("Ta przeglądarka nie wysyła plików — pobrano CSV; dołącz go do maila ręcznie."); }
+    }
+
+    function compactRowsHtml(html) {
+      const t = document.createElement("table");
+      t.innerHTML = "<tbody>" + html + "</tbody>";
+      t.querySelectorAll("tr").forEach(tr => {
+        const c = tr.querySelectorAll("th,td");
+        if (c.length < 2) return;
+        const label = c[0].textContent.trim(), val = c[1].textContent.trim();
+        if (label.indexOf("Etap") === 0 || label.indexOf("Karta w liczniku") === 0) tr.remove();
+        else if (/^(Serwis|Zwroty|Wpłata kartą)/.test(label) && /^0,00 PLN$/.test(val)) tr.remove();
+      });
+      return t.querySelector("tbody").innerHTML;
+    }
+
+    function buildPointReportHtml() {
+      const pt = st.pointName;
+      const yr = Number((document.getElementById("yearInput") || {}).value) || Number(st.year);
+      const items = getLatestSettlementsPerInstance(pt, yr);
+      if (items.length === 0) return null;
+      const totals = computePointCurrentPeriodTotals(pt, yr);
+      let machinesHtml = "", sumRows = "";
+      items.forEach(item => {
+        const mName = normalizeLegacyMachineName(item.machine);
+        const ps = getServiceForRecord(pt, mName, item.year, item), pr = getRefundForRecord(pt, mName, item.year, item);
+        const calc = computeRowNumbers(Object.assign({}, item, { serviceDeduct: ps, refundsDeduct: pr }));
+        const sn = item.serial ? " [" + escapeHtml(String(item.serial)) + "]" : "";
+        machinesHtml += '<div class="machine-block"><h3>' + escapeHtml(mName) + sn + " · " + escapeHtml(item.date || "") + '</h3><table><tbody>' + compactRowsHtml(buildRecordRowsHtml(item)) +
+          '</tbody></table></div>';
+        sumRows += "<tr><td>" + escapeHtml(mName) + sn + "</td><td>" + fmtPln(calc.machineTurnoverAfterPrizes) + "</td></tr>";
+      });
+      const own = totals.own100;
+      const sum =
+        '<div class="summary-block"><h2>Podsumowanie punktu</h2><table><tbody>' + sumRows +
+        '<tr class="client-tot-row"><td>Obrót łączny automatów</td><td>' + fmtPln(totals.machineTurnover) + '</td></tr>' +
+        '<tr><td>Wpłaty kartą</td><td>' + fmtPln(totals.card) + '</td></tr>' +
+        '<tr><td>Serwis</td><td>' + fmtPln(totals.serviceTotal) + '</td></tr>' +
+        '<tr><td>Zwroty</td><td>' + fmtPln(totals.refunds) + '</td></tr>' +
+        '<tr><td>Koszt nagród' + (totals.hasBanknotes ? " i banknotów" : "") + '</td><td>' + fmtPln(totals.prizesCost) + '</td></tr>' +
+        '<tr class="client-tot-row"><td>Kwota do podziału</td><td>' + fmtPln(totals.turnover) + '</td></tr>' +
+        (own ? '<tr class="client-tot-row"><td>Dochód Eldorado (100%)</td><td>' + fmtPln(totals.netProfit) + '</td></tr>' : buildContractorSettlementRowsHtml(totals, false)) +
+        '</tbody></table></div>';
+      return '<h1>Rozliczenie punktu: ' + escapeHtml(pt) + '</h1><div>Rok ' + yr + ' · wygenerowano ' + escapeHtml(nowDateTimeStr()) + '</div>' +
+        '<h2>Automaty</h2><div class="machines-grid">' + machinesHtml + '</div>' + sum;
+    }
+
+    function printPointReport() {
+      recalc();
+      const html = buildPointReportHtml();
+      if (!html) { msg("Brak rozliczeń końcowych w tym punkcie — nie ma czego drukować."); return; }
+      document.getElementById("printReport").innerHTML = html;
+      msg("Otwieram okno druku — wybierz „Zapisz jako PDF” / udostępnij.");
+      setTimeout(() => window.print(), 150);
     }
 
     const IDB_NAME = "AutoRozliczBackups", IDB_STORE = "snaps";
@@ -6043,6 +6137,46 @@
 
       rebuildLastKnownFromRecords();
     }
+
+    // ===== PWA: praca bez internetu + ochrona danych =====
+    (function setupPwa() {
+      try {
+        if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+          window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+        }
+        if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+      } catch (e) {}
+    })();
+
+    // ===== Przycisk „Następne pole" nad klawiaturą =====
+    (function setupNextField() {
+      const btn = document.getElementById("nextFieldBtn");
+      if (!btn) return;
+      const isField = el => el && el.tagName === "INPUT" && /^(number|text|tel|search)$/i.test(el.type || "text") && !el.readOnly && !el.disabled;
+      const fields = () => Array.from(document.querySelectorAll("input, select")).filter(el =>
+        !el.disabled && el.type !== "hidden" && el.type !== "checkbox" && el.type !== "file" && el.type !== "button" && !el.readOnly && el.offsetParent !== null);
+      const place = () => {
+        const vv = window.visualViewport;
+        const bottomGap = vv ? Math.max(0, window.innerHeight - (vv.height + vv.offsetTop)) : 0;
+        btn.style.bottom = (bottomGap + 10) + "px";
+      };
+      document.addEventListener("focusin", (ev) => {
+        if (isField(ev.target) && ev.target.type === "number") { btn.style.display = "block"; place(); }
+        else btn.style.display = "none";
+      });
+      document.addEventListener("focusout", () => setTimeout(() => {
+        if (!isField(document.activeElement)) btn.style.display = "none";
+      }, 150));
+      if (window.visualViewport) { visualViewport.addEventListener("resize", place); visualViewport.addEventListener("scroll", place); }
+      btn.addEventListener("pointerdown", (ev) => ev.preventDefault());
+      btn.addEventListener("click", () => {
+        const list = fields();
+        const i = list.indexOf(document.activeElement);
+        const nxt = list[i + 1];
+        if (nxt) { nxt.focus(); try { nxt.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {} }
+        else { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); btn.style.display = "none"; }
+      });
+    })();
 
     (function initApp() {
       safeRun(() => {
