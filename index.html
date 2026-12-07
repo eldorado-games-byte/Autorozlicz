@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Gold APP">
-  <title>AutoRozlicz PRO V20.26</title>
+  <title>AutoRozlicz PRO V20.27</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -223,8 +223,8 @@
     .pt-thumb { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 9px; overflow: hidden; pointer-events: none; box-shadow: 0 0 0 1.5px rgba(255,255,255,.35); }
     .pt-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; }
     .pt-thumb.dead img { filter: grayscale(1) brightness(.5); }
-    #selMedia { display: none; margin: 4px auto 12px; width: 150px; border: 2px solid #39ff14; border-radius: 14px; overflow: hidden; box-shadow: 0 0 14px rgba(57,255,20,.7); background: #0f1629; }
-    #selMedia .pt-media { aspect-ratio: 3 / 4; }
+    #selMedia { display: none; margin: 12px auto 14px; width: min(100%, calc(60vh * var(--ar, 0.5625))); aspect-ratio: var(--ar, 0.5625); border: 2px solid #39ff14; border-radius: 14px; overflow: hidden; box-shadow: 0 0 14px rgba(57,255,20,.7); background: #0f1629; }
+    #selMedia .pt-media { aspect-ratio: auto; width: 100%; height: 100%; }
     #layBar button.on { border-color: #38bdf8 !important; background: #0c4a6e !important; }
     button.phase-active { background: #0284c7; box-shadow: 0 0 0 2px #7dd3fc; }
     button.pick-btn { background: #1e293b; border: 1px solid #475569; color: #e2e8f0; }
@@ -735,7 +735,7 @@
   </style>
 </head>
 <body>
-  <h1>AutoRozlicz PRO <span class="sub" style="font-weight:600;">V20.26</span></h1>
+  <h1>AutoRozlicz PRO <span class="sub" style="font-weight:600;">V20.27</span></h1>
   <div id="statusSub" class="sub">Gotowe</div>
   <div id="csvAgeBar" class="warn-card-banner" style="position:sticky; top:0; z-index:20; margin:0 0 10px 0;"></div>
 
@@ -5259,7 +5259,7 @@
       metaRow[0] = "__meta__";
       metaRow[headers.indexOf("typ_wpisu")] = "meta";
       metaRow[headers.indexOf("stanowiska_json")] = JSON.stringify({
-        v: "V20.26", savedAt: new Date().toISOString(), registry: st.registry, points: st.points, ownPoints: st.ownPoints,
+        v: "V20.27", savedAt: new Date().toISOString(), registry: st.registry, points: st.points, ownPoints: st.ownPoints,
         catalogMachines: st.catalogMachines, customSpecs: st.customSpecs, machineSerials: st.machineSerials,
         pointSlotSerials: st.pointSlotSerials, pointMachines: st.pointMachines, seasonClosed: st.seasonClosed
       });
@@ -5699,7 +5699,8 @@
     // TRYB POKAZOWY STANÓW: true = udawane stany (część żywa, część martwa) tylko do oglądania wyglądu; false = prawdziwe stany
     const DEMO_PHOTOS = true;
     let demoMode = "ok";
-    let layoutMode = "thumb"; // photo | thumb | text
+    let layoutMode = "text"; // photo | thumb | text
+    const MEDIA_AR = {"supershop": 1.0, "cymbergaj": 1.3333, "teddy2go": 0.5625, "treasure": 1.1043, "cutepary": 0.5614, "zbijak": 0.5625, "buldozer": 0.5625, "giftwheel": 0.5625, "lapaduza": 0.5625, "skycarnival": 0.5625, "lucky7": 0.5625, "bokser": 0.5625, "fancytoyland": 0.5625, "winnertime": 0.5625, "hellokitty": 0.5625, "bujak": 0.5625, "pinkdate": 0.5625, "spinwin": 0.5625, "happymoment": 0.5625, "luckystar": 1.7778};
     function ensureDemoBar() {
       if (!DEMO_PHOTOS || document.getElementById("demoBar")) return;
       const wrap = document.getElementById("machineButtons");
@@ -5781,6 +5782,7 @@
       if (layoutMode === "photo" || !sel) { box.style.display = "none"; return; }
       const m = getTileMedia("sel::" + sel.mName, sel.mName, sel.alive, 0);
       if (!m) { box.style.display = "none"; return; }
+      box.style.setProperty("--ar", MEDIA_AR[MACHINE_MEDIA[sel.mName]] || 0.5625);
       box.appendChild(m); box.style.display = "block";
       box.style.borderColor = sel.alive ? "#39ff14" : "#475569";
     }
