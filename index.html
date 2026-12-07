@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Gold APP">
-  <title>AutoRozlicz PRO V20.27</title>
+  <title>AutoRozlicz PRO V20.30</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -735,7 +735,7 @@
   </style>
 </head>
 <body>
-  <h1>AutoRozlicz PRO <span class="sub" style="font-weight:600;">V20.27</span></h1>
+  <h1>AutoRozlicz PRO <span class="sub" style="font-weight:600;">V20.30</span></h1>
   <div id="statusSub" class="sub">Gotowe</div>
   <div id="csvAgeBar" class="warn-card-banner" style="position:sticky; top:0; z-index:20; margin:0 0 10px 0;"></div>
 
@@ -756,6 +756,9 @@
     </div>
     <div id="undoCsvWrap" class="hidden" style="margin-top:6px;">
       <button class="b-amber" style="width:100%; padding:8px; font-size:12px;" type="button" onclick="safeRun(undoCsvImport)">Cofnij ostatnie wczytanie CSV</button>
+    </div>
+    <div id="undoOpWrap" class="hidden" style="margin-top:6px;">
+      <button id="undoOpBtn" class="b-amber" style="width:100%; padding:10px; font-size:12px;" type="button"><span id="undoOpLabel">Cofnij</span><span id="undoOpHoldBar" class="hold-bar hold-bar-amber"></span></button>
     </div>
     <input id="csvFileInput" type="file" accept=".csv,text/csv" class="hidden" onchange="safeRun(() => handleCsvFile(event))">
     <button class="b-slate" style="width:100%; margin-top:6px; padding:8px; font-size:12px;" type="button" onclick="safeRun(toggleAutoBackups)">Kopie automatyczne (w przeglądarce)</button>
@@ -796,11 +799,12 @@
       <div class="sub" id="yearStatsMeta" style="margin:0;">0 wpisów · 0 punktów</div>
     </div>
 
-    <div class="stat-line"><span>Obrót liczników (wszystkie punkty):</span><strong id="yrMachineTurnover">0</strong></div>
-    <div class="stat-line"><span>+ Wpłaty kartą na konto Eldorado (wszystkie punkty):</span><strong id="yrCard">0</strong></div>
+    <div class="stat-line"><span>Obrót wg liczników (wszystkie punkty):</span><strong id="yrMachineTurnover">0</strong></div>
+    <div class="stat-line"><span>+ Karta poza licznikiem (wszystkie punkty):</span><strong id="yrCard">0</strong></div>
     <div class="stat-line"><span>− Wrzuty serwisowe (wszystkie punkty):</span><strong id="yrService">0</strong></div>
     <div class="stat-line"><span>− Zwroty (wszystkie punkty):</span><strong id="yrRefunds">0</strong></div>
     <div class="stat-line"><span>= Łączny obrót wszystkich punktów:</span><strong id="yrTotalTurnover">0</strong></div>
+    <div class="sub" style="margin:2px 0 6px;">Karta wliczona w licznik jest już w obrocie wg liczników — nie dolicza się jej drugi raz.</div>
     <div class="stat-line"><span>Suma wydanych nagród:</span><strong id="yrPrizesCount">0 szt.</strong></div>
     <div class="stat-line"><span id="yrPrizesCostLabel">− Koszt nagród:</span><strong id="yrPrizesCost">0</strong></div>
     <div class="stat-line"><span>Bilans nagród (dołożono / wydano / na magazyn):</span><strong id="yrPrizeFlow">0 / 0 / 0 szt.</strong></div>
@@ -1921,6 +1925,41 @@
       scheduleAutoSnapshot();
     }
 
+    const UNDO_OP_KEY = "ROZLICZ_PRO_UNDO_OP";
+    function pushUndoOp(label) {
+      try { localStorage.setItem(UNDO_OP_KEY, JSON.stringify({ label, ts: Date.now(), state: JSON.stringify(st) })); } catch (e) {}
+      updateUndoOpButton();
+    }
+    function readUndoOp() {
+      try { const r = localStorage.getItem(UNDO_OP_KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; }
+    }
+    function updateUndoOpButton() {
+      const wrap = document.getElementById("undoOpWrap");
+      if (!wrap) return;
+      const u = readUndoOp();
+      wrap.classList.toggle("hidden", !u);
+      const lab = document.getElementById("undoOpLabel");
+      if (u && lab) lab.textContent = "Cofnij: " + u.label + " (przytrzymaj 1,5 s)";
+    }
+    function undoLastOp() {
+      const u = readUndoOp();
+      if (!u) { msg("Brak operacji do cofnięcia"); return; }
+      const parsed = JSON.parse(u.state);
+      if (!parsed || typeof parsed !== "object") { msg("Kopia sprzed operacji jest uszkodzona"); return; }
+      editingRecordId = null;
+      st = parsed;
+      try { localStorage.removeItem(UNDO_OP_KEY); } catch (e) {}
+      rebuildLastKnownFromRecords();
+      prepareMachineForm(st.activeMachine);
+      saveState("Cofnięto: " + u.label);
+      updateUndoOpButton();
+      uiPaint();
+    }
+    function bindUndoOpButton() {
+      bindHoldAction(document.getElementById("undoOpBtn"), document.getElementById("undoOpHoldBar"), 1500,
+        () => undoLastOp(), () => msg("Przytrzymaj przycisk przez 1,5 sekundy, aby cofnąć"));
+    }
+
     function updateUndoCsvButton() {
       const wrap = document.getElementById("undoCsvWrap");
       if (!wrap) return;
@@ -2916,6 +2955,7 @@
       const recCount = (st.records[target] || []).length;
       const warnExtra = recCount > 0 ? "\nUwaga: ten punkt ma " + recCount + " zapisanych wpisów — zostaną usunięte." : "";
       if (!confirm("Czy na pewno usunąć cały punkt „" + target + "”?" + warnExtra)) return;
+      pushUndoOp("usunięcie punktu " + target);
 
       st.points = st.points.filter(p => p !== target);
       if (Array.isArray(st.ownPoints)) st.ownPoints = st.ownPoints.filter(p => p !== target);
@@ -3198,6 +3238,10 @@
         cardWarning = "Karta (" + fmtPln(cardAmount) + ") jest wyższa niż przyrost licznika (" + fmtPln(meterTurnoverAmount) + "). Sprawdź odczyt licznika lub ustawienie karty — zapis pozostaje odblokowany.";
       }
 
+      if (!isStartMode && !hasAnyReversal && !requiresSelection && machineTurnover < 0) {
+        cardWarning += (cardWarning ? " " : "") + "Serwis i zwroty (" + fmtPln(serviceDeduct + refundsDeduct) + ") są większe niż obrót — kwota do podziału wyszła ujemna. Sprawdź wpisane zwroty/serwis.";
+      }
+
       return {
         mechDiff, elecDiff, mechReversal, elecReversal, hasAnyReversal, reversals, chosenRaw,
         meterTurnoverAmount, grossTurnover: meterTurnoverAmount,
@@ -3244,7 +3288,7 @@
 
     function aggregateSettlementRows(pointName, yearVal, rowsList) {
       const yr = Number(yearVal) || st.year;
-      let machineTurnoverSum = 0, machineCardSum = 0, expectedCashSum = 0, serviceSum = 0, machineRefundsSum = 0, prizesCount = 0, prizesCost = 0, settlementCount = 0;
+      let meterGrossSum = 0, cardOutSum = 0, machineTurnoverSum = 0, machineCardSum = 0, expectedCashSum = 0, serviceSum = 0, machineRefundsSum = 0, prizesCount = 0, prizesCost = 0, settlementCount = 0;
       let hasCardOut = false, hasCardIn = false;
 
       (rowsList || []).forEach(item => {
@@ -3255,6 +3299,8 @@
         if (calc.cardInCounter) hasCardIn = true;
         else hasCardOut = true;
         machineTurnoverSum += calc.machineTurnover;
+        meterGrossSum += calc.meterTurnoverAmount;
+        if (!calc.cardInCounter) cardOutSum += calc.cardAmount;
         machineCardSum += calc.cardAmount;
         expectedCashSum += calc.expectedCashOnPoint;
         serviceSum += periodService;
@@ -3280,7 +3326,7 @@
 
       return {
         count: settlementCount,
-        machineTurnover: machineTurnoverSum,
+        machineTurnover: machineTurnoverSum, meterGross: cleanNum(meterGrossSum), cardOut: cleanNum(cardOutSum),
         machineCardSum, pointCard: 0, card: totalCard,
         serviceTotal: serviceSum, machineRefunds: machineRefundsSum, pointAdjRefunds: 0, refunds: totalRefunds,
         cashExtracted, turnover, prizesCount, prizesCost,
@@ -4665,8 +4711,10 @@
       const slot = getActiveSlotIdForPoint(pt);
       const sn = getSlotSerial(pt, slot, model);
       if (!isValidSerialNumber(sn)) return { ok: false, text: "Ten automat nie ma przypisanego numeru SN — nie ma czego zdejmować." };
+      const undoSnap = JSON.stringify(st);
       const res = performRemoval(pt, slot, model, sn);
       if (!res.ok) { msg(res.text); return res; }
+      try { localStorage.setItem(UNDO_OP_KEY, JSON.stringify({ label: "zdjęcie automatu " + model, ts: Date.now(), state: undoSnap })); } catch (e) {}
       editingRecordId = null;
       st.activeMachine = model;
       rebuildLastKnownFromRecords();
@@ -4693,6 +4741,7 @@
         return !last || isStartOnlyRecord(last) || Number(last.year) !== yr;
       });
       if (missing.length > 0) return { ok: false, text: "Zakończenie sezonu zablokowane — brak rozliczenia końcowego w roku " + yr + ": " + missing.map(m => m.model + " [" + m.sn + "]").join(", ") };
+      pushUndoOp("koniec sezonu " + yr + " (" + pt + ")");
       const parts = [];
       items.forEach(it => {
         const r = performRemoval(pt, it.slot, it.model, it.sn);
@@ -5160,7 +5209,7 @@
       const yr = Number(sel.value) || currentSelected;
 
       const allPoints = Array.from(new Set([].concat(st.points || [], Object.keys(st.records || {}))));
-      let machineTurnoverAll = 0, cardAll = 0, serviceAll = 0, refundsAll = 0, prizesCountAll = 0, prizesCostAll = 0, ownPointsSum = 0, sharedPointsGross = 0, totalEntries = 0, activePoints = 0;
+      let meterGrossAll = 0, cardOutAll = 0, machineTurnoverAll = 0, cardAll = 0, serviceAll = 0, refundsAll = 0, prizesCountAll = 0, prizesCostAll = 0, ownPointsSum = 0, sharedPointsGross = 0, totalEntries = 0, activePoints = 0;
       const ownBreakdown = [];
 
       allPoints.forEach(pName => {
@@ -5168,6 +5217,8 @@
         if (pt.totalRows > 0) activePoints++;
         totalEntries += pt.totalRows;
         machineTurnoverAll = cleanNum(machineTurnoverAll + pt.machineTurnover);
+        meterGrossAll = cleanNum(meterGrossAll + pt.meterGross);
+        cardOutAll = cleanNum(cardOutAll + pt.cardOut);
         cardAll = cleanNum(cardAll + pt.card);
         serviceAll = cleanNum(serviceAll + pt.serviceTotal);
         refundsAll = cleanNum(refundsAll + pt.refunds);
@@ -5187,8 +5238,8 @@
       const anyBnYear = hasAnyBanknotesInYear(yr);
 
       document.getElementById("yearStatsMeta").textContent = totalEntries + " wpisów · " + activePoints + " / " + allPoints.length + " punktów";
-      document.getElementById("yrMachineTurnover").textContent = fmtPln(machineTurnoverAll);
-      document.getElementById("yrCard").textContent = fmtPln(cardAll);
+      document.getElementById("yrMachineTurnover").textContent = fmtPln(meterGrossAll);
+      document.getElementById("yrCard").textContent = fmtPln(cardOutAll);
       document.getElementById("yrService").textContent = fmtPln(serviceAll);
       document.getElementById("yrRefunds").textContent = fmtPln(refundsAll);
       document.getElementById("yrTotalTurnover").textContent = fmtPln(totalTurnoverAll);
@@ -5259,7 +5310,7 @@
       metaRow[0] = "__meta__";
       metaRow[headers.indexOf("typ_wpisu")] = "meta";
       metaRow[headers.indexOf("stanowiska_json")] = JSON.stringify({
-        v: "V20.27", savedAt: new Date().toISOString(), registry: st.registry, points: st.points, ownPoints: st.ownPoints,
+        v: "V20.30", savedAt: new Date().toISOString(), registry: st.registry, points: st.points, ownPoints: st.ownPoints,
         catalogMachines: st.catalogMachines, customSpecs: st.customSpecs, machineSerials: st.machineSerials,
         pointSlotSerials: st.pointSlotSerials, pointMachines: st.pointMachines, seasonClosed: st.seasonClosed
       });
@@ -5696,41 +5747,7 @@
       "Hello Kitty łapka": "hellokitty", "Treasure Alliance": "treasure", "Łapa duża": "lapaduza", "Lucky 7": "lucky7",
       "Bokser": "bokser", "Bujak": "bujak", "Buldożer": "buldozer"
     };
-    // TRYB POKAZOWY STANÓW: true = udawane stany (część żywa, część martwa) tylko do oglądania wyglądu; false = prawdziwe stany
-    const DEMO_PHOTOS = true;
-    let demoMode = "ok";
-    let layoutMode = "text"; // photo | thumb | text
-    const MEDIA_AR = {"supershop": 1.0, "cymbergaj": 1.3333, "teddy2go": 0.5625, "treasure": 1.1043, "cutepary": 0.5614, "zbijak": 0.5625, "buldozer": 0.5625, "giftwheel": 0.5625, "lapaduza": 0.5625, "skycarnival": 0.5625, "lucky7": 0.5625, "bokser": 0.5625, "fancytoyland": 0.5625, "winnertime": 0.5625, "hellokitty": 0.5625, "bujak": 0.5625, "pinkdate": 0.5625, "spinwin": 0.5625, "happymoment": 0.5625, "luckystar": 1.7778};
-    function ensureDemoBar() {
-      if (!DEMO_PHOTOS || document.getElementById("demoBar")) return;
-      const wrap = document.getElementById("machineButtons");
-      if (!wrap || !wrap.parentNode) return;
-      const bar = document.createElement("div");
-      bar.id = "demoBar";
-      bar.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px;";
-      [["ok", "Wszystkie OK (niebieskie)"], ["pink", "Do rozliczenia (różowe)"], ["mix", "Mieszane"], ["grey", "Wszystkie szare"]].forEach(([k, label]) => {
-        const b = document.createElement("button");
-        b.type = "button"; b.dataset.k = k; b.textContent = label;
-        b.style.cssText = "flex:1 1 auto;padding:8px 10px;border-radius:10px;font-size:12px;font-weight:700;border:1px solid #475569;background:#1e293b;color:#e5e7eb;";
-        b.addEventListener("click", () => { demoMode = k; uiPaintMachines(); });
-        bar.appendChild(b);
-      });
-      const lay = document.createElement("div");
-      lay.id = "layBar"; lay.style.cssText = "display:flex;gap:6px;width:100%;margin-top:4px;";
-      [["photo", "A: Zdjęcia"], ["thumb", "B: Płaski + miniatura"], ["text", "C: Sam tekst"]].forEach(([k, label]) => {
-        const b = document.createElement("button");
-        b.type = "button"; b.dataset.k = k; b.textContent = label;
-        b.style.cssText = "flex:1 1 auto;padding:9px 6px;border-radius:10px;font-size:12px;font-weight:800;border:1px solid #475569;background:#1e293b;color:#e5e7eb;";
-        b.addEventListener("click", () => { layoutMode = k; uiPaintMachines(); });
-        lay.appendChild(b);
-      });
-      bar.appendChild(lay);
-      const note = document.createElement("div");
-      note.style.cssText = "width:100%;font-size:11px;color:#94a3b8;";
-      note.textContent = "TRYB POKAZOWY — góra: stany kafelków, środek: układ. Dotknij automat = zielona ramka (w B i C pod listą pojawia się animacja wybranego automatu).";
-      bar.appendChild(note);
-      wrap.parentNode.insertBefore(bar, wrap);
-    }
+    const MEDIA_AR = {"supershop": 1.0, "cymbergaj": 1.3333, "teddy2go": 0.6486, "treasure": 1.1043, "cutepary": 0.6377, "zbijak": 0.5625, "buldozer": 0.5625, "giftwheel": 0.5625, "lapaduza": 0.5625, "skycarnival": 0.5625, "lucky7": 0.5625, "bokser": 0.7385, "fancytoyland": 0.5625, "winnertime": 0.5625, "hellokitty": 0.5625, "bujak": 0.5625, "pinkdate": 0.5625, "spinwin": 0.6234, "happymoment": 0.5625, "luckystar": 1.7778};
     const tileMediaCache = {};
     let tileMediaObserver = null;
     function getTileMedia(slotId, model, alive, idx) {
@@ -5760,26 +5777,13 @@
       w.classList.toggle("dead", !alive);
       return w;
     }
-    function getThumb(slotId, model, alive) {
-      const key = MACHINE_MEDIA[model];
-      if (!key) return null;
-      const ck = "thumb::" + slotId;
-      let w = tileMediaCache[ck];
-      if (!w) {
-        w = document.createElement("div"); w.className = "pt-thumb";
-        const im = document.createElement("img"); im.src = "./m-" + key + ".jpg"; im.alt = ""; im.draggable = false;
-        w.appendChild(im); tileMediaCache[ck] = w;
-      }
-      w.classList.toggle("dead", !alive);
-      return w;
-    }
     function updateSelMedia(sel) {
       let box = document.getElementById("selMedia");
       const wrap = document.getElementById("machineButtons");
       if (!box && wrap && wrap.parentNode) { box = document.createElement("div"); box.id = "selMedia"; wrap.parentNode.insertBefore(box, wrap.nextSibling); }
       if (!box) return;
       box.innerHTML = "";
-      if (layoutMode === "photo" || !sel) { box.style.display = "none"; return; }
+      if (!sel) { box.style.display = "none"; return; }
       const m = getTileMedia("sel::" + sel.mName, sel.mName, sel.alive, 0);
       if (!m) { box.style.display = "none"; return; }
       box.style.setProperty("--ar", MEDIA_AR[MACHINE_MEDIA[sel.mName]] || 0.5625);
@@ -5814,11 +5818,7 @@
       const wrap = document.getElementById("machineButtons");
       if (!wrap) return;
       wrap.innerHTML = "";
-      wrap.classList.toggle("photo-grid", layoutMode === "photo");
-      ensureDemoBar();
-      document.querySelectorAll("#layBar button").forEach(b => b.classList.toggle("on", b.dataset.k === layoutMode));
       let selInfo = null;
-      document.querySelectorAll("#demoBar button").forEach(b => { b.style.borderColor = b.dataset.k === demoMode ? "#38bdf8" : "#475569"; b.style.background = b.dataset.k === demoMode ? "#0c4a6e" : "#1e293b"; });
       const slots = getMachinesForPoint(st.pointName);
       const currentSlot = getActiveSlotIdForPoint(st.pointName);
       if (!st.activeSlotId && currentSlot) st.activeSlotId = currentSlot;
@@ -5851,28 +5851,10 @@
         const startBadge = hasStart ? "" : " · brak startu";
         snSpan.textContent = sn ? "SN: " + sn + startBadge : "brak SN";
 
-        const demoStates = ["ready", "ready", "empty", "ready", "ready", "empty", "ready"];
-        let effState = tileState, forcePink = false;
-        if (DEMO_PHOTOS) {
-          if (demoMode === "ok") effState = "ready";
-          else if (demoMode === "pink") { effState = "ready"; forcePink = true; }
-          else if (demoMode === "grey") effState = "empty";
-          else effState = demoStates[idx % demoStates.length];
-          btn.classList.toggle("tile-ready", effState === "ready");
-          btn.classList.toggle("missing-start-tile", effState === "empty" && !isSelected);
-          btn.classList.toggle("pend-end", effState === "ready" && (forcePink || (demoMode === "mix" && st.phase === "end")));
-        }
+        const effState = tileState;
         if (isSelected) selInfo = { mName, alive: effState !== "empty" };
-        if (layoutMode === "photo") {
-          const mediaEl = getTileMedia(slotId, mName, effState !== "empty", idx);
-          if (mediaEl) { btn.classList.add("photo-tile"); btn.appendChild(mediaEl); }
-        }
         btn.appendChild(titleSpan);
         btn.appendChild(snSpan);
-        if (layoutMode === "thumb") {
-          const th = getThumb(slotId, mName, effState !== "empty");
-          if (th) { btn.classList.add("has-thumb"); btn.appendChild(th); }
-        }
         btn.appendChild(bar);
         attachHoldToDelete(btn, slotId, mName, bar);
         wrap.appendChild(btn);
@@ -6066,6 +6048,8 @@
         prepareMachineForm(st.activeMachine);
         uiPaint();
         updateUndoCsvButton();
+        bindUndoOpButton();
+        updateUndoOpButton();
         if (st.phase === "end") {
           const missing = getMissingStartChecklist(st.pointName, st.activeMachine, st.year, st);
           if (missing.length > 0) {
