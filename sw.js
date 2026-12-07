@@ -1,6 +1,6 @@
 /* AutoRozlicz PRO — service worker (praca bez internetu).
    Zmień numer wersji poniżej, gdy chcesz wymusić odświeżenie zapisanych plików. */
-const VERSION = "ar-v34-1";
+const VERSION = "lc-v37-1";
 const CORE = [
   "./", "./index.html", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png",

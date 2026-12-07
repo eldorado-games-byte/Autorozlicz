@@ -6,11 +6,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#0b1220">
+  <meta name="theme-color" content="#111111">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <meta name="apple-mobile-web-app-title" content="Gold APP">
-  <title>AutoRozlicz PRO V20.36</title>
+  <meta name="apple-mobile-web-app-title" content="Lucky Cash">
+  <title>Lucky Cash V20.37</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -761,7 +761,7 @@
   </style>
 </head>
 <body>
-  <h1>AutoRozlicz PRO <span class="sub" style="font-weight:600;">V20.36</span></h1>
+  <h1>Lucky Cash <span class="sub" style="font-weight:600;">V20.37</span></h1>
   <div id="statusSub" class="sub">Gotowe</div>
   <div id="csvAgeBar" class="warn-card-banner" style="position:sticky; top:0; z-index:20; margin:0 0 10px 0;"></div>
 
@@ -5341,7 +5341,7 @@
       metaRow[0] = "__meta__";
       metaRow[headers.indexOf("typ_wpisu")] = "meta";
       metaRow[headers.indexOf("stanowiska_json")] = JSON.stringify({
-        v: "V20.36", savedAt: new Date().toISOString(), registry: st.registry, points: st.points, ownPoints: st.ownPoints,
+        v: "V20.37", savedAt: new Date().toISOString(), registry: st.registry, points: st.points, ownPoints: st.ownPoints,
         catalogMachines: st.catalogMachines, customSpecs: st.customSpecs, machineSerials: st.machineSerials,
         pointSlotSerials: st.pointSlotSerials, pointMachines: st.pointMachines, seasonClosed: st.seasonClosed
       });
@@ -5447,7 +5447,7 @@
 
     function uiSaveCsv() {
       const csvStr = buildCsvString();
-      const fileName = "AutoRozlicz_V20_15_" + timestampFileStr() + ".csv";
+      const fileName = "LuckyCash_" + timestampFileStr() + ".csv";
       try {
         const file = new File([csvStr], fileName, { type: "text/csv" });
         if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -5462,10 +5462,10 @@
 
     function uiSendCsvMail() {
       const csvStr = buildCsvString();
-      const fileName = "AutoRozlicz_" + timestampFileStr() + ".csv";
+      const fileName = "LuckyCash_" + timestampFileStr() + ".csv";
       const file = new File([csvStr], fileName, { type: "text/csv" });
       if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-        navigator.share({ files: [file], title: "Kopia AutoRozlicz " + timestampFileStr(), text: "Kopia zapasowa AutoRozlicz (CSV)." })
+        navigator.share({ files: [file], title: "Kopia Lucky Cash " + timestampFileStr(), text: "Kopia zapasowa Lucky Cash (CSV)." })
           .then(() => { markCsvSaved(); msg("Wysłano / zapisano kopię CSV: " + fileName); })
           .catch(err => { msg(err && err.name === "AbortError" ? "Anulowano wysyłanie CSV" : "Nie udało się udostępnić — użyj „Zapisz CSV”"); });
       } else { uiDownloadCsv(); msg("Ta przeglądarka nie wysyła plików — pobrano CSV; dołącz go do maila ręcznie."); }
@@ -5599,7 +5599,7 @@
     function uiDownloadCsv() {
       const csvStr = buildCsvString();
       const blob = new Blob([csvStr], { type: "text/csv;charset=utf-8;" });
-      const fileName = "AutoRozlicz_V20_15_" + timestampFileStr() + ".csv";
+      const fileName = "LuckyCash_" + timestampFileStr() + ".csv";
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;

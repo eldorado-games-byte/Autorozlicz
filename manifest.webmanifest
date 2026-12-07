@@ -1,13 +1,13 @@
 {
-  "name": "AutoRozlicz PRO",
-  "short_name": "AutoRozlicz",
+  "name": "Lucky Cash",
+  "short_name": "Lucky Cash",
   "description": "Rozliczanie automatów z nagrodami",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b1220",
-  "theme_color": "#0b1220",
+  "background_color": "#111111",
+  "theme_color": "#111111",
   "lang": "pl",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
