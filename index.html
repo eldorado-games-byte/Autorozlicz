@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Gold APP">
-  <title>AutoRozlicz PRO V20.24</title>
+  <title>AutoRozlicz PRO V20.26</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -216,6 +216,16 @@
     @keyframes ptBreath { 0%,100% { filter: brightness(1) saturate(1); } 50% { filter: brightness(1.18) saturate(1.25); } }
     html #machineButtons button.photo-tile.photo-tile.photo-tile .tile-title { display: block; padding: 6px 8px 0 9px; font-size: 13.5px; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; }
     html #machineButtons button.photo-tile.photo-tile.photo-tile .serial-tag { display: block; padding: 1px 8px 7px 9px; font-size: 11.5px; font-weight: 700; margin: 0; line-height: 1.2; color: #bfdbfe !important; }
+
+    /* układy do porównania */
+    #machineButtons button > .tile-title { font-size: 14.5px; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; }
+    #machineButtons button.has-thumb { padding-left: 58px !important; position: relative; }
+    .pt-thumb { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 9px; overflow: hidden; pointer-events: none; box-shadow: 0 0 0 1.5px rgba(255,255,255,.35); }
+    .pt-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; }
+    .pt-thumb.dead img { filter: grayscale(1) brightness(.5); }
+    #selMedia { display: none; margin: 4px auto 12px; width: 150px; border: 2px solid #39ff14; border-radius: 14px; overflow: hidden; box-shadow: 0 0 14px rgba(57,255,20,.7); background: #0f1629; }
+    #selMedia .pt-media { aspect-ratio: 3 / 4; }
+    #layBar button.on { border-color: #38bdf8 !important; background: #0c4a6e !important; }
     button.phase-active { background: #0284c7; box-shadow: 0 0 0 2px #7dd3fc; }
     button.pick-btn { background: #1e293b; border: 1px solid #475569; color: #e2e8f0; }
     button.pick-selected { background: #16a34a; border-color: #4ade80; color: #ffffff; box-shadow: 0 0 0 2px #4ade80; }
@@ -725,7 +735,7 @@
   </style>
 </head>
 <body>
-  <h1>AutoRozlicz PRO <span class="sub" style="font-weight:600;">V20.24</span></h1>
+  <h1>AutoRozlicz PRO <span class="sub" style="font-weight:600;">V20.26</span></h1>
   <div id="statusSub" class="sub">Gotowe</div>
   <div id="csvAgeBar" class="warn-card-banner" style="position:sticky; top:0; z-index:20; margin:0 0 10px 0;"></div>
 
@@ -5249,7 +5259,7 @@
       metaRow[0] = "__meta__";
       metaRow[headers.indexOf("typ_wpisu")] = "meta";
       metaRow[headers.indexOf("stanowiska_json")] = JSON.stringify({
-        v: "V20.24", savedAt: new Date().toISOString(), registry: st.registry, points: st.points, ownPoints: st.ownPoints,
+        v: "V20.26", savedAt: new Date().toISOString(), registry: st.registry, points: st.points, ownPoints: st.ownPoints,
         catalogMachines: st.catalogMachines, customSpecs: st.customSpecs, machineSerials: st.machineSerials,
         pointSlotSerials: st.pointSlotSerials, pointMachines: st.pointMachines, seasonClosed: st.seasonClosed
       });
@@ -5689,6 +5699,7 @@
     // TRYB POKAZOWY STANÓW: true = udawane stany (część żywa, część martwa) tylko do oglądania wyglądu; false = prawdziwe stany
     const DEMO_PHOTOS = true;
     let demoMode = "ok";
+    let layoutMode = "thumb"; // photo | thumb | text
     function ensureDemoBar() {
       if (!DEMO_PHOTOS || document.getElementById("demoBar")) return;
       const wrap = document.getElementById("machineButtons");
@@ -5703,9 +5714,19 @@
         b.addEventListener("click", () => { demoMode = k; uiPaintMachines(); });
         bar.appendChild(b);
       });
+      const lay = document.createElement("div");
+      lay.id = "layBar"; lay.style.cssText = "display:flex;gap:6px;width:100%;margin-top:4px;";
+      [["photo", "A: Zdjęcia"], ["thumb", "B: Płaski + miniatura"], ["text", "C: Sam tekst"]].forEach(([k, label]) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.dataset.k = k; b.textContent = label;
+        b.style.cssText = "flex:1 1 auto;padding:9px 6px;border-radius:10px;font-size:12px;font-weight:800;border:1px solid #475569;background:#1e293b;color:#e5e7eb;";
+        b.addEventListener("click", () => { layoutMode = k; uiPaintMachines(); });
+        lay.appendChild(b);
+      });
+      bar.appendChild(lay);
       const note = document.createElement("div");
       note.style.cssText = "width:100%;font-size:11px;color:#94a3b8;";
-      note.textContent = "TRYB POKAZOWY — dotknij automat, żeby zobaczyć zieloną ramkę (wybrany).";
+      note.textContent = "TRYB POKAZOWY — góra: stany kafelków, środek: układ. Dotknij automat = zielona ramka (w B i C pod listą pojawia się animacja wybranego automatu).";
       bar.appendChild(note);
       wrap.parentNode.insertBefore(bar, wrap);
     }
@@ -5738,6 +5759,31 @@
       w.classList.toggle("dead", !alive);
       return w;
     }
+    function getThumb(slotId, model, alive) {
+      const key = MACHINE_MEDIA[model];
+      if (!key) return null;
+      const ck = "thumb::" + slotId;
+      let w = tileMediaCache[ck];
+      if (!w) {
+        w = document.createElement("div"); w.className = "pt-thumb";
+        const im = document.createElement("img"); im.src = "./m-" + key + ".jpg"; im.alt = ""; im.draggable = false;
+        w.appendChild(im); tileMediaCache[ck] = w;
+      }
+      w.classList.toggle("dead", !alive);
+      return w;
+    }
+    function updateSelMedia(sel) {
+      let box = document.getElementById("selMedia");
+      const wrap = document.getElementById("machineButtons");
+      if (!box && wrap && wrap.parentNode) { box = document.createElement("div"); box.id = "selMedia"; wrap.parentNode.insertBefore(box, wrap.nextSibling); }
+      if (!box) return;
+      box.innerHTML = "";
+      if (layoutMode === "photo" || !sel) { box.style.display = "none"; return; }
+      const m = getTileMedia("sel::" + sel.mName, sel.mName, sel.alive, 0);
+      if (!m) { box.style.display = "none"; return; }
+      box.appendChild(m); box.style.display = "block";
+      box.style.borderColor = sel.alive ? "#39ff14" : "#475569";
+    }
     function syncTileVideos() {
       if (!("IntersectionObserver" in window)) return;
       if (!tileMediaObserver) {
@@ -5766,8 +5812,10 @@
       const wrap = document.getElementById("machineButtons");
       if (!wrap) return;
       wrap.innerHTML = "";
-      wrap.classList.add("photo-grid");
+      wrap.classList.toggle("photo-grid", layoutMode === "photo");
       ensureDemoBar();
+      document.querySelectorAll("#layBar button").forEach(b => b.classList.toggle("on", b.dataset.k === layoutMode));
+      let selInfo = null;
       document.querySelectorAll("#demoBar button").forEach(b => { b.style.borderColor = b.dataset.k === demoMode ? "#38bdf8" : "#475569"; b.style.background = b.dataset.k === demoMode ? "#0c4a6e" : "#1e293b"; });
       const slots = getMachinesForPoint(st.pointName);
       const currentSlot = getActiveSlotIdForPoint(st.pointName);
@@ -5812,14 +5860,22 @@
           btn.classList.toggle("missing-start-tile", effState === "empty" && !isSelected);
           btn.classList.toggle("pend-end", effState === "ready" && (forcePink || (demoMode === "mix" && st.phase === "end")));
         }
-        const mediaEl = getTileMedia(slotId, mName, effState !== "empty", idx);
-        if (mediaEl) { btn.classList.add("photo-tile"); btn.appendChild(mediaEl); }
+        if (isSelected) selInfo = { mName, alive: effState !== "empty" };
+        if (layoutMode === "photo") {
+          const mediaEl = getTileMedia(slotId, mName, effState !== "empty", idx);
+          if (mediaEl) { btn.classList.add("photo-tile"); btn.appendChild(mediaEl); }
+        }
         btn.appendChild(titleSpan);
         btn.appendChild(snSpan);
+        if (layoutMode === "thumb") {
+          const th = getThumb(slotId, mName, effState !== "empty");
+          if (th) { btn.classList.add("has-thumb"); btn.appendChild(th); }
+        }
         btn.appendChild(bar);
         attachHoldToDelete(btn, slotId, mName, bar);
         wrap.appendChild(btn);
       });
+      updateSelMedia(selInfo);
       fitMachineTitles();
       syncTileVideos();
     }
