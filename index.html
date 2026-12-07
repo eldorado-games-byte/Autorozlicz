@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Gold APP">
-  <title>AutoRozlicz PRO V20.35</title>
+  <title>AutoRozlicz PRO V20.36</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -761,7 +761,7 @@
   </style>
 </head>
 <body>
-  <h1>AutoRozlicz PRO <span class="sub" style="font-weight:600;">V20.35</span></h1>
+  <h1>AutoRozlicz PRO <span class="sub" style="font-weight:600;">V20.36</span></h1>
   <div id="statusSub" class="sub">Gotowe</div>
   <div id="csvAgeBar" class="warn-card-banner" style="position:sticky; top:0; z-index:20; margin:0 0 10px 0;"></div>
 
@@ -5341,11 +5341,12 @@
       metaRow[0] = "__meta__";
       metaRow[headers.indexOf("typ_wpisu")] = "meta";
       metaRow[headers.indexOf("stanowiska_json")] = JSON.stringify({
-        v: "V20.35", savedAt: new Date().toISOString(), registry: st.registry, points: st.points, ownPoints: st.ownPoints,
+        v: "V20.36", savedAt: new Date().toISOString(), registry: st.registry, points: st.points, ownPoints: st.ownPoints,
         catalogMachines: st.catalogMachines, customSpecs: st.customSpecs, machineSerials: st.machineSerials,
         pointSlotSerials: st.pointSlotSerials, pointMachines: st.pointMachines, seasonClosed: st.seasonClosed
       });
       lines.push(metaRow.map(csvEscape).join(";"));
+      const metaIdx = lines.length - 1;
       const allPoints = Array.from(new Set([].concat(st.points || [], Object.keys(st.records || {}), Object.keys(st.eventsByPoint || {}))));
 
       allPoints.forEach(pName => {
@@ -5386,7 +5387,19 @@
           ].map(csvEscape).join(";"));
         });
       });
+      const dataLines = lines.slice(metaIdx + 1);
+      const mObj = JSON.parse(metaRow[headers.indexOf("stanowiska_json")]);
+      mObj.nLines = dataLines.length; mObj.hash = lineHash(dataLines.join("\n"));
+      const cnt = dataCounts(); mObj.nRec = cnt.r; mObj.nEv = cnt.e;
+      metaRow[headers.indexOf("stanowiska_json")] = JSON.stringify(mObj);
+      lines[metaIdx] = metaRow.map(csvEscape).join(";");
       return "\uFEFF" + lines.join("\r\n");
+    }
+
+    function lineHash(str) {
+      let h = 5381;
+      for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0;
+      return (h >>> 0).toString(16) + "-" + str.length;
     }
 
     function dataSig() {
@@ -5761,9 +5774,27 @@
       const nRec = Object.values(importedRecords).reduce((a, b) => a + b.length, 0);
       const nEv = Object.values(importedEvents).reduce((a, b) => a + b.length, 0);
       const nPts = metaObj && Array.isArray(metaObj.points) ? metaObj.points.length : importedPoints.size;
-      if (!confirm("Wczytać plik CSV?\nPunkty: " + nPts + "\nWpisy rozliczeń: " + nRec + "\nZdarzenia (serwis/zwroty/nagrody): " + nEv +
+      const warns = [];
+      const dataLinesImp = rawLines.slice(1).filter(l => !l.startsWith("__meta__"));
+      if (metaObj && metaObj.hash) {
+        if (lineHash(dataLinesImp.join("\n")) !== metaObj.hash || dataLinesImp.length !== metaObj.nLines) {
+          warns.push("⚠ SUMA KONTROLNA SIĘ NIE ZGADZA — plik jest uszkodzony, ucięty albo ręcznie zmieniony. Lepiej go NIE wczytywać.");
+        }
+      } else {
+        warns.push("(Stary plik — bez sumy kontrolnej, nie da się sprawdzić, czy jest cały.)");
+      }
+      const cur = dataCounts();
+      if (cur.r + cur.e > 0) {
+        if (nRec < cur.r) warns.push("⚠ Plik ma MNIEJ wpisów rozliczeń (" + nRec + ") niż jest teraz w aplikacji (" + cur.r + "). To może być starsza kopia!");
+        else if (nEv < cur.e) warns.push("⚠ Plik ma mniej zdarzeń (serwis/zwroty/nagrody): " + nEv + " zamiast " + cur.e + ". To może być starsza kopia!");
+        if (metaObj && metaObj.savedAt && st.lastCsvAt && new Date(metaObj.savedAt).getTime() < st.lastCsvAt - 60000) {
+          warns.push("⚠ Plik jest STARSZY niż Twój ostatni zapis CSV na tym urządzeniu (" + new Date(st.lastCsvAt).toLocaleString("pl-PL") + ").");
+        }
+      }
+      if (!confirm("Wczytać plik CSV?\nPunkty: " + nPts + "\nWpisy rozliczeń: " + nRec + (cur.r + cur.e > 0 ? " (teraz w aplikacji: " + cur.r + ")" : "") + "\nZdarzenia (serwis/zwroty/nagrody): " + nEv + (cur.r + cur.e > 0 ? " (teraz: " + cur.e + ")" : "") +
         "\nRejestr automatów: " + (metaObj && metaObj.registry ? "tak" : "BRAK (stary plik)") +
         (metaObj && metaObj.savedAt ? "\nZapisany: " + new Date(metaObj.savedAt).toLocaleString("pl-PL") : "") +
+        (warns.length ? "\n\n" + warns.join("\n") : "\n\n✓ Suma kontrolna się zgadza — plik jest cały.") +
         "\n\nObecne dane zostaną ZASTĄPIONE (można cofnąć).")) { msg("Anulowano wczytywanie CSV"); return; }
       editingRecordId = null;
       st.points = metaObj && Array.isArray(metaObj.points) ? metaObj.points.slice() : Array.from(importedPoints);
