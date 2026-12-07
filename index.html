@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Lucky Cash">
-  <title>Lucky Cash V20.37</title>
+  <title>Lucky Cash V20.38</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -761,7 +761,7 @@
   </style>
 </head>
 <body>
-  <h1>Lucky Cash <span class="sub" style="font-weight:600;">V20.37</span></h1>
+  <h1>Lucky Cash <span class="sub" style="font-weight:600;">V20.38</span></h1>
   <div id="statusSub" class="sub">Gotowe</div>
   <div id="csvAgeBar" class="warn-card-banner" style="position:sticky; top:0; z-index:20; margin:0 0 10px 0;"></div>
 
@@ -2506,9 +2506,10 @@
     function updateStartGuardsUi() {
       const isEndMode = st.phase === "end";
       const missingReasons = isEndMode ? getMissingStartChecklist(st.pointName, st.activeMachine, st.year, st) : [];
-      const lockEndFields = isEndMode && missingReasons.length > 0;
+      const lockByMissing = isEndMode && missingReasons.length > 0;
+      const lockEndFields = lockByMissing || !isEndMode;
 
-      if (lockEndFields) {
+      if (lockByMissing) {
         clearEndPhaseValuesInState();
         toggleMoneyEventBox("service", false);
         toggleMoneyEventBox("refund", false);
@@ -2519,7 +2520,7 @@
         el.classList.toggle("locked-end-field", lockEndFields);
         el.onmousedown = lockEndFields ? (ev) => {
           ev.preventDefault();
-          msg("Najpierw uzupełnij: " + missingReasons.join(" oraz "));
+          msg(lockByMissing ? "Najpierw uzupełnij: " + missingReasons.join(" oraz ") : "Tryb „Początek sezonu”: wpisujesz tylko stany początkowe. Pola końcowe odblokują się w trybie „Rozliczenie / koniec”.");
         } : null;
       });
 
@@ -2533,8 +2534,8 @@
 
       const banner = document.getElementById("missingStartBanner");
       if (banner) {
-        banner.classList.toggle("hidden", !lockEndFields);
-        if (lockEndFields) {
+        banner.classList.toggle("hidden", !lockByMissing);
+        if (lockByMissing) {
           document.getElementById("missingStartBannerTitle").textContent =
             "Koniec rozliczenia zablokowany — brak bazy startowej dla: " + getActiveMachineDisplayLabel();
           document.getElementById("missingStartBannerText").textContent =
@@ -2549,7 +2550,7 @@
 
       const saveBtn = document.getElementById("confirmSaveBtn");
       if (saveBtn) {
-        const blockSave = lockEndFields || reversals.length > 0;
+        const blockSave = lockByMissing || reversals.length > 0;
         saveBtn.disabled = blockSave;
         saveBtn.classList.toggle("btn-disabled", blockSave);
       }
@@ -4667,6 +4668,14 @@
         topupIds: existingRec && Array.isArray(existingRec.topupIds) ? existingRec.topupIds : getUnconsumedTopups(st.pointName, normM, rawSerial).map(ev => ev.id)
       };
 
+      if (entry.phase === "start") {
+        // Stan początkowy nie może mieć odczytów końcowych — inaczej wyglądałby jak częściowe rozliczenie.
+        ["mechEnd", "elecEnd", "prizeMechEnd", "prizeElecEnd", "bnLeft", "bnSpent"].forEach(k => { entry[k] = ""; });
+        ["sp", "t1", "t2", "t3", "t4", "t5"].forEach(p => { entry[p + "Left"] = ""; entry[p + "Issued"] = ""; });
+        entry.machineCard = 0; entry.cardAmount = 0;
+        if (Array.isArray(entry.subCounters)) entry.subCounters.forEach(sc => { sc.mechEnd = ""; sc.elecEnd = ""; sc.prizeMechEnd = ""; sc.prizeElecEnd = ""; });
+      }
+
       if (existingRec) {
         const i = st.records[st.pointName].findIndex(r => r.id === existingRec.id);
         if (i >= 0) st.records[st.pointName][i] = entry;
@@ -5341,7 +5350,7 @@
       metaRow[0] = "__meta__";
       metaRow[headers.indexOf("typ_wpisu")] = "meta";
       metaRow[headers.indexOf("stanowiska_json")] = JSON.stringify({
-        v: "V20.37", savedAt: new Date().toISOString(), registry: st.registry, points: st.points, ownPoints: st.ownPoints,
+        v: "V20.38", savedAt: new Date().toISOString(), registry: st.registry, points: st.points, ownPoints: st.ownPoints,
         catalogMachines: st.catalogMachines, customSpecs: st.customSpecs, machineSerials: st.machineSerials,
         pointSlotSerials: st.pointSlotSerials, pointMachines: st.pointMachines, seasonClosed: st.seasonClosed
       });
@@ -6184,8 +6193,10 @@
       const btn = document.getElementById("nextFieldBtn");
       if (!btn) return;
       const isField = el => el && el.tagName === "INPUT" && /^(number|text|tel|search)$/i.test(el.type || "text") && !el.readOnly && !el.disabled;
+      const isStartField = el => /Start(Input)?$/.test(el.id || "") || /^subInp_\d+_\w*Start$/.test(el.id || "");
       const fields = () => Array.from(document.querySelectorAll("input, select")).filter(el =>
-        !el.disabled && el.type !== "hidden" && el.type !== "checkbox" && el.type !== "file" && el.type !== "button" && !el.readOnly && el.offsetParent !== null);
+        !el.disabled && el.type !== "hidden" && el.type !== "checkbox" && el.type !== "file" && el.type !== "button" && !el.readOnly && el.offsetParent !== null &&
+        !(st.phase === "end" && isStartField(el) && el !== document.activeElement));
       const place = () => {
         const vv = window.visualViewport;
         const bottomGap = vv ? Math.max(0, window.innerHeight - (vv.height + vv.offsetTop)) : 0;
