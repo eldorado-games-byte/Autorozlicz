@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Gold APP">
-  <title>AutoRozlicz PRO V20.30</title>
+  <title>AutoRozlicz PRO V20.31</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -735,7 +735,7 @@
   </style>
 </head>
 <body>
-  <h1>AutoRozlicz PRO <span class="sub" style="font-weight:600;">V20.30</span></h1>
+  <h1>AutoRozlicz PRO <span class="sub" style="font-weight:600;">V20.31</span></h1>
   <div id="statusSub" class="sub">Gotowe</div>
   <div id="csvAgeBar" class="warn-card-banner" style="position:sticky; top:0; z-index:20; margin:0 0 10px 0;"></div>
 
@@ -4868,6 +4868,7 @@
     }
 
     function deleteRecordById(id) {
+      pushUndoOp("usunięcie wpisu");
       if (editingRecordId === id) editingRecordId = null;
       st.records[st.pointName] = (st.records[st.pointName] || []).filter(item => item.id !== id);
       rebuildLastKnownFromRecords();
@@ -5310,7 +5311,7 @@
       metaRow[0] = "__meta__";
       metaRow[headers.indexOf("typ_wpisu")] = "meta";
       metaRow[headers.indexOf("stanowiska_json")] = JSON.stringify({
-        v: "V20.30", savedAt: new Date().toISOString(), registry: st.registry, points: st.points, ownPoints: st.ownPoints,
+        v: "V20.31", savedAt: new Date().toISOString(), registry: st.registry, points: st.points, ownPoints: st.ownPoints,
         catalogMachines: st.catalogMachines, customSpecs: st.customSpecs, machineSerials: st.machineSerials,
         pointSlotSerials: st.pointSlotSerials, pointMachines: st.pointMachines, seasonClosed: st.seasonClosed
       });
@@ -5719,6 +5720,7 @@
       const titleEl = document.getElementById("modeTitle");
       const descEl = document.getElementById("modeDesc");
       const isStart = st.phase === "start";
+      ["serviceMeterBox", "refundsMeterBox"].forEach(id => { const el = document.getElementById(id); if (el) el.classList.toggle("hidden", isStart); });
       startBtn.classList.toggle("phase-active", isStart);
       endBtn.classList.toggle("phase-active", !isStart);
       if (isStart) {
@@ -5939,8 +5941,11 @@
           const delBtn = document.createElement("button");
           delBtn.type = "button";
           delBtn.className = "del-btn";
-          delBtn.textContent = "Usuń";
-          delBtn.onclick = (ev) => { ev.stopPropagation(); safeRun(() => deleteRecordById(item.id)); };
+          delBtn.style.position = "relative"; delBtn.style.overflow = "hidden";
+          delBtn.appendChild(document.createTextNode("Usuń"));
+          const delBar = document.createElement("span"); delBar.className = "hold-bar"; delBtn.appendChild(delBar);
+          delBtn.title = "Przytrzymaj 1,5 s, aby usunąć wpis";
+          bindHoldAction(delBtn, delBar, 1500, () => deleteRecordById(item.id), () => msg("Przytrzymaj „Usuń” przez 1,5 sekundy, aby usunąć wpis"));
 
           actionsWrap.appendChild(editBtn);
           actionsWrap.appendChild(delBtn);
