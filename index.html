@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Lucky Cash">
-  <title>Lucky Cash V20.52</title>
+  <title>Lucky Cash V20.54</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -762,7 +762,7 @@
   </style>
 </head>
 <body>
-  <h1>Lucky Cash <span class="sub" style="font-weight:600;">V20.52</span></h1>
+  <h1>Lucky Cash <span class="sub" style="font-weight:600;">V20.54</span></h1>
   <div id="statusSub" class="sub">Gotowe</div>
   <div id="csvAgeBar" class="warn-card-banner" style="position:sticky; top:0; z-index:20; margin:0 0 10px 0;"></div>
 
@@ -977,13 +977,16 @@
 
     <div class="grid2">
       <div><span class="label">Nazwa automatu</span><input id="machineNameInput" type="text" readonly onchange="safeRun(onMachineNameChange)"></div>
-      <div><span class="label">Mnożnik impulsów</span><input id="pulseMultInput" type="number" step="0.01" placeholder="1" oninput="safeRun(recalc)" onchange="safeRun(recalcAndSave)"></div>
+      <div><span class="label">Mnożnik impulsów (podgląd)</span><input id="pulseMultInput" type="text" readonly placeholder="1" style="opacity:.75;"><div class="sub" style="margin:2px 0 0;">Zmiana: Edytuj automaty</div></div>
     </div>
 
     <div style="margin-bottom:8px;">
-      <span class="label label-compact" style="margin-bottom:4px;">Numer seryjny (wybierany z rejestru; po pierwszym zapisie wpisu zablokowany)</span>
+      <span class="label label-compact" style="margin-bottom:4px;">Numer seryjny (przydzielony z rejestru; zmiana tylko po przytrzymaniu przycisku, po pierwszym zapisie wpisu zablokowany na stałe)</span>
       <input id="machineSerialInput" type="text" readonly placeholder="brak — wybierz poniżej" oninput="safeRun(onMachineSerialTyping)" onchange="safeRun(onMachineSerialChange)">
       <select id="regSerialSelect" style="margin-top:6px;" onchange="safeRun(() => pickRegistrySerial(this.value))"></select>
+      <div id="snUnlockRow" class="hidden" style="margin-top:6px;">
+        <button id="snUnlockBtn" class="b-amber" style="width:100%; padding:8px; font-size:12px;" type="button">🔒 Numer seryjny zgodny z naklejką — zablokowany. Zmiana: przytrzymaj 1,5 s<span id="snUnlockBar" class="hold-bar hold-bar-amber"></span></button>
+      </div>
     </div>
 
     <div id="modeBanner" class="mode-banner">
@@ -1481,10 +1484,11 @@
     let topupFeedbackTimer = null;
     let editingRecordId = null;
     let startUnlockKey = "";
+    let snUnlockKey = "";
     let showZeroTiers = false;
     function computePrizeStockSummary() {
       const out = { points: [], total: { pcs: 0, prizes: 0, bn: 0 }, byVal: {}, noData: [], noPrice: 0 };
-      (st.points || []).forEach(pt => {
+      (st.points || []).slice().sort((x, y) => String(x).localeCompare(String(y), "pl", { numeric: true, sensitivity: "base" })).forEach(pt => {
         const pr = { name: pt, machines: [], pcs: 0, prizes: 0, bn: 0 };
         getMachinesForPoint(pt).forEach(slotId => {
           const model = normalizeLegacyMachineName(String(slotId).split("::")[0] || slotId);
@@ -2037,6 +2041,7 @@
       if (ov) {
         out = applyTierOverride(base, ov.prizeTiers, ov.hasBanknotes);
         if (ov.cardInCounter !== undefined) out = Object.assign({}, out, { cardInCounter: Boolean(ov.cardInCounter) });
+        if (ov.mult !== undefined && Number(ov.mult) > 0) out = Object.assign({}, out, { mult: Number(ov.mult) });
       }
       if (er && er.cardInCounter !== undefined) out = Object.assign({}, out, { cardInCounter: Boolean(er.cardInCounter) });
       return out;
@@ -3101,6 +3106,9 @@
             if (baseSp.hasBanknotes) {
               h += "<label class='check-item-box' style='margin:8px 0 0;'><input type='checkbox' class='js-pm-bn'" + (effSp.hasBanknotes ? " checked" : "") + "><span>Banknoty (zł)</span></label>";
             }
+            h += "<span class='label' style='margin-top:8px;display:block;'>Mnożnik impulsów (1 impuls = ile zł) — standard modelu: " + baseSp.mult + "</span><input type='number' class='js-pm-mult' min='0.01' step='0.01' value='" + effSp.mult + "'>";
+            h += "<div class='sub' style='margin:2px 0 0;'>Dotyczy nowych wpisów. Stare wpisy zachowują swój mnożnik.</div>";
+            h += "<span class='label' style='margin-top:8px;display:block;'>Etykieta / opis automatu (widoczna obok nazwy)</span><input type='text' class='js-pm-label' maxlength='30' placeholder='Np. C25' value='" + escapeHtml(regLabelOf(String(curSn).toUpperCase()) || "") + "'>";
             h += "<span class='label' style='margin-top:8px;display:block;'>Twój udział w zysku tego automatu (%) — standard dla punktu: " + defaultSharePct(st.pointName) + "</span><input type='number' class='js-pm-share' min='0' max='100' step='1' value='" + shareNow + "'>";
             box.innerHTML = h;
           }
@@ -3148,6 +3156,13 @@
             if (tSel && Number(tSel.value) !== bs.prizeTiers) ov.prizeTiers = Number(tSel.value);
             if (bCb && bCb.checked !== Boolean(bs.hasBanknotes)) ov.hasBanknotes = bCb.checked;
             if (cardInCounter !== Boolean(bs.cardInCounter)) ov.cardInCounter = cardInCounter;
+            const mEl = card.querySelector(".js-pm-mult");
+            if (mEl && mEl.value !== "") {
+              const mV = Number(String(mEl.value).replace(",", "."));
+              if (Number.isFinite(mV) && mV > 0 && mV !== Number(bs.mult)) ov.mult = mV;
+            }
+            const lEl = card.querySelector(".js-pm-label");
+            if (lEl && st.registry && st.registry.units && st.registry.units[snKey]) st.registry.units[snKey].label = lEl.value.trim();
             const shEl = card.querySelector(".js-pm-share");
             if (shEl && shEl.value !== "") {
               const shV = Math.max(0, Math.min(100, Number(shEl.value)));
@@ -3973,6 +3988,7 @@
 
     function prepareMachineForm(machineName) {
       startUnlockKey = "";
+      snUnlockKey = "";
       showZeroTiers = false;
       clearAllFieldErrors();
       const normName = normalizeLegacyMachineName(machineName);
@@ -4064,7 +4080,7 @@
 
       const multInput = document.getElementById("pulseMultInput");
       multInput.placeholder = String(spec.mult);
-      multInput.value = st.pulseMult === "" ? "" : String(st.pulseMult);
+      multInput.value = String(st.pulseMult === "" ? spec.mult : st.pulseMult);
 
       ["machineCard", "prizeMechStart", "prizeMechEnd", "prizeElecStart", "prizeElecEnd", "mechStart", "mechEnd", "elecStart", "elecEnd", "bnStart", "bnLeft", "bnSpent"]
         .forEach(k => setInputIfNotFocused(k + "Input", st[k]));
@@ -4202,9 +4218,7 @@
       const spec = getMachineSpec(st.activeMachine);
       const showPrizeCounters = spec.prizeTiers > 0 && spec.hasPrizeCounter !== false;
       const isStartMode = st.phase === "start";
-      const multEl = document.getElementById("pulseMultInput");
       const cardEl = document.getElementById("machineCardInput");
-      if (multEl) st.pulseMult = multEl.value.trim();
       if (cardEl) st.machineCard = isStartMode ? "" : cardEl.value.trim();
       const cardBoxEl = document.getElementById("machineCardBox");
       if (cardBoxEl) cardBoxEl.classList.toggle("hidden", isStartMode);
@@ -4369,7 +4383,7 @@
     const REGISTRY_COUNTS = { "Teddy2Go": 12, "Lucky Star": 14, "Pink Date": 15, "Cymbergaj": 80, "Cymbergaj mały": 20, "Zbijak": 35, "Spin Win": 8, "Gift Wheel": 20, "Super Shop": 15, "Sky Carnival": 4, "Cute Party": 4, "Fancy Toyland": 5, "Happy Moment": 2, "Winner Time": 3, "Hello Kitty łapka": 6, "Treasure Alliance": 2, "Łapa duża": 8, "Lucky 7": 4, "Bokser": 6, "Bujak": 20, "Buldożer": 1, "Młot": 2 };
 
 
-    // ===== Startowa lista punktów i automatów (V20.52) =====
+    // ===== Startowa lista punktów i automatów (V20.54) =====
     const C = "Cymbergaj", CM = "Cymbergaj mały", BU = "Bujak", TA = "Treasure Alliance", HK = "Hello Kitty łapka", SS = "Super Shop", LS = "Lucky Star",
       SC = "Sky Carnival", T2 = "Teddy2Go", L7 = "Lucky 7", SW = "Spin Win", WT = "Winner Time", BO = "Bokser", LD = "Łapa duża", GW = "Gift Wheel",
       ZB = "Zbijak", PD = "Pink Date", FT = "Fancy Toyland", HM = "Happy Moment", CP = "Cute Party", BL = "Buldożer", ML = "Młot";
@@ -4519,6 +4533,12 @@
       paintRegistryUi();
     }
 
+    function setupSnUnlockHold() {
+      bindHoldAction(document.getElementById("snUnlockBtn"), document.getElementById("snUnlockBar"), 1500,
+        () => { snUnlockKey = st.pointName + "|" + getActiveSlotIdForPoint(st.pointName); paintRegistryUi(); msg("Numer seryjny odblokowany. Pamiętaj: numer na naklejce musi się zgadzać z numerem w aplikacji."); },
+        () => msg("Numer seryjny jest zgodny z naklejką. Aby go zmienić, przytrzymaj przycisk 1,5 s"));
+    }
+
     function toggleRegistry() {
       document.getElementById("registryBox").classList.toggle("hidden");
       renderRegistryBox();
@@ -4586,7 +4606,11 @@
       const free = regFreeUnits(model, cur);
       sel.innerHTML = '<option value="">-- wybierz numer z rejestru (wolnych: ' + free.length + ') --</option>' +
         free.map(sn => `<option value="${escapeHtml(sn)}"${sn === cur ? " selected" : ""}>${escapeHtml(regOptLabel(sn))}</option>`).join("");
-      sel.disabled = locked;
+      const hasSn = isValidSerialNumber(cur);
+      const unlocked = snUnlockKey === (st.pointName + "|" + getActiveSlotIdForPoint(st.pointName));
+      sel.disabled = locked || (hasSn && !unlocked);
+      const row = document.getElementById("snUnlockRow");
+      if (row) row.classList.toggle("hidden", !(hasSn && !locked && !unlocked));
       renderRegistryBox();
     }
 
@@ -5783,7 +5807,7 @@
       metaRow[0] = "__meta__";
       metaRow[headers.indexOf("typ_wpisu")] = "meta";
       metaRow[headers.indexOf("stanowiska_json")] = JSON.stringify({
-        v: "V20.52", savedAt: new Date().toISOString(), registry: st.registry, points: st.points, ownPoints: st.ownPoints,
+        v: "V20.54", savedAt: new Date().toISOString(), registry: st.registry, points: st.points, ownPoints: st.ownPoints,
         catalogMachines: st.catalogMachines, customSpecs: st.customSpecs, serialSpec: st.serialSpec, machineSerials: st.machineSerials,
         pointSlotSerials: st.pointSlotSerials, pointMachines: st.pointMachines, seasonClosed: st.seasonClosed
       });
@@ -6284,7 +6308,7 @@
     function uiPaintPoints() {
       const sel = document.getElementById("pointSelect");
       if (!sel) return;
-      sel.innerHTML = st.points.map(p => `<option value="${escapeHtml(p)}" ${p === st.pointName ? "selected" : ""}>${escapeHtml(p)}${isOwn100Point(p) ? " (100%)" : ""}</option>`).join("");
+      sel.innerHTML = st.points.slice().sort((x, y) => String(x).localeCompare(String(y), "pl", { numeric: true, sensitivity: "base" })).map(p => `<option value="${escapeHtml(p)}" ${p === st.pointName ? "selected" : ""}>${escapeHtml(p)}${isOwn100Point(p) ? " (100%)" : ""}</option>`).join("");
     }
 
     function uiPaintPhase() {
@@ -6698,6 +6722,7 @@
         setupEditMachinesHold();
         setupStartUnlockHold();
         bindResetAllButton();
+        setupSnUnlockHold();
         prepareMachineForm(st.activeMachine);
         uiPaint();
         updateUndoCsvButton();
