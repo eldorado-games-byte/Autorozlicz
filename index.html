@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Lucky Cash">
-  <title>Lucky Cash V20.54</title>
+  <title>Lucky Cash V20.74</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -740,8 +740,19 @@
       #printReport .summary-block td:first-child { width: 70%; }
       #printReport .summary-block table { border: 1.5px solid #222; }
       #printReport .client-tot-row td, #printReport .client-calc-final td { font-weight: 800; background: #eee; }
+      #printReport .exp-row td { font-weight: 400 !important; font-size: 8.5px; color: #333 !important; background: #fff !important; text-align: left !important; width: auto !important; padding-top: 0; border-bottom: 1px dotted #999; }
+      #printReport .pr-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #000; padding-bottom: 4px; margin-bottom: 6px; }
+      #printReport .pr-brand { font-size: 22px; font-weight: 900; letter-spacing: 2px; }
+      #printReport .pr-title { font-size: 14px; font-weight: 700; }
+      #printReport .pr-meta td:first-child { width: 28%; }
+      #printReport .pr-meta td:last-child { text-align: left; font-weight: 600; }
+      #printReport .pr-legend { font-size: 9px; line-height: 1.35; }
+      #printReport .pr-legend li { margin-bottom: 3px; }
+      #printReport .pr-sign { display: flex; gap: 20px; margin-top: 28px; }
+      #printReport .pr-sign div { flex: 1; border-top: 1px solid #000; padding-top: 3px; text-align: center; font-size: 9px; }
       #printReport .pr-final { font-size: 14px; font-weight: 800; border: 2px solid #000; padding: 6px; margin-top: 8px; }
     }
+    .exp-row td { font-size: 11px; color: #94a3b8; padding-top: 0; }
     .edit-btn { background: #0369a1; color: #e0f2fe; padding: 8px 11px; font-size: 12px; border-radius: 8px; }
     .del-btn { background: #7f1d1d; color: #fecaca; padding: 8px 11px; font-size: 12px; border-radius: 8px; min-width: 66px; }
     .sum-box { background: #0f172a; border: 1px solid #38bdf8; border-radius: 8px; padding: 10px; margin-top: 8px; font-weight: 700; font-size: 13px; line-height: 1.45; }
@@ -762,7 +773,7 @@
   </style>
 </head>
 <body>
-  <h1>Lucky Cash <span class="sub" style="font-weight:600;">V20.54</span></h1>
+  <h1>Lucky Cash <span class="sub" style="font-weight:600;">V20.74</span></h1>
   <div id="statusSub" class="sub">Gotowe</div>
   <div id="csvAgeBar" class="warn-card-banner" style="position:sticky; top:0; z-index:20; margin:0 0 10px 0;"></div>
 
@@ -837,6 +848,19 @@
     <div class="stat-line"><span>Suma wydanych nagród:</span><strong id="yrPrizesCount">0 szt.</strong></div>
     <div class="stat-line"><span id="yrPrizesCostLabel">− Koszt nagród:</span><strong id="yrPrizesCost">0</strong></div>
     <div class="stat-line"><span>Bilans nagród (dołożono / wydano / na magazyn):</span><strong id="yrPrizeFlow">0 / 0 / 0 szt.</strong></div>
+    <div id="yrTaxBox" class="year-subcard hidden">
+      <span class="year-subcard-title">Podatki i dokumenty od punktów (z zapisanych rozliczeń)</span>
+      <div class="stat-line"><span>Rozliczeń punktów w roku:</span><strong id="yrTaxCount">0</strong></div>
+      <div class="stat-line"><span>Podatek potrącony z części punktów:</span><strong id="yrTaxDeduct">0</strong></div>
+      <div class="stat-line"><span>Faktury VAT od punktów (brutto):</span><strong id="yrTaxFv">0</strong></div>
+      <div class="stat-line"><span>VAT z tych faktur:</span><strong id="yrTaxFvVat">0</strong></div>
+      <div class="stat-line"><span>Rachunki od punktów (bez VAT):</span><strong id="yrTaxRach">0</strong></div>
+      <div id="yrTaxFullBox">
+        <div class="stat-line"><span>Tryb 100%: VAT do zapłaty:</span><strong id="yrTaxVatPay">0</strong></div>
+        <div class="stat-line"><span>Tryb 100%: PIT + zdrowotna:</span><strong id="yrTaxIncome">0</strong></div>
+        <div class="stat-line"><span>Tryb 100%: zysk netto Eldorado:</span><strong id="yrTaxNet">0</strong></div>
+      </div>
+    </div>
 
     <div class="year-subcard">
       <span class="year-subcard-title">Punkty własne 100% (Kina — pełna kwota dla Eldorado)</span>
@@ -984,9 +1008,7 @@
       <span class="label label-compact" style="margin-bottom:4px;">Numer seryjny (przydzielony z rejestru; zmiana tylko po przytrzymaniu przycisku, po pierwszym zapisie wpisu zablokowany na stałe)</span>
       <input id="machineSerialInput" type="text" readonly placeholder="brak — wybierz poniżej" oninput="safeRun(onMachineSerialTyping)" onchange="safeRun(onMachineSerialChange)">
       <select id="regSerialSelect" style="margin-top:6px;" onchange="safeRun(() => pickRegistrySerial(this.value))"></select>
-      <div id="snUnlockRow" class="hidden" style="margin-top:6px;">
-        <button id="snUnlockBtn" class="b-amber" style="width:100%; padding:8px; font-size:12px;" type="button">🔒 Numer seryjny zgodny z naklejką — zablokowany. Zmiana: przytrzymaj 1,5 s<span id="snUnlockBar" class="hold-bar hold-bar-amber"></span></button>
-      </div>
+      <div id="snUnlockRow" class="hidden sub" style="margin-top:6px;">🔒 Numer seryjny przypisany na stałe (zgodny z naklejką). Aby go zmienić: usuń automat z punktu i dodaj go ponownie z właściwym numerem.</div>
     </div>
 
     <div id="modeBanner" class="mode-banner">
@@ -1273,6 +1295,11 @@
 
   <div id="settlementCard" class="settlement-card hidden">
     <button class="b-indigo" style="width:100%; margin-bottom:8px; padding:11px; font-size:13px;" type="button" onclick="safeRun(printPointReport)">📄 Raport punktu do PDF / druku (wszystkie automaty + podsumowanie)</button>
+    <label id="reportCompareWrap" class="check-item-box hidden" style="margin:0 0 8px;"><input type="checkbox" id="reportCompareChk"><span>Dołącz do PDF porównanie: brak dokumentu / rachunek / faktura VAT</span></label>
+    <label id="reportSimWrap" class="check-item-box hidden" style="margin:0 0 8px;"><input type="checkbox" id="reportSimChk"><span>Dołącz do PDF symulację podatku klienta (ryczałt)</span></label>
+    <div id="reportMsg" class="sub" style="margin:0 0 8px; text-align:center; color:#fbbf24;"></div>
+    <div id="settleStatus" class="sub" style="margin:0 0 6px; text-align:center;"></div>
+    <button class="b-green" style="width:100%; margin-bottom:8px; padding:11px; font-size:13px;" type="button" onclick="safeRun(doSettlePoint)">✅ Rozlicz punkt (zapisz rozliczenie w historii)</button>
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px;">
       <div style="font-size:17px; font-weight:800; color:#7dd3fc;">
         <span id="settlementTitle">Rozliczenie: Kino Kołobrzeg</span>
@@ -1304,6 +1331,9 @@
 
     <div class="net-box"><span id="setNetProfitLabel">UDZIAŁ ELDORADO (50% DO PODZIAŁU):</span><span id="setNetProfit">0</span></div>
     <div id="setSplitBox" class="split-box"><span id="setPointShareLabel">UDZIAŁ KONTRAHENTA / PUNKTU (50% DO PODZIAŁU):</span><span id="setHalfProfit">0</span></div>
+
+    <div id="taxPanel" style="margin:10px 0;"></div>
+    <div id="settlementHistory" style="margin:10px 0;"></div>
 
     <div id="partnerSettlementBox" class="partner-settle-box">
       <span class="partner-settle-title">Rozliczenie z kontrahentem (punktem) — bieżący okres</span>
@@ -1450,6 +1480,10 @@
       catalogMachines: CATALOG_MACHINES.slice(),
       customSpecs: {},
       serialSpec: {},
+      taxByPoint: {},
+      settlements: {},
+      terminalByPoint: {},
+      taxCfg: { vat: 23, pit: 19, zdr: 4.9 },
       registry: null,
       machineSerials: {},
       pointSlotSerials: {},
@@ -1531,12 +1565,15 @@
           vals.map(v => "<tr><td>" + fmtPln(v) + "</td><td " + th + ">" + cleanNum(d.byVal[v]) + "</td><td " + th + ">" + fmtPln(v * d.byVal[v]) + "</td></tr>").join("") +
           (d.noPrice > 0 ? "<tr><td>bez ceny</td><td " + th + ">" + cleanNum(d.noPrice) + "</td><td " + th + ">—</td></tr>" : "") + "</table>";
       }
-      d.points.forEach(pr => {
+      const shownPoints = d.points.filter(pr => pr.pcs > 0 || pr.bn > 0);
+      if (shownPoints.length > 0) h += "<details style='margin-top:8px;'><summary style='font-weight:700;cursor:pointer;'>Pokaż według punktów (" + shownPoints.length + ")</summary>";
+      shownPoints.forEach(pr => {
         h += "<details style='margin-top:8px;border:1px solid #334155;border-radius:10px;padding:6px 8px;'><summary style='font-weight:700;color:#fde68a;cursor:pointer;'>" + escapeHtml(pr.name) + " — " + fmtPln(pr.prizes + pr.bn) + " <span style='font-weight:400;color:#94a3b8;'>(" + cleanNum(pr.pcs) + " szt.)</span></summary>" +
           "<table style='width:100%;font-size:12px;border-collapse:collapse;margin-top:6px;'><tr><th style='text-align:left;'>Automat</th><th " + th + ">Szt.</th><th " + th + ">Nagrody</th><th " + th + ">Banknoty</th></tr>" +
           pr.machines.map(m => "<tr><td>" + escapeHtml(m.label) + "</td><td " + th + ">" + m.pcs + "</td><td " + th + ">" + fmtPln(m.val) + "</td><td " + th + ">" + (m.bn > 0 ? fmtPln(m.bn) : "—") + "</td></tr>").join("") +
           "<tr style='font-weight:700;border-top:1px solid #475569;'><td>Razem</td><td " + th + ">" + cleanNum(pr.pcs) + "</td><td " + th + ">" + fmtPln(pr.prizes) + "</td><td " + th + ">" + fmtPln(pr.bn) + "</td></tr></table></details>";
       });
+      if (shownPoints.length > 0) h += "</details>";
       if (d.noData.length > 0) {
         const per = {};
         d.noData.forEach(x => { const k = x.split(": ")[0]; per[k] = (per[k] || 0) + 1; });
@@ -3316,6 +3353,23 @@
       const target = st.pointName;
       if (!target) return;
       if (!Array.isArray(st.points) || st.points.length <= 1) { msg("Musi zostać przynajmniej jeden punkt na liście"); return; }
+      {
+        const groups = new Map();
+        (st.records[target] || []).forEach(r => {
+          const k = normalizeLegacyMachineName(r.machine) + "::" + String(r.serial || "").toUpperCase();
+          if (!groups.has(k)) groups.set(k, []);
+          groups.get(k).push(r);
+        });
+        const unsettled = [];
+        groups.forEach(arr => {
+          const last = arr.slice().sort(compareChronological).pop();
+          if (last && isStartOnlyRecord(last)) unsettled.push(normalizeLegacyMachineName(last.machine) + (last.serial ? " [" + last.serial + "]" : ""));
+        });
+        if (unsettled.length > 0) {
+          msg("Nie można usunąć punktu — najpierw rozlicz (rozliczenie końcowe; jeśli nic nie grało, wpisz liczniki końcowe takie same jak początkowe): " + unsettled.join(", "));
+          return;
+        }
+      }
       const recCount = (st.records[target] || []).length;
       const warnExtra = recCount > 0 ? "\nUwaga: ten punkt ma " + recCount + " zapisanych wpisów — zostaną usunięte." : "";
       if (!confirm("Czy na pewno usunąć cały punkt „" + target + "”?" + warnExtra)) return;
@@ -3326,6 +3380,7 @@
       delete st.pointMachines[target];
       delete st.records[target];
       delete st.eventsByPoint[target];
+      if (st.settlements) delete st.settlements[target];
 
       [st.pointAdjustments, st.lastKnownEnd, st.lastPrizeStock, st.machineSerials, st.pointSlotSerials].forEach(map => {
         Object.keys(map || {}).forEach(k => { if (k.startsWith(target + "::")) delete map[k]; });
@@ -3411,7 +3466,7 @@
         () => {
           const sn = getSlotSerial(st.pointName, slotId, machineName);
           const label = machineName + (sn ? " [SN: " + sn + "]" : "");
-          if (confirm("Czy na pewno usunąć automat „" + label + "” z punktu " + st.pointName + "?")) removeSlotFromPoint(slotId);
+          if (confirm("Czy na pewno usunąć automat „" + label + "” z punktu " + st.pointName + "?")) removeSlotRule(slotId, false);
         },
         () => selectSlot(slotId)
       );
@@ -3639,9 +3694,29 @@
         (Array.isArray(item.subCounters) && item.subCounters.some(sc => hasEndReading(sc.mechEnd) || hasEndReading(sc.elecEnd)));
     }
 
+    function getSettledRecordIds(pointName) {
+      const set = new Set();
+      ((st.settlements && st.settlements[pointName]) || []).forEach(en => { if (!en.voided) (en.recordIds || []).forEach(id => set.add(id)); });
+      return set;
+    }
+
+    function getActiveSettlements(pt) { return ((st.settlements && st.settlements[pt]) || []).filter(en => !en.voided); }
+    function getLastActiveSettlement(pt) { const a = getActiveSettlements(pt); return a.length ? a[a.length - 1] : null; }
+    function settlementOfRecord(pt, id) { return getActiveSettlements(pt).find(en => (en.recordIds || []).indexOf(id) >= 0) || null; }
+    function lockedRecordMsg(pt, id) {
+      const en = settlementOfRecord(pt, id);
+      if (!en) return "";
+      const last = getLastActiveSettlement(pt);
+      const no = en.no ? " (" + en.no + ")" : "";
+      return last && last.id === en.id
+        ? "Ten wpis jest już rozliczony" + no + " — nie można go zmienić. Aby poprawić: Podlicz → „Cofnij ostatnie rozliczenie”, popraw wpis i rozlicz punkt ponownie."
+        : "Ten wpis jest już rozliczony" + no + " — nie można go zmienić. Najpierw trzeba cofnąć późniejsze rozliczenia punktu (od ostatniego), aż do tego.";
+    }
+
     function getLatestSettlementsPerInstance(pointName, yearVal) {
       const yr = Number(yearVal) || st.year;
-      const arr = getRecordsForPointAndYear(pointName, yr).filter(isEndSettlementRecord).slice().sort(compareChronological);
+      const settledIds = getSettledRecordIds(pointName);
+      const arr = getRecordsForPointAndYear(pointName, yr).filter(r => isEndSettlementRecord(r) && !settledIds.has(r.id)).slice().sort(compareChronological);
       const latestByInst = new Map();
       arr.forEach((item, idx) => {
         const baseKey = getInstanceKey(pointName, item.machine, item.serial);
@@ -3719,6 +3794,41 @@
       const yr = Number(yearVal) || st.year;
       const latestRows = getLatestSettlementsPerInstance(pointName, yr);
       return Object.assign({ totalRows: latestRows.length }, aggregateSettlementRows(pointName, yr, latestRows));
+    }
+
+
+    function getTerminalFor(pt) { return String((st.terminalByPoint && st.terminalByPoint[pt]) || "").trim(); }
+    function setTerminalFor(value) {
+      if (!st.terminalByPoint) st.terminalByPoint = {};
+      const v = String(value || "").trim().slice(0, 40);
+      if (v) st.terminalByPoint[st.pointName] = v; else delete st.terminalByPoint[st.pointName];
+      saveState();
+    }
+
+    function ptCode(pt) {
+      const w = String(pt || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l").replace(/Ł/g, "L").toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
+      return (w.slice(0, 2).map(x => x.slice(0, 3)).join("-")) || "PKT";
+    }
+    function settlementNoFor(pt, yr, n) { return "R/" + yr + "/" + ptCode(pt) + "/" + String(n).padStart(2, "0"); }
+
+    // Przepływ pieniędzy po uwzględnieniu podatków: punkt dopłaca Eldorado = gotówka na punkcie − kwota dla punktu
+    function getTaxFlow(totals, pt, ignoreExtra) {
+      const cfg = getTaxCfgForPoint(pt);
+      if (!cfg.on || totals.own100 || !(totals.machineTurnover > 0)) return null;
+      const res = computeTaxForTotals(totals, cfg, ignoreExtra);
+      return { cfg, res, client: res.client, deduct: res.clientDeduct, due: cleanNum(totals.cashExtracted - res.client) };
+    }
+
+    function buildTaxedPartnerRowsHtml(totals, flow) {
+      const res = flow.res;
+      const row = (a, b, cls) => '<tr' + (cls ? ' class="' + cls + '"' : "") + '><td>' + a + '</td><td style="text-align:right;">' + b + '</td></tr>';
+      const exp = t => '<tr class="exp-row"><td colspan="2">' + t + '</td></tr>';
+      const dueTxt = flow.due >= 0 ? "Właściciel punktu dopłaca Eldorado" : "Eldorado dopłaca właścicielowi punktu";
+      let h = row("Fizyczna gotówka na punkcie", fmtPln(totals.cashExtracted)) +
+        exp("Gotówka z automatów jest u właściciela punktu. Płatności kartą (" + fmtPln(totals.card) + ") są już na koncie Eldorado.");
+      h += row("Kwota dla punktu — po rozliczeniu podatkowym (patrz tabela podatków)", fmtPln(flow.client));
+      h += row(dueTxt + " = gotówka na punkcie − kwota dla punktu", fmtPln(Math.abs(flow.due)), "client-calc-final");
+      return h;
     }
 
     function buildContractorSettlementRowsHtml(totals, isCumulative) {
@@ -4103,6 +4213,7 @@
     function startEditRecordById(id) {
       const rec = (st.records[st.pointName] || []).find(r => r.id === id);
       if (!rec) return;
+      if (settlementOfRecord(st.pointName, id)) { msg(lockedRecordMsg(st.pointName, id)); return; }
 
       editingRecordId = rec.id;
       const normM = normalizeLegacyMachineName(rec.machine);
@@ -4383,7 +4494,7 @@
     const REGISTRY_COUNTS = { "Teddy2Go": 12, "Lucky Star": 14, "Pink Date": 15, "Cymbergaj": 80, "Cymbergaj mały": 20, "Zbijak": 35, "Spin Win": 8, "Gift Wheel": 20, "Super Shop": 15, "Sky Carnival": 4, "Cute Party": 4, "Fancy Toyland": 5, "Happy Moment": 2, "Winner Time": 3, "Hello Kitty łapka": 6, "Treasure Alliance": 2, "Łapa duża": 8, "Lucky 7": 4, "Bokser": 6, "Bujak": 20, "Buldożer": 1, "Młot": 2 };
 
 
-    // ===== Startowa lista punktów i automatów (V20.54) =====
+    // ===== Startowa lista punktów i automatów (V20.66) =====
     const C = "Cymbergaj", CM = "Cymbergaj mały", BU = "Bujak", TA = "Treasure Alliance", HK = "Hello Kitty łapka", SS = "Super Shop", LS = "Lucky Star",
       SC = "Sky Carnival", T2 = "Teddy2Go", L7 = "Lucky 7", SW = "Spin Win", WT = "Winner Time", BO = "Bokser", LD = "Łapa duża", GW = "Gift Wheel",
       ZB = "Zbijak", PD = "Pink Date", FT = "Fancy Toyland", HM = "Happy Moment", CP = "Cute Party", BL = "Buldożer", ML = "Młot";
@@ -4533,12 +4644,6 @@
       paintRegistryUi();
     }
 
-    function setupSnUnlockHold() {
-      bindHoldAction(document.getElementById("snUnlockBtn"), document.getElementById("snUnlockBar"), 1500,
-        () => { snUnlockKey = st.pointName + "|" + getActiveSlotIdForPoint(st.pointName); paintRegistryUi(); msg("Numer seryjny odblokowany. Pamiętaj: numer na naklejce musi się zgadzać z numerem w aplikacji."); },
-        () => msg("Numer seryjny jest zgodny z naklejką. Aby go zmienić, przytrzymaj przycisk 1,5 s"));
-    }
-
     function toggleRegistry() {
       document.getElementById("registryBox").classList.toggle("hidden");
       renderRegistryBox();
@@ -4608,9 +4713,11 @@
         free.map(sn => `<option value="${escapeHtml(sn)}"${sn === cur ? " selected" : ""}>${escapeHtml(regOptLabel(sn))}</option>`).join("");
       const hasSn = isValidSerialNumber(cur);
       const unlocked = snUnlockKey === (st.pointName + "|" + getActiveSlotIdForPoint(st.pointName));
-      sel.disabled = locked || (hasSn && !unlocked);
+      sel.disabled = locked || hasSn;
       const row = document.getElementById("snUnlockRow");
-      if (row) row.classList.toggle("hidden", !(hasSn && !locked && !unlocked));
+      if (row) row.classList.toggle("hidden", !(hasSn && !locked));
+      const slTxt = document.querySelector("#slideRemoveWrap .slide-text");
+      if (slTxt) slTxt.textContent = hasSn ? ("Przesuń, aby zdjąć: " + model + " " + cur) : "Przesuń, aby zdjąć automat z punktu";
       renderRegistryBox();
     }
 
@@ -4715,6 +4822,7 @@
       ensurePointStructure(point);
       editingRecordId = null;
       st.pointName = point;
+      { const sc = document.getElementById("settlementCard"); if (sc) sc.classList.add("hidden"); }
       toggleEditMachinesBox(false);
       const slots = getMachinesForPoint(point);
       if (!slots.includes(st.activeSlotId)) {
@@ -5198,26 +5306,39 @@
       return { ok: true, text: model + " [" + sn + "] — nagrody na magazyn: " + describeReturned(returned) };
     }
 
-    function uiRemoveMachine() {
+    function removeSlotRule(slot, viaSlider) {
       const pt = st.pointName;
-      const model = normalizeLegacyMachineName(st.activeMachine);
+      const model = normalizeLegacyMachineName(String(slot).split("::")[0] || slot);
       const yr = Number(st.year) || new Date().getFullYear();
-      if (st.seasonClosed && st.seasonClosed[pt + "::" + yr]) return { ok: false, text: "Sezon tego punktu w roku " + yr + " jest już zakończony." };
-      const slot = getActiveSlotIdForPoint(pt);
       const sn = getSlotSerial(pt, slot, model);
-      if (!isValidSerialNumber(sn)) return { ok: false, text: "Ten automat nie ma przypisanego numeru SN — nie ma czego zdejmować." };
+      if (!isValidSerialNumber(sn)) {
+        if (viaSlider) { const r = { ok: false, text: "Ten automat nie ma przypisanego numeru SN — nie ma czego zdejmować." }; msg(r.text); return r; }
+        removeSlotFromPoint(slot);
+        return { ok: true, text: "Usunięto automat z punktu" };
+      }
+      const last = getLastRecordForInstance(pt, model, sn);
+      if (!last) {
+        pushUndoOp("usunięcie automatu " + model);
+        removeSlotFromPoint(slot);
+        return { ok: true, text: "Usunięto automat z punktu (bez wpisów)" };
+      }
+      if (st.seasonClosed && st.seasonClosed[pt + "::" + yr]) { const r = { ok: false, text: "Sezon tego punktu w roku " + yr + " jest już zakończony." }; msg(r.text); return r; }
       const undoSnap = JSON.stringify(st);
       const res = performRemoval(pt, slot, model, sn);
-      if (!res.ok) { msg(res.text); return res; }
+      if (!res.ok) { msg("Najpierw rozlicz automat " + model + " [" + sn + "] (rozliczenie końcowe), potem go usuń. Jeśli nic nie grało, wpisz końcowe liczniki takie same jak początkowe."); return res; }
       try { localStorage.setItem(UNDO_OP_KEY, JSON.stringify({ label: "zdjęcie automatu " + model, ts: Date.now(), state: undoSnap })); } catch (e) {}
       editingRecordId = null;
-      st.activeMachine = model;
+      st.activeMachine = normalizeLegacyMachineName(String(st.activeSlotId).split("::")[0] || model);
       rebuildLastKnownFromRecords();
-      prepareMachineForm(model);
+      prepareMachineForm(st.activeMachine);
       res.text = "Zdjęto z punktu: " + res.text;
       saveState(res.text);
       uiPaint();
       return res;
+    }
+
+    function uiRemoveMachine() {
+      return removeSlotRule(getActiveSlotIdForPoint(st.pointName), true);
     }
 
     function uiEndSeason() {
@@ -5243,6 +5364,7 @@
         if (r.ok) parts.push(r.text);
       });
       st.seasonClosed[pt + "::" + yr] = { date: todayDateStr(), machines: items.map(it => it.model + " [" + it.sn + "]") };
+      if (st.taxByPoint && st.taxByPoint[pt]) st.taxByPoint[pt].extraCash = 0;
       editingRecordId = null;
       rebuildLastKnownFromRecords();
       prepareMachineForm(st.activeMachine);
@@ -5363,6 +5485,7 @@
     }
 
     function deleteRecordById(id) {
+      if (settlementOfRecord(st.pointName, id)) { msg(lockedRecordMsg(st.pointName, id)); return; }
       pushUndoOp("usunięcie wpisu");
       if (editingRecordId === id) editingRecordId = null;
       st.records[st.pointName] = (st.records[st.pointName] || []).filter(item => item.id !== id);
@@ -5486,7 +5609,7 @@
       if (!tbody) return;
       const rows = getLatestSettlementsPerInstance(pointName, yearVal);
       if (rows.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#94a3b8;">Brak zapisanych końców rozliczeń w wybranym roku</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#94a3b8;">' + (getSettledRecordIds(pointName).size > 0 ? "Wszystko rozliczone — brak nowych wpisów" : "Brak zapisanych końców rozliczeń w wybranym roku") + '</td></tr>';
         return;
       }
 
@@ -5611,20 +5734,22 @@
       if (totals.own100) { box.classList.add("hidden"); return; }
       box.classList.remove("hidden");
 
+      const flow = getTaxFlow(totals, pointName);
+      const dueNow = flow ? flow.due : totals.eldoradoTotalDue;
       const cTbody = document.getElementById("contractorCurrentTableBody");
-      if (cTbody) cTbody.innerHTML = buildContractorSettlementRowsHtml(totals, false);
+      if (cTbody) cTbody.innerHTML = flow ? buildTaxedPartnerRowsHtml(totals, flow) : buildContractorSettlementRowsHtml(totals, false);
 
       const takeBox = document.getElementById("psTakeBox");
       const takeLabel = document.getElementById("psTakeLabel");
       const takeAmount = document.getElementById("psTakeAmount");
-      if (totals.eldoradoTotalDue >= 0) {
+      if (dueNow >= 0) {
         takeBox.classList.remove("owed-back");
         takeLabel.textContent = "WŁAŚCICIEL PUNKTU DOPŁACA ELDORADO:";
-        takeAmount.textContent = fmtPln(totals.eldoradoTotalDue);
+        takeAmount.textContent = fmtPln(dueNow);
       } else {
         takeBox.classList.add("owed-back");
         takeLabel.textContent = "ELDORADO DOPŁACA WŁAŚCICIELOWI PUNKTU:";
-        takeAmount.textContent = fmtPln(Math.abs(totals.eldoradoTotalDue));
+        takeAmount.textContent = fmtPln(Math.abs(dueNow));
       }
     }
 
@@ -5666,8 +5791,527 @@
       }
 
       renderPartnerSettlement(st.pointName, totals);
+      renderTaxPanel(totals);
+      renderSettlementHistory(st.pointName, yr);
       renderCumulativeSeasonSummary(st.pointName, yr, totals);
       renderPrizeFlow();
+    }
+
+
+    // ===== Podatki w rozliczeniu (V20.66) =====
+    function taxRates() {
+      const c = st.taxCfg || {};
+      const n = (v, d) => (Number.isFinite(Number(v)) && Number(v) >= 0 ? Number(v) : d);
+      return { vat: n(c.vat, 23) / 100, pit: n(c.pit, 19) / 100, zdr: n(c.zdr, 4.9) / 100 };
+    }
+
+    function getTaxCfgForPoint(pt) {
+      const t = (st.taxByPoint && st.taxByPoint[pt]) || {};
+      return { on: Boolean(t.on), mode: t.mode === "full" ? "full" : "card", doc: ["rachunek", "fv"].includes(t.doc) ? t.doc : "none", docAmt: Number(t.docAmt) > 0 ? Number(t.docAmt) : 0, prizesFv: t.prizesFv !== false, extraCash: Number(t.extraCash) > 0 ? Number(t.extraCash) : 0, simOn: Boolean(t.simOn), simRate: (Number(t.simRate) > 0 && Number(t.simRate) < 100) ? Number(t.simRate) : 8.5 };
+    }
+
+    // Czysta funkcja: G wpływ brutto, C karta, P nagrody brutto, c udział kontrahenta (0..1)
+    function computeTaxSettlement(inp, rates) {
+      const r = rates || { vat: 0.23, pit: 0.19, zdr: 0.049 };
+      const vatOf = x => cleanNum(x * r.vat / (1 + r.vat));
+      const G = Number(inp.G) || 0, C0 = Math.min(Number(inp.C) || 0, Number(inp.G) || 0), P = Number(inp.P) || 0;
+      const c = Math.max(0, Math.min(1, Number(inp.c) || 0)), e = 1 - c;
+      const mode = inp.mode === "full" ? "full" : "card", doc = inp.doc || "none";
+      // Ręcznie dodana gotówka (tylko tryb „Tylko karta”): część gotówki z automatu rozliczana podatkowo jak płatność kartą; nie zmienia G
+      const X = mode === "card" ? Math.max(0, Math.min(Number(inp.X) || 0, G - C0)) : 0;
+      const C = C0 + X;
+      const inc = r.pit + r.zdr;
+      const rd = x => Math.round((x + 1e-9) * 100) / 100;
+      const out = { mode, doc, G, C, C0, X, P, c, notes: [], prelim: false };
+      if (mode === "full") {
+        const vatN = vatOf(G), vatP = inp.prizesFv === false ? 0 : vatOf(P), netRev = G - vatN, netP = P - vatP;
+        out.vatNal = vatN; out.vatOdlNagrody = vatP; out.netRev = netRev; out.netP = netP;
+        let docBr = 0, docNet = 0, docVat = 0, client, ed;
+        const inc0 = netRev - netP;
+        out.inc0 = inc0;
+        out.recRachunek = rd(c * inc0);                       // na tyle powinien opiewać rachunek (kwota netto, którą klient dostaje fizycznie)
+        out.recVatShare = rd(c * (vatN - vatP));              // część VAT od wpływu przypadająca na klienta
+        out.due = doc === "fv" ? c * (G - P) : c * inc0;
+        if (doc === "rachunek") {
+          docNet = Number(inp.docAmt) > 0 ? Number(inp.docAmt) : out.due; docBr = docNet;
+        } else if (doc === "fv") {
+          docBr = Number(inp.docAmt) > 0 ? Number(inp.docAmt) : out.due; docNet = docBr / (1 + r.vat); docVat = docBr - docNet;
+        }
+        out.docBr = docBr; out.docNet = docNet; out.vatOdlDok = docVat;
+        out.vatPay = vatN - vatP - docVat;
+        out.kup = netP + docNet;
+        out.income = netRev - netP - docNet;
+        out.pit = out.income * r.pit; out.zdr = out.income * r.zdr; out.taxInc = out.pit + out.zdr;
+        if (doc === "fv") {
+          // Faktura VAT na część należności: część pokryta fakturą — bez potrąceń (VAT z faktury odliczony w całości);
+          // część bez dokumentu — bez wydzielania VAT, potrącenie PIT + zdrowotna (uzgodnione z księgową; parametry w st.taxCfg)
+          // Część bez dokumentu: najpierw wydzielamy VAT 23% z kwoty brutto, od netto liczymy PIT i składkę zdrowotną (uzgodnione)
+          out.uncovered = Math.max(0, out.due - docBr);
+          out.clientVat = rd(out.uncovered * r.vat / (1 + r.vat));
+          const netU = out.uncovered - out.clientVat;
+          out.clientPit = rd(netU * r.pit); out.clientZdr = rd(netU * r.zdr);
+          out.clientDeduct = rd(out.clientVat + out.clientPit + out.clientZdr);
+          out.edTax = out.taxInc - out.clientPit - out.clientZdr;
+          client = docBr + out.uncovered - out.clientDeduct;
+          ed = G - P - out.vatPay - client - out.taxInc;
+        } else {
+          out.uncovered = doc === "none" ? out.due : Math.max(0, out.due - docNet);
+          out.clientPit = rd(out.uncovered * r.pit); out.clientZdr = rd(out.uncovered * r.zdr); out.clientDeduct = rd(out.clientPit + out.clientZdr);
+          out.edTax = out.taxInc - out.clientDeduct;
+          client = (doc === "none" ? 0 : docNet) + out.uncovered - out.clientDeduct;
+          ed = inc0 - (doc === "none" ? 0 : docNet) - out.uncovered - out.edTax;
+        }
+        out.client = client; out.ed = ed;
+      } else {
+        out.prelim = doc !== "none";                          // wewnętrzne kwoty Eldorado dla dokumentu w trybie karta — nie są pokazywane
+        const base = G - P, vatC = rd(vatOf(C)), netC = rd(C - vatC);
+        const pitC = rd(netC * r.pit), zdrC = rd(netC * r.zdr), T = rd(vatC + pitC + zdrC);
+        out.base = base; out.due = c * base; out.vatNal = vatC; out.netRev = netC; out.vatOdlNagrody = 0; out.netP = 0;
+        out.cardVat = vatC; out.cardPit = pitC; out.cardZdr = zdrC; out.cardTax = T;
+        const vatCl = rd(c * vatC);                           // VAT od karty przypadający na klienta
+        out.recRachunek = rd(out.due - vatCl); out.recVatShare = vatCl;
+        let docBr = 0, docNet = 0, docVat = 0, client, deduct, uncov = out.due, frac = 1;
+        if (doc === "none") {
+          deduct = rd(c * T); client = rd(out.due - deduct);
+        } else if (doc === "fv") {
+          docBr = Number(inp.docAmt) > 0 ? Number(inp.docAmt) : out.due; docNet = docBr / (1 + r.vat); docVat = docBr - docNet;
+          uncov = Math.max(0, out.due - docBr); frac = out.due > 0 ? Math.min(1, uncov / out.due) : 0;
+          deduct = rd(c * T * frac); client = rd(docBr + uncov - deduct);
+        } else {
+          // rachunek nie pozwala odliczyć VAT: VAT od karty przypadający na klienta potrącamy w całości,
+          // PIT i zdrowotną — proporcjonalnie do części udziału bez dokumentu
+          out.dueNet = rd(out.due - vatCl);
+          docBr = Number(inp.docAmt) > 0 ? Number(inp.docAmt) : out.dueNet; docNet = docBr;
+          uncov = Math.max(0, out.dueNet - docBr); frac = out.dueNet > 0 ? Math.min(1, uncov / out.dueNet) : 0;
+          out.pzDed = rd(c * (pitC + zdrC) * frac);
+          deduct = rd(vatCl + out.pzDed); client = rd(docBr + uncov - out.pzDed);
+          out.clientVat = vatCl;
+        }
+        out.docBr = docBr; out.docNet = docNet; out.vatOdlDok = docVat; out.uncovered = uncov; out.frac = frac;
+        const ratio = G > 0 ? C / G : 0;
+        out.kup = docNet * ratio;
+        out.income = Math.max(0, netC - out.kup);
+        if (doc === "none") { out.pit = pitC; out.zdr = zdrC; } else { out.pit = out.income * r.pit; out.zdr = out.income * r.zdr; }
+        out.taxInc = out.pit + out.zdr;
+        out.vatPay = vatC - docVat;
+        out.clientDeduct = deduct; out.client = client;
+        if (doc === "none") { out.edTax = T - deduct; out.ed = base - client - T; }
+        else {
+          out.edTax = out.taxInc; out.ed = base - client - Math.max(0, out.vatPay) - out.taxInc;
+          if (out.vatPay < 0) out.notes.push("Nadwyżka VAT naliczonego " + fmtPln(-out.vatPay) + " przechodzi do ogólnego rozliczenia VAT.");
+        }
+      }
+      ["client", "ed", "due", "uncovered", "clientVat", "clientPit", "clientZdr", "inc0", "vatNal", "vatOdlNagrody", "vatOdlDok", "vatPay", "kup", "income", "pit", "zdr", "taxInc", "clientDeduct", "edTax", "docBr", "docNet", "netRev", "netP"].forEach(k => { if (typeof out[k] === "number") out[k] = Math.round(out[k] * 100) / 100; });
+      return out;
+    }
+
+    function setTaxField(field, value) {
+      const pt = st.pointName;
+      if (!st.taxByPoint) st.taxByPoint = {};
+      const cur = Object.assign({}, getTaxCfgForPoint(pt));
+      if (field === "on" || field === "prizesFv" || field === "simOn") cur[field] = Boolean(value);
+      else if (field === "simRate") { const v = Number(String(value).replace(",", ".")); cur.simRate = (v > 0 && v < 100) ? v : 8.5; }
+      else if (field === "docAmt") cur.docAmt = Number(String(value).replace(",", ".")) || 0;
+      else if (field === "extraCash") cur.extraCash = Math.max(0, Number(String(value).replace(",", ".")) || 0);
+      else cur[field] = value;
+      st.taxByPoint[pt] = cur;
+      saveState();
+      uiPaintSettlement(false);
+    }
+
+    function setTaxRate(field, value) {
+      if (!st.taxCfg) st.taxCfg = { vat: 23, pit: 19, zdr: 4.9 };
+      const v = Number(String(value).replace(",", "."));
+      if (Number.isFinite(v) && v >= 0 && v < 100) st.taxCfg[field] = v;
+      saveState();
+      uiPaintSettlement(false);
+    }
+
+    function taxContractorShare(totals) {
+      if (totals.own100) return 0;
+      return totals.netProfit > 0 ? Math.max(0, Math.min(1, totals.contractorShare / totals.netProfit)) : 0.5;
+    }
+
+    function computeTaxForTotals(totals, cfg, ignoreExtra) {
+      return computeTaxSettlement({ G: totals.machineTurnover, C: totals.card, X: (cfg.mode === "card" && !ignoreExtra) ? cfg.extraCash : 0, P: totals.prizesCost, c: taxContractorShare(totals), mode: cfg.mode, doc: cfg.doc, docAmt: cfg.docAmt, prizesFv: cfg.prizesFv }, taxRates());
+    }
+
+    // Prosta tabelka dla klienta (ekran i PDF) — bez wewnętrznych szacunków podatkowych Eldorado
+    function taxClientRowsHtml(res, cfg) {
+      const rt = taxRates();
+      const row = (a, b, strong) => '<tr><td>' + a + '</td><td style="text-align:right;' + (strong ? "font-weight:800;" : "") + '">' + b + '</td></tr>';
+      const exp = t => '<tr class="exp-row"><td colspan="2">' + t + '</td></tr>';
+      const pctTxt = v => (Math.round(v * 1000) / 10).toString().replace(".", ",") + "%";
+      const cut = v => Math.round(v * 100) / 100;
+      const money = v => fmtPln(cut(v));
+      const sharePct = pctTxt(res.c);
+      let h = row("Wpływ z automatu (brutto)", money(res.G)) +
+        exp("w tym gotówka " + money(res.G - res.C0) + ", karta " + money(res.C0));
+      if (res.mode === "card" && res.X > 0) h += row("Gotówka doliczona do rozliczenia podatkowego (ręcznie)", money(res.X)) +
+        exp("To część gotówki z automatu, którą uwzględniamy w rozliczeniu podatkowym tak jak płatność kartą. Nie zwiększa wpływu z automatu — jest już w nim zawarta.");
+      if (res.mode === "full") {
+        h += row("− VAT " + pctTxt(rt.vat) + " od wpływu", "− " + money(res.vatNal)) +
+          exp("Wpływ to kwota brutto — " + pctTxt(rt.vat) + " z niej to VAT należny państwu, nie jest to dochód.");
+        if (res.vatOdlNagrody > 0) h += row("+ VAT odliczony z zakupu nagród", money(res.vatOdlNagrody)) + exp("VAT zapłacony przy zakupie nagród pomniejsza VAT do zapłaty.");
+        h += row("− Koszt nagród (netto)", "− " + money(res.netP));
+        h += row("= Dochód do podziału", money(res.inc0), true);
+        h += row("Należna część punktu (" + sharePct + ")", money(res.due));
+        if (cfg.doc === "none") {
+          h += row("Dokument od punktu", "brak") + exp("Bez dokumentu podatek dochodowy i składka zdrowotna od tej części spadają na mnie, dlatego potrącam je z Twojej części.");
+        } else if (cfg.doc === "rachunek") {
+          h += row("Dokument od punktu: rachunek", money(res.docBr)) + exp("Od części pokrytej rachunkiem nic nie potrącam — rachunek jest moim kosztem.") +
+            exp("Rachunek powinien opiewać na " + money(res.recRachunek) + " — tyle dostajesz fizycznie po odjęciu swojej części VAT (" + money(res.recVatShare) + "). Rachunek nie pozwala mi odliczyć VAT, dlatego VAT od wpływu dzielimy według udziału. Przy fakturze VAT dostajesz więcej, ale VAT z faktury odprowadzasz sam — wychodzi to samo.");
+          if (res.uncovered > 0.005) h += row("Część bez dokumentu", money(res.uncovered)) + exp("Od tej części liczę podatek dochodowy i składkę zdrowotną.");
+        } else {
+          h += row("Dokument od punktu: faktura VAT (brutto)", money(res.docBr)) + exp("Od części pokrytej fakturą nic nie potrącam; VAT z faktury odliczam od mojego VAT do zapłaty.");
+          if (res.uncovered > 0.005) h += row("Część bez dokumentu", money(res.uncovered)) + exp("Na tę część nie ma dokumentu, z którego mógłbym odliczyć VAT, dlatego wydzielam z niej VAT, a od kwoty netto liczę podatek dochodowy i składkę zdrowotną.");
+        }
+        if (res.clientDeduct > 0) {
+          const where = cfg.doc === "none" ? " od Twojej części" : " od części bez dokumentu";
+          if (cfg.doc === "fv") h += row("− VAT " + pctTxt(rt.vat) + " z części bez dokumentu (z kwoty brutto)", "− " + money(res.clientVat));
+          h += row("− PIT " + pctTxt(rt.pit) + where + (cfg.doc === "fv" ? " (od kwoty netto)" : ""), "− " + money(res.clientPit)) +
+            row("− Składka zdrowotna " + pctTxt(rt.zdr) + where + (cfg.doc === "fv" ? " (od kwoty netto)" : ""), "− " + money(res.clientZdr)) +
+            exp(cfg.doc === "fv" ? "Z części bez dokumentu najpierw wydzielam VAT, a PIT i składkę zdrowotną liczę od pozostałej kwoty netto." : "Podatek liczony jest od dochodu (wpływ bez VAT i bez kosztów).");
+        }
+      } else {
+        const taxBlock = row("Podatek od płatności kartą " + money(res.C0) + (res.X > 0 ? " i doliczonej gotówki " + money(res.X) : "") + " — VAT " + pctTxt(rt.vat), money(res.cardVat)) +
+          row("— PIT " + pctTxt(rt.pit) + " (od kwoty netto)", money(res.cardPit)) +
+          row("— składka zdrowotna " + pctTxt(rt.zdr), money(res.cardZdr)) +
+          row("Razem podatek od płatności kartą", money(res.cardTax), true);
+        h += row("− Koszt nagród", "− " + money(res.P)) +
+          row("= Kwota do podziału po nagrodach", money(res.G - res.P), true) +
+          row("Należna część punktu (" + sharePct + ")", money(res.due));
+        if (cfg.doc === "none") {
+          h += row("Dokument od punktu", "brak");
+          if (res.clientDeduct > 0) {
+            h += exp("Od płatności kartą trzeba odprowadzić podatki (terminal rejestruje każdą transakcję). Dzielimy je tak samo jak wynik.") + taxBlock +
+              row("− Potrącenie z Twojej części (" + sharePct + ")", "− " + money(res.clientDeduct));
+          }
+        } else if (cfg.doc === "fv") {
+          h += row("Dokument od punktu: faktura VAT (brutto)", money(res.docBr));
+          if (res.uncovered > 0.005) {
+            h += row("Część bez dokumentu", money(res.uncovered)) +
+              exp("Od części pokrytej fakturą nic nie potrącam (VAT z faktury odliczam). Od części bez dokumentu potrącam podatek od płatności kartą — w takim stopniu, w jakim Twoja część nie jest pokryta dokumentem (" + pctTxt(res.frac) + ").") + taxBlock +
+              row("Twoja część podatku od karty (" + sharePct + ")", money(cut(res.c * res.cardTax))) +
+              row("− Potrącenie z części bez dokumentu (" + pctTxt(res.frac) + ")", "− " + money(res.clientDeduct));
+          }
+        } else {
+          h += row("Dokument od punktu: rachunek", money(res.docBr)) +
+            exp("Rachunek nie pozwala mi odliczyć VAT, dlatego VAT od płatności kartą przypadający na Ciebie potrącam w całości. Rachunek powinien opiewać na " + money(res.recRachunek) + " — tyle dostajesz fizycznie po odjęciu tego VAT. Przy fakturze VAT dostajesz więcej, ale VAT z faktury odprowadzasz sam — wychodzi to samo.") + taxBlock +
+            row("− VAT od karty przypadający na Ciebie (" + sharePct + ")", "− " + money(res.clientVat)) +
+            row("= Twoja część po odjęciu VAT", money(res.dueNet), true);
+          if (res.uncovered > 0.005) h += row("Część bez rachunku", money(res.uncovered)) +
+            exp("Od części bez rachunku potrącam PIT i składkę zdrowotną od płatności kartą — w takim stopniu, w jakim ta część nie jest pokryta rachunkiem (" + pctTxt(res.frac) + ").") +
+            row("− PIT i składka zdrowotna (" + pctTxt(res.frac) + " Twojej części podatku)", "− " + money(res.pzDed));
+        }
+      }
+      return h + row("= Do wypłaty dla punktu", money(res.client), true);
+    }
+
+    function buildTaxResultHtml(totals, cfg) {
+      const res = computeTaxForTotals(totals, cfg);
+      const row = (a, b, strong) => '<tr><td>' + a + '</td><td style="text-align:right;' + (strong ? "font-weight:800;" : "") + '">' + b + '</td></tr>';
+      let h = '<div class="client-tbl-wrap" style="margin:6px 0;padding:6px;"><div style="font-weight:800;margin-bottom:4px;">Tabelka dla klienta</div><table class="client-tbl"><tbody>' + taxClientRowsHtml(res, cfg) + '</tbody></table></div>';
+      if (cfg.mode === "full") {
+        h += '<div class="client-tbl-wrap" style="margin:6px 0;padding:6px;"><div style="font-weight:800;margin-bottom:4px;">Rozliczenie podatkowe (Eldorado)</div><table class="client-tbl"><tbody>' +
+          row("VAT należny", fmtPln(res.vatNal)) +
+          row("VAT odliczony (nagrody)", fmtPln(res.vatOdlNagrody)) +
+          row("VAT odliczony (dokument punktu)", fmtPln(res.vatOdlDok)) +
+          row(res.vatPay < 0 ? "Nadwyżka VAT naliczonego" : "VAT do zapłaty", fmtPln(Math.abs(res.vatPay)), true) +
+          row("Koszty (KUP)", fmtPln(res.kup)) +
+          row("Dochód", fmtPln(res.income)) +
+          row("PIT " + (taxRates().pit * 100).toFixed(0) + "%", fmtPln(res.pit)) +
+          row("Składka zdrowotna " + (taxRates().zdr * 100).toFixed(1).replace(".", ",") + "%", fmtPln(res.zdr)) +
+          row("Podatek od części Eldorado", fmtPln(res.edTax)) +
+          (res.clientDeduct > 0 ? row("Potrącenie z części klienta", fmtPln(res.clientDeduct)) : "") +
+          row("Zysk netto Eldorado", fmtPln(res.ed), true) + '</tbody></table></div>';
+      } else {
+        h += '<div class="sub" style="margin:4px 0;">Tryb „Tylko karta” (okres przejściowy): podatków Eldorado nie pokazuję ani nie zapisuję — rozliczasz je osobno z księgową.</div>';
+      }
+      return h;
+    }
+
+    // Porównanie wariantów dokumentu (brak / rachunek / faktura VAT) dla bieżącego rozliczenia.
+    // Gdy w polu „Kwota dokumentu” wpisano kwotę, rachunek i faktura są liczone dla tej samej kwoty; inaczej zakładamy dokument na cały należny udział.
+    // Rozbicie potrącenia z części klienta na VAT / PIT / składkę zdrowotną (suma = potrącenie co do grosza)
+    function splitCents(total, exact) {
+      // dzieli sumę (w groszach) na części proporcjonalne do exact metodą największych reszt
+      const T = Math.round(total * 100), fl = exact.map(x => Math.floor(x * 100 + 1e-7));
+      let left = T - fl.reduce((a, b) => a + b, 0);
+      const order = exact.map((x, i) => ({ i, r: x * 100 - fl[i] })).sort((u, v) => v.r - u.r || u.i - v.i);
+      for (let k = 0; left > 0 && k < order.length; k++, left--) fl[order[k].i]++;
+      return fl.map(x => x / 100);
+    }
+    function deductBreakdown(res) {
+      const t = res.clientDeduct || 0;
+      if (!(t > 0)) return null;
+      if (res.mode === "full") return { vat: res.doc === "fv" ? (res.clientVat || 0) : 0, pit: res.clientPit || 0, zdr: res.clientZdr || 0, total: t };
+      if (res.doc === "rachunek") {
+        const vat = res.clientVat || 0, parts = splitCents(res.pzDed, [res.c * res.cardPit * res.frac, res.c * res.cardZdr * res.frac]);
+        return { vat, pit: parts[0], zdr: parts[1], total: t };
+      }
+      const f = res.doc === "none" ? 1 : res.frac;
+      const parts = splitCents(t, [res.c * res.cardVat * f, res.c * res.cardPit * f, res.c * res.cardZdr * f]);
+      return { vat: parts[0], pit: parts[1], zdr: parts[2], total: t };
+    }
+    function deductBreakdownTxt(b) {
+      if (!b) return "";
+      const parts = [];
+      if (b.vat > 0) parts.push("VAT " + fmtPln(b.vat));
+      if (b.pit > 0) parts.push("PIT " + fmtPln(b.pit));
+      if (b.zdr > 0) parts.push("składka zdrowotna " + fmtPln(b.zdr));
+      return parts.join(", ");
+    }
+
+    function docComparison(totals, cfg) {
+      const rt = taxRates();
+      const mk = (d, amt) => computeTaxForTotals(totals, Object.assign({}, cfg, { doc: d, docAmt: amt || 0 }));
+      const amt = (cfg.doc !== "none" && cfg.docAmt > 0) ? cfg.docAmt : 0;
+      const n = mk("none"), rFull = mk("rachunek"), fFull = mk("fv");
+      const r = amt ? mk("rachunek", amt) : rFull, f = amt ? mk("fv", amt) : fFull;
+      return { mode: cfg.mode, amt, none: n.client, noneDeduct: n.clientDeduct, noneB: deductBreakdown(n), rachB: deductBreakdown(r), fvB: deductBreakdown(f), rachDed: r.clientDeduct, fvDed: f.clientDeduct,
+        rach: r.client, rachAmt: amt || rFull.recRachunek, rachUncov: r.uncovered || 0, rachVat: rFull.recVatShare,
+        fv: f.client, fvBr: f.docBr, fvUncov: f.uncovered || 0, fvVat: cleanNum(f.docBr * rt.vat / (1 + rt.vat)),
+        limRach: rFull.recRachunek, limFv: fFull.docBr };
+    }
+
+    function docComparisonRowsHtml(totals, cfg) {
+      const d = docComparison(totals, cfg);
+      const row = (a, b, strong) => '<tr><td>' + a + '</td><td style="text-align:right;' + (strong ? "font-weight:800;" : "") + '">' + b + '</td></tr>';
+      const exp = t => '<tr class="exp-row"><td colspan="2">' + t + '</td></tr>';
+      const scope = d.mode === "card" ? "od płatności kartą" : "od wpływu";
+      if (d.mode === "card" && !(d.noneDeduct > 0) && !(d.rachVat > 0)) {
+        return exp("W tym rozliczeniu nie ma płatności kartą, więc podatek nie jest potrącany i każdy wariant dokumentu daje tę samą wypłatę: " + fmtPln(d.none) + ".");
+      }
+      const noneTxt = d.mode === "card"
+        ? "Od płatności kartą trzeba odprowadzić VAT, podatek dochodowy i składkę zdrowotną. Dzielimy je według udziału i potrącamy z Twojej części łącznie " + fmtPln(d.noneDeduct) + " (" + deductBreakdownTxt(d.noneB) + "). Niczego więcej nie rozliczasz."
+        : "Podatek dochodowy i składka zdrowotna od wpływu obciążają Eldorado, dlatego potrącamy je z Twojej części łącznie " + fmtPln(d.noneDeduct) + " (" + deductBreakdownTxt(d.noneB) + "). VAT od wpływu (Twoja część: " + fmtPln(d.rachVat) + ") jest już uwzględniony w kwocie, od której liczymy Twój udział. Niczego więcej nie rozliczasz.";
+      const partR = d.amt && d.rachUncov > 0.005, partF = d.amt && d.fvUncov > 0.005;
+      const rachTxt = "Rachunek wystawiasz na " + fmtPln(d.rachAmt) + ". Rachunek nie ma VAT-u, więc Eldorado nie może go odliczyć — VAT " + scope + " dzielimy według udziału (Twoja część: " + fmtPln(d.rachVat) + "). " +
+        (partR ? "Część bez rachunku (" + fmtPln(d.rachUncov) + ") rozliczamy jak brak dokumentu. " : "") +
+        (d.rachB ? "Potrącamy z Twojej części łącznie " + fmtPln(d.rachDed) + " (" + deductBreakdownTxt(d.rachB) + "). " : "") +
+        "Podatek dochodowy od kwoty z rachunku rozliczasz u siebie.";
+      const fvTxt = "Faktura na " + fmtPln(d.fvBr) + " brutto, w tym VAT " + fmtPln(d.fvVat) + ". VAT z faktury odliczamy po naszej stronie, więc od tej części nic nie potrącamy. " +
+        (partF ? (d.mode === "card"
+          ? "Od części bez faktury (" + fmtPln(d.fvUncov) + ") potrącamy proporcjonalnie podatek od płatności kartą"
+          : "Od części bez faktury (" + fmtPln(d.fvUncov) + ") wydzielamy VAT, a od kwoty netto liczymy podatek dochodowy i składkę zdrowotną") +
+          (d.fvB ? ": łącznie " + fmtPln(d.fvDed) + " (" + deductBreakdownTxt(d.fvB) + "). " : ". ") : "") +
+        "VAT z faktury odprowadzasz do swojego urzędu (jeśli jesteś płatnikiem VAT), a podatek dochodowy rozliczasz u siebie.";
+      return (d.amt ? exp("Porównanie dla dokumentu na kwotę " + fmtPln(d.amt) + " (rachunek i faktura liczone dla tej samej kwoty).") : "") +
+        row("Brak dokumentu — dostajesz", fmtPln(d.none), true) + exp(noneTxt) +
+        row("Rachunek" + (d.amt ? " na " + fmtPln(d.amt) : "") + " — dostajesz", fmtPln(d.rach), true) + exp(rachTxt) +
+        row("Faktura VAT" + (d.amt ? " na " + fmtPln(d.amt) + " brutto" : "") + " — dostajesz" + (d.amt ? "" : " brutto"), fmtPln(d.fv), true) + exp(fvTxt) +
+        exp("Kwoty pokazują, ile Ci wypłacamy w tym rozliczeniu przy dokumencie " + (d.amt ? "na kwotę " + fmtPln(d.amt) : "na cały należny udział") + ". Ile zostanie po Twoich własnych podatkach, zależy od formy opodatkowania Twojej firmy — warto omówić to z własną księgową.");
+    }
+
+
+    // ===== Symulacja podatku klienta (ryczałt) — poglądowa, V20.74 =====
+    const SIM_DISCLAIMER = "Symulacja jest poglądowa i nie stanowi doradztwa podatkowego. Pokazuje szacunkowe koszty związane z rozliczeniem automatów.";
+    const SIM_INFO_DEFAULT = "Symulacja pokazuje orientacyjnie, ile mniej więcej zostanie Ci po podatkach przy każdym wariancie dokumentu. Zakładamy, że rozliczasz się ryczałtem od przychodów ewidencjonowanych w podanej stawce (8,5% do 100 000 zł przychodu rocznie, 12,5% od nadwyżki ponad ten próg). Ryczałt liczymy tylko od kwoty udokumentowanej rachunkiem lub fakturą (przy fakturze od kwoty netto). Dla części bez dokumentu własnych podatków nie liczymy — omów to ze swoją księgową.\nSkładka zdrowotna: przy najmie prywatnym zwykle nie wynika z samego najmu; przy działalności na ryczałcie jest stała miesięczna, zależna od rocznego przychodu (2026: 498,35 zł do 60 000 zł, 830,58 zł do 300 000 zł, 1495,04 zł powyżej) — nie rośnie od każdej wypłaty. Przy skali i podatku liniowym podatek i składka zależą od całego rocznego dochodu i kosztów, więc ich tu nie liczymy — wyliczy je księgowa.";
+    function simInfoText() { const t = st.taxCfg && typeof st.taxCfg.simInfo === "string" ? st.taxCfg.simInfo : ""; return t.trim() ? t : SIM_INFO_DEFAULT; }
+    function setSimInfo(v) {
+      if (!st.taxCfg) st.taxCfg = { vat: 23, pit: 19, zdr: 4.9 };
+      st.taxCfg.simInfo = String(v || "").slice(0, 3000);
+      st.taxCfg.simInfoDate = todayDateStr();
+      saveState(); uiPaintSettlement(false);
+    }
+    function resetSimInfo() { if (st.taxCfg) { delete st.taxCfg.simInfo; st.taxCfg.simInfoDate = todayDateStr(); } saveState(); uiPaintSettlement(false); }
+    function simRyczalt(totals, cfg) {
+      const rt = taxRates(), k = (cfg.simRate || 8.5) / 100, d = docComparison(totals, cfg);
+      const rd = x => Math.round((x + 1e-9) * 100) / 100;
+      const rRev = d.rachAmt, rTax = rd(rRev * k);
+      const fNet = rd(d.fvBr / (1 + rt.vat)), fTax = rd(fNet * k), fVat = rd(d.fvVat);
+      return { rate: cfg.simRate || 8.5, none: d.none, noneDed: d.noneDeduct,
+        rach: d.rach, rachDed: d.rachDed, rachRev: rRev, rachTax: rTax, rachLeft: rd(d.rach - rTax), rachUncov: d.rachUncov,
+        fv: d.fv, fvDed: d.fvDed, fvBr: d.fvBr, fvNet: fNet, fvTax: fTax, fvVat: fVat, fvLeft: rd(d.fv - fVat - fTax), fvUncov: d.fvUncov, amt: d.amt };
+    }
+    function simRowsHtml(totals, cfg) {
+      const x = simRyczalt(totals, cfg), pr = String(x.rate).replace(".", ",") + "%";
+      const row = (a, b, strong) => '<tr><td>' + a + '</td><td style="text-align:right;' + (strong ? "font-weight:800;" : "") + '">' + b + '</td></tr>';
+      const exp = t => '<tr class="exp-row"><td colspan="2">' + t + '</td></tr>';
+      const ded = v => v > 0 ? " (w tym potrącone przez nas: " + fmtPln(v) + ")" : "";
+      return exp(escapeHtml(SIM_DISCLAIMER)) +
+        row("Brak dokumentu — dostajesz od nas", fmtPln(x.none), true) +
+        exp("Własnych podatków od tej kwoty nie liczymy — to zależy od tego, jak ją ujmiesz u siebie. Omów to ze swoją księgową." + ded(x.noneDed)) +
+        row("Rachunek na " + fmtPln(x.rachRev) + " — dostajesz od nas", fmtPln(x.rach), true) +
+        row("Ryczałt " + pr + " od " + fmtPln(x.rachRev), "− " + fmtPln(x.rachTax)) +
+        row("Zostaje Ci po ryczałcie (szacunkowo)", fmtPln(x.rachLeft), true) +
+        exp("Rachunek nie ma VAT-u, więc ryczałt liczymy od całej kwoty rachunku." + ded(x.rachDed) + (x.rachUncov > 0.005 ? " Dla części bez rachunku (" + fmtPln(x.rachUncov) + ") własnych podatków nie liczymy." : "")) +
+        row("Faktura VAT na " + fmtPln(x.fvBr) + " brutto — dostajesz od nas", fmtPln(x.fv), true) +
+        row("VAT z faktury do odprowadzenia (jeśli jesteś płatnikiem VAT)", "− " + fmtPln(x.fvVat)) +
+        row("Ryczałt " + pr + " od netto " + fmtPln(x.fvNet), "− " + fmtPln(x.fvTax)) +
+        row("Zostaje Ci po VAT i ryczałcie (szacunkowo)", fmtPln(x.fvLeft), true) +
+        exp("Ryczałt przy fakturze liczymy od kwoty netto (bez VAT)." + ded(x.fvDed) + (x.fvUncov > 0.005 ? " Dla części bez faktury (" + fmtPln(x.fvUncov) + ") własnych podatków nie liczymy." : "")) +
+        exp("Orientacyjnie: ryczałt " + pr + " to " + fmtPln(Math.round(x.rate * 10 * 100) / 100) + " od każdych 1000 zł przychodu.") +
+        exp(escapeHtml(simInfoText()).replace(/\n/g, "<br>") + (st.taxCfg && st.taxCfg.simInfoDate ? '<br><span style="opacity:.7;">Stan informacji: ' + escapeHtml(st.taxCfg.simInfoDate) + '</span>' : ""));
+    }
+
+    function renderTaxPanel(totals) {
+      const box = document.getElementById("taxPanel");
+      if (!box) return;
+      const cfg = getTaxCfgForPoint(st.pointName);
+      const r = st.taxCfg || { vat: 23, pit: 19, zdr: 4.9 };
+      const cmpWrap = document.getElementById("reportCompareWrap");
+      if (cmpWrap) cmpWrap.classList.toggle("hidden", !(cfg.on && !totals.own100));
+      const simWrap = document.getElementById("reportSimWrap");
+      if (simWrap) simWrap.classList.toggle("hidden", !(cfg.on && cfg.simOn && !totals.own100));
+      let h = '<label class="check-item-box" style="margin:0 0 6px;"><input type="checkbox" ' + (cfg.on ? "checked " : "") + 'onchange="safeRun(() => setTaxField(\'on\', this.checked))"><span>Licz podatki</span></label>';
+      if (cfg.on) {
+        h += '<span class="label" style="display:block;margin-bottom:2px;">Numer terminala płatniczego (opcjonalnie, do wydruku)</span><input type="text" maxlength="40" value="' + escapeHtml(getTerminalFor(st.pointName)) + '" placeholder="np. 12345678" onchange="safeRun(() => setTerminalFor(this.value))" style="margin-bottom:6px;">';
+        h += '<div class="grid2"><div><span class="label">Tryb</span><select onchange="safeRun(() => setTaxField(\'mode\', this.value))"><option value="card"' + (cfg.mode === "card" ? " selected" : "") + '>Tylko karta</option><option value="full"' + (cfg.mode === "full" ? " selected" : "") + '>100% (cały wpływ)</option></select></div>' +
+          '<div><span class="label">Dokument od punktu</span><select onchange="safeRun(() => setTaxField(\'doc\', this.value))"><option value="none"' + (cfg.doc === "none" ? " selected" : "") + '>Brak dokumentu</option><option value="rachunek"' + (cfg.doc === "rachunek" ? " selected" : "") + '>Rachunek (bez VAT)</option><option value="fv"' + (cfg.doc === "fv" ? " selected" : "") + '>Faktura VAT (23%)</option></select></div></div>';
+        if (cfg.doc !== "none") h += '<span class="label" style="margin-top:6px;display:block;">Kwota dokumentu (0 = wylicz automatycznie)</span><input type="number" min="0" step="0.01" value="' + (cfg.docAmt || "") + '" placeholder="0" onchange="safeRun(() => setTaxField(\'docAmt\', this.value))">';
+        if (cfg.mode === "card") h += '<span class="label" style="margin-top:6px;display:block;">Dodaj gotówkę (ręcznie, do rozliczenia podatkowego)</span><input type="number" min="0" step="0.01" value="' + (cfg.extraCash || "") + '" placeholder="0" onchange="safeRun(() => setTaxField(\'extraCash\', this.value))"><div class="sub" style="margin:2px 0 4px;">Część gotówki z automatu liczona jak płatność kartą. Tylko do rozliczenia z klientem i PDF — nie zmienia liczników ani statystyk; po „Rozlicz punkt” pole się zeruje.</div>';
+        if (cfg.mode === "full") h += '<label class="check-item-box" style="margin:6px 0 0;"><input type="checkbox" ' + (cfg.prizesFv ? "checked " : "") + 'onchange="safeRun(() => setTaxField(\'prizesFv\', this.checked))"><span>Nagrody na fakturze VAT (odliczam VAT z nagród)</span></label>';
+        if (!totals.own100 && totals.machineTurnover > 0) {
+          const cmp = docComparison(totals, cfg);
+          if (cfg.doc !== "none" && cfg.docAmt > 0) {
+            const limit = cfg.doc === "fv" ? cmp.limFv : cmp.limRach;
+            if (cfg.docAmt > limit + 0.005) {
+              const rCur = computeTaxForTotals(totals, cfg);
+              const rAuto = computeTaxForTotals(totals, Object.assign({}, cfg, { docAmt: 0 }));
+              h += '<div class="sub" style="margin:6px 0;padding:6px;border:1px solid #f59e0b;border-radius:8px;color:#fbbf24;">⚠ ' + (cfg.doc === "fv" ? "Faktura" : "Rachunek") + ' na ' + fmtPln(cfg.docAmt) + ' przekracza kwotę, która wynika z rozliczenia (' + fmtPln(limit) + '). Wypłata dla punktu rośnie do ' + fmtPln(rCur.client) + ' (o ' + fmtPln(cleanNum(rCur.client - rAuto.client)) + ' więcej)' +
+                (cfg.mode === "full" ? ', a Twój zysk spada o ' + fmtPln(cleanNum(rAuto.ed - rCur.ed)) + (cfg.doc === "rachunek" ? ' (rachunek nie daje odliczenia VAT)' : '') : '') + '. Dokument powinien opiewać na ' + fmtPln(limit) + '.</div>';
+            }
+          }
+          h += '<div class="client-tbl-wrap" style="margin:6px 0;padding:6px;"><div style="font-weight:800;margin-bottom:4px;">Porównanie: ile dostaniesz zależnie od dokumentu</div><table class="client-tbl"><tbody>' + docComparisonRowsHtml(totals, cfg) + '</tbody></table></div>';
+        }
+        if (!totals.own100 && totals.machineTurnover > 0) {
+          h += '<label class="check-item-box" style="margin:6px 0 0;"><input type="checkbox" ' + (cfg.simOn ? "checked " : "") + 'onchange="safeRun(() => setTaxField(\'simOn\', this.checked))"><span>Symulacja podatku klienta (ryczałt)</span></label>';
+          if (cfg.simOn) {
+            h += '<span class="label" style="margin-top:4px;display:block;">Stawka ryczałtu klienta %</span><input type="number" min="0" step="0.5" value="' + cfg.simRate + '" onchange="safeRun(() => setTaxField(\'simRate\', this.value))">';
+            h += '<div class="client-tbl-wrap" style="margin:6px 0;padding:6px;"><div style="font-weight:800;margin-bottom:4px;">Symulacja poglądowa: ile zostaje klientowi</div><table class="client-tbl"><tbody>' + simRowsHtml(totals, cfg) + '</tbody></table></div>';
+          }
+        }
+        h += buildTaxResultHtml(totals, cfg);
+        h += '<details style="margin-top:6px;"><summary class="sub">Tekst informacyjny symulacji (edytowalny)</summary><div class="sub" style="margin:4px 0;">Pokazuje się pod symulacją i w PDF. Zmień, gdy zmienią się przepisy (np. stawka). Data aktualizacji zapisuje się sama.</div><textarea rows="9" style="width:100%;" onchange="safeRun(() => setSimInfo(this.value))">' + escapeHtml(simInfoText()) + '</textarea><button type="button" style="margin-top:4px;" onclick="safeRun(() => resetSimInfo())">Przywróć tekst domyślny</button></details>';
+        h += '<details style="margin-top:6px;"><summary class="sub">Stawki (edytowalne)</summary><div class="grid3" style="margin-top:4px;">' +
+          '<div><span class="label">VAT %</span><input type="number" step="0.1" value="' + r.vat + '" onchange="safeRun(() => setTaxRate(\'vat\', this.value))"></div>' +
+          '<div><span class="label">PIT %</span><input type="number" step="0.1" value="' + r.pit + '" onchange="safeRun(() => setTaxRate(\'pit\', this.value))"></div>' +
+          '<div><span class="label">Zdrowotna %</span><input type="number" step="0.1" value="' + r.zdr + '" onchange="safeRun(() => setTaxRate(\'zdr\', this.value))"></div></div></details>';
+      }
+      box.innerHTML = h;
+    }
+
+
+    // ===== Rozliczenie punktu (V20.66) =====
+    function todayDate0() { return todayDateStr(); }
+
+    function buildSettlementSnapshot(pt, yr) {
+      const rows = getLatestSettlementsPerInstance(pt, yr);
+      if (rows.length === 0) return null;
+      const settledIds = getSettledRecordIds(pt);
+      const recordIds = getRecordsForPointAndYear(pt, yr).filter(r => isEndSettlementRecord(r) && !settledIds.has(r.id)).map(r => r.id);
+      const totals = aggregateSettlementRows(pt, yr, rows);
+      const included = rows.map(item => {
+        const mName = normalizeLegacyMachineName(item.machine);
+        const calc = computeRowNumbers(Object.assign({}, item, { pointName: pt, serviceDeduct: getServiceForRecord(pt, mName, yr, item), refundsDeduct: getRefundForRecord(pt, mName, yr, item) }));
+        return { machine: mName, serial: String(item.serial || ""), turnover: cleanNum(calc.machineTurnover), prizes: cleanNum(calc.prizesCost), afterPrizes: cleanNum(calc.machineTurnoverAfterPrizes) };
+      });
+      const has = new Set(included.map(m => m.machine + "::" + m.serial.toUpperCase()));
+      const missing = [];
+      getMachinesForPoint(pt).forEach(slot => {
+        const model = normalizeLegacyMachineName(String(slot).split("::")[0] || slot);
+        const sn = String(getSlotSerial(pt, slot, model) || "").trim();
+        if (isValidSerialNumber(sn) && !has.has(model + "::" + sn.toUpperCase())) missing.push({ machine: model, serial: sn });
+      });
+      const cfg = getTaxCfgForPoint(pt);
+      let tax = null, manual = null;
+      if (cfg.on && cfg.mode === "card" && cfg.extraCash > 0 && !totals.own100) {
+        // Informacyjnie (nie wchodzi do statystyk ani sum rocznych): rozliczenie z klientem z ręcznie dodaną gotówką
+        const rm = computeTaxForTotals(totals, cfg);
+        if (rm.X > 0) manual = { cash: rm.X, client: rm.client, deduct: rm.clientDeduct, due: cleanNum(totals.cashExtracted - rm.client) };
+      }
+      if (cfg.on) {
+        const res = computeTaxForTotals(totals, cfg, true);
+        if (cfg.mode === "full") tax = { mode: "full", doc: cfg.doc, docBr: res.docBr, vatNal: res.vatNal, vatOdl: cleanNum(res.vatOdlNagrody + res.vatOdlDok), vatPay: res.vatPay, kup: res.kup, income: res.income, pit: res.pit, zdr: res.zdr, clientDeduct: res.clientDeduct, edTax: res.edTax, client: res.client, ed: res.ed };
+        else if (cfg.doc === "none") tax = { mode: "card", doc: "none", vatNal: res.vatNal, pit: res.pit, zdr: res.zdr, clientDeduct: res.clientDeduct, edTax: res.edTax, client: res.client, ed: res.ed };
+        else tax = { mode: "card", doc: cfg.doc, docBr: res.docBr, clientDeduct: res.clientDeduct, client: res.client };
+      }
+      return {
+        id: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), date: todayDate0(), year: yr, recordIds,
+        no: settlementNoFor(pt, yr, ((st.settlements && st.settlements[pt]) || []).filter(e => Number(e.year) === Number(yr)).length + 1), terminal: getTerminalFor(pt),
+        machines: included, notIncluded: missing,
+        totals: { machineTurnover: totals.machineTurnover, card: totals.card, service: totals.serviceTotal, refunds: totals.refunds, prizes: totals.prizesCost, toSplit: totals.turnover, edShare: totals.halfProfit, pointShare: totals.contractorShare, shareText: totals.shareText, own100: totals.own100, edPaysPoint: totals.eldoradoPaysPoint, edDue: (function () { const f = getTaxFlow(totals, pt, true); return f ? f.due : totals.eldoradoTotalDue; })(), clientPayout: (function () { const f = getTaxFlow(totals, pt, true); return f ? f.client : cleanNum(totals.contractorShare); })() },
+        tax,
+        manual: manual
+      };
+    }
+
+    function doSettlePoint() {
+      recalc();
+      const pt = st.pointName;
+      const yr = Number(document.getElementById("yearInput").value) || st.year;
+      const snap = buildSettlementSnapshot(pt, yr);
+      if (!snap) { reportNote("Brak nowych (nierozliczonych) wpisów końcowych w tym punkcie — nie ma czego rozliczać."); return; }
+      const names = snap.machines.map(m => m.machine + (m.serial ? " [" + m.serial + "]" : "")).join(", ");
+      const miss = snap.notIncluded.length ? "\nBez odczytu (przyjęto 0): " + snap.notIncluded.map(m => m.machine + " [" + m.serial + "]").join(", ") : "";
+      if (!confirm("Rozliczyć punkt „" + pt + "” (" + yr + ")?\nRazem do podziału: " + fmtPln(snap.totals.toSplit) + "\nAutomaty: " + names + miss + "\n\nWpisy zostaną oznaczone jako rozliczone (nie zmieniają się liczniki ani historia).")) return;
+      pushUndoOp("rozliczenie punktu " + pt);
+      if (!st.settlements) st.settlements = {};
+      if (!st.settlements[pt]) st.settlements[pt] = [];
+      st.settlements[pt].push(snap);
+      if (st.taxByPoint && st.taxByPoint[pt]) st.taxByPoint[pt].extraCash = 0;
+      saveState("Rozliczono punkt " + pt + " (" + snap.date + ")");
+      uiPaint();
+      uiPaintSettlement(true);
+      reportNote("Punkt rozliczony: " + snap.date + ". Następne „Podlicz” pokaże tylko nowe wpisy.");
+    }
+
+    function undoLastSettlement() {
+      const pt = st.pointName;
+      const en = getLastActiveSettlement(pt);
+      if (!en) { reportNote("Ten punkt nie ma rozliczenia do cofnięcia."); return; }
+      const t = en.totals || {};
+      if (!confirm("Cofnąć rozliczenie " + (en.no || "") + " z dnia " + en.date + " (punkt „" + pt + "”)?\nDo podziału było: " + fmtPln(t.toSplit) + "\n\nRozliczenie zostanie oznaczone jako ANULOWANE (zostaje w historii, nie liczy się do sum). Wpisy znów będą nierozliczone i będzie można je poprawić. Po poprawce rozlicz punkt ponownie — dostanie następny numer.\n\nJeśli PDF z tym numerem poszedł już do klienta, trzeba go wycofać poza aplikacją.")) return;
+      pushUndoOp("cofnięcie rozliczenia punktu " + pt);
+      en.voided = true;
+      en.voidedAt = todayDate0();
+      if (en.manual && en.manual.cash > 0) {
+        if (!st.taxByPoint) st.taxByPoint = {};
+        const cur = Object.assign({}, getTaxCfgForPoint(pt));
+        if (!(cur.extraCash > 0)) { cur.extraCash = en.manual.cash; st.taxByPoint[pt] = cur; }
+      }
+      saveState("Cofnięto rozliczenie " + (en.no || "") + " (" + pt + ")");
+      uiPaint();
+      uiPaintSettlement(true);
+      reportNote("Rozliczenie " + (en.no || "") + " anulowane. Wpisy są znów nierozliczone — popraw je i rozlicz punkt ponownie.");
+    }
+
+    function renderSettlementHistory(pt, yr) {
+      const box = document.getElementById("settlementHistory");
+      const stat = document.getElementById("settleStatus");
+      const list = ((st.settlements && st.settlements[pt]) || []).filter(en => Number(en.year) === Number(yr));
+      const pending = getLatestSettlementsPerInstance(pt, yr).length;
+      const actList = list.filter(en => !en.voided);
+      const voidedN = list.length - actList.length;
+      if (stat) stat.textContent = (actList.length ? "Ostatnie rozliczenie: " + actList[actList.length - 1].date : "Punkt jeszcze nie był rozliczony w tym roku") + (voidedN ? " (anulowane: " + voidedN + ")" : "") + " · nierozliczone automaty: " + pending;
+      if (!box) return;
+      if (list.length === 0) { box.innerHTML = ""; return; }
+      const sum = { toSplit: 0, prizes: 0, point: 0, ed: 0, deduct: 0 };
+      let h = '<div class="client-tbl-wrap" style="padding:6px;"><div style="font-weight:800;margin-bottom:4px;">Historia rozliczeń punktu (' + yr + ')</div>';
+      list.forEach((en, i) => {
+        const t = en.totals || {}, tx = en.tax;
+        if (en.voided) {
+          h += '<div style="border-top:1px solid #334155;padding:4px 0;opacity:.6;"><strong style="text-decoration:line-through;">' + (i + 1) + '. ' + escapeHtml(en.date) + (en.no ? ' (' + escapeHtml(en.no) + ')' : '') + '</strong> <span style="color:#f87171;font-weight:800;">ANULOWANE ' + escapeHtml(en.voidedAt || "") + '</span> · nie wchodzi do sum (było do podziału ' + fmtPln(t.toSplit) + ')</div>';
+          return;
+        }
+        sum.toSplit += t.toSplit || 0; sum.prizes += t.prizes || 0; sum.point += t.pointShare || 0; sum.ed += t.edShare || 0; sum.deduct += tx && tx.clientDeduct ? tx.clientDeduct : 0;
+        h += '<div style="border-top:1px solid #334155;padding:4px 0;"><strong>' + (i + 1) + '. ' + escapeHtml(en.date) + (en.no ? ' (' + escapeHtml(en.no) + ')' : '') + '</strong> · do podziału ' + fmtPln(t.toSplit) + ' · nagrody ' + fmtPln(t.prizes) + ' · punkt ' + fmtPln(t.pointShare) + ' · Eldorado ' + fmtPln(t.edShare);
+        h += '<div class="sub" style="margin:2px 0;">Automaty: ' + escapeHtml((en.machines || []).map(m => m.machine + (m.serial ? " [" + m.serial + "]" : "")).join(", ")) + '</div>';
+        if (en.notIncluded && en.notIncluded.length) h += '<div class="sub" style="margin:2px 0;color:#fbbf24;">Bez odczytu (przyjęto 0): ' + escapeHtml(en.notIncluded.map(m => m.machine + " [" + m.serial + "]").join(", ")) + '</div>';
+        if (en.manual) h += '<div class="sub" style="margin:2px 0;color:#7dd3fc;">Rozliczenie z klientem z ręcznie dodaną gotówką ' + fmtPln(en.manual.cash) + ': do wypłaty dla punktu ' + fmtPln(en.manual.client) + ' · potrącono ' + fmtPln(en.manual.deduct) + ' (informacyjnie — nie wchodzi do sum)</div>';
+        if (tx) {
+          const docTxt = tx.doc === "rachunek" ? "rachunek " + fmtPln(tx.docBr) : (tx.doc === "fv" ? "faktura VAT " + fmtPln(tx.docBr) : "brak dokumentu");
+          h += '<div class="sub" style="margin:2px 0;">Podatki: ' + (tx.mode === "full" ? "100%" : "tylko karta") + ' · ' + docTxt + ' · dla punktu ' + fmtPln(tx.client) + (tx.clientDeduct ? ' · potrącono ' + fmtPln(tx.clientDeduct) : "") + (tx.mode === "full" ? ' · VAT do zapłaty ' + fmtPln(tx.vatPay) + ' · PIT+zdr. ' + fmtPln(tx.pit + tx.zdr) + ' · zysk netto ' + fmtPln(tx.ed) : (tx.prelim ? " · wariant wstępny" : "")) + '</div>';
+        }
+        h += '</div>';
+      });
+      h += '<div style="border-top:2px solid #64748b;padding-top:4px;font-weight:800;">Razem narastająco: do podziału ' + fmtPln(sum.toSplit) + ' · nagrody ' + fmtPln(sum.prizes) + ' · punkt ' + fmtPln(sum.point) + ' · Eldorado ' + fmtPln(sum.ed) + (sum.deduct ? ' · potrącone podatki z części punktu ' + fmtPln(sum.deduct) : "") + '</div>';
+      const lastAct = getLastActiveSettlement(pt);
+      if (lastAct && Number(lastAct.year) === Number(yr)) h += '<button type="button" class="b-slate" style="width:100%;margin-top:8px;padding:10px;font-size:13px;" onclick="safeRun(undoLastSettlement)">↩ Cofnij ostatnie rozliczenie' + (lastAct.no ? ' (' + escapeHtml(lastAct.no) + ')' : '') + '</button>';
+      h += '</div>';
+      box.innerHTML = h;
     }
 
     function runSettlementSummary() {
@@ -5745,6 +6389,29 @@
       document.getElementById("yrPrizesCost").textContent = fmtPln(prizesCostAll);
       const flowAll = allPoints.reduce((t, pn) => { const f = computePrizeFlow(pn, yr).tot; return { a: cleanNum(t.a + f.addPcs), i: cleanNum(t.i + f.issPcs), r: cleanNum(t.r + f.retPcs) }; }, { a: 0, i: 0, r: 0 });
       document.getElementById("yrPrizeFlow").textContent = flowAll.a + " / " + flowAll.i + " / " + flowAll.r + " szt.";
+      {
+        const agg = { n: 0, deduct: 0, fv: 0, rach: 0, vatPay: 0, inc: 0, net: 0, fullN: 0 };
+        Object.keys(st.settlements || {}).forEach(pt => (st.settlements[pt] || []).forEach(en => {
+          if (Number(en.year) !== yr || en.voided) return;
+          agg.n++;
+          const tx = en.tax; if (!tx) return;
+          agg.deduct += tx.clientDeduct || 0;
+          if (tx.doc === "fv") agg.fv += tx.docBr || 0;
+          if (tx.doc === "rachunek") agg.rach += tx.docBr || 0;
+          if (tx.mode === "full") { agg.fullN++; agg.vatPay += tx.vatPay || 0; agg.inc += (tx.pit || 0) + (tx.zdr || 0); agg.net += tx.ed || 0; }
+        }));
+        const vr = taxRates().vat;
+        document.getElementById("yrTaxBox").classList.toggle("hidden", agg.n === 0);
+        document.getElementById("yrTaxCount").textContent = String(agg.n);
+        document.getElementById("yrTaxDeduct").textContent = fmtPln(agg.deduct);
+        document.getElementById("yrTaxFv").textContent = fmtPln(agg.fv);
+        document.getElementById("yrTaxFvVat").textContent = fmtPln(agg.fv * vr / (1 + vr));
+        document.getElementById("yrTaxRach").textContent = fmtPln(agg.rach);
+        document.getElementById("yrTaxFullBox").classList.toggle("hidden", agg.fullN === 0);
+        document.getElementById("yrTaxVatPay").textContent = fmtPln(agg.vatPay);
+        document.getElementById("yrTaxIncome").textContent = fmtPln(agg.inc);
+        document.getElementById("yrTaxNet").textContent = fmtPln(agg.net);
+      }
 
       const ownListEl = document.getElementById("yrOwnPointsList");
       if (ownListEl) {
@@ -5807,8 +6474,8 @@
       metaRow[0] = "__meta__";
       metaRow[headers.indexOf("typ_wpisu")] = "meta";
       metaRow[headers.indexOf("stanowiska_json")] = JSON.stringify({
-        v: "V20.54", savedAt: new Date().toISOString(), registry: st.registry, points: st.points, ownPoints: st.ownPoints,
-        catalogMachines: st.catalogMachines, customSpecs: st.customSpecs, serialSpec: st.serialSpec, machineSerials: st.machineSerials,
+        v: "V20.74", savedAt: new Date().toISOString(), registry: st.registry, points: st.points, ownPoints: st.ownPoints,
+        catalogMachines: st.catalogMachines, customSpecs: st.customSpecs, serialSpec: st.serialSpec, taxByPoint: st.taxByPoint, taxCfg: st.taxCfg, settlements: st.settlements, terminalByPoint: st.terminalByPoint, machineSerials: st.machineSerials,
         pointSlotSerials: st.pointSlotSerials, pointMachines: st.pointMachines, seasonClosed: st.seasonClosed
       });
       lines.push(metaRow.map(csvEscape).join(";"));
@@ -5952,6 +6619,22 @@
       return t.querySelector("tbody").innerHTML;
     }
 
+    function legendHtml(cfg, rt) {
+      const pctTxt = v => (Math.round(v * 1000) / 10).toString().replace(".", ",") + "%";
+      let h = '<h2>Objaśnienia — jak czytać to rozliczenie</h2><ol class="pr-legend">' +
+        '<li><strong>Obrót z automatów</strong> to wszystkie wpłaty (gotówka i karta) wynikające z liczników automatów. Od obrotu odejmujemy zwroty, wrzuty serwisowe oraz koszt nagród wydanych klientom — zostaje <strong>kwota do podziału</strong>.</li>' +
+        '<li><strong>Podział</strong>: kwotę do podziału dzielimy według ustalonego udziału (np. 50% właściciel punktu / 50% Eldorado).</li>' +
+        '<li><strong>Gotówka</strong> z automatów zostaje u właściciela punktu, a płatności <strong>kartą</strong> trafiają na konto Eldorado. Dlatego na końcu jedna ze stron dopłaca drugiej różnicę — pozycja „kto komu płaci”.</li>';
+      if (cfg && cfg.on) {
+        h += '<li><strong>Podatki</strong>: ' + (cfg.mode === "full"
+          ? 'każda wpłata do automatu jest kwotą brutto. ' + pctTxt(rt.vat) + ' z niej to <strong>VAT</strong> należny państwu, więc nie jest dochodem do podziału. Od dochodu (wpływ bez VAT i bez kosztów nagród) liczone są <strong>podatek dochodowy (PIT liniowy ' + pctTxt(rt.pit) + ')</strong> i <strong>składka zdrowotna (' + pctTxt(rt.zdr) + ')</strong>.'
+          : 'płatności kartą są rejestrowane przez terminal, więc od kwoty zapłaconej kartą odprowadzane są: <strong>VAT ' + pctTxt(rt.vat) + '</strong> (zawarty w kwocie brutto), <strong>podatek dochodowy (PIT liniowy ' + pctTxt(rt.pit) + ')</strong> od kwoty netto oraz <strong>składka zdrowotna (' + pctTxt(rt.zdr) + ')</strong>. Podatek ten dzielimy tak samo jak wynik, więc część właściciela punktu jest pomniejszona o jego udział.') + '</li>' +
+          '<li><strong>Dokument od punktu</strong>: jeśli punkt wystawi rachunek lub fakturę VAT na swoją część, podatek dochodowy i składka zdrowotna od części objętej dokumentem nie są potrącane (dokument jest kosztem Eldorado). Od części bez dokumentu podatek jest potrącany.</li>';
+      }
+      h += '<li>Stawki użyte w tym rozliczeniu: VAT ' + pctTxt(rt.vat) + ', PIT ' + pctTxt(rt.pit) + ', składka zdrowotna ' + pctTxt(rt.zdr) + ' (od dochodu). Wszystkie kwoty w PLN.</li></ol>';
+      return h;
+    }
+
     function buildPointReportHtml() {
       const pt = st.pointName;
       const yr = Number((document.getElementById("yearInput") || {}).value) || Number(st.year);
@@ -5969,26 +6652,66 @@
         sumRows += "<tr><td>" + escapeHtml(mName) + sn + "</td><td>" + fmtPln(calc.machineTurnoverAfterPrizes) + "</td></tr>";
       });
       const own = totals.own100;
+      const cfg = getTaxCfgForPoint(pt);
+      const rt = taxRates();
+      const flow = getTaxFlow(totals, pt);
+      const done = ((st.settlements && st.settlements[pt]) || []).filter(e => Number(e.year) === Number(yr));
+      const no = settlementNoFor(pt, yr, done.length + 1);
+      const term = getTerminalFor(pt);
+      const meta = '<table class="pr-meta"><tbody>' +
+        '<tr><td>Punkt</td><td>' + escapeHtml(pt) + '</td></tr>' +
+        '<tr><td>Rok / sezon</td><td>' + yr + '</td></tr>' +
+        '<tr><td>Numer rozliczenia</td><td>' + escapeHtml(no) + '</td></tr>' +
+        '<tr><td>Data wygenerowania</td><td>' + escapeHtml(nowDateTimeStr()) + '</td></tr>' +
+        (cfg.on && term ? '<tr><td>Terminal płatniczy</td><td>' + escapeHtml(term) + '</td></tr>' : '') + '</tbody></table>';
       const sum =
-        '<div class="summary-block"><h2>Podsumowanie punktu</h2><table><tbody>' + sumRows +
+        '<div class="summary-block"><h2>2. Rozliczenie z punktem — kto komu płaci</h2><table><tbody>' + sumRows +
         '<tr class="client-tot-row"><td>Obrót łączny automatów</td><td>' + fmtPln(totals.machineTurnover) + '</td></tr>' +
-        '<tr><td>Wpłaty kartą</td><td>' + fmtPln(totals.card) + '</td></tr>' +
-        '<tr><td>Serwis</td><td>' + fmtPln(totals.serviceTotal) + '</td></tr>' +
-        '<tr><td>Zwroty</td><td>' + fmtPln(totals.refunds) + '</td></tr>' +
-        '<tr><td>Koszt nagród' + (totals.hasBanknotes ? " i banknotów" : "") + '</td><td>' + fmtPln(totals.prizesCost) + '</td></tr>' +
-        '<tr class="client-tot-row"><td>Kwota do podziału</td><td>' + fmtPln(totals.turnover) + '</td></tr>' +
-        (own ? '<tr class="client-tot-row"><td>Dochód Eldorado (100%)</td><td>' + fmtPln(totals.netProfit) + '</td></tr>' : buildContractorSettlementRowsHtml(totals, false)) +
+        '<tr><td>w tym wpłaty kartą</td><td>' + fmtPln(totals.card) + '</td></tr>' +
+        '<tr><td>− Serwis</td><td>' + fmtPln(totals.serviceTotal) + '</td></tr>' +
+        '<tr><td>− Zwroty</td><td>' + fmtPln(totals.refunds) + '</td></tr>' +
+        '<tr><td>− Koszt nagród' + (totals.hasBanknotes ? " i banknotów" : "") + '</td><td>' + fmtPln(totals.prizesCost) + '</td></tr>' +
+        '<tr class="client-tot-row"><td>= Kwota do podziału</td><td>' + fmtPln(totals.turnover) + '</td></tr>' +
+        (own ? '<tr class="client-tot-row"><td>Dochód Eldorado (100%)</td><td>' + fmtPln(totals.netProfit) + '</td></tr>'
+          : '<tr><td>Udział właściciela punktu (' + totals.restText + ')</td><td>' + fmtPln(totals.contractorShare) + '</td></tr>' +
+            '<tr><td>Udział Eldorado (' + totals.shareText + ')</td><td>' + fmtPln(totals.halfProfit) + '</td></tr>' +
+            (flow ? buildTaxedPartnerRowsHtml(totals, flow) : buildContractorSettlementRowsHtml(totals, false))) +
         '</tbody></table></div>';
-      return '<h1>Rozliczenie punktu: ' + escapeHtml(pt) + '</h1><div>Rok ' + yr + ' · wygenerowano ' + escapeHtml(nowDateTimeStr()) + '</div>' +
-        '<h2>Automaty</h2><div class="machines-grid">' + machinesHtml + '</div>' + sum;
+      const taxHtml = (cfg.on && !own) ? '<div class="summary-block"><h2>3. Podatki — rozbicie, z którego wynika kwota dla punktu</h2><table><tbody>' + taxClientRowsHtml(computeTaxForTotals(totals, cfg), cfg) + '</tbody></table></div>' : "";
+      // narastająco w sezonie
+      let cumHtml = "";
+      if (!own) {
+        let sumSplit = 0, sumDeduct = 0, n = 0, rows = "";
+        done.filter(en => !en.voided).forEach(en => { n++; const t = en.totals || {}, tx = en.tax; sumSplit += t.toSplit || 0; const dd = en.manual ? en.manual.deduct : (tx && tx.clientDeduct ? tx.clientDeduct : 0); sumDeduct += dd;
+          rows += '<tr><td>' + n + '. ' + escapeHtml(en.date) + (en.no ? ' (' + escapeHtml(en.no) + ')' : '') + '</td><td>do podziału ' + fmtPln(t.toSplit) + (dd ? ' · podatek potrącony ' + fmtPln(dd) : '') + '</td></tr>'; });
+        n++; sumSplit += totals.turnover; sumDeduct += flow ? flow.deduct : 0;
+        rows += '<tr><td>' + n + '. bieżące (' + escapeHtml(no) + ')</td><td>do podziału ' + fmtPln(totals.turnover) + (flow && flow.deduct ? ' · podatek potrącony ' + fmtPln(flow.deduct) : '') + '</td></tr>';
+        cumHtml = '<div class="summary-block"><h2>4. Narastająco w sezonie ' + yr + '</h2><table><tbody>' + rows +
+          '<tr class="client-tot-row"><td>Razem w sezonie</td><td>do podziału ' + fmtPln(sumSplit) + (cfg.on ? ' · podatek potrącony z części punktu ' + fmtPln(sumDeduct) : '') + '</td></tr></tbody></table></div>';
+      }
+      const cmpChk = document.getElementById("reportCompareChk");
+      const cmpHtml = (!own && cfg.on && cmpChk && cmpChk.checked)
+        ? '<div class="summary-block"><h2>5. Porównanie — ile otrzymasz zależnie od dokumentu</h2><table><tbody>' + docComparisonRowsHtml(totals, cfg) + '</tbody></table></div>' : "";
+      const simChk = document.getElementById("reportSimChk");
+      const simHtml = (!own && cfg.on && cfg.simOn && simChk && simChk.checked)
+        ? '<div class="summary-block"><h2>' + (cmpHtml ? 6 : 5) + '. Symulacja poglądowa — ile zostaje po Twoim ryczałcie</h2><table><tbody>' + simRowsHtml(totals, cfg) + '</tbody></table></div>' : "";
+      const sign = '<div class="pr-sign"><div>Eldorado — podpis</div><div>Właściciel punktu — podpis</div></div>';
+      return '<div class="pr-head"><div class="pr-brand">ELDORADO</div><div class="pr-title">Rozliczenie punktu</div></div>' + meta +
+        '<h2>1. Automaty — odczyty i wyliczenia</h2><div class="machines-grid">' + machinesHtml + '</div>' + sum + taxHtml + cumHtml + cmpHtml + simHtml + legendHtml(cfg, rt) + sign;
+    }
+
+    function reportNote(text) {
+      msg(text);
+      const el = document.getElementById("reportMsg");
+      if (el) el.textContent = text;
     }
 
     function printPointReport() {
       recalc();
       const html = buildPointReportHtml();
-      if (!html) { msg("Brak rozliczeń końcowych w tym punkcie — nie ma czego drukować."); return; }
+      if (!html) { reportNote("Brak rozliczeń końcowych w tym punkcie — nie ma czego drukować. Najpierw zapisz rozliczenie końcowe automatu."); return; }
       document.getElementById("printReport").innerHTML = html;
-      msg("Otwieram okno druku — wybierz „Zapisz jako PDF” / udostępnij.");
+      reportNote("Otwieram okno druku — wybierz „Zapisz jako PDF” / udostępnij.");
       setTimeout(() => window.print(), 150);
     }
 
@@ -6292,6 +7015,10 @@
       if (metaObj) {
         if (metaObj.registry) st.registry = metaObj.registry;
         if (metaObj.serialSpec && typeof metaObj.serialSpec === "object") st.serialSpec = metaObj.serialSpec;
+        if (metaObj.taxByPoint && typeof metaObj.taxByPoint === "object") st.taxByPoint = metaObj.taxByPoint;
+        if (metaObj.taxCfg && typeof metaObj.taxCfg === "object") st.taxCfg = metaObj.taxCfg;
+        if (metaObj.settlements && typeof metaObj.settlements === "object" && !Array.isArray(metaObj.settlements)) st.settlements = metaObj.settlements;
+        if (metaObj.terminalByPoint && typeof metaObj.terminalByPoint === "object") st.terminalByPoint = metaObj.terminalByPoint;
         if (Array.isArray(metaObj.catalogMachines)) st.catalogMachines = Array.from(new Set(CATALOG_MACHINES.concat(metaObj.catalogMachines)));
         if (metaObj.machineSerials) st.machineSerials = metaObj.machineSerials;
       }
@@ -6516,9 +7243,10 @@
 
           const titleWrap = document.createElement("div");
           titleWrap.className = "entry-title-wrap";
-          const badgeHtml = isStartOnly
+          const lockedBy = settlementOfRecord(st.pointName, item.id);
+          const badgeHtml = (isStartOnly
             ? '<span class="entry-badge entry-badge-start">START</span>'
-            : '<span class="entry-badge entry-badge-end">KONIEC</span>';
+            : '<span class="entry-badge entry-badge-end">KONIEC</span>') + (lockedBy ? ' <span class="entry-badge" style="background:#475569;color:#fff;">🔒 ROZLICZONY</span>' : '');
           const rightSummary = isStartOnly
             ? '<span class="sub" style="margin:0;">stan startowy</span>'
             : '<strong style="color:#4ade80; font-size:12px;">' + calc.sharePct + '%: ' + fmtPln(calc.fiftyPercentTurnover) + '</strong>';
@@ -6534,6 +7262,7 @@
           editBtn.className = "edit-btn";
           editBtn.textContent = "Edytuj";
           editBtn.onclick = (ev) => { ev.stopPropagation(); safeRun(() => startEditRecordById(item.id)); };
+          if (lockedBy) editBtn.style.opacity = ".45";
 
           const delBtn = document.createElement("button");
           delBtn.type = "button";
@@ -6544,6 +7273,7 @@
           delBtn.title = "Przytrzymaj 1,5 s, aby usunąć wpis";
           bindHoldAction(delBtn, delBar, 1500, () => deleteRecordById(item.id), () => msg("Przytrzymaj „Usuń” przez 1,5 sekundy, aby usunąć wpis"));
 
+          if (lockedBy) delBtn.style.opacity = ".45";
           actionsWrap.appendChild(editBtn);
           actionsWrap.appendChild(delBtn);
           head.appendChild(titleWrap);
@@ -6630,6 +7360,10 @@
       st.catalogMachines = Array.from(new Set([].concat(CATALOG_MACHINES, st.catalogMachines.map(normalizeLegacyMachineName).filter(Boolean))));
       if (!st.customSpecs || typeof st.customSpecs !== "object") st.customSpecs = {};
       if (!st.serialSpec || typeof st.serialSpec !== "object") st.serialSpec = {};
+      if (!st.taxByPoint || typeof st.taxByPoint !== "object") st.taxByPoint = {};
+      if (!st.settlements || typeof st.settlements !== "object" || Array.isArray(st.settlements)) st.settlements = {};
+      if (!st.terminalByPoint || typeof st.terminalByPoint !== "object") st.terminalByPoint = {};
+      if (!st.taxCfg || typeof st.taxCfg !== "object") st.taxCfg = { vat: 23, pit: 19, zdr: 4.9 };
       if (!st.lastKnownEnd || typeof st.lastKnownEnd !== "object") st.lastKnownEnd = {};
       if (!st.lastPrizeStock || typeof st.lastPrizeStock !== "object") st.lastPrizeStock = {};
       if (!st.eventsByPoint || typeof st.eventsByPoint !== "object") st.eventsByPoint = {};
@@ -6722,7 +7456,6 @@
         setupEditMachinesHold();
         setupStartUnlockHold();
         bindResetAllButton();
-        setupSnUnlockHold();
         prepareMachineForm(st.activeMachine);
         uiPaint();
         updateUndoCsvButton();
