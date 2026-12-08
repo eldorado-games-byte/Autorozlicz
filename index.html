@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Lucky Cash">
-  <title>Lucky Cash V20.38</title>
+  <title>Lucky Cash V20.52</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -314,7 +314,8 @@
       line-height: 1.25;
       width: fit-content;
     }
-    input:disabled, input.locked-end-field, select:disabled {
+    .zero-tier-hide { display: none !important; }
+    input:disabled, input.locked-end-field, input.locked-start-field, select:disabled {
       opacity: 0.45 !important;
       background: #162032 !important;
       border-color: #475569 !important;
@@ -761,7 +762,7 @@
   </style>
 </head>
 <body>
-  <h1>Lucky Cash <span class="sub" style="font-weight:600;">V20.38</span></h1>
+  <h1>Lucky Cash <span class="sub" style="font-weight:600;">V20.52</span></h1>
   <div id="statusSub" class="sub">Gotowe</div>
   <div id="csvAgeBar" class="warn-card-banner" style="position:sticky; top:0; z-index:20; margin:0 0 10px 0;"></div>
 
@@ -787,6 +788,7 @@
     <div id="undoOpWrap" class="hidden" style="margin-top:6px;">
       <button id="undoOpBtn" class="b-amber" style="width:100%; padding:10px; font-size:12px;" type="button"><span id="undoOpLabel">Cofnij</span><span id="undoOpHoldBar" class="hold-bar hold-bar-amber"></span></button>
     </div>
+    <button id="resetAllBtn" class="b-red" style="width:100%; margin-top:10px; padding:10px; font-size:12px;" type="button">🗑 Zacznij od zera — kasuje wszystkie dane (przytrzymaj 10 s)<span id="resetAllBar" class="hold-bar"></span></button>
     <input id="csvFileInput" type="file" accept=".csv,text/csv" class="hidden" onchange="safeRun(() => handleCsvFile(event))">
     <button class="b-slate" style="width:100%; margin-top:6px; padding:8px; font-size:12px;" type="button" onclick="safeRun(toggleAutoBackups)">Kopie automatyczne (w przeglądarce)</button>
     <div id="autoBackupBox" class="hidden" style="margin-top:6px;"><select id="autoBackupSelect" style="margin-bottom:6px;"></select><button class="b-amber" style="width:100%;" type="button" onclick="safeRun(restoreAutoBackup)">Przywróć wybraną kopię</button></div>
@@ -848,7 +850,7 @@
     <div class="year-subcard">
       <span class="year-subcard-title">Pozostałe punkty (podział 50/50 — kontrahent to punkt)</span>
       <div class="stat-line"><span>Kwota do podziału pozostałych punktów (100%):</span><strong id="yrSharedPointsGross">0</strong></div>
-      <div class="stat-line"><span>Udział Eldorado (50%):</span><strong id="yrSharedPointsHalf">0</strong></div>
+      <div class="stat-line"><span>Udział Eldorado (z punktów z podziałem):</span><strong id="yrSharedPointsHalf">0</strong></div>
     </div>
 
     <div class="net-box">
@@ -875,6 +877,10 @@
       <label class="check-item-box" style="margin-bottom:8px;">
         <input id="newPointOwnCheck" type="checkbox">
         <span>Punkt własny 100% (bez podziału ÷ 2)</span>
+      </label>
+      <label class="check-item-box" style="margin-bottom:8px;">
+        <input id="newPointAutoSnCheck" type="checkbox" checked>
+        <span>Przydziel numery seryjne automatycznie (pierwsza konfiguracja — kolejne wolne z rejestru; potem możesz zmienić)</span>
       </label>
       <span class="label label-compact" style="margin-bottom:4px;">Domyślne automaty dla nowego punktu (możesz odznaczyć, edytować lub dobrać inne z listy):</span>
       <div id="newPointMachineChecks" class="check-list"></div>
@@ -1030,6 +1036,10 @@
       </div>
     </div>
 
+    <div id="startUnlockRow" class="hidden" style="margin:6px 0;">
+      <button id="startUnlockBtn" class="b-amber" style="width:100%; padding:9px; font-size:12px;" type="button">🔒 Stany początkowe (liczniki i nagrody) są zablokowane. Nagrody dokładasz przyciskiem „Dołóż nagrody”. Zmiana ręczna: przytrzymaj 1,5 s<span id="startUnlockBar" class="hold-bar hold-bar-amber"></span></button>
+    </div>
+
     <div id="standardMetersWrap" class="meter-box">
       <div class="meter-title">
         <span class="meters-main-title"><span>Liczniki: <span class="machine-tag js-active-machine-name"></span></span></span>
@@ -1165,6 +1175,10 @@
       </div>
 
       <div id="multiPrizeBox" class="hidden">
+        <div id="zeroTierNote" class="hidden" style="margin:6px 0; padding:8px; border:1px dashed #475569; border-radius:10px; font-size:12px; color:#cbd5e1;">
+          <span id="zeroTierNoteText"></span>
+          <button id="zeroTierToggleBtn" class="b-gray" type="button" style="margin-top:6px; width:100%; padding:7px; font-size:12px;" onclick="safeRun(toggleZeroTiers)"></button>
+        </div>
         <div id="generatedPrizeTiersWrap"></div>
         <div id="tierBoxBanknotes" class="tier-box tier-banknotes">
           <div class="block-top-bar">
@@ -1247,6 +1261,11 @@
 
     <button id="confirmSaveBtn" class="b-blue" style="width:100%;" type="button" onclick="safeRun(() => uiConfirm(true))">Zapisz rozliczenie i następny</button>
     <div id="slideRemoveWrap" style="margin-top:10px;"></div>
+  </div>
+
+  <div id="prizeStockCard" style="margin:10px 0; padding:10px; border:1px solid #334155; border-radius:14px; background:#0f172a;">
+    <button id="prizeStockBtn" class="b-slate" style="width:100%; padding:11px; font-size:13px;" type="button" onclick="safeRun(togglePrizeStock)">🎁 Stan nagród na punktach (ilość i wartość)</button>
+    <div id="prizeStockBody" class="hidden" style="margin-top:8px;"></div>
   </div>
 
   <div id="settlementCard" class="settlement-card hidden">
@@ -1364,11 +1383,12 @@
     const CSV_BACKUP_KEY = "ROZLICZ_PRO_BACKUP_BEFORE_CSV";
     const FALLBACK_STORAGE_KEYS = [];
     const OWN_100_POINTS = ["Kino Kołobrzeg", "Kino Pobierowo", "Kino Władysławowo"];
-    const DEFAULT_POINTS = ["Kino Kołobrzeg", "Kino Pobierowo", "Kino Władysławowo", "Pobierowo", "Władysławowo", "Kołobrzeg"];
+    const DEFAULT_POINTS = ["Kino Kołobrzeg", "Kino Pobierowo", "Kino Władysławowo"];
+    const LEGACY_DEFAULT_POINTS_TO_PURGE = ["Pobierowo", "Władysławowo", "Kołobrzeg"];
     const PRIZE_PREFIXES = ["sp", "t1", "t2", "t3", "t4", "t5"];
     const TIER_LABELS = { sp: "nagroda 1", t1: "nagroda 1", t2: "nagroda 2", t3: "nagroda 3", t4: "nagroda 4", t5: "nagroda 5", bn: "banknoty" };
     const SMALL_TOPUP_MACHINES = ["teddy2go", "teddy to go", "teddy too go", "pink date", "sky carnival"];
-    const NO_PRIZE_MACHINES = ["bujak", "cymbergaj", "bokser", "zbijak"];
+    const NO_PRIZE_MACHINES = ["bujak", "cymbergaj", "bokser", "zbijak", "młot"];
 
     const CARD_IN_MSG = "Karta wliczona w licznik — pomniejsza gotówkę na punkcie (obrót: licznik − serwis − zwroty).";
     const CARD_OUT_MSG = "Karta poza licznikiem — dopisywana do obrotu (obrót: licznik + karta − serwis − zwroty).";
@@ -1396,6 +1416,7 @@
       "Lucky Star":        { mult: 1, prizeTiers: 5, hasBanknotes: true,  hasPrizeCounter: true,  hasElec: true, counters: ["Lewy", "Prawy"], cardInCounter: false, prefix: "LS-", prizeDefs: TIER_SET_EXTENDED },
       "Pink Date":         { mult: 1, prizeTiers: 1, hasBanknotes: false, hasPrizeCounter: true,  hasElec: true, counters: null, cardInCounter: false, prefix: "PD-",  prizeDefs: [{ name: "duży pluszak", val: 150 }] },
       "Cymbergaj":         { mult: 1, prizeTiers: 0, hasBanknotes: false, hasPrizeCounter: false, hasElec: true, counters: null, cardInCounter: false, prefix: "CYM-", prizeDefs: [] },
+      "Cymbergaj mały":    { mult: 1, prizeTiers: 0, hasBanknotes: false, hasPrizeCounter: false, hasElec: true, counters: null, cardInCounter: false, prefix: "CYMM-", prizeDefs: [] },
       "Zbijak":            { mult: 1, prizeTiers: 0, hasBanknotes: false, hasPrizeCounter: false, hasElec: true, counters: null, cardInCounter: false, prefix: "ZB-",  prizeDefs: [] },
       "Spin Win":          { mult: 1, prizeTiers: 5, hasBanknotes: true,  hasPrizeCounter: true,  hasElec: true, counters: null, cardInCounter: false, prefix: "SPW-", prizeDefs: TIER_SET_SPIN_GROUP },
       "Gift Wheel":        { mult: 1, prizeTiers: 5, hasBanknotes: true,  hasPrizeCounter: true,  hasElec: true, counters: null, cardInCounter: false, prefix: "GW-",  prizeDefs: TIER_SET_EXTENDED },
@@ -1413,9 +1434,11 @@
       "Bujak":             { mult: 5, prizeTiers: 0, hasBanknotes: false, hasPrizeCounter: false, hasElec: true, counters: null, cardInCounter: false, prefix: "B-",   prizeDefs: [] }
     };
 
+    MACHINE_SPECS["Młot"] = { mult: 1, prizeTiers: 0, hasBanknotes: false, hasPrizeCounter: false, hasElec: true, counters: null, cardInCounter: false, prefix: "MLT-", prizeDefs: [] };
     MACHINE_SPECS["Buldożer"] = { mult: 1, prizeTiers: 1, hasBanknotes: false, hasPrizeCounter: true, hasElec: true, counters: null, cardInCounter: false, prefix: "BUL-", prizeDefs: [{ name: "pluszak", val: 0 }] };
     const CATALOG_MACHINES = Object.keys(MACHINE_SPECS);
-    const DEFAULT_NEW_POINT_MACHINES = ["Teddy2Go", "Lucky Star", "Pink Date", "Cymbergaj", "Zbijak", "Spin Win", "Gift Wheel", "Super Shop"];
+    const DEFAULT_NEW_POINT_MACHINES = ["Cymbergaj", "Cymbergaj", "Cymbergaj", "Zbijak", "Gift Wheel", "Lucky Star", "Super Shop"];
+    const OPTIONAL_NEW_POINT_MACHINES = ["Teddy2Go", "Pink Date", "Spin Win"];
 
     let st = {
       seqCounter: 100,
@@ -1423,6 +1446,7 @@
       ownPoints: OWN_100_POINTS.slice(),
       catalogMachines: CATALOG_MACHINES.slice(),
       customSpecs: {},
+      serialSpec: {},
       registry: null,
       machineSerials: {},
       pointSlotSerials: {},
@@ -1456,6 +1480,77 @@
 
     let topupFeedbackTimer = null;
     let editingRecordId = null;
+    let startUnlockKey = "";
+    let showZeroTiers = false;
+    function computePrizeStockSummary() {
+      const out = { points: [], total: { pcs: 0, prizes: 0, bn: 0 }, byVal: {}, noData: [], noPrice: 0 };
+      (st.points || []).forEach(pt => {
+        const pr = { name: pt, machines: [], pcs: 0, prizes: 0, bn: 0 };
+        getMachinesForPoint(pt).forEach(slotId => {
+          const model = normalizeLegacyMachineName(String(slotId).split("::")[0] || slotId);
+          const sn = getSlotSerial(pt, slotId, model);
+          const spec = getMachineSpec(model, sn || "");
+          if (!(spec.prizeTiers > 0) && !spec.hasBanknotes) return;
+          const key = getInstanceKey(pt, model, sn);
+          const stock = st.lastPrizeStock && st.lastPrizeStock[key];
+          if (!stock) { out.noData.push(pt + ": " + model + (sn ? " [" + sn + "]" : "")); return; }
+          let pcs = 0, val = 0;
+          PRIZE_PREFIXES.forEach(p => {
+            const q = numVal(stock[p]);
+            if (q <= 0) return;
+            const v = numVal(stock[p + "Val"]);
+            pcs += q; val += q * v;
+            if (v > 0) out.byVal[v] = (out.byVal[v] || 0) + q; else out.noPrice += q;
+          });
+          const bn = Math.max(0, numVal(stock.bn));
+          if (pcs === 0 && bn === 0) { pr.machines.push({ label: model + (sn ? " [" + sn + "]" : ""), pcs: 0, val: 0, bn: 0 }); return; }
+          pr.machines.push({ label: model + (sn ? " [" + sn + "]" : ""), pcs: cleanNum(pcs), val: cleanNum(val), bn: cleanNum(bn) });
+          pr.pcs += pcs; pr.prizes += val; pr.bn += bn;
+        });
+        if (pr.machines.length > 0) out.points.push(pr);
+        out.total.pcs += pr.pcs; out.total.prizes += pr.prizes; out.total.bn += pr.bn;
+      });
+      return out;
+    }
+
+    function renderPrizeStock() {
+      const body = document.getElementById("prizeStockBody");
+      if (!body) return;
+      const d = computePrizeStockSummary();
+      const th = "style='text-align:right;padding:3px 4px;'";
+      let h = "<div style='font-size:15px;font-weight:800;color:#7dd3fc;'>RAZEM na punktach: " + fmtPln(d.total.prizes + d.total.bn) + "</div>" +
+        "<div class='sub' style='margin:2px 0 8px;'>Nagrody: " + cleanNum(d.total.pcs) + " szt. = " + fmtPln(d.total.prizes) + " · Banknoty: " + fmtPln(d.total.bn) + "</div>";
+      const vals = Object.keys(d.byVal).map(Number).sort((a, b) => a - b);
+      if (vals.length > 0 || d.noPrice > 0) {
+        h += "<div style='font-weight:700;margin-top:6px;'>Według wartości nagrody</div><table style='width:100%;font-size:12px;border-collapse:collapse;'>" +
+          "<tr><th style='text-align:left;'>Wartość</th><th " + th + ">Szt.</th><th " + th + ">Kwota</th></tr>" +
+          vals.map(v => "<tr><td>" + fmtPln(v) + "</td><td " + th + ">" + cleanNum(d.byVal[v]) + "</td><td " + th + ">" + fmtPln(v * d.byVal[v]) + "</td></tr>").join("") +
+          (d.noPrice > 0 ? "<tr><td>bez ceny</td><td " + th + ">" + cleanNum(d.noPrice) + "</td><td " + th + ">—</td></tr>" : "") + "</table>";
+      }
+      d.points.forEach(pr => {
+        h += "<details style='margin-top:8px;border:1px solid #334155;border-radius:10px;padding:6px 8px;'><summary style='font-weight:700;color:#fde68a;cursor:pointer;'>" + escapeHtml(pr.name) + " — " + fmtPln(pr.prizes + pr.bn) + " <span style='font-weight:400;color:#94a3b8;'>(" + cleanNum(pr.pcs) + " szt.)</span></summary>" +
+          "<table style='width:100%;font-size:12px;border-collapse:collapse;margin-top:6px;'><tr><th style='text-align:left;'>Automat</th><th " + th + ">Szt.</th><th " + th + ">Nagrody</th><th " + th + ">Banknoty</th></tr>" +
+          pr.machines.map(m => "<tr><td>" + escapeHtml(m.label) + "</td><td " + th + ">" + m.pcs + "</td><td " + th + ">" + fmtPln(m.val) + "</td><td " + th + ">" + (m.bn > 0 ? fmtPln(m.bn) : "—") + "</td></tr>").join("") +
+          "<tr style='font-weight:700;border-top:1px solid #475569;'><td>Razem</td><td " + th + ">" + cleanNum(pr.pcs) + "</td><td " + th + ">" + fmtPln(pr.prizes) + "</td><td " + th + ">" + fmtPln(pr.bn) + "</td></tr></table></details>";
+      });
+      if (d.noData.length > 0) {
+        const per = {};
+        d.noData.forEach(x => { const k = x.split(": ")[0]; per[k] = (per[k] || 0) + 1; });
+        h += "<div class='sub' style='margin-top:8px;'>Automaty jeszcze bez spisanego stanu (nie liczą się): " + Object.keys(per).map(k => escapeHtml(k) + " — " + per[k]).join("; ") + "</div>";
+      }
+      h += "<div class='sub' style='margin-top:6px;'>Stan z ostatniego zapisu każdego automatu (start lub rozliczenie) razem z dołożonymi nagrodami.</div>";
+      body.innerHTML = h;
+    }
+
+    function togglePrizeStock() {
+      const body = document.getElementById("prizeStockBody");
+      if (!body) return;
+      const open = body.classList.contains("hidden");
+      body.classList.toggle("hidden", !open);
+      if (open) renderPrizeStock();
+    }
+
+    function toggleZeroTiers() { showZeroTiers = !showZeroTiers; updateStartGuardsUi(); }
 
     function msg(text) {
       const el = document.getElementById("statusSub");
@@ -1536,8 +1631,8 @@
       const normName = normalizeLegacyMachineName(machineName);
       const low = normName.toLowerCase();
       if (low === "łapa" || low.startsWith("łapa ")) return "LD-";
-      if (low.startsWith("cymbergaj")) return "CYM-";
-      const spec = getMachineSpec(normName);
+      if (low.startsWith("cymbergaj")) return /ma[łl]y/.test(low) ? "CYMM-" : "CYM-";
+      const spec = getMachineSpecBase(normName);
       if (spec && spec.prefix) return String(spec.prefix).toUpperCase();
       const words = normName.replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ\s-]/g, " ").trim().split(/\s+/).filter(Boolean);
       if (words.length >= 2) return words.map(w => w[0]).join("").toUpperCase() + "-";
@@ -1605,6 +1700,13 @@
       let idx = 2;
       while (existingSlots.includes(base + "#" + idx)) idx++;
       return base + "#" + idx;
+    }
+
+    function insertSlotGrouped(list, slotId, machineName) {
+      const m = normalizeLegacyMachineName(machineName).toLowerCase();
+      let last = -1;
+      list.forEach((sid, i) => { if (normalizeLegacyMachineName(String(sid).split("::")[0]).toLowerCase() === m) last = i; });
+      if (last >= 0) list.splice(last + 1, 0, slotId); else list.push(slotId);
     }
 
     function hasDuplicateModelInPoint(pointName, machineName) {
@@ -1868,7 +1970,79 @@
       return merged;
     }
 
-    function getMachineSpec(name) {
+    function defaultSharePct(pointName) { return isOwn100Point(pointName) ? 100 : 50; }
+
+    function resolveSharePct(data) {
+      if (data && data.sharePct !== undefined && data.sharePct !== null && data.sharePct !== "" && Number.isFinite(Number(data.sharePct))) return Number(data.sharePct);
+      const pt = (data && data.pointName) || st.pointName;
+      let sn = data && data.serial ? data.serial : "";
+      if (!sn) { try { sn = getCurrentTypedOrSavedSerial(pt, normalizeLegacyMachineName((data && (data.machine || data.activeMachine)) || st.activeMachine)); } catch (e) { sn = ""; } }
+      const key = String(sn || "").trim().toUpperCase();
+      const ov = key && st.serialSpec && st.serialSpec[key];
+      if (ov && ov.sharePct !== undefined && Number.isFinite(Number(ov.sharePct))) return Number(ov.sharePct);
+      return defaultSharePct(pt);
+    }
+
+    function freezeShares() {
+      Object.keys(st.records || {}).forEach(pName => {
+        (st.records[pName] || []).forEach(r => {
+          if (r && (r.sharePct === undefined || r.sharePct === null || r.sharePct === "")) r.sharePct = resolveSharePct(Object.assign({}, r, { pointName: pName }));
+        });
+      });
+    }
+
+    function applyTierOverride(base, tiersWanted, bnWanted) {
+      if (!base || !(base.prizeTiers > 0)) return base;
+      const tiers = Math.max(1, Math.min(base.prizeTiers, Number(tiersWanted) || base.prizeTiers));
+      return cloneSpecWithOverrides(base, {
+        prizeTiers: tiers,
+        hasBanknotes: base.hasBanknotes && bnWanted !== false,
+        prizeDefs: base.prizeDefs.slice(0, tiers)
+      });
+    }
+
+    function hasSnap(rec) { return rec && rec.specTiers !== undefined && rec.specTiers !== null && rec.specTiers !== "" && Number(rec.specTiers) > 0; }
+
+    function snapSpec(rec, name) {
+      const base = getMachineSpecBase(name || rec.machine);
+      const sp = applyTierOverride(base, Number(rec.specTiers), !(rec.specBn === 0 || rec.specBn === "0" || rec.specBn === false));
+      return (rec.cardInCounter !== undefined) ? Object.assign({}, sp, { cardInCounter: Boolean(rec.cardInCounter) }) : sp;
+    }
+
+    function getSpecFor(data, name) {
+      if (data && data !== st && hasSnap(data)) return snapSpec(data, name);
+      return getMachineSpec(name, data && data.serial ? data.serial : undefined);
+    }
+
+    function getMachineSpec(name, sn) {
+      const base = getMachineSpecBase(name);
+      let key = sn;
+      let er = null;
+      if (key === undefined) {
+        try {
+          if (normalizeLegacyMachineName(name) === normalizeLegacyMachineName(st.activeMachine)) {
+            if (editingRecordId) {
+              er = (st.records[st.pointName] || []).find(r => r.id === editingRecordId) || null;
+              if (hasSnap(er)) return snapSpec(er, name);
+            }
+            if (st.serialSpec && Object.keys(st.serialSpec).length) {
+              key = getSlotSerial(st.pointName, getActiveSlotIdForPoint(st.pointName), normalizeLegacyMachineName(st.activeMachine));
+            }
+          }
+        } catch (e) { key = ""; }
+      }
+      key = String(key || "").trim().toUpperCase();
+      const ov = key && st.serialSpec && st.serialSpec[key];
+      let out = base;
+      if (ov) {
+        out = applyTierOverride(base, ov.prizeTiers, ov.hasBanknotes);
+        if (ov.cardInCounter !== undefined) out = Object.assign({}, out, { cardInCounter: Boolean(ov.cardInCounter) });
+      }
+      if (er && er.cardInCounter !== undefined) out = Object.assign({}, out, { cardInCounter: Boolean(er.cardInCounter) });
+      return out;
+    }
+
+    function getMachineSpecBase(name) {
       const raw = normalizeLegacyMachineName(name);
       const clean = raw.toLowerCase();
       const autoPrefix = getSerialPrefixForMachineRaw(raw);
@@ -1877,7 +2051,7 @@
         const base = (st.customSpecs && st.customSpecs[raw]) || MACHINE_SPECS[raw] || {};
         return cloneSpecWithOverrides(base, {
           prizeTiers: 0, hasBanknotes: false, hasPrizeCounter: false,
-          prefix: clean.startsWith("cymbergaj") ? "CYM-" : (base.prefix || autoPrefix),
+          prefix: clean.startsWith("cymbergaj") ? (/ma[łl]y/.test(clean) ? "CYMM-" : "CYM-") : (base.prefix || autoPrefix),
           prizeDefs: []
         });
       }
@@ -1902,7 +2076,7 @@
     function getSerialPrefixForMachineRaw(normName) {
       const low = normName.toLowerCase();
       if (low === "łapa" || low.startsWith("łapa ")) return "LD-";
-      if (low.startsWith("cymbergaj")) return "CYM-";
+      if (low.startsWith("cymbergaj")) return /ma[łl]y/.test(low) ? "CYMM-" : "CYM-";
       const foundKey = Object.keys(MACHINE_SPECS).find(k => k.toLowerCase() === low || low.startsWith(k.toLowerCase() + " "));
       if (foundKey && MACHINE_SPECS[foundKey].prefix) return MACHINE_SPECS[foundKey].prefix;
       const words = normName.replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ\s-]/g, " ").trim().split(/\s+/).filter(Boolean);
@@ -1920,7 +2094,7 @@
       const clean = normalizeLegacyMachineName(machineName);
       if (!clean) return;
       if (!st.customSpecs) st.customSpecs = {};
-      st.customSpecs[clean] = cloneSpecWithOverrides(getMachineSpec(clean), overrides);
+      st.customSpecs[clean] = cloneSpecWithOverrides(getMachineSpecBase(clean), overrides);
     }
 
     function ensureCatalogHasMachine(name) {
@@ -1949,6 +2123,7 @@
 
     function saveState(toastText) {
       let ok = true;
+      try { freezeShares(); } catch (e) {}
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) { ok = false; }
       if (!ok) msg("UWAGA: nie udało się zapisać w przeglądarce (brak miejsca?) — zapisz CSV od razu!");
       else if (toastText) msg(toastText);
@@ -1984,6 +2159,15 @@
       saveState("Cofnięto: " + u.label);
       updateUndoOpButton();
       uiPaint();
+    }
+    function resetAllData() {
+      pushUndoOp("Zacznij od zera");
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      location.reload();
+    }
+    function bindResetAllButton() {
+      bindHoldAction(document.getElementById("resetAllBtn"), document.getElementById("resetAllBar"), 10000,
+        () => resetAllData(), () => msg("Przytrzymaj przycisk przez 10 sekund, aby skasować wszystkie dane i zacząć od zera (można cofnąć)"));
     }
     function bindUndoOpButton() {
       bindHoldAction(document.getElementById("undoOpBtn"), document.getElementById("undoOpHoldBar"), 1500,
@@ -2296,8 +2480,8 @@
     }
 
     function getMissingStartChecklist(pointName, machineName, yearVal, currentData) {
-      const spec = getMachineSpec(machineName);
       const sn = getCurrentTypedOrSavedSerial(pointName, machineName);
+      const spec = getMachineSpec(machineName, sn);
       const reasons = [];
 
       if (!isValidSerialNumber(sn)) {
@@ -2374,7 +2558,7 @@
 
     function collectMeterReversals(data, isStartMode) {
       if (isStartMode) return [];
-      const spec = getMachineSpec(data.machine || data.activeMachine);
+      const spec = getSpecFor(data, data.machine || data.activeMachine);
       const issues = [];
 
       if (Array.isArray(spec.counters) && spec.counters.length > 0) {
@@ -2555,6 +2739,47 @@
         saveBtn.classList.toggle("btn-disabled", blockSave);
       }
 
+      {
+        const key = st.pointName + "|" + (st.activeSlotId || st.activeMachine);
+        const lockStart = isEndMode && !lockByMissing && !editingRecordId && startUnlockKey !== key;
+        const startSel = "#spStartInput,#t1StartInput,#t2StartInput,#t3StartInput,#t4StartInput,#t5StartInput,#bnStartInput,#mechStartInput,#elecStartInput,#prizeMechStartInput,#prizeElecStartInput,[id^='subInp_'][id$='mechStart'],[id^='subInp_'][id$='elecStart'],[id^='subInp_'][id$='prizeMechStart'],[id^='subInp_'][id$='prizeElecStart']";
+        document.querySelectorAll(startSel).forEach(el => {
+          el.readOnly = lockStart;
+          el.classList.toggle("locked-start-field", lockStart);
+          el.onmousedown = lockStart ? () => msg("Stan początkowy jest zablokowany. Nagrody dokładaj przyciskiem „Dołóż nagrody”. Ręczna zmiana (np. po wymianie licznika): przytrzymaj przycisk „Stany początkowe zablokowane”.") : null;
+        });
+        const row = document.getElementById("startUnlockRow");
+        if (row) row.classList.toggle("hidden", !lockStart);
+      }
+
+      {
+        const sp = getMachineSpec(st.activeMachine);
+        const hideZero = isEndMode && !lockByMissing && !editingRecordId && !showZeroTiers && sp.prizeTiers >= 2 && sp.hasPrizeCounter !== false;
+        const hiddenNames = [];
+        for (let n = 1; n <= 5; n++) {
+          const box = document.getElementById("tierBox" + n);
+          if (!box) continue;
+          const zero = n <= sp.prizeTiers && hasFilledNumber(st["t" + n + "Start"]) && numVal(st["t" + n + "Start"]) === 0;
+          box.classList.toggle("zero-tier-hide", hideZero && zero);
+          if (isEndMode && zero) hiddenNames.push("nagroda " + n);
+        }
+        const bnBox = document.getElementById("tierBoxBanknotes");
+        if (bnBox) {
+          const zeroBn = sp.hasBanknotes && hasFilledNumber(st.bnStart) && numVal(st.bnStart) === 0;
+          bnBox.classList.toggle("zero-tier-hide", hideZero && zeroBn);
+          if (isEndMode && zeroBn) hiddenNames.push("banknoty");
+        }
+        const note = document.getElementById("zeroTierNote");
+        if (note) {
+          const show = isEndMode && !lockByMissing && !editingRecordId && sp.prizeTiers >= 2 && hiddenNames.length > 0;
+          note.classList.toggle("hidden", !show);
+          if (show) {
+            document.getElementById("zeroTierNoteText").textContent = (showZeroTiers ? "Pokazane są też pozycje ze stanem początkowym 0: " : "Ukryte (stan początkowy 0, nic nie rozliczasz): ") + hiddenNames.join(", ") + ". Po dołożeniu nagród przyciskiem uzupełnienia pozycja pojawi się sama.";
+            document.getElementById("zeroTierToggleBtn").textContent = showZeroTiers ? "Ukryj pozycje z zerem" : "Pokaż ukryte pozycje";
+          }
+        }
+      }
+
       updateZeroStartBadges();
     }
 
@@ -2695,6 +2920,10 @@
       if (!wrap) return;
       wrap.innerHTML = "";
       DEFAULT_NEW_POINT_MACHINES.forEach(m => wrap.appendChild(createNewPointChecklistRow(m, true)));
+      OPTIONAL_NEW_POINT_MACHINES.forEach(m => wrap.appendChild(createNewPointChecklistRow(m, false)));
+      const anyClosed = Object.keys(st.seasonClosed || {}).some(k => st.seasonClosed[k]);
+      const autoChk = document.getElementById("newPointAutoSnCheck");
+      if (autoChk) autoChk.checked = !anyClosed;
       paintNewPointCatalogSelect();
     }
 
@@ -2756,7 +2985,7 @@
 
       slots.forEach((slotId, idx) => {
         const mName = normalizeLegacyMachineName(slotId.split("::")[0] || slotId);
-        const spec = getMachineSpec(mName);
+        const spec = getMachineSpec(mName, getSlotSerial(st.pointName, slotId, mName) || "");
         let isCardInCounter = Boolean(spec.cardInCounter);
 
         const card = document.createElement("div");
@@ -2775,8 +3004,21 @@
         delX.className = "x-del-btn";
         delX.textContent = "✕";
         delX.title = "Usuń automat z punktu";
-        delX.onclick = () => card.remove();
+        delX.onclick = () => { card.remove(); renumberEditCards(listEl); };
+        const mkArrow = (txt, dir) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "edit-mini-btn"; b.textContent = txt; b.title = dir < 0 ? "Przesuń wyżej" : "Przesuń niżej";
+          b.style.marginRight = "6px";
+          b.onclick = () => {
+            if (dir < 0) { const prev = card.previousElementSibling; if (prev) listEl.insertBefore(card, prev); }
+            else { const next = card.nextElementSibling; if (next) listEl.insertBefore(next, card); }
+            renumberEditCards(listEl);
+          };
+          return b;
+        };
         top.appendChild(title);
+        top.appendChild(mkArrow("▲", -1));
+        top.appendChild(mkArrow("▼", 1));
         top.appendChild(delX);
 
         const grid = document.createElement("div");
@@ -2804,7 +3046,7 @@
 
         nameInp.oninput = () => {
           const curM = normalizeLegacyMachineName(nameInp.value) || mName;
-          title.textContent = "#" + (idx + 1) + " · " + curM;
+          title.textContent = "#" + (Array.from(listEl.children).indexOf(card) + 1) + " · " + curM;
           applySerialPrefixToInput(snInp, curM);
         };
 
@@ -2839,7 +3081,39 @@
         card.appendChild(top);
         card.appendChild(grid);
         card.appendChild(toggleLbl);
+
+        const baseSp = getMachineSpecBase(mName);
+        {
+          const box = document.createElement("div");
+          box.style.cssText = "margin-top:8px;padding:8px;border:1px solid #334155;border-radius:10px;";
+          if (!isValidSerialNumber(curSn)) {
+            box.innerHTML = "<div class='sub'>Progi nagród, banknoty i udział %: najpierw nadaj numer seryjny.</div>";
+          } else {
+            const effSp = getMachineSpec(mName, curSn);
+            const ovNow = (st.serialSpec && st.serialSpec[String(curSn).toUpperCase()]) || {};
+            const shareNow = ovNow.sharePct !== undefined ? ovNow.sharePct : defaultSharePct(st.pointName);
+            let h = "";
+            if (baseSp.prizeTiers > 1) {
+              h += "<span class='label'>Progi nagród tego automatu</span><select class='js-pm-tiers'>";
+              for (let t = 1; t <= baseSp.prizeTiers; t++) h += "<option value='" + t + "'" + (t === effSp.prizeTiers ? " selected" : "") + ">" + t + (t === 1 ? " próg" : (t < 5 ? " progi" : " progów")) + (t === baseSp.prizeTiers ? " (standard)" : "") + "</option>";
+              h += "</select>";
+            }
+            if (baseSp.hasBanknotes) {
+              h += "<label class='check-item-box' style='margin:8px 0 0;'><input type='checkbox' class='js-pm-bn'" + (effSp.hasBanknotes ? " checked" : "") + "><span>Banknoty (zł)</span></label>";
+            }
+            h += "<span class='label' style='margin-top:8px;display:block;'>Twój udział w zysku tego automatu (%) — standard dla punktu: " + defaultSharePct(st.pointName) + "</span><input type='number' class='js-pm-share' min='0' max='100' step='1' value='" + shareNow + "'>";
+            box.innerHTML = h;
+          }
+          card.appendChild(box);
+        }
         listEl.appendChild(card);
+      });
+    }
+
+    function renumberEditCards(listEl) {
+      Array.from(listEl.querySelectorAll(".edit-machine-card")).forEach((c, i) => {
+        const t = c.querySelector(".edit-machine-title");
+        if (t) t.textContent = t.textContent.replace(/^#\d+/, "#" + (i + 1));
       });
     }
 
@@ -2865,11 +3139,30 @@
         const newSn = isValidSerialNumber(rawSn) ? rawSn : "";
         const cardInCounter = Boolean(card.querySelector(".js-pm-card-counter").checked);
         if (!newName) return;
+        {
+          const tSel = card.querySelector(".js-pm-tiers"), bCb = card.querySelector(".js-pm-bn");
+          const snKey = String(newSn || "").toUpperCase();
+          if (snKey && newName === origName) {
+            const bs = getMachineSpecBase(origName);
+            const ov = {};
+            if (tSel && Number(tSel.value) !== bs.prizeTiers) ov.prizeTiers = Number(tSel.value);
+            if (bCb && bCb.checked !== Boolean(bs.hasBanknotes)) ov.hasBanknotes = bCb.checked;
+            if (cardInCounter !== Boolean(bs.cardInCounter)) ov.cardInCounter = cardInCounter;
+            const shEl = card.querySelector(".js-pm-share");
+            if (shEl && shEl.value !== "") {
+              const shV = Math.max(0, Math.min(100, Number(shEl.value)));
+              if (Number.isFinite(shV) && shV !== defaultSharePct(st.pointName)) ov.sharePct = shV;
+            }
+            if (!st.serialSpec) st.serialSpec = {};
+            if (Object.keys(ov).length === 0) delete st.serialSpec[snKey];
+            else st.serialSpec[snKey] = ov;
+          }
+        }
 
         const baseSpec = newName !== origName
-          ? ((st.customSpecs && st.customSpecs[newName]) || MACHINE_SPECS[newName] || getMachineSpec(newName))
-          : getMachineSpec(origName);
-        setCustomSpec(newName, Object.assign({}, baseSpec, { cardInCounter, prefix: getSerialPrefixForMachine(newName) }));
+          ? ((st.customSpecs && st.customSpecs[newName]) || MACHINE_SPECS[newName] || getMachineSpecBase(newName))
+          : getMachineSpecBase(origName);
+        setCustomSpec(newName, Object.assign({}, baseSpec, { prefix: getSerialPrefixForMachine(newName) }));
         ensureCatalogHasMachine(newName);
 
         const effectiveSn = newSn || getSlotSerial(st.pointName, origSlot, origName);
@@ -2916,7 +3209,18 @@
       recalc();
       const baseToast = "Zapisano zmiany automatów w punkcie: " + st.pointName + " (" + st.pointMachines[st.pointName].length + ")";
       saveState(dupWarnings.length > 0 ? baseToast + " · Uwaga: powtórzony SN: " + dupWarnings.join(", ") : baseToast);
+      try { renderDynamicMachineSections(); } catch (e) {}
       uiPaint();
+    }
+
+    function setupStartUnlockHold() {
+      bindHoldAction(
+        document.getElementById("startUnlockBtn"),
+        document.getElementById("startUnlockBar"),
+        1500,
+        () => { startUnlockKey = st.pointName + "|" + (st.activeSlotId || st.activeMachine); updateStartGuardsUi(); msg("Stany początkowe odblokowane dla tego wpisu."); },
+        () => msg("Przytrzymaj przycisk 1,5 s, aby odblokować liczniki początkowe")
+      );
     }
 
     function setupEditMachinesHold() {
@@ -2935,15 +3239,28 @@
       const isOwn = document.getElementById("newPointOwnCheck").checked;
       const selectedSlots = [];
       const serialPairs = [];
+      const autoSn = Boolean((document.getElementById("newPointAutoSnCheck") || {}).checked);
+      const pickedSn = new Set();
+      if (autoSn) {
+        Array.from(document.querySelectorAll("#newPointMachineChecks .check-row")).forEach(row => {
+          const cb = row.querySelector("input[type='checkbox']");
+          const v = String(row.querySelector(".js-edit-mserial").value || "").trim().toUpperCase();
+          if (cb && cb.checked && isValidSerialNumber(v)) pickedSn.add(v);
+        });
+      }
 
       const pushMachine = (mName, sn) => {
         const cleanM = normalizeLegacyMachineName(mName);
         if (!cleanM) return;
         const cleanSn = String(sn || "").trim();
-        const validSn = isValidSerialNumber(cleanSn) ? cleanSn : "";
+        let validSn = isValidSerialNumber(cleanSn) ? cleanSn : "";
+        if (!validSn && autoSn) {
+          const pool = regFreeUnits(cleanM, "").filter(u => !pickedSn.has(String(u).toUpperCase()));
+          if (pool.length > 0) { validSn = pool[0]; pickedSn.add(String(validSn).toUpperCase()); }
+        }
         ensureCatalogHasMachine(cleanM);
         const slotId = makeSlotId(cleanM, validSn, selectedSlots);
-        selectedSlots.push(slotId);
+        insertSlotGrouped(selectedSlots, slotId, cleanM);
         serialPairs.push({ slotId, machine: cleanM, serial: validSn });
       };
 
@@ -2954,7 +3271,7 @@
         const finalName = normalizeLegacyMachineName(row.querySelector(".js-edit-mname").value) || origName;
         const serialVal = row.querySelector(".js-edit-mserial").value.trim();
         if (finalName !== origName && (!st.customSpecs || !st.customSpecs[finalName])) {
-          setCustomSpec(finalName, MACHINE_SPECS[finalName] || getMachineSpec(origName));
+          setCustomSpec(finalName, MACHINE_SPECS[finalName] || getMachineSpecBase(origName));
         }
         pushMachine(finalName, serialVal);
       });
@@ -2963,7 +3280,8 @@
 
       ensurePointStructure(name);
       if (isOwn && !isOwn100Point(name)) st.ownPoints.push(name);
-      st.pointMachines[name] = selectedSlots.length > 0 ? selectedSlots : DEFAULT_NEW_POINT_MACHINES.slice();
+      if (selectedSlots.length === 0) DEFAULT_NEW_POINT_MACHINES.forEach(m => insertSlotGrouped(selectedSlots, makeSlotId(m, "", selectedSlots), m));
+      st.pointMachines[name] = selectedSlots;
       serialPairs.forEach(item => {
         setSlotSerial(name, item.slotId, item.machine, item.serial);
         if (item.serial) setMachineSerial(name, item.machine, item.serial);
@@ -3025,7 +3343,7 @@
       if (serialVal && regAssigned().has(String(serialVal).toUpperCase())) { fillNewMachineSerial(name); msg("Numer " + serialVal + " jest już przypisany do innego automatu. Wybierz inny z listy."); return; }
       const unitChk = st.registry.units[String(serialVal).toUpperCase()];
       if (!unitChk || normalizeLegacyMachineName(unitChk.model) !== name) { msg("Wybierz numer seryjny z rejestru. Nowy model najpierw dodaj w „Rejestr automatów”."); return; }
-      const baseSpec = getMachineSpec(document.getElementById("templateMachineSelect").value || name);
+      const baseSpec = getMachineSpecBase(document.getElementById("templateMachineSelect").value || name);
       const isNoPrize = isNoPrizeMachineName(name);
       const tiers = isNoPrize ? 0 : Number(document.getElementById("newMachineTiersSelect").value);
 
@@ -3042,7 +3360,7 @@
       ensureCatalogHasMachine(name);
       const list = getMachinesForPoint(st.pointName);
       const slotId = makeSlotId(name, serialVal, list);
-      list.push(slotId);
+      insertSlotGrouped(list, slotId, name);
       setSlotSerial(st.pointName, slotId, name, serialVal);
       if (serialVal) setMachineSerial(st.pointName, name, serialVal);
 
@@ -3168,7 +3486,7 @@
     function onBanknoteSpentManual() { recalc(); }
 
     function computePrizeSummary(data) {
-      const spec = getMachineSpec(data.machine || data.activeMachine);
+      const spec = getSpecFor(data, data.machine || data.activeMachine);
       if (spec.prizeTiers === 0 || spec.hasPrizeCounter === false) {
         return { totalCount: 0, previewMechDiff: 0, previewElecDiff: 0, previewCounterDiff: 0, totalCost: 0, prizeCostOnly: 0, bnCost: 0, prizeItems: [], prizeSourceLabel: "Brak nagród" };
       }
@@ -3214,7 +3532,7 @@
 
     function computeRowNumbers(data) {
       const mName = normalizeLegacyMachineName(data.machine || data.activeMachine);
-      const spec = getMachineSpec(mName);
+      const spec = getSpecFor(data, mName);
       const isStartMode = (data.phase || st.phase) === "start";
       const mult = (data.pulseMult === "" || data.pulseMult === undefined || data.pulseMult === null) ? spec.mult : numVal(data.pulseMult);
 
@@ -3262,7 +3580,8 @@
             ? cleanNum(meterTurnoverAmount - cardAmount - serviceDeduct - refundsDeduct)
             : netFromMeterAfterServiceRefunds);
       const machineTurnoverAfterPrizes = (requiresSelection || hasAnyReversal) ? 0 : cleanNum(machineTurnover - prizes.totalCost);
-      const fiftyPercentTurnover = cleanNum(machineTurnoverAfterPrizes * 0.5);
+      const sharePct = resolveSharePct(data);
+      const fiftyPercentTurnover = cleanNum(machineTurnoverAfterPrizes * sharePct / 100);
 
       let cardWarning = "";
       if (!isStartMode && !hasAnyReversal && cardInCounter && cardAmount > 0 && meterTurnoverAmount < cardAmount) {
@@ -3277,7 +3596,7 @@
         mechDiff, elecDiff, mechReversal, elecReversal, hasAnyReversal, reversals, chosenRaw,
         meterTurnoverAmount, grossTurnover: meterTurnoverAmount,
         serviceDeduct, refundsDeduct, cardAmount, cardInCounter,
-        machineTurnover, expectedCashOnPoint, machineTurnoverAfterPrizes, fiftyPercentTurnover,
+        machineTurnover, expectedCashOnPoint, machineTurnoverAfterPrizes, fiftyPercentTurnover, sharePct,
         prizesCount: prizes.totalCount, prizesCost: prizes.totalCost, prizes,
         sourceLabel, hasConflict, requiresSelection, cardWarning
       };
@@ -3289,7 +3608,7 @@
     }
 
     function hasAnyBanknotesInPointYear(pointName, yearVal) {
-      return getRecordsForPointAndYear(pointName, yearVal).some(r => getMachineSpec(r.machine).hasBanknotes || numVal(r.bnSpent) > 0 || numVal(r.bnStart) > 0);
+      return getRecordsForPointAndYear(pointName, yearVal).some(r => getSpecFor(r, r.machine).hasBanknotes || numVal(r.bnSpent) > 0 || numVal(r.bnStart) > 0);
     }
 
     function hasAnyBanknotesInYear(yearVal) {
@@ -3321,12 +3640,14 @@
       const yr = Number(yearVal) || st.year;
       let meterGrossSum = 0, cardOutSum = 0, machineTurnoverSum = 0, machineCardSum = 0, expectedCashSum = 0, serviceSum = 0, machineRefundsSum = 0, prizesCount = 0, prizesCost = 0, settlementCount = 0;
       let hasCardOut = false, hasCardIn = false;
+      const shareList = []; let shareSum = 0;
 
       (rowsList || []).forEach(item => {
         settlementCount++;
         const periodService = getServiceForRecord(pointName, item.machine, yr, item);
         const periodRefund = getRefundForRecord(pointName, item.machine, yr, item);
-        const calc = computeRowNumbers(Object.assign({}, item, { serviceDeduct: periodService, refundsDeduct: periodRefund }));
+        const calc = computeRowNumbers(Object.assign({}, item, { pointName, serviceDeduct: periodService, refundsDeduct: periodRefund }));
+        shareList.push(calc.sharePct); shareSum += calc.fiftyPercentTurnover;
         if (calc.cardInCounter) hasCardIn = true;
         else hasCardOut = true;
         machineTurnoverSum += calc.machineTurnover;
@@ -3352,8 +3673,13 @@
       const cashExtracted = cleanNum(expectedCashSum);
       const turnover = cleanNum(machineTurnoverSum - prizesCost);
       const netProfit = cleanNum(turnover);
-      const own100 = isOwn100Point(pointName);
-      const halfProfit = own100 ? netProfit : cleanNum(netProfit / 2);
+      const uniform = shareList.length === 0 || shareList.every(x => x === shareList[0]);
+      const uShare = shareList.length ? shareList[0] : defaultSharePct(pointName);
+      const halfProfit = uniform ? cleanNum(netProfit * uShare / 100) : cleanNum(shareSum);
+      const own100 = uniform && uShare >= 100;
+      const fmtPct = v => (Number.isInteger(v) ? String(v) : v.toFixed(1)) + "%";
+      const shareText = uniform ? fmtPct(uShare) : "wg ustalonych udziałów";
+      const restText = uniform ? fmtPct(100 - uShare) : "reszta";
 
       return {
         count: settlementCount,
@@ -3361,7 +3687,7 @@
         machineCardSum, pointCard: 0, card: totalCard,
         serviceTotal: serviceSum, machineRefunds: machineRefundsSum, pointAdjRefunds: 0, refunds: totalRefunds,
         cashExtracted, turnover, prizesCount, prizesCost,
-        netProfit, halfProfit, myBaseShare: halfProfit,
+        netProfit, halfProfit, myBaseShare: halfProfit, contractorShare: cleanNum(netProfit - halfProfit), shareText, restText,
         eldoradoTotalDue: own100 ? netProfit : cleanNum(halfProfit + prizesCost - totalCard),
         eldoradoPaysPoint: own100 ? 0 : cleanNum(halfProfit - cashExtracted),
         own100, hasBanknotes: hasAnyBanknotesInPointYear(pointName, yr), hasCardIn, hasCardOut
@@ -3386,8 +3712,8 @@
         ? "Fizyczna gotówka na punkcie (narastająco):"
         : "Fizyczna gotówka na punkcie (do podziału z kasy):";
       const dueLbl = isCumulative
-        ? "Łącznie należy się Eldorado (50% + nagrody − karta, narastająco):"
-        : "Łącznie należy się Eldorado (50% + nagrody − karta):";
+        ? "Łącznie należy się Eldorado (" + totals.shareText + " + nagrody − karta, narastająco):"
+        : "Łącznie należy się Eldorado (" + totals.shareText + " + nagrody − karta):";
       const settleLine = totals.eldoradoTotalDue >= 0
         ? `Właściciel punktu dopłaca Eldorado${suffix}:`
         : `Eldorado dopłaca właścicielowi punktu${suffix}:`;
@@ -3395,8 +3721,8 @@
 
       return [
         `<tr><td>${cashLbl}</td><td><strong>${fmtPln(totals.cashExtracted)}</strong></td></tr>`,
-        `<tr><td>Udział właściciela punktu (50%${suffix}):</td><td><strong>${fmtPln(totals.halfProfit)}</strong></td></tr>`,
-        `<tr><td>Udział Eldorado (50%${suffix}):</td><td><strong>${fmtPln(totals.halfProfit)}</strong></td></tr>`,
+        `<tr><td>Udział właściciela punktu (${totals.restText}${suffix}):</td><td><strong>${fmtPln(totals.contractorShare)}</strong></td></tr>`,
+        `<tr><td>Udział Eldorado (${totals.shareText}${suffix}):</td><td><strong>${fmtPln(totals.halfProfit)}</strong></td></tr>`,
         `<tr><td>+ Zwrot kosztów nagród${totals.hasBanknotes ? " i banknotów" : ""} dla Eldorado:</td><td><strong>+${fmtPln(totals.prizesCost)}</strong></td></tr>`,
         `<tr><td>− Karta zaksięgowana na koncie Eldorado${suffix}:</td><td><strong>−${fmtPln(totals.card)}</strong></td></tr>`,
         `<tr class="client-tot-row"><td>${dueLbl}</td><td>${fmtPln(totals.eldoradoTotalDue)}</td></tr>`,
@@ -3646,6 +3972,8 @@
     }
 
     function prepareMachineForm(machineName) {
+      startUnlockKey = "";
+      showZeroTiers = false;
       clearAllFieldErrors();
       const normName = normalizeLegacyMachineName(machineName);
       st.activeMachine = normName;
@@ -3867,7 +4195,7 @@
         `<div class="machine-summary-row"><span>Obrót łączny automatu:</span><strong>${fmtPln(calc.machineTurnover)}</strong></div>` +
         (showPrizes ? renderPrizeBreakdownRows(calc) : "") +
         `<div class="machine-summary-row"><span>Kwota do podziału (po odjęciu zwrotów, serwisu oraz kosztów nagród):</span><strong>${fmtPln(calc.machineTurnoverAfterPrizes)}</strong></div>` +
-        `<div class="machine-summary-green"><span>50% do podziału:</span><span>${fmtPln(calc.fiftyPercentTurnover)}</span></div>`;
+        `<div class="machine-summary-green"><span>${calc.sharePct}% do podziału:</span><span>${fmtPln(calc.fiftyPercentTurnover)}</span></div>`;
     }
 
     function recalc() {
@@ -4013,7 +4341,7 @@
       editingRecordId = null;
       st.activeMachine = newName;
       ensureCatalogHasMachine(newName);
-      if (!st.customSpecs || !st.customSpecs[newName]) setCustomSpec(newName, MACHINE_SPECS[newName] || getMachineSpec(prevName));
+      if (!st.customSpecs || !st.customSpecs[newName]) setCustomSpec(newName, MACHINE_SPECS[newName] || getMachineSpecBase(prevName));
 
       const list = getMachinesForPoint(st.pointName);
       const idx = list.indexOf(curSlot);
@@ -4038,13 +4366,101 @@
       uiPaintSummary();
     }
 
-    const REGISTRY_COUNTS = { "Teddy2Go": 12, "Lucky Star": 14, "Pink Date": 15, "Cymbergaj": 50, "Zbijak": 20, "Spin Win": 8, "Gift Wheel": 20, "Super Shop": 10, "Sky Carnival": 4, "Cute Party": 4, "Fancy Toyland": 5, "Happy Moment": 2, "Winner Time": 3, "Hello Kitty łapka": 6, "Treasure Alliance": 2, "Łapa duża": 8, "Lucky 7": 4, "Bokser": 6, "Bujak": 10, "Buldożer": 1 };
+    const REGISTRY_COUNTS = { "Teddy2Go": 12, "Lucky Star": 14, "Pink Date": 15, "Cymbergaj": 80, "Cymbergaj mały": 20, "Zbijak": 35, "Spin Win": 8, "Gift Wheel": 20, "Super Shop": 15, "Sky Carnival": 4, "Cute Party": 4, "Fancy Toyland": 5, "Happy Moment": 2, "Winner Time": 3, "Hello Kitty łapka": 6, "Treasure Alliance": 2, "Łapa duża": 8, "Lucky 7": 4, "Bokser": 6, "Bujak": 20, "Buldożer": 1, "Młot": 2 };
+
+
+    // ===== Startowa lista punktów i automatów (V20.52) =====
+    const C = "Cymbergaj", CM = "Cymbergaj mały", BU = "Bujak", TA = "Treasure Alliance", HK = "Hello Kitty łapka", SS = "Super Shop", LS = "Lucky Star",
+      SC = "Sky Carnival", T2 = "Teddy2Go", L7 = "Lucky 7", SW = "Spin Win", WT = "Winner Time", BO = "Bokser", LD = "Łapa duża", GW = "Gift Wheel",
+      ZB = "Zbijak", PD = "Pink Date", FT = "Fancy Toyland", HM = "Happy Moment", CP = "Cute Party", BL = "Buldożer", ML = "Młot";
+    const SEED_POINTS = [
+      ["Kino Kołobrzeg", [[C,4],[CM,1],[BU,4],[TA,1],[HK,1],[SS,1],[LS,1],[SC,1],[T2,2],[L7,1],[SW,1],[WT,1]]],
+      ["Kino Pobierowo", [[C,2],[SW,1],[SC,1],[T2,2],[L7,1],[HK,2],[LS,1],[BO,1],[TA,1],[LD,6],[WT,1],[SS,1]]],
+      ["Kino Władysławowo", [[T2,1],[SW,1],[GW,1]]],
+      ["Wicie", [[C,3],[CM,1],[ZB,1],[BU,1],[GW,1]]],
+      ["Unieście Grzegorz Maksjan", [[C,9],[CM,2],[BU,2],[ZB,1],[LS,1]]],
+      ["Łeba Jacek smażalnia", [[ZB,1]]],
+      ["Łeba kemping Turystyczna", [[C,1],[ZB,1]]],
+      ["Łeba Kościuszki", [[ZB,2]]],
+      ["Gąski Krzysztof", [[C,1]]],
+      ["Ustronie Gosia", [[CM,1],[ZB,1],[GW,1]]],
+      ["Ustronie Stołówka", [[C,1],[CM,1],[ZB,1]]],
+      ["Kołobrzeg Deptak Beata", [[ZB,1],[BU,1],[GW,1],[SS,1],[LS,1],[PD,2]]],
+      ["Kołobrzeg Szczepan", [[FT,1],[HK,1],[PD,1]]],
+      ["Kołobrzeg Szaszłyk", [[ZB,1]]],
+      ["Kołobrzeg Kamienny Szaniec", [[C,3],[CM,1],[BO,1],[BU,3],[ZB,2],[ML,1],[GW,1],[BL,1],[PD,2],[LS,1]]],
+      ["Grzybowo Lody", [[C,2],[ZB,1],[GW,1]]],
+      ["Kołobrzeg Rondo", [[HM,1],[ZB,1],[SS,1]]],
+      ["Grzybowo Burger", [[C,2],[ZB,1]]],
+      ["Grzybowo Plaża Gosia", [[C,3],[CM,1],[ZB,2]]],
+      ["Dźwirzyno Wyzwolenia Salon", [[C,1],[PD,2],[LS,1],[GW,1],[HK,1]]],
+      ["Dźwirzyno Wyzwolenia Restauracja", [[SS,1],[GW,1]]],
+      ["Mrzeżyno Letniskowa", [[C,4],[CM,1],[BO,2],[ZB,1],[BU,2],[LD,1],[PD,1],[FT,1]]],
+      ["Mrzeżyno Lody", [[SS,1],[T2,2],[GW,1],[LS,1],[ZB,1]]],
+      ["Mrzeżyno Arendarczyk", [[C,3],[CM,1],[GW,1]]],
+      ["Kołobrzeg Kemping", [[C,1],[ZB,1],[GW,1]]],
+      ["Niechorze Sklep Brzozowa", [[ZB,1],[PD,1],[GW,1]]],
+      ["Niechorze Pani Wanda", [[C,2],[ZB,1],[SS,1],[GW,1],[PD,1]]],
+      ["Rewal Kałużny", [[C,1],[CM,1],[SS,1],[GW,1],[PD,1],[SW,1],[HK,1],[LS,1]]],
+      ["Pobierowo Ośrodek", [[C,2],[ZB,1]]],
+      ["Pustkowo Sklep", [[C,2],[CM,1],[HM,1],[ZB,1]]],
+      ["Pobierowo Krzysztof Monopol", [[GW,1],[SS,1],[SW,1],[CP,1],[ZB,1]]],
+      ["Dziwnówek Pod Widelcem", [[C,3],[CM,1],[ZB,1],[FT,1]]],
+      ["Dziwnów Szaszłyk", [[C,1],[SS,1],[LS,1]]],
+      ["Wisełka Beata", [[C,2],[ZB,1],[GW,1]]],
+      ["Mrzeżyno Wczasowa", [[C,2],[ZB,1]]],
+      ["Świdwin Park Wodny Relax", [[C,1],[CM,1],[BU,1],[LS,1]]],
+      ["Gliwice Sala Zabaw Allegra", [[C,1],[CM,1]]],
+      ["Ostrowiec Świętokrzyski Sala Zabaw", [[ZB,1]]],
+      ["Grudziądz Sala Zabaw", [[ZB,1]]],
+      ["Łazy Ośrodek", [[C,1]]],
+      ["Niechorze Latarnia", [[ZB,1]]],
+      ["Dąbki Kochańska", [[C,4],[FT,1],[LS,1],[SS,1],[SC,1],[L7,1],[T2,1]]]
+    ];
+    const SEED_SHARES = { "Kołobrzeg Kemping": { "Cymbergaj": 40, "Zbijak": 40 } };
+
+    function seedPointsV51() {
+      if (st.seededV51) return;
+      const hasRecords = Object.values(st.records || {}).some(a => Array.isArray(a) && a.length > 0);
+      const hasEvents = Object.values(st.eventsByPoint || {}).some(a => Array.isArray(a) && a.length > 0);
+      if (hasRecords || hasEvents) { st.seededV51 = true; return; }
+      st.points = SEED_POINTS.map(x => x[0]);
+      st.ownPoints = OWN_100_POINTS.slice();
+      st.pointMachines = {}; st.pointSlotSerials = {}; st.machineSerials = {};
+      st.lastKnownEnd = {}; st.lastPrizeStock = {}; st.seasonClosed = {}; st.pointAdjustments = {}; st.eventsByPoint = {}; st.records = {};
+      st.serialSpec = {};
+      const picked = new Set();
+      SEED_POINTS.forEach(([pName, list]) => {
+        const slots = [];
+        list.forEach(([model, n]) => {
+          ensureCatalogHasMachine(model);
+          for (let i = 0; i < n; i++) {
+            const pool = regFreeUnits(model, "").filter(u => !picked.has(String(u).toUpperCase()));
+            const sn = pool.length ? pool[0] : "";
+            if (sn) picked.add(String(sn).toUpperCase());
+            const slotId = makeSlotId(model, sn, slots);
+            slots.push(slotId);
+            setSlotSerial(pName, slotId, model, sn);
+            if (sn) setMachineSerial(pName, model, sn);
+            const sh = SEED_SHARES[pName] && SEED_SHARES[pName][model];
+            if (sh !== undefined && sn) st.serialSpec[sn.toUpperCase()] = { sharePct: sh };
+          }
+        });
+        st.pointMachines[pName] = slots;
+      });
+      st.pointName = st.points[0];
+      st.activeSlotId = st.pointMachines[st.pointName][0] || "";
+      st.activeMachine = normalizeLegacyMachineName(st.activeSlotId.split("::")[0] || st.activeSlotId);
+      st.seededV51 = true;
+      try { saveState(); } catch (e) {}
+    }
 
     function regInit() {
       if (!st.seasonClosed) st.seasonClosed = {};
       if (!st.registry || !st.registry.models) st.registry = { models: {}, units: {} };
       Object.keys(REGISTRY_COUNTS).forEach(m => {
         if (!st.registry.models[m]) st.registry.models[m] = { prefix: getSerialPrefixForMachine(m), count: REGISTRY_COUNTS[m] };
+        else if (st.registry.models[m].count < REGISTRY_COUNTS[m]) st.registry.models[m].count = REGISTRY_COUNTS[m];
       });
       regBuildUnits();
     }
@@ -4228,11 +4644,11 @@
         prefixes.forEach((p, i) => {
           const nm = spec.prizeTiers === 1 ? "nagroda 1" : "nagroda " + (i + 1);
           if (!F(st[p + "Start"])) issues.push({ label: nm + " — stan początkowy (wpisz 0, jeśli brak)", id: p + "StartInput", skippable: false, startField: true });
-          if (isEnd && !F(st[p + "Left"]) && !F(st[p + "Issued"])) issues.push({ label: nm + " — zostało lub wydane (wpisz 0, jeśli brak)", id: p + "LeftInput", skippable: false, startField: false });
+          if (isEnd && !F(st[p + "Left"]) && !F(st[p + "Issued"]) && !(F(st[p + "Start"]) && numVal(st[p + "Start"]) === 0)) issues.push({ label: nm + " — zostało lub wydane (wpisz 0, jeśli brak)", id: p + "LeftInput", skippable: false, startField: false });
         });
         if (spec.hasBanknotes) {
           if (!F(st.bnStart)) issues.push({ label: "banknoty — stan początkowy (wpisz 0, jeśli brak)", id: "bnStartInput", skippable: false, startField: true });
-          if (isEnd && !F(st.bnLeft) && !F(st.bnSpent)) issues.push({ label: "banknoty — zostało lub wydane (wpisz 0, jeśli brak)", id: "bnLeftInput", skippable: false, startField: false });
+          if (isEnd && !F(st.bnLeft) && !F(st.bnSpent) && !(F(st.bnStart) && numVal(st.bnStart) === 0)) issues.push({ label: "banknoty — zostało lub wydane (wpisz 0, jeśli brak)", id: "bnLeftInput", skippable: false, startField: false });
         }
       }
       return issues;
@@ -4294,11 +4710,13 @@
       prepareMachineForm(norm);
       saveState();
       uiPaint();
-      if (st.phase === "end") {
-        const missing = getMissingStartChecklist(st.pointName, norm, st.year, st);
-        if (missing.length > 0) {
-          msg("Koniec rozliczenia zablokowany — brakuje: " + missing.join(" oraz "));
-        }
+      const missing = getMissingStartChecklist(st.pointName, norm, st.year, st);
+      if (st.phase === "end" && missing.length > 0) {
+        setPhase("start");
+        msg("Ten automat nie ma jeszcze licznika początkowego — przełączono na „Początek sezonu”. Brakuje: " + missing.join(" oraz "));
+      } else if (st.phase === "start" && missing.length === 0) {
+        setPhase("end");
+        msg("Ten automat ma już licznik początkowy — przełączono na „Rozliczenie / koniec”.");
       }
     }
 
@@ -4328,7 +4746,7 @@
 
     function updateLastKnownEndForEntry(pointName, entry) {
       const normM = normalizeLegacyMachineName(entry.machine);
-      const spec = getMachineSpec(normM);
+      const spec = getSpecFor(entry, normM);
       if (!isValidSerialNumber(entry.serial)) return;
       const instKey = getInstanceKey(pointName, normM, entry.serial);
       const isStartOnly = entry.phase === "start" && !hasEndReading(entry.mechEnd) && !hasEndReading(entry.elecEnd) &&
@@ -4394,7 +4812,7 @@
 
     function seedStockFromStartOnlyRecord(pName, entry) {
       const normM = normalizeLegacyMachineName(entry.machine);
-      const spec = getMachineSpec(normM);
+      const spec = getSpecFor(entry, normM);
       if (!isValidSerialNumber(entry.serial)) return;
       if (!(spec.prizeTiers > 0 && spec.hasPrizeCounter !== false)) return;
       const isStartOnly = entry.phase === "start" && !hasEndReading(entry.mechEnd) && !hasEndReading(entry.elecEnd) &&
@@ -4472,7 +4890,7 @@
       if (!isValidSerialNumber(sn)) return "";
       const rows = getRecordsForInstanceYear(pointName, machineName, yearVal, sn).slice().sort(compareChronological);
       if (rows.length === 0) return "";
-      const spec = getMachineSpec(machineName);
+      const spec = getMachineSpec(machineName, sn);
 
       if (Array.isArray(spec.counters) && spec.counters.length > 0) {
         return spec.counters.map((label, idx) => {
@@ -4572,6 +4990,17 @@
       }
 
       let skipsForEntry = [];
+      if (st.phase === "end" && spec.prizeTiers > 0 && spec.hasPrizeCounter !== false) {
+        const zp = spec.prizeTiers === 1 ? ["sp"] : Array.from({ length: spec.prizeTiers }, (_, i) => "t" + (i + 1));
+        zp.forEach(p => {
+          if (hasFilledNumber(st[p + "Start"]) && numVal(st[p + "Start"]) === 0 && !hasFilledNumber(st[p + "Left"]) && !hasFilledNumber(st[p + "Issued"])) {
+            st[p + "Left"] = "0"; st[p + "Issued"] = "0";
+          }
+        });
+        if (spec.hasBanknotes && hasFilledNumber(st.bnStart) && numVal(st.bnStart) === 0 && !hasFilledNumber(st.bnLeft) && !hasFilledNumber(st.bnSpent)) {
+          st.bnLeft = "0"; st.bnSpent = "0";
+        }
+      }
       const reqIssues = collectRequiredIssues(spec, st.phase);
       if (reqIssues.length > 0) {
         const hard = reqIssues.filter(x => !x.skippable);
@@ -4641,6 +5070,9 @@
         _seq: recSeq,
         machine: normM,
         serial: rawSerial,
+        sharePct: (existingRec && existingRec.sharePct !== undefined && existingRec.sharePct !== "") ? Number(existingRec.sharePct) : resolveSharePct({ pointName: st.pointName, machine: normM, serial: rawSerial }),
+        specTiers: hasSnap(existingRec) ? Number(existingRec.specTiers) : spec.prizeTiers,
+        specBn: hasSnap(existingRec) ? (existingRec.specBn === 0 || existingRec.specBn === "0" ? 0 : 1) : (spec.hasBanknotes ? 1 : 0),
         phase: st.phase,
         pulseMult: numVal(st.pulseMult) || spec.mult,
         cardInCounter: Boolean(spec.cardInCounter),
@@ -4918,7 +5350,7 @@
 
     function buildRecordRowsHtml(item) {
       const mName = normalizeLegacyMachineName(item.machine);
-      const spec = getMachineSpec(mName);
+      const spec = getSpecFor(item, mName);
       const showPrizes = spec.prizeTiers > 0 && spec.hasPrizeCounter !== false;
       const periodService = getServiceForRecord(st.pointName, mName, item.year, item);
       const periodRefund = getRefundForRecord(st.pointName, mName, item.year, item);
@@ -4983,7 +5415,7 @@
 
       if (!isStartOnly) {
         rows.push(["Kwota do podziału", fmtPln(calc.machineTurnoverAfterPrizes)]);
-        rows.push(["50% do podziału", fmtPln(calc.fiftyPercentTurnover)]);
+        rows.push([calc.sharePct + "% do podziału", fmtPln(calc.fiftyPercentTurnover)]);
       }
 
       return rows.map(([k, v], idx) => {
@@ -5036,7 +5468,7 @@
 
       const mainHtml = rows.map(item => {
         const mName = normalizeLegacyMachineName(item.machine);
-        const spec = getMachineSpec(mName);
+        const spec = getSpecFor(item, mName);
         const isStartOnly = !isEndSettlementRecord(item);
         const periodService = getServiceForRecord(pointName, mName, yearVal, item);
         const periodRefund = getRefundForRecord(pointName, mName, yearVal, item);
@@ -5068,7 +5500,7 @@
         `<tr class="client-tot-row"><td colspan="3">Obrót łączny automatów (bieżący okres):</td><td>${fmtPln(totals.machineTurnover)}</td></tr>` +
         `<tr class="client-calc-row"><td colspan="3">− Koszt nagród${totals.hasBanknotes ? " i banknotów" : ""} (bieżący okres):</td><td>−${fmtPln(totals.prizesCost)}</td></tr>` +
         `<tr class="client-calc-row"><td colspan="3">= Kwota do podziału (bieżący okres):</td><td>${fmtPln(totals.turnover)}</td></tr>` +
-        `<tr class="client-calc-final"><td colspan="3">50% do podziału (bieżący okres):</td><td>${fmtPln(totals.halfProfit)}</td></tr>`;
+        `<tr class="client-calc-final"><td colspan="3">Udział właściciela punktu (${totals.restText}, bieżący okres):</td><td>${fmtPln(totals.contractorShare)}</td></tr>`;
 
       tbody.innerHTML = mainHtml + summaryHtml;
     }
@@ -5144,7 +5576,7 @@
       const eldLbl = document.getElementById("cumEldoradoLabel");
       const eldAmt = document.getElementById("cumEldoradoAmount");
       if (eldLbl && eldAmt) {
-        eldLbl.textContent = cumTotals.own100 ? "DOCHÓD ELDORADO (100% NARASTAJĄCO):" : "UDZIAŁ ELDORADO (50% NARASTAJĄCO):";
+        eldLbl.textContent = cumTotals.own100 ? "DOCHÓD ELDORADO (100% NARASTAJĄCO):" : "UDZIAŁ ELDORADO (" + cumTotals.shareText.toUpperCase() + " NARASTAJĄCO):";
         eldAmt.textContent = fmtPln(cumTotals.halfProfit);
       }
     }
@@ -5202,11 +5634,11 @@
         document.getElementById("setNetProfit").textContent = fmtPln(totals.netProfit);
         splitBox.classList.add("hidden");
       } else {
-        document.getElementById("setNetProfitLabel").textContent = "UDZIAŁ ELDORADO (50% DO PODZIAŁU):";
+        document.getElementById("setNetProfitLabel").textContent = "UDZIAŁ ELDORADO (" + totals.shareText.toUpperCase() + " DO PODZIAŁU):";
         document.getElementById("setNetProfit").textContent = fmtPln(totals.halfProfit);
         splitBox.classList.remove("hidden");
-        document.getElementById("setPointShareLabel").textContent = "UDZIAŁ KONTRAHENTA / PUNKTU (50% DO PODZIAŁU):";
-        document.getElementById("setHalfProfit").textContent = fmtPln(totals.halfProfit);
+        document.getElementById("setPointShareLabel").textContent = "UDZIAŁ KONTRAHENTA / PUNKTU (" + totals.restText.toUpperCase() + " DO PODZIAŁU):";
+        document.getElementById("setHalfProfit").textContent = fmtPln(totals.contractorShare);
       }
 
       renderPartnerSettlement(st.pointName, totals);
@@ -5222,7 +5654,7 @@
       document.getElementById("settlementCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
       msg(totals.own100
         ? "Podliczono punkt własny " + st.pointName + " (" + yr + "): 100% = " + fmtPln(totals.netProfit)
-        : "Podliczono " + st.pointName + " (" + yr + "): 50% = " + fmtPln(totals.halfProfit));
+        : "Podliczono " + st.pointName + " (" + yr + "): " + totals.shareText + " = " + fmtPln(totals.halfProfit));
     }
 
     function getAllAvailableYears() {
@@ -5249,7 +5681,7 @@
       const yr = Number(sel.value) || currentSelected;
 
       const allPoints = Array.from(new Set([].concat(st.points || [], Object.keys(st.records || {}))));
-      let meterGrossAll = 0, cardOutAll = 0, machineTurnoverAll = 0, cardAll = 0, serviceAll = 0, refundsAll = 0, prizesCountAll = 0, prizesCostAll = 0, ownPointsSum = 0, sharedPointsGross = 0, totalEntries = 0, activePoints = 0;
+      let meterGrossAll = 0, cardOutAll = 0, machineTurnoverAll = 0, cardAll = 0, serviceAll = 0, refundsAll = 0, prizesCountAll = 0, prizesCostAll = 0, ownPointsSum = 0, sharedPointsGross = 0, sharedPointsHalfSum = 0, totalEntries = 0, activePoints = 0;
       const ownBreakdown = [];
 
       allPoints.forEach(pName => {
@@ -5269,11 +5701,12 @@
           ownBreakdown.push({ name: pName, amount: pt.netProfit, rows: pt.totalRows });
         } else {
           sharedPointsGross = cleanNum(sharedPointsGross + pt.netProfit);
+          sharedPointsHalfSum = cleanNum(sharedPointsHalfSum + pt.halfProfit);
         }
       });
 
       const totalTurnoverAll = cleanNum(machineTurnoverAll);
-      const sharedPointsHalf = cleanNum(sharedPointsGross / 2);
+      const sharedPointsHalf = cleanNum(sharedPointsHalfSum);
       const myTotalIncome = cleanNum(ownPointsSum + sharedPointsHalf);
       const anyBnYear = hasAnyBanknotesInYear(yr);
 
@@ -5343,15 +5776,15 @@
         "t4_start", "t4_zostalo", "t4_wydane", "t4_wartosc",
         "t5_start", "t5_zostalo", "t5_wydane", "t5_wartosc",
         "bn_start", "bn_zostalo", "bn_wydane",
-        "obrot_z_automatow", "gotowka_na_punkcie", "koszt_nagrod", "do_podzialu", "udzial_50", "stanowiska_json", "typ_wpisu", "brak_odczytu", "zuzyte_dolozenia", "zdjety"
+        "obrot_z_automatow", "gotowka_na_punkcie", "koszt_nagrod", "do_podzialu", "udzial_50", "stanowiska_json", "typ_wpisu", "brak_odczytu", "zuzyte_dolozenia", "zdjety", "progi_nagrod", "banknoty_wl", "udzial_pct"
       ];
       const lines = [headers.join(";")];
       const metaRow = new Array(headers.length).fill("");
       metaRow[0] = "__meta__";
       metaRow[headers.indexOf("typ_wpisu")] = "meta";
       metaRow[headers.indexOf("stanowiska_json")] = JSON.stringify({
-        v: "V20.38", savedAt: new Date().toISOString(), registry: st.registry, points: st.points, ownPoints: st.ownPoints,
-        catalogMachines: st.catalogMachines, customSpecs: st.customSpecs, machineSerials: st.machineSerials,
+        v: "V20.52", savedAt: new Date().toISOString(), registry: st.registry, points: st.points, ownPoints: st.ownPoints,
+        catalogMachines: st.catalogMachines, customSpecs: st.customSpecs, serialSpec: st.serialSpec, machineSerials: st.machineSerials,
         pointSlotSerials: st.pointSlotSerials, pointMachines: st.pointMachines, seasonClosed: st.seasonClosed
       });
       lines.push(metaRow.map(csvEscape).join(";"));
@@ -5381,7 +5814,9 @@
             Array.isArray(r.subCounters) && r.subCounters.length > 0 ? JSON.stringify(r.subCounters) : "", "rozliczenie",
             Array.isArray(r.skips) && r.skips.length > 0 ? JSON.stringify(r.skips) : "",
             Array.isArray(r.topupIds) && r.topupIds.length > 0 ? JSON.stringify(r.topupIds) : "",
-            r.removed ? JSON.stringify(r.removed) : ""
+            r.removed ? JSON.stringify(r.removed) : "",
+            hasSnap(r) ? r.specTiers : "", hasSnap(r) ? ((r.specBn === 0 || r.specBn === "0") ? "0" : "1") : "",
+            (r.sharePct !== undefined && r.sharePct !== "") ? r.sharePct : ""
           ].map(csvEscape).join(";"));
         });
 
@@ -5412,7 +5847,7 @@
     }
 
     function dataSig() {
-      const str = JSON.stringify([st.points, st.ownPoints, st.pointMachines, st.pointSlotSerials, st.registry, st.records, st.eventsByPoint, st.customSpecs, st.seasonClosed]);
+      const str = JSON.stringify([st.points, st.ownPoints, st.pointMachines, st.pointSlotSerials, st.registry, st.records, st.eventsByPoint, st.customSpecs, st.seasonClosed, st.serialSpec]);
       let h = 5381;
       for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0;
       return h + ":" + str.length;
@@ -5689,7 +6124,7 @@
         }
         if (cleanSn) importedPointSlotSerials[getSlotKey(pName, matchedSlot)] = cleanSn;
         if (cardInCounterVal === "0" || cardInCounterVal === "1") {
-          importedCustomSpecs[cleanM] = cloneSpecWithOverrides(getMachineSpec(cleanM), { cardInCounter: cardInCounterVal === "1" });
+          importedCustomSpecs[cleanM] = cloneSpecWithOverrides(getMachineSpecBase(cleanM), { cardInCounter: cardInCounterVal === "1" });
         }
       };
 
@@ -5754,7 +6189,7 @@
         importedRecords[pName].push({
           id: "rec_csv_" + i + "_" + seq, year: yr, date: dt, ts: parseDateStrToTs(dt, Date.now()) + seq,
           _seq: seq, machine: mName, serial: sn, phase,
-          pulseMult: numVal(getCol(cells, "mnoznik", 7)) || getMachineSpec(mName).mult,
+          pulseMult: numVal(getCol(cells, "mnoznik", 7)) || getMachineSpecBase(mName).mult,
           cardInCounter: cardFlag === "1", machineCard: cardAmt, cardAmount: cardAmt,
           serviceDeduct: servAmt, refundsDeduct: refAmt,
           frozenService: phase === "end" ? servAmt : undefined,
@@ -5771,6 +6206,9 @@
           t4Start: getCol(cells, "t4_start", 37), t4Left: getCol(cells, "t4_zostalo", 38), t4Issued: getCol(cells, "t4_wydane", 39), t4Val: getCol(cells, "t4_wartosc", 40),
           t5Start: getCol(cells, "t5_start", 41), t5Left: getCol(cells, "t5_zostalo", 42), t5Issued: getCol(cells, "t5_wydane", 43), t5Val: getCol(cells, "t5_wartosc", 44),
           bnStart: getCol(cells, "bn_start", 45), bnLeft: getCol(cells, "bn_zostalo", 46), bnSpent: getCol(cells, "bn_wydane", 47),
+          specTiers: (() => { const v = Number(getCol(cells, "progi_nagrod", 59)); return v > 0 ? v : undefined; })(),
+          sharePct: (() => { const raw = getCol(cells, "udzial_pct", 61); const v = Number(raw); return (raw !== "" && Number.isFinite(v)) ? v : undefined; })(),
+          specBn: (() => { const v = getCol(cells, "banknoty_wl", 60); return v === "0" ? 0 : (v === "1" ? 1 : undefined); })(),
           removed: (() => { try { const o = JSON.parse(getCol(cells, "zdjety", 58) || "null"); return o && typeof o === "object" ? o : undefined; } catch (e) { return undefined; } })(),
           topupIds: (() => { try { const a = JSON.parse(getCol(cells, "zuzyte_dolozenia", 57) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } })(),
           skips: (() => { try { const a = JSON.parse(getCol(cells, "brak_odczytu", 56) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } })()
@@ -5829,6 +6267,7 @@
       st.seasonClosed = (metaObj && metaObj.seasonClosed) || {};
       if (metaObj) {
         if (metaObj.registry) st.registry = metaObj.registry;
+        if (metaObj.serialSpec && typeof metaObj.serialSpec === "object") st.serialSpec = metaObj.serialSpec;
         if (Array.isArray(metaObj.catalogMachines)) st.catalogMachines = Array.from(new Set(CATALOG_MACHINES.concat(metaObj.catalogMachines)));
         if (metaObj.machineSerials) st.machineSerials = metaObj.machineSerials;
       }
@@ -5877,7 +6316,7 @@
 
 
     const MACHINE_MEDIA = {
-      "Teddy2Go": "teddy2go", "Lucky Star": "luckystar", "Pink Date": "pinkdate", "Cymbergaj": "cymbergaj", "Zbijak": "zbijak",
+      "Teddy2Go": "teddy2go", "Lucky Star": "luckystar", "Pink Date": "pinkdate", "Cymbergaj": "cymbergaj", "Cymbergaj mały": "cymbergaj", "Zbijak": "zbijak",
       "Spin Win": "spinwin", "Gift Wheel": "giftwheel", "Super Shop": "supershop", "Sky Carnival": "skycarnival",
       "Cute Party": "cutepary", "Fancy Toyland": "fancytoyland", "Happy Moment": "happymoment", "Winner Time": "winnertime",
       "Hello Kitty łapka": "hellokitty", "Treasure Alliance": "treasure", "Łapa duża": "lapaduza", "Lucky 7": "lucky7",
@@ -6058,7 +6497,7 @@
             : '<span class="entry-badge entry-badge-end">KONIEC</span>';
           const rightSummary = isStartOnly
             ? '<span class="sub" style="margin:0;">stan startowy</span>'
-            : '<strong style="color:#4ade80; font-size:12px;">50%: ' + fmtPln(calc.fiftyPercentTurnover) + '</strong>';
+            : '<strong style="color:#4ade80; font-size:12px;">' + calc.sharePct + '%: ' + fmtPln(calc.fiftyPercentTurnover) + '</strong>';
           titleWrap.innerHTML = formatDateBadgeHtml(item.date) + " <strong>" + escapeHtml(mName) + escapeHtml(snText) + "</strong>" + badgeHtml + " · " + rightSummary;
           titleWrap.onclick = () => safeRun(() => startEditRecordById(item.id));
 
@@ -6104,7 +6543,7 @@
         sumBox.classList.remove("hidden");
         sumBox.innerHTML = totals.own100
           ? "Podsumowanie punktu własnego (" + totals.count + " rozliczeń): dochód 100% = " + fmtPln(totals.netProfit)
-          : "Podsumowanie punktu (" + totals.count + " rozliczeń): do podziału = " + fmtPln(totals.turnover) + " · udział 50% = " + fmtPln(totals.halfProfit);
+          : "Podsumowanie punktu (" + totals.count + " rozliczeń): do podziału = " + fmtPln(totals.turnover) + " · udział " + totals.shareText + " = " + fmtPln(totals.halfProfit);
       }
     }
 
@@ -6146,11 +6585,27 @@
       }
 
       if (!Array.isArray(st.points) || st.points.length === 0) st.points = DEFAULT_POINTS.slice();
+      if (!st.migrDefaultPointsV39) {
+        st.migrDefaultPointsV39 = true;
+        LEGACY_DEFAULT_POINTS_TO_PURGE.forEach(target => {
+          if (!st.points.includes(target)) return;
+          st.points = st.points.filter(p => p !== target);
+          if (Array.isArray(st.ownPoints)) st.ownPoints = st.ownPoints.filter(p => p !== target);
+          ["pointMachines", "records", "eventsByPoint"].forEach(k => { if (st[k]) delete st[k][target]; });
+          [st.pointAdjustments, st.lastKnownEnd, st.lastPrizeStock, st.machineSerials, st.pointSlotSerials].forEach(map => {
+            Object.keys(map || {}).forEach(k => { if (k.startsWith(target + "::")) delete map[k]; });
+          });
+          Object.keys(st.seasonClosed || {}).forEach(k => { if (k.startsWith(target + "::")) delete st.seasonClosed[k]; });
+        });
+        if (st.points.length === 0) st.points = DEFAULT_POINTS.slice();
+        if (!st.points.includes(st.pointName)) { st.pointName = st.points[0]; st.activeSlotId = ""; }
+      }
       if (!Array.isArray(st.ownPoints)) st.ownPoints = OWN_100_POINTS.slice();
       OWN_100_POINTS.forEach(p => { if (!hasCaseInsensitive(st.ownPoints, p)) st.ownPoints.push(p); });
       if (!Array.isArray(st.catalogMachines) || st.catalogMachines.length === 0) st.catalogMachines = CATALOG_MACHINES.slice();
       st.catalogMachines = Array.from(new Set([].concat(CATALOG_MACHINES, st.catalogMachines.map(normalizeLegacyMachineName).filter(Boolean))));
       if (!st.customSpecs || typeof st.customSpecs !== "object") st.customSpecs = {};
+      if (!st.serialSpec || typeof st.serialSpec !== "object") st.serialSpec = {};
       if (!st.lastKnownEnd || typeof st.lastKnownEnd !== "object") st.lastKnownEnd = {};
       if (!st.lastPrizeStock || typeof st.lastPrizeStock !== "object") st.lastPrizeStock = {};
       if (!st.eventsByPoint || typeof st.eventsByPoint !== "object") st.eventsByPoint = {};
@@ -6159,6 +6614,7 @@
       if (!st.pointMachines || typeof st.pointMachines !== "object") st.pointMachines = {};
 
       regInit();
+      seedPointsV51();
       st.points.forEach(p => ensurePointStructure(p));
       if (!st.points.includes(st.pointName)) st.pointName = st.points[0];
       ensurePointStructure(st.pointName);
@@ -6194,9 +6650,23 @@
       if (!btn) return;
       const isField = el => el && el.tagName === "INPUT" && /^(number|text|tel|search)$/i.test(el.type || "text") && !el.readOnly && !el.disabled;
       const isStartField = el => /Start(Input)?$/.test(el.id || "") || /^subInp_\d+_\w*Start$/.test(el.id || "");
+      const valOf = id => { const e = document.getElementById(id); return e ? numVal(e.value) : 0; };
+      const skipForNext = el => {
+        if (el === document.activeElement) return false;
+        const id = el.id || "";
+        // kwota nagrody (Wartość) już wpisana -> pomijaj; pusta/0 -> zatrzymaj się, bo trzeba ją podać
+        if (/^(sp|t[1-5])ValInput$/.test(id)) return valOf(id) > 0;
+        if (st.phase !== "end") return false;
+        // próg/banknoty bez stanu początkowego (0) -> nie ma czego liczyć, pomijaj Zostało/Wydane
+        let m = /^(sp|t[1-5])(Left|Issued)Input$/.exec(id);
+        if (m) return valOf(m[1] + "StartInput") === 0;
+        if (id === "bnLeftInput" || id === "bnSpentInput") return valOf("bnStartInput") === 0;
+        return false;
+      };
       const fields = () => Array.from(document.querySelectorAll("input, select")).filter(el =>
         !el.disabled && el.type !== "hidden" && el.type !== "checkbox" && el.type !== "file" && el.type !== "button" && !el.readOnly && el.offsetParent !== null &&
-        !(st.phase === "end" && isStartField(el) && el !== document.activeElement));
+        !(st.phase === "end" && isStartField(el) && el !== document.activeElement) &&
+        !skipForNext(el));
       const place = () => {
         const vv = window.visualViewport;
         const bottomGap = vv ? Math.max(0, window.innerHeight - (vv.height + vv.offsetTop)) : 0;
@@ -6226,6 +6696,8 @@
         loadState();
         setupPointHoldToDelete();
         setupEditMachinesHold();
+        setupStartUnlockHold();
+        bindResetAllButton();
         prepareMachineForm(st.activeMachine);
         uiPaint();
         updateUndoCsvButton();
