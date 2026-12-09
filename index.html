@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#111111">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="LC TEST">
-  <title>Lucky Cash TEST A4</title>
+  <title>Lucky Cash TEST A6</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -196,6 +196,21 @@
     }
     html.tile-img-green #machineButtons button.active .serial-tag { color: #0b4a17 !important; }
 
+    /* U23: wybór punktu */
+    .point-pick-title { display: block; font-size: 17px; font-weight: 800; color: #e2e8f0; margin: 0 0 8px; }
+    select.point-pick-select { height: 54px; font-size: 18px; font-weight: 700; padding: 8px 12px; }
+    .tool-tiles button.tt-red {
+      border: 2px solid #fca5a5; color: #ffffff; text-shadow: 0 1px 2px rgba(80,0,0,0.55);
+      background: linear-gradient(180deg, #f87171 0%, #ef4444 46%, #dc2626 54%, #b91c1c 100%);
+      box-shadow: inset 0 0 0 2px #991b1b, inset 0 7px 10px rgba(255,255,255,0.25);
+    }
+    /* U24: karta CSV z większymi odstępami */
+    .csv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .csv-grid button { min-height: 50px; font-size: 15px; }
+    button.csv-wide { width: 100%; margin-top: 12px; padding: 12px; font-size: 13px; }
+    /* U28: osobne ramki w karcie rozliczenia */
+    .settle-frame { border: 1px solid #334155; border-radius: 14px; background: #0f172a; padding: 12px 10px; margin: 0 0 12px; }
+    #taxPanel.settle-frame:empty { display: none; }
     /* U10: ramka na przyciski nad kafelkami */
     .tool-frame { border: 1px solid #334155; border-radius: 14px; background: #0f172a; padding: 12px 10px; margin: 0 0 12px; }
     .tool-frame .tool-tiles { margin: 0; }
@@ -801,16 +816,16 @@
   </style>
 </head>
 <body>
-  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka A4 · osobne dane, nie rusza prawdziwej aplikacji</div><h1>Lucky Cash <span class="sub" style="font-weight:600;">TEST A4</span></h1>
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka A6 · osobne dane, nie rusza prawdziwej aplikacji</div><h1>Lucky Cash <span class="sub" style="font-weight:600;">TEST A6</span></h1>
   <div id="statusSub" class="sub">Gotowe</div>
   <div id="csvAgeBar" class="warn-card-banner" style="position:sticky; top:0; z-index:20; margin:0 0 10px 0;"></div>
 
   <div class="card">
-    <span class="label label-compact" style="margin-bottom:4px;">Punkt</span>
-    <div class="point-row">
-      <select id="pointSelect" onchange="safeRun(() => selectPoint(this.value))"></select>
-      <button class="b-blue" style="padding:11px 10px;" type="button" onclick="safeRun(() => toggleAddBox('point'))">+ Punkt</button>
-      <button id="deletePointBtn" class="b-red" style="padding:11px 10px;" type="button" title="Przytrzymaj 3s aby usunąć punkt">Usuń<span id="deletePointHoldBar" class="hold-bar"></span></button>
+    <span class="point-pick-title">Wybierz punkt</span>
+    <select id="pointSelect" class="point-pick-select" onchange="safeRun(() => selectPoint(this.value))"></select>
+    <div class="tool-tiles" style="margin:14px 0 8px;">
+      <button id="addPointHoldBtn" class="tt-blue" type="button" title="Przytrzymaj 1,5 s, aby dodać punkt">+ Punkt<span id="addPointHoldBar" class="hold-bar"></span></button>
+      <button id="deletePointBtn" class="tt-red" type="button" title="Przytrzymaj 3 s, aby usunąć punkt">Usuń punkt<span id="deletePointHoldBar" class="hold-bar"></span></button>
     </div>
 
     <div id="addPointBox" class="add-box hidden">
@@ -852,44 +867,23 @@
 
 
   <div class="card">
-    <div class="grid4" style="margin-bottom: 6px;">
+    <div class="csv-grid">
       <button class="b-green" type="button" onclick="safeRun(uiSaveCsv)">Zapisz CSV</button>
       <button class="b-slate" type="button" onclick="safeRun(triggerCsvImport)">Wczytaj CSV</button>
       <button class="b-cyan" type="button" onclick="safeRun(runSettlementSummary)">Podlicz</button>
       <button class="b-indigo" type="button" onclick="safeRun(() => toggleYearSummary())">Rok</button>
     </div>
-    <button class="b-slate" style="width:100%; margin-top:6px; padding:9px; font-size:12px;" type="button" onclick="safeRun(uiSendCsvMail)">✉ Wyślij kopię CSV (mail / udostępnij)</button>
+    <button class="b-slate csv-wide" type="button" onclick="safeRun(uiSendCsvMail)">✉ Wyślij kopię CSV (mail / udostępnij)</button>
     <div id="undoCsvWrap" class="hidden" style="margin-top:6px;">
       <button class="b-amber" style="width:100%; padding:8px; font-size:12px;" type="button" onclick="safeRun(undoCsvImport)">Cofnij ostatnie wczytanie CSV</button>
     </div>
     <div id="undoOpWrap" class="hidden" style="margin-top:6px;">
       <button id="undoOpBtn" class="b-amber" style="width:100%; padding:10px; font-size:12px;" type="button"><span id="undoOpLabel">Cofnij</span><span id="undoOpHoldBar" class="hold-bar hold-bar-amber"></span></button>
     </div>
-    <button id="resetAllBtn" class="b-red" style="width:100%; margin-top:10px; padding:10px; font-size:12px;" type="button">🗑 Zacznij od zera — kasuje wszystkie dane (przytrzymaj 10 s)<span id="resetAllBar" class="hold-bar"></span></button>
+    <button id="resetAllBtn" class="b-red csv-wide" type="button">🗑 Zacznij od zera — kasuje wszystkie dane (przytrzymaj 10 s)<span id="resetAllBar" class="hold-bar"></span></button>
     <input id="csvFileInput" type="file" accept=".csv,text/csv" class="hidden" onchange="safeRun(() => handleCsvFile(event))">
-    <button class="b-slate" style="width:100%; margin-top:6px; padding:8px; font-size:12px;" type="button" onclick="safeRun(toggleAutoBackups)">Kopie automatyczne (w przeglądarce)</button>
+    <button class="b-slate csv-wide" type="button" onclick="safeRun(toggleAutoBackups)">Kopie automatyczne (w przeglądarce)</button>
     <div id="autoBackupBox" class="hidden" style="margin-top:6px;"><select id="autoBackupSelect" style="margin-bottom:6px;"></select><button class="b-amber" style="width:100%;" type="button" onclick="safeRun(restoreAutoBackup)">Przywróć wybraną kopię</button></div>
-  </div>
-
-  <div class="card">
-    <button class="b-indigo" style="width:100%;" type="button" onclick="safeRun(toggleRegistry)">Rejestr automatów (numery seryjne)</button>
-    <div id="registryBox" class="hidden" style="margin-top:8px;">
-      <div class="sub">Ilość sztuk każdego modelu. Numery powstają automatycznie (np. T2G-01…). Ilość można tylko zwiększać.</div>
-      <div id="registryRows"></div>
-      <div class="add-box" style="margin-top:8px;">
-        <span class="label label-compact">Nowy model (bez zmiany kodu)</span>
-        <div class="grid3"><div><span class="label">Nazwa</span><input id="regNewName" type="text"></div><div><span class="label">Prefiks</span><input id="regNewPrefix" type="text" placeholder="np. ABC-"></div><div><span class="label">Sztuk</span><input id="regNewCount" type="number" min="1"></div></div>
-        <div class="grid2"><div><span class="label">Progi nagród</span><select id="regNewTiers"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div><div></div></div>
-        <label class="check-item-box" style="margin-bottom:6px;"><input id="regNewBn" type="checkbox"><span>Banknoty</span></label>
-        <label class="check-item-box" style="margin-bottom:8px;"><input id="regNewCard" type="checkbox"><span>Karta wliczona w licznik</span></label>
-        <button class="b-green" style="width:100%;" type="button" onclick="safeRun(regAddModel)">Dodaj model do rejestru</button>
-      </div>
-      <div class="add-box">
-        <span class="label label-compact">Etykieta sztuki (np. C25 z kluczyka)</span>
-        <select id="regLabelUnit" style="margin-bottom:6px;"></select>
-        <div class="name-confirm-row"><input id="regLabelText" type="text" placeholder="Np. C25"><button class="b-green" type="button" onclick="safeRun(regSaveLabel)">Zapisz</button><span></span></div>
-      </div>
-    </div>
   </div>
 
   <div id="yearSummaryCard" class="year-card hidden">
@@ -968,7 +962,7 @@
         <button id="editMachinesHoldBtn" class="tt-grey" type="button" title="Przytrzymaj 2 s, aby otworzyć edycję automatów w punkcie">
           Edytuj automaty<span id="editMachinesHoldBar" class="hold-bar hold-bar-amber"></span>
         </button>
-        <button id="addMachineHoldBtn" class="tt-blue" type="button" title="Przytrzymaj 1 s, aby dodać automat">
+        <button id="addMachineHoldBtn" class="tt-blue" type="button" title="Przytrzymaj 1,5 s, aby dodać automat">
           + Automat<span id="addMachineHoldBar" class="hold-bar"></span>
         </button>
       </div>
@@ -1319,12 +1313,7 @@
   </div>
 
   <div id="settlementCard" class="settlement-card hidden">
-    <button class="b-indigo" style="width:100%; margin-bottom:8px; padding:11px; font-size:13px;" type="button" onclick="safeRun(printPointReport)">📄 Raport punktu do PDF / druku (wszystkie automaty + podsumowanie)</button>
-    <label id="reportCompareWrap" class="check-item-box hidden" style="margin:0 0 8px;"><input type="checkbox" id="reportCompareChk"><span>Dołącz do PDF porównanie: brak dokumentu / rachunek / faktura VAT</span></label>
-    <label id="reportSimWrap" class="check-item-box hidden" style="margin:0 0 8px;"><input type="checkbox" id="reportSimChk"><span>Dołącz do PDF symulację podatku klienta (ryczałt)</span></label>
-    <div id="reportMsg" class="sub" style="margin:0 0 8px; text-align:center; color:#fbbf24;"></div>
-    <div id="settleStatus" class="sub" style="margin:0 0 6px; text-align:center;"></div>
-    <button class="b-green" style="width:100%; margin-bottom:8px; padding:11px; font-size:13px;" type="button" onclick="safeRun(doSettlePoint)">✅ Rozlicz punkt (zapisz rozliczenie w historii)</button>
+    <div class="settle-frame">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px;">
       <div style="font-size:17px; font-weight:800; color:#7dd3fc;">
         <span id="settlementTitle">Rozliczenie: Kino Kołobrzeg</span>
@@ -1332,9 +1321,8 @@
       </div>
       <span id="settlementCount" class="sub" style="margin:0;">0 wpisów</span>
     </div>
-
     <div id="clientSettlementTableWrap" class="client-tbl-wrap">
-      <span class="client-tbl-title">1. Tabela rozliczenia — bieżący okres</span>
+      <span class="client-tbl-title">Tabela rozliczenia — bieżący okres</span>
       <table class="client-tbl">
         <colgroup>
           <col style="width:31%;"><col style="width:21%;"><col style="width:21%;"><col style="width:27%;">
@@ -1356,10 +1344,6 @@
 
     <div class="net-box"><span id="setNetProfitLabel">UDZIAŁ ELDORADO (50% DO PODZIAŁU):</span><span id="setNetProfit">0</span></div>
     <div id="setSplitBox" class="split-box"><span id="setPointShareLabel">UDZIAŁ KONTRAHENTA / PUNKTU (50% DO PODZIAŁU):</span><span id="setHalfProfit">0</span></div>
-
-    <div id="taxPanel" style="margin:10px 0;"></div>
-    <div id="settlementHistory" style="margin:10px 0;"></div>
-
     <div id="partnerSettlementBox" class="partner-settle-box">
       <span class="partner-settle-title">Rozliczenie z kontrahentem (punktem) — bieżący okres</span>
       <div class="client-tbl-wrap" style="margin-top:4px; margin-bottom:6px; padding:6px;">
@@ -1374,19 +1358,41 @@
         <span id="psTakeAmount">0</span>
       </div>
     </div>
+    </div>
 
-    <div id="prizeFlowBox" class="season-cum-card" style="margin-bottom:10px;">
-      <span class="client-tbl-title" style="margin:0 0 6px 0; color:#86efac; display:block;">Bilans nagród w sezonie i zakończenie sezonu</span>
+    <div id="taxPanel" class="settle-frame"></div>
+
+    <div class="settle-frame">
+    <button class="b-indigo" style="width:100%; padding:13px; font-size:14px;" type="button" onclick="safeRun(printPointReport)">📄 Raport punktu do PDF / druku (wszystkie automaty + podsumowanie)</button>
+    <label id="reportCompareWrap" class="check-item-box hidden" style="margin:10px 0 0;"><input type="checkbox" id="reportCompareChk"><span>Dołącz do PDF porównanie: brak dokumentu / rachunek / faktura VAT</span></label>
+    <label id="reportSimWrap" class="check-item-box hidden" style="margin:10px 0 0;"><input type="checkbox" id="reportSimChk"><span>Dołącz do PDF symulację podatku klienta (ryczałt)</span></label>
+    </div>
+
+    <div class="settle-frame">
+      <div id="settleStatus" class="sub" style="margin:0 0 8px; text-align:center;"></div>
+      <button class="b-green" style="width:100%; padding:13px; font-size:14px;" type="button" onclick="safeRun(doSettlePoint)">✅ Rozlicz punkt (zapisz rozliczenie w historii)</button>
+      <div id="reportMsg" class="sub" style="margin:8px 0 0; text-align:center; color:#fbbf24;"></div>
+    </div>
+
+    <div id="settlementHistory" style="margin:0 0 12px;"></div>
+
+    <div class="settle-frame" style="border-color:#7f1d1d;">
+      <span class="client-tbl-title" style="margin:0 0 6px 0; color:#fca5a5; display:block;">Zakończenie sezonu w punkcie</span>
       <div id="seasonStatusLine" class="sub"></div>
-      <div id="prizeFlowRows"></div>
       <div id="slideEndSeasonWrap" style="margin-top:10px;"></div>
     </div>
 
+    <div id="prizeFlowBox" class="season-cum-card" style="margin-bottom:10px;">
+      <span class="client-tbl-title" style="margin:0 0 6px 0; color:#86efac; display:block;">Bilans nagród w sezonie</span>
+      <div id="prizeFlowRows"></div>
+    </div>
+
     <div id="seasonCumulativeBox" class="season-cum-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
-        <span class="client-tbl-title" style="margin:0; color:#93c5fd;">2. Podsumowanie narastające całego sezonu / roku</span>
+      <div class="cum-toggle" onclick="safeRun(toggleCumDetails)" style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap; cursor:pointer;">
+        <span class="client-tbl-title" style="margin:0; color:#93c5fd;"><span id="cumToggleArrow">▸</span> Podsumowanie narastające sezonu / roku</span>
         <span id="cumMetaBadge" class="sub" style="margin:0;">wszystkie rozliczenia w roku</span>
       </div>
+      <div id="cumDetails" class="hidden">
       <div class="client-tbl-wrap" style="margin-top:4px; margin-bottom:8px; padding:6px;">
         <table class="client-tbl">
           <colgroup><col style="width:36%;"><col style="width:16%;"><col style="width:20%;"><col style="width:28%;"></colgroup>
@@ -1417,6 +1423,7 @@
         </div>
       </div>
 
+      </div>
       <div class="net-box" style="margin-top:6px;">
         <span id="cumEldoradoLabel">UDZIAŁ ELDORADO (50% NARASTAJĄCO):</span>
         <span id="cumEldoradoAmount">0,00 PLN</span>
@@ -1437,6 +1444,27 @@
   <div id="prizeStockCard" style="margin:10px 0; padding:10px; border:1px solid #334155; border-radius:14px; background:#0f172a;">
     <button id="prizeStockBtn" class="b-slate" style="width:100%; padding:11px; font-size:13px;" type="button" onclick="safeRun(togglePrizeStock)">🎁 Stan nagród na punktach (ilość i wartość)</button>
     <div id="prizeStockBody" class="hidden" style="margin-top:8px;"></div>
+  </div>
+
+  <div class="card">
+    <button class="b-indigo" style="width:100%;" type="button" onclick="safeRun(toggleRegistry)">Rejestr automatów (numery seryjne)</button>
+    <div id="registryBox" class="hidden" style="margin-top:8px;">
+      <div class="sub">Ilość sztuk każdego modelu. Numery powstają automatycznie (np. T2G-01…). Ilość można tylko zwiększać.</div>
+      <div id="registryRows"></div>
+      <div class="add-box" style="margin-top:8px;">
+        <span class="label label-compact">Nowy model (bez zmiany kodu)</span>
+        <div class="grid3"><div><span class="label">Nazwa</span><input id="regNewName" type="text"></div><div><span class="label">Prefiks</span><input id="regNewPrefix" type="text" placeholder="np. ABC-"></div><div><span class="label">Sztuk</span><input id="regNewCount" type="number" min="1"></div></div>
+        <div class="grid2"><div><span class="label">Progi nagród</span><select id="regNewTiers"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div><div></div></div>
+        <label class="check-item-box" style="margin-bottom:6px;"><input id="regNewBn" type="checkbox"><span>Banknoty</span></label>
+        <label class="check-item-box" style="margin-bottom:8px;"><input id="regNewCard" type="checkbox"><span>Karta wliczona w licznik</span></label>
+        <button class="b-green" style="width:100%;" type="button" onclick="safeRun(regAddModel)">Dodaj model do rejestru</button>
+      </div>
+      <div class="add-box">
+        <span class="label label-compact">Etykieta sztuki (np. C25 z kluczyka)</span>
+        <select id="regLabelUnit" style="margin-bottom:6px;"></select>
+        <div class="name-confirm-row"><input id="regLabelText" type="text" placeholder="Np. C25"><button class="b-green" type="button" onclick="safeRun(regSaveLabel)">Zapisz</button><span></span></div>
+      </div>
+    </div>
   </div>
 
   <div id="printReport"></div>
@@ -2421,21 +2449,40 @@
       const dtLabel = eventDateTimeLabel(d);
       const yr = Number(st.year) || Number(d.slice(0, 4)) || new Date().getFullYear();
       const seq = nextSeq();
+      let evTs = eventTsForDate(d, seq, st.pointName, st.activeMachine, sn);
+      let attachTo = null;
+      {
+        const ends = getSettlementRecordsForInstanceYear(st.pointName, st.activeMachine, yr, sn);
+        const lastEnd = ends[ends.length - 1];
+        if (lastEnd && !settlementOfRecord(st.pointName, lastEnd.id) && String(d) <= String(lastEnd.date || "").slice(0, 10) &&
+            confirm((isService ? "Serwis " : "Zwrot ") + fmtPln(amt) + " — doliczyć do zapisanego odczytu z " + shortDayMonth(lastEnd.date) + "?\n\nOK — doliczy do tego odczytu.\nAnuluj — zostawi na następny odczyt.")) {
+          const prev = ends[ends.length - 2];
+          const lt = parseEventTs(lastEnd), pt = prev ? parseEventTs(prev) : null;
+          evTs = (pt === null || lt - 0.5 > pt) ? lt - 0.5 : (pt + lt) / 2;
+          attachTo = { rec: lastEnd, prevTs: pt, lastTs: lt };
+        }
+      }
       st.eventsByPoint[st.pointName].push({
         id: "ev_" + Date.now() + "_" + seq,
         type: kind,
         year: yr,
         date: dtLabel,
-        ts: eventTsForDate(d, seq, st.pointName, st.activeMachine, sn),
+        ts: evTs,
         _seq: seq,
         machine: st.activeMachine,
         serial: sn,
         amount: cleanNum(amt)
       });
+      if (attachTo) {
+        const r = attachTo.rec;
+        const fk = isService ? "frozenService" : "frozenRefunds", dk = isService ? "serviceDeduct" : "refundsDeduct";
+        r[fk] = getEventAmountForPeriod(st.pointName, st.activeMachine, yr, kind, attachTo.prevTs, attachTo.lastTs, false, sn);
+        r[dk] = r[fk];
+      }
       if (inp) inp.value = "";
       toggleMoneyEventBox(kind, false);
       recalc();
-      saveState((isService ? "Zapisano serwisowe wrzuty monet " : "Zapisano zwrot ") + cleanNum(amt) + " zł (" + dtLabel + ")");
+      saveState((isService ? "Zapisano serwisowe wrzuty monet " : "Zapisano zwrot ") + cleanNum(amt) + " zł (" + dtLabel + ")" + (attachTo ? " · doliczono do odczytu z " + shortDayMonth(attachTo.rec.date) : " · liczy się do następnego odczytu"));
       uiPaint();
     }
 
@@ -3385,13 +3432,28 @@
       );
     }
 
+    function toggleCumDetails() {
+      const d = document.getElementById("cumDetails"), a = document.getElementById("cumToggleArrow");
+      if (!d) return;
+      const show = d.classList.contains("hidden");
+      d.classList.toggle("hidden", !show);
+      if (a) a.textContent = show ? "▾" : "▸";
+    }
+
     function setupAddMachineHold() {
       bindHoldAction(
         document.getElementById("addMachineHoldBtn"),
         document.getElementById("addMachineHoldBar"),
-        1000,
+        1500,
         () => toggleAddBox("machine"),
-        () => msg("Przytrzymaj „+ Automat” przez 1 sekundę, aby dodać automat")
+        () => msg("Przytrzymaj „+ Automat” przez 1,5 sekundy, aby dodać automat")
+      );
+      bindHoldAction(
+        document.getElementById("addPointHoldBtn"),
+        document.getElementById("addPointHoldBar"),
+        1500,
+        () => toggleAddBox("point"),
+        () => msg("Przytrzymaj „+ Punkt” przez 1,5 sekundy, aby dodać punkt")
       );
     }
 
@@ -5517,6 +5579,16 @@
         msg("Wybierz licznik (Mechaniczny lub Elektroniczny), ponieważ różnice nie są równe.");
         return;
       }
+      if (st.phase === "end" && !preCalc.hasAnyReversal) {
+        const exR = editingRecordId ? (st.records[st.pointName] || []).find(r => r.id === editingRecordId) : null;
+        const sv = (exR && exR.phase === "end" && exR.frozenService !== undefined) ? numVal(exR.frozenService) : getActiveOpenEvent(st.pointName, normM, yr, "service");
+        const rf = (exR && exR.phase === "end" && exR.frozenRefunds !== undefined) ? numVal(exR.frozenRefunds) : getActiveOpenEvent(st.pointName, normM, yr, "refund");
+        const chk = computeRowNumbers(Object.assign({}, st, { machine: normM, cardInCounter: Boolean(spec.cardInCounter), serviceDeduct: sv, refundsDeduct: rf }));
+        if (chk.machineTurnover < 0 && !confirm("Serwis i zwroty (" + fmtPln(sv + rf) + ") są większe niż obrót (" + fmtPln(cleanNum(chk.machineTurnover + sv + rf)) + ").\nKwota do podziału wyjdzie " + fmtPln(chk.machineTurnoverAfterPrizes) + ".\n\nZapisać mimo to?")) {
+          msg("Nie zapisano — sprawdź serwis i zwroty tego automatu.");
+          return;
+        }
+      }
       saveLocked = true;                                   // blokada podwójnego kliknięcia dopiero po przejściu walidacji
       setTimeout(() => { saveLocked = false; }, 1500);
 
@@ -5930,11 +6002,12 @@
       const rows = [
         ["Nr seryjny (SN)", item.serial ? String(item.serial) : "brak"],
         ["Etap / tryb", isStartOnly ? "Początek sezonu" : "Odczyt liczników"],
-        ["Karta w liczniku", calc.cardInCounter ? "✓ 💳 Tak (pomniejsza gotówkę)" : "💳✕ Nie (dopisywana do obrotu)"],
+        ["Karta w liczniku", calc.cardInCounter ? "✓ 💳 Tak (pomniejsza gotówkę)" : "💳✕ Nie (dopisywana do obrotu)"]
+      ].concat(isStartOnly ? [] : [
         ["Wpłata kartą", fmtPln(calc.cardAmount)],
         ["Serwis (okres)", fmtPln(periodService)],
         ["Zwroty (okres)", fmtPln(periodRefund)]
-      ];
+      ]);
 
       if (item.removed) {
         const rt = item.removed.returned || {};
@@ -6131,12 +6204,38 @@
       };
     }
 
+    // U20: serwis i zwroty wpisane po ostatnim odczycie automatu — czekają na następny odczyt
+    function getPendingEventsForPoint(pointName, yearVal) {
+      const out = [];
+      const seen = new Set();
+      (st.eventsByPoint[pointName] || []).forEach(ev => {
+        if (!ev || (ev.type !== "service" && ev.type !== "refund") || Number(ev.year) !== Number(yearVal)) return;
+        const m = normalizeLegacyMachineName(ev.machine), sn = String(ev.serial || "").trim().toUpperCase();
+        const k = m + "::" + sn;
+        if (seen.has(k)) return;
+        seen.add(k);
+        const ends = getSettlementRecordsForInstanceYear(pointName, m, yearVal, sn);
+        const lastEnd = ends[ends.length - 1];
+        const fromTs = lastEnd ? parseEventTs(lastEnd) : null;
+        const sv = getEventAmountForPeriod(pointName, m, yearVal, "service", fromTs, null, false, sn);
+        const rf = getEventAmountForPeriod(pointName, m, yearVal, "refund", fromTs, null, false, sn);
+        if (sv > 0 || rf > 0) out.push({ machine: m, serial: sn, service: sv, refund: rf });
+      });
+      return out;
+    }
+    function pendingEventsRowHtml(pointName, yearVal) {
+      const list = getPendingEventsForPoint(pointName, yearVal);
+      if (!list.length) return "";
+      const txt = list.map(x => x.machine + (x.serial ? " [" + x.serial + "]" : "") + " — " + [x.service > 0 ? "serwis " + fmtPln(x.service) : "", x.refund > 0 ? "zwroty " + fmtPln(x.refund) : ""].filter(Boolean).join(", ")).join(" · ");
+      return '<tr class="client-sub-row"><td colspan="4" style="color:#fbbf24;">Czeka na następny odczyt: ' + escapeHtml(txt) + '</td></tr>';
+    }
+
     function renderClientSettlementTable(pointName, yearVal, totals) {
       const tbody = document.getElementById("clientSettlementTableBody");
       if (!tbody) return;
       const rows = getLatestSettlementsPerInstance(pointName, yearVal);
       if (rows.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#94a3b8;">' + (getSettledRecordIds(pointName).size > 0 ? "Wszystko rozliczone — brak nowych wpisów" : "Brak zapisanych końców rozliczeń w wybranym roku") + '</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#94a3b8;">' + (getSettledRecordIds(pointName).size > 0 ? "Wszystko rozliczone — brak nowych odczytów" : "Brak zapisanych odczytów w wybranym roku") + '</td></tr>' + pendingEventsRowHtml(pointName, yearVal);
         return;
       }
 
@@ -6195,7 +6294,7 @@
         `<tr class="client-calc-row"><td colspan="3">= Kwota do podziału (bieżący okres):</td><td>${fmtPln(totals.turnover)}</td></tr>` +
         `<tr class="client-calc-final"><td colspan="3">Udział właściciela punktu (${totals.restText}, bieżący okres):</td><td>${fmtPln(totals.contractorShare)}</td></tr>`;
 
-      tbody.innerHTML = mainHtml + summaryHtml;
+      tbody.innerHTML = mainHtml + pendingEventsRowHtml(pointName, yearVal) + summaryHtml;
     }
 
     function renderCumulativeSeasonSummary(pointName, yearVal, currentTotals) {
@@ -6205,7 +6304,7 @@
       const allEnd = getRecordsForPointAndYear(pointName, yr).filter(isEndSettlementRecord).slice().sort(compareChronological);
       const cumTotals = aggregateSettlementRows(pointName, yr, allEnd);
 
-      document.getElementById("cumMetaBadge").textContent = "rok " + yr + " · " + cumTotals.count + " rozliczeń";
+      document.getElementById("cumMetaBadge").textContent = "rok " + yr + " · " + plOdczyt(cumTotals.count) + " · dotknij, aby rozwinąć";
 
       const tbody = document.getElementById("cumulativeMachinesTableBody");
       if (tbody) {
@@ -6841,7 +6940,7 @@
       if (!box) return;
       if (list.length === 0) { box.innerHTML = ""; return; }
       const sum = { toSplit: 0, prizes: 0, point: 0, ed: 0, deduct: 0 };
-      let h = '<div class="client-tbl-wrap" style="padding:6px;"><div style="font-weight:800;margin-bottom:4px;">Historia rozliczeń punktu (' + yr + ')</div>';
+      let h = '<div class="settle-frame" style="margin:0;"><div style="font-weight:800;margin-bottom:4px;">Historia rozliczeń punktu (' + yr + ')</div>';
       list.forEach((en, i) => {
         const t = en.totals || {}, tx = en.tax;
         if (en.voided) {
@@ -6849,9 +6948,12 @@
           return;
         }
         sum.toSplit += t.toSplit || 0; sum.prizes += t.prizes || 0; sum.point += t.pointShare || 0; sum.ed += t.edShare || 0; sum.deduct += tx && tx.clientDeduct ? tx.clientDeduct : 0;
-        h += '<div style="border-top:1px solid #334155;padding:4px 0;"><strong>' + (i + 1) + '. ' + escapeHtml(en.date) + (en.no ? ' (' + escapeHtml(en.no) + ')' : '') + '</strong> · do podziału ' + fmtPln(t.toSplit) + ' · nagrody ' + fmtPln(t.prizes) + ' · punkt ' + fmtPln(t.pointShare) + ' · Eldorado ' + fmtPln(t.edShare);
-        h += '<div class="sub" style="margin:2px 0;">Automaty: ' + escapeHtml((en.machines || []).map(m => m.machine + (m.serial ? " [" + m.serial + "]" : "")).join(", ")) + '</div>';
-        if (en.notIncluded && en.notIncluded.length) h += '<div class="sub" style="margin:2px 0;color:#fbbf24;">Bez odczytu (przyjęto 0): ' + escapeHtml(en.notIncluded.map(m => m.machine + " [" + m.serial + "]").join(", ")) + '</div>';
+        const nIn = (en.machines || []).length, nOut = (en.notIncluded || []).length;
+        h += '<div style="border-top:1px solid #334155;padding:6px 0;"><strong>' + (i + 1) + '. ' + escapeHtml(shortDayMonth(en.date)) + (en.no ? ' · ' + escapeHtml(en.no) : '') + '</strong><br>do podziału ' + fmtPln(t.toSplit) + ' · Eldorado ' + fmtPln(t.edShare) + (t.pointShare ? ' · punkt ' + fmtPln(t.pointShare) : '');
+        h += '<details style="margin-top:2px;"><summary class="sub" style="margin:0;cursor:pointer;">' + plAutomat(nIn) + (nOut ? ' · <span style="color:#fbbf24;">bez odczytu: ' + nOut + '</span>' : '') + ' · szczegóły</summary>';
+        h += '<div class="sub" style="margin:2px 0;">Nagrody ' + fmtPln(t.prizes) + ' · automaty: ' + escapeHtml((en.machines || []).map(m => m.machine + (m.serial ? " [" + m.serial + "]" : "") + (m.readings > 1 ? " (" + plOdczyt(m.readings) + ")" : "")).join(", ")) + '</div>';
+        if (nOut) h += '<div class="sub" style="margin:2px 0;color:#fbbf24;">Bez odczytu (przyjęto 0): ' + escapeHtml(en.notIncluded.map(m => m.machine + " [" + m.serial + "]").join(", ")) + '</div>';
+        h += '</details>';
         if (en.manual) h += '<div class="sub" style="margin:2px 0;color:#7dd3fc;">Rozliczenie z klientem z ręcznie dodaną gotówką ' + fmtPln(en.manual.cash) + ': do wypłaty dla punktu ' + fmtPln(en.manual.client) + ' · potrącono ' + fmtPln(en.manual.deduct) + ' (informacyjnie — nie wchodzi do sum)</div>';
         if (tx) {
           const docTxt = tx.doc === "rachunek" ? "rachunek " + fmtPln(tx.docBr) : (tx.doc === "fv" ? "faktura VAT " + fmtPln(tx.docBr) : "brak dokumentu");
@@ -6859,7 +6961,7 @@
         }
         h += '</div>';
       });
-      h += '<div style="border-top:2px solid #64748b;padding-top:4px;font-weight:800;">Razem narastająco: do podziału ' + fmtPln(sum.toSplit) + ' · nagrody ' + fmtPln(sum.prizes) + ' · punkt ' + fmtPln(sum.point) + ' · Eldorado ' + fmtPln(sum.ed) + (sum.deduct ? ' · potrącone podatki z części punktu ' + fmtPln(sum.deduct) : "") + '</div>';
+      h += '<div style="border-top:2px solid #64748b;padding-top:4px;font-weight:800;">Razem narastająco: do podziału ' + fmtPln(sum.toSplit) + ' · Eldorado ' + fmtPln(sum.ed) + (sum.point ? ' · punkt ' + fmtPln(sum.point) : '') + (sum.deduct ? ' · potrącone podatki z części punktu ' + fmtPln(sum.deduct) : "") + '</div>';
       const lastAct = getLastActiveSettlement(pt);
       if (lastAct && Number(lastAct.year) === Number(yr)) h += '<button type="button" class="b-slate" style="width:100%;margin-top:8px;padding:10px;font-size:13px;" onclick="safeRun(undoLastSettlement)">↩ Cofnij ostatnie rozliczenie' + (lastAct.no ? ' (' + escapeHtml(lastAct.no) + ')' : '') + '</button>';
       h += '</div>';
