@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#111111">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="LC TEST">
-  <title>Lucky Cash TEST A</title>
+  <title>Lucky Cash TEST A2</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -772,7 +772,7 @@
   </style>
 </head>
 <body>
-  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka A · osobne dane, nie rusza prawdziwej aplikacji</div><h1>Lucky Cash <span class="sub" style="font-weight:600;">TEST A</span></h1>
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka A2 · osobne dane, nie rusza prawdziwej aplikacji</div><h1>Lucky Cash <span class="sub" style="font-weight:600;">TEST A2</span></h1>
   <div id="statusSub" class="sub">Gotowe</div>
   <div id="csvAgeBar" class="warn-card-banner" style="position:sticky; top:0; z-index:20; margin:0 0 10px 0;"></div>
 
@@ -925,11 +925,6 @@
       <div><span class="label">Data wpisu</span><input id="dateInput" type="date" onchange="safeRun(onDateChange)"></div>
     </div>
 
-    <span class="label label-compact" style="margin-bottom:4px;">Etap liczników</span>
-    <div class="grid2" style="margin-bottom:0;">
-      <button id="phaseStartBtn" type="button" onclick="safeRun(() => setPhase('start'))">Początek sezonu</button>
-      <button id="phaseEndBtn" type="button" onclick="safeRun(() => setPhase('end'))">Rozliczenie / koniec</button>
-    </div>
   </div>
 
   <div class="card">
@@ -997,26 +992,30 @@
     </div>
 
     <div id="machineButtons" class="grid2"></div>
-
-    <div class="grid2">
-      <div><span class="label">Nazwa automatu</span><input id="machineNameInput" type="text" readonly onchange="safeRun(onMachineNameChange)"></div>
-      <div><span class="label">Mnożnik impulsów (podgląd)</span><input id="pulseMultInput" type="text" readonly placeholder="1" style="opacity:.75;"><div class="sub" style="margin:2px 0 0;">Zmiana: Edytuj automaty</div></div>
+    <div id="slideRemoveWrap" style="margin:2px 0 10px;"></div>
+    <div id="pulseMultLine" class="sub" style="margin:0 0 8px;">Mnożnik impulsów: 1</div>
+    <div class="hidden">
+      <input id="machineNameInput" type="text" readonly onchange="safeRun(onMachineNameChange)">
+      <input id="pulseMultInput" type="text" readonly placeholder="1">
     </div>
 
-    <div style="margin-bottom:8px;">
-      <span class="label label-compact" style="margin-bottom:4px;">Numer seryjny (przydzielony z rejestru; zmiana tylko po przytrzymaniu przycisku, po pierwszym zapisie wpisu zablokowany na stałe)</span>
-      <input id="machineSerialInput" type="text" readonly placeholder="brak — wybierz poniżej" oninput="safeRun(onMachineSerialTyping)" onchange="safeRun(onMachineSerialChange)">
-      <select id="regSerialSelect" style="margin-top:6px;" onchange="safeRun(() => pickRegistrySerial(this.value))"></select>
-      <div id="snUnlockRow" class="hidden sub" style="margin-top:6px;">🔒 Numer seryjny przypisany na stałe (zgodny z naklejką). Aby go zmienić: usuń automat z punktu i dodaj go ponownie z właściwym numerem.</div>
+    <div id="snPickWrap" style="margin-bottom:8px;">
+      <span class="label label-compact" style="margin-bottom:4px;">Numer seryjny — wybierz z rejestru</span>
+      <select id="regSerialSelect" onchange="safeRun(() => pickRegistrySerial(this.value))"></select>
+    </div>
+    <div class="hidden">
+      <input id="machineSerialInput" type="text" readonly oninput="safeRun(onMachineSerialTyping)" onchange="safeRun(onMachineSerialChange)">
+      <div id="snUnlockRow" class="hidden"></div>
     </div>
 
-    <div id="modeBanner" class="mode-banner">
-      <strong id="modeTitle">Tryb: początek sezonu</strong>
-      <span id="modeDesc">Wpisz stany początkowe liczników oraz fizyczne nagrody początkowe.</span>
+    <div class="grid2" style="margin-bottom:10px;">
+      <button id="phaseStartBtn" type="button" onclick="safeRun(() => setPhase('start'))">Początek sezonu</button>
+      <button id="phaseEndBtn" type="button" onclick="safeRun(() => setPhase('end'))">Odczyt liczników</button>
     </div>
+    <div id="modeBanner" class="hidden"><strong id="modeTitle"></strong><span id="modeDesc"></span></div>
 
     <div id="missingStartBanner" class="start-alert-banner hidden">
-      <span id="missingStartBannerTitle" class="start-alert-title">Blokada końca rozliczenia: brak bazy startowej</span>
+      <span id="missingStartBannerTitle" class="start-alert-title">Odczyt zablokowany: brak stanu początkowego</span>
       <div id="missingStartBannerText">Uzupełnij najpierw wymagane dane startowe.</div>
       <ul id="missingStartBannerList" class="start-alert-list"></ul>
       <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
@@ -1031,7 +1030,7 @@
 
     <div id="meterReversalBanner" class="start-alert-banner hidden">
       <span class="start-alert-title">Blokada zapisu: licznik końcowy jest mniejszy niż początkowy!</span>
-      <div id="meterReversalBannerText">Popraw czerwone pola liczników przed zapisaniem rozliczenia.</div>
+      <div id="meterReversalBannerText">Popraw czerwone pola liczników przed zapisaniem odczytu.</div>
     </div>
 
     <div id="machineCardBox" class="card-entry-box">
@@ -1283,13 +1282,8 @@
 
     <div id="machineIndividualSummary" class="machine-summary-card"></div>
 
-    <button id="confirmSaveBtn" class="b-blue" style="width:100%;" type="button" onclick="safeRun(() => uiConfirm(true))">Zapisz rozliczenie i następny</button>
-    <div id="slideRemoveWrap" style="margin-top:10px;"></div>
-  </div>
-
-  <div id="prizeStockCard" style="margin:10px 0; padding:10px; border:1px solid #334155; border-radius:14px; background:#0f172a;">
-    <button id="prizeStockBtn" class="b-slate" style="width:100%; padding:11px; font-size:13px;" type="button" onclick="safeRun(togglePrizeStock)">🎁 Stan nagród na punktach (ilość i wartość)</button>
-    <div id="prizeStockBody" class="hidden" style="margin-top:8px;"></div>
+    <button id="confirmSaveBtn" class="b-blue" style="width:100%;" type="button" onclick="safeRun(() => uiConfirm(true))">Zapisz odczyt i następny</button>
+    <button class="b-cyan" style="width:100%; margin-top:8px;" type="button" onclick="safeRun(runSettlementSummary)">Podlicz</button>
   </div>
 
   <div id="settlementCard" class="settlement-card hidden">
@@ -1406,6 +1400,11 @@
     <div class="bottom-save-wrap">
       <button class="b-green" style="width:100%;" type="button" onclick="safeRun(uiSaveCsv)">Zapisz CSV</button>
     </div>
+  </div>
+
+  <div id="prizeStockCard" style="margin:10px 0; padding:10px; border:1px solid #334155; border-radius:14px; background:#0f172a;">
+    <button id="prizeStockBtn" class="b-slate" style="width:100%; padding:11px; font-size:13px;" type="button" onclick="safeRun(togglePrizeStock)">🎁 Stan nagród na punktach (ilość i wartość)</button>
+    <div id="prizeStockBody" class="hidden" style="margin-top:8px;"></div>
   </div>
 
   <div id="printReport"></div>
@@ -2772,7 +2771,7 @@
         el.classList.toggle("locked-end-field", lockEndFields);
         el.onmousedown = lockEndFields ? (ev) => {
           ev.preventDefault();
-          msg(lockByMissing ? "Najpierw uzupełnij: " + missingReasons.join(" oraz ") : "Tryb „Początek sezonu”: wpisujesz tylko stany początkowe. Pola końcowe odblokują się w trybie „Rozliczenie / koniec”.");
+          msg(lockByMissing ? "Najpierw uzupełnij: " + missingReasons.join(" oraz ") : "Tryb „Początek sezonu”: wpisujesz tylko stany początkowe. Pola końcowe odblokują się w trybie „Odczyt liczników”.");
         } : null;
       });
 
@@ -2789,7 +2788,7 @@
         banner.classList.toggle("hidden", !lockByMissing);
         if (lockByMissing) {
           document.getElementById("missingStartBannerTitle").textContent =
-            "Koniec rozliczenia zablokowany — brak bazy startowej dla: " + getActiveMachineDisplayLabel();
+            "Odczyt zablokowany — brak stanu początkowego dla: " + getActiveMachineDisplayLabel();
           document.getElementById("missingStartBannerText").textContent =
             "Pola końcowe i przycisk zapisu są zablokowane do czasu uzupełnienia:";
           document.getElementById("missingStartBannerList").innerHTML =
@@ -4323,7 +4322,8 @@
         editBanner.classList.toggle("hidden", !editingRecordId);
         if (editingRecordId) document.getElementById("editingEntryBannerText").innerHTML = "<strong>Tryb edycji zapisanego wpisu</strong> — popraw wartości i kliknij „Zapisz poprawiony wpis”.";
       }
-      if (saveBtn) saveBtn.textContent = editingRecordId ? "Zapisz poprawiony wpis" : "Zapisz rozliczenie i następny";
+      if (saveBtn) saveBtn.textContent = editingRecordId ? "Zapisz poprawiony wpis" : (st.phase === "start" ? "Zapisz stan początkowy i następny" : "Zapisz odczyt i następny");
+      { const ml = document.getElementById("pulseMultLine"); if (ml) ml.textContent = "Mnożnik impulsów: " + String(st.pulseMult === "" ? spec.mult : st.pulseMult); }
 
       renderDynamicMachineSections();
     }
@@ -4446,7 +4446,7 @@
         ? "Szacowana fizyczna gotówka wyjęta z automatu (licznik − karta − serwis − zwroty):"
         : "Szacowana fizyczna gotówka wyjęta z automatu (licznik − serwis − zwroty):";
       el.innerHTML =
-        `<div class="machine-summary-header"><span>Rozliczenie automatu: ${escapeHtml(getActiveMachineDisplayLabel())}</span><span class="sub" style="margin:0;">${calc.cardInCounter ? "✓ 💳 w liczniku" : "💳✕ poza licznikiem"}</span></div>` +
+        `<div class="machine-summary-header"><span>Wynik odczytu: ${escapeHtml(getActiveMachineDisplayLabel())}</span><span class="sub" style="margin:0;">${calc.cardInCounter ? "✓ 💳 w liczniku" : "💳✕ poza licznikiem"}</span></div>` +
         `<div class="machine-summary-row"><span>Obrót wg liczników:</span><strong>${fmtPln(calc.meterTurnoverAmount)}</strong></div>` +
         `<div class="machine-summary-row"><span>Wpłaty kartą na konto Eldorado:</span><strong>${fmtPln(calc.cardAmount)}</strong></div>` +
         `<div class="machine-summary-row"><span>Serwisowe wrzuty monet (okres):</span><strong>${fmtPln(calc.serviceDeduct)}</strong></div>` +
@@ -4893,7 +4893,9 @@
       const unlocked = snUnlockKey === (st.pointName + "|" + getActiveSlotIdForPoint(st.pointName));
       sel.disabled = locked || hasSn;
       const row = document.getElementById("snUnlockRow");
-      if (row) row.classList.toggle("hidden", !(hasSn && !locked));
+      if (row) row.classList.add("hidden");
+      const pickWrap = document.getElementById("snPickWrap");
+      if (pickWrap) pickWrap.classList.toggle("hidden", hasSn);
       const slTxt = document.querySelector("#slideRemoveWrap .slide-text");
       if (slTxt) slTxt.textContent = hasSn ? ("Przesuń, aby zdjąć: " + model + " " + cur) : "Przesuń, aby zdjąć automat z punktu";
       renderRegistryBox();
@@ -5037,7 +5039,7 @@
         msg("Ten automat nie ma jeszcze licznika początkowego — przełączono na „Początek sezonu”. Brakuje: " + missing.join(" oraz "));
       } else if (st.phase === "start" && missing.length === 0) {
         setPhase("end");
-        msg("Ten automat ma już licznik początkowy — przełączono na „Rozliczenie / koniec”.");
+        msg("Ten automat ma już stan początkowy — przełączono na „Odczyt liczników”.");
       }
     }
 
@@ -5060,7 +5062,7 @@
       if (phase === "end") {
         const missing = getMissingStartChecklist(st.pointName, st.activeMachine, st.year, st);
         if (missing.length > 0) {
-          msg("Koniec rozliczenia zablokowany — brakuje: " + missing.join(" oraz "));
+          msg("Odczyt zablokowany — brakuje: " + missing.join(" oraz "));
         }
       }
     }
@@ -5409,7 +5411,7 @@
         const missing = getMissingStartChecklist(st.pointName, normM, yr, st);
         if (missing.length > 0) {
           updateStartGuardsUi();
-          msg("Zablokowano zapis końca rozliczenia: " + missing.join(" oraz "));
+          msg("Zablokowano zapis odczytu: " + missing.join(" oraz "));
           return;
         }
       }
@@ -5432,7 +5434,7 @@
         const first = hard[0] || reqIssues[0];
         const extra = reqIssues.length > 1 ? " (+" + (reqIssues.length - 1) + " kolejnych braków)" : "";
         const goTo = (issue, text) => {
-          highlightAndFocusField(document.getElementById(issue.id), text + (st.phase === "end" && issue.startField ? " — przełącz na tryb Start, uzupełnij i zapisz start" : ""));
+          highlightAndFocusField(document.getElementById(issue.id), text + (st.phase === "end" && issue.startField ? " — przełącz na „Początek sezonu”, uzupełnij i zapisz stan początkowy" : ""));
         };
         if (hard.length > 0) {
           goTo(first, "Zapis zablokowany: brak — " + first.label + extra);
@@ -5563,7 +5565,7 @@
         propNote = " · poprawiono też start w następnym odczycie: " + propagation.changed.map(r => shortDayMonth(r.date)).join(", ");
         if (propagation.conflicts.length) propNote += " · UWAGA: w odczycie " + propagation.conflicts.map(shortDayMonth).join(", ") + " liczniki się teraz różnią — otwórz go i wybierz licznik";
       }
-      let statusMsg = (existingRec ? "Zaktualizowano wpis: " : "Zapisano: ") + normM + " [SN: " + rawSerial + "] (" + (st.phase === "start" ? "start" : "rozliczenie") + ")" + dupSerialWarn + (firstReads.length ? " · licznik " + firstReads.join(" i ") + ": pierwszy odczyt, liczony od następnego spisu" : "") + (estNames.length ? " · szac.: " + estNames.join(", ") : "") + propNote;
+      let statusMsg = (existingRec ? "Zaktualizowano wpis: " : "Zapisano: ") + normM + " [SN: " + rawSerial + "] (" + (st.phase === "start" ? "początek sezonu" : "odczyt") + ")" + dupSerialWarn + (firstReads.length ? " · licznik " + firstReads.join(" i ") + ": pierwszy odczyt, liczony od następnego spisu" : "") + (estNames.length ? " · szac.: " + estNames.join(", ") : "") + propNote;
 
       if (advanceToNext && !existingRec) {
         const curIdx = list.indexOf(nextSlot);
@@ -5885,7 +5887,7 @@
 
       const rows = [
         ["Nr seryjny (SN)", item.serial ? String(item.serial) : "brak"],
-        ["Etap / tryb", isStartOnly ? "Początek sezonu (stan startowy)" : "Rozliczenie / koniec"],
+        ["Etap / tryb", isStartOnly ? "Początek sezonu" : "Odczyt liczników"],
         ["Karta w liczniku", calc.cardInCounter ? "✓ 💳 Tak (pomniejsza gotówkę)" : "💳✕ Nie (dopisywana do obrotu)"],
         ["Wpłata kartą", fmtPln(calc.cardAmount)],
         ["Serwis (okres)", fmtPln(periodService)],
@@ -7571,7 +7573,7 @@
         titleEl.textContent = "Tryb: początek sezonu";
         descEl.textContent = "Wpisz stany początkowe liczników (także 0, jeśli licznik jest wyzerowany/nowy) oraz fizyczne nagrody początkowe.";
       } else {
-        titleEl.textContent = "Tryb: rozliczenie / koniec";
+        titleEl.textContent = "Tryb: odczyt liczników";
         descEl.textContent = "Wpisz liczniki końcowe, kartę z terminala oraz pozostałe/wydane nagrody.";
       }
     }
@@ -7745,6 +7747,16 @@
       const listEl = document.getElementById("recordsList");
       const items = getRecordsForPointAndYear(st.pointName, yr).slice().sort(compareChronological);
       listEl.innerHTML = "";
+      const readingNo = {};
+      {
+        const cnt = {};
+        items.forEach(it => {
+          if (!isEndSettlementRecord(it)) return;
+          const k = normalizeLegacyMachineName(it.machine) + "::" + String(it.serial || "").trim().toUpperCase();
+          cnt[k] = (cnt[k] || 0) + 1;
+          readingNo[it.id] = cnt[k];
+        });
+      }
 
       if (items.length === 0) {
         listEl.innerHTML = '<div class="sub">Brak wpisów w tym punkcie dla roku ' + yr + '.</div>';
@@ -7768,7 +7780,7 @@
           const lockedBy = settlementOfRecord(st.pointName, item.id);
           const badgeHtml = (isStartOnly
             ? '<span class="entry-badge entry-badge-start">START</span>'
-            : '<span class="entry-badge entry-badge-end">KONIEC</span>') + (lockedBy ? ' <span class="entry-badge" style="background:#475569;color:#fff;">🔒 ROZLICZONY</span>' : '');
+            : '<span class="entry-badge entry-badge-end">ODCZYT ' + (readingNo[item.id] || "") + '</span>') + (lockedBy ? ' <span class="entry-badge" style="background:#475569;color:#fff;">🔒 ROZLICZONY</span>' : '');
           const rightSummary = isStartOnly
             ? '<span class="sub" style="margin:0;">stan startowy</span>'
             : '<strong style="color:#4ade80; font-size:12px;">' + calc.sharePct + '%: ' + fmtPln(calc.fiftyPercentTurnover) + '</strong>';
@@ -8029,7 +8041,7 @@
         if (st.phase === "end") {
           const missing = getMissingStartChecklist(st.pointName, st.activeMachine, st.year, st);
           if (missing.length > 0) {
-            msg("Koniec rozliczenia zablokowany — brakuje: " + missing.join(" oraz "));
+            msg("Odczyt zablokowany — brakuje: " + missing.join(" oraz "));
           }
         }
       });
