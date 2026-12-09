@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#111111">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="LC TEST">
-  <title>Lucky Cash TEST A2</title>
+  <title>Lucky Cash TEST A3</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -195,6 +195,25 @@
       background: transparent !important; box-shadow: none !important; outline: none !important; color: #06310f !important; text-shadow: 0 1px 0 rgba(255,255,255,0.35);
     }
     html.tile-img-green #machineButtons button.active .serial-tag { color: #0b4a17 !important; }
+
+    /* U8: wszystkie kafelki automatów tej samej wielkości */
+    #machineButtons { grid-auto-rows: 1fr; align-items: stretch !important; }
+    #machineButtons > button { height: 100%; }
+    /* U7: przyciski „Edytuj automaty” i „+ Automat” w stylu kafelków, trochę mniejsze */
+    .tool-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; margin: 4px 5px 4px; }
+    .tool-tiles button { position: relative; overflow: hidden; min-height: 46px; border-radius: 14px; padding: 6px 10px; font-size: 14px; font-weight: 800; line-height: 1.2; }
+    .tool-tiles button.tt-grey {
+      border: 2px solid #64748b; color: #e5e7eb;
+      background: linear-gradient(180deg, #465266 0%, #364154 47%, #232c3b 53%, #1e2634 100%);
+      box-shadow: inset 0 0 0 2px #1b2331, inset 0 0 0 3px #56627a, inset 0 8px 10px rgba(255,255,255,0.07);
+    }
+    .tool-tiles button.tt-blue {
+      border: 2px solid #7dd3fc; color: #ffffff; text-shadow: 0 1px 2px rgba(0,40,100,0.55);
+      background: linear-gradient(180deg, #38bdf8 0%, #0ea5e9 46%, #0284c7 54%, #0369a1 100%);
+      box-shadow: inset 0 0 0 2px #0369a1, inset 0 7px 10px rgba(255,255,255,0.25);
+    }
+    html.tile-img-grey .tool-tiles button.tt-grey { border-image: url("./tile-grey.png") 70 fill / 18px / 5px stretch; background: transparent; box-shadow: none; }
+    html.tile-img-blue .tool-tiles button.tt-blue { border-image: url("./tile-blue.png") 70 fill / 18px / 5px stretch; background: transparent; box-shadow: none; }
 
     /* ===== Kafelki ze zdjęciami / animacją (prototyp) ===== */
     html #machineButtons button.photo-tile.photo-tile.photo-tile {
@@ -772,7 +791,7 @@
   </style>
 </head>
 <body>
-  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka A2 · osobne dane, nie rusza prawdziwej aplikacji</div><h1>Lucky Cash <span class="sub" style="font-weight:600;">TEST A2</span></h1>
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka A3 · osobne dane, nie rusza prawdziwej aplikacji</div><h1>Lucky Cash <span class="sub" style="font-weight:600;">TEST A3</span></h1>
   <div id="statusSub" class="sub">Gotowe</div>
   <div id="csvAgeBar" class="warn-card-banner" style="position:sticky; top:0; z-index:20; margin:0 0 10px 0;"></div>
 
@@ -934,12 +953,12 @@
     </div>
 
     <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
-      <span class="label label-compact" style="margin:0 0 4px;">Automaty (usuń: przytrzymaj 2s) · szary = nie spisany · niebieski = OK / rozliczony · niebieski z różową ramką = do rozliczenia · zielony = wybrany</span>
-      <div style="display:flex; gap:6px;">
-        <button id="editMachinesHoldBtn" class="b-amber" style="padding:7px 10px; font-size:12px;" type="button" title="Przytrzymaj 2s aby otworzyć edycję automatów w punkcie">
+      <span class="label label-compact" style="margin:0 0 4px;">Automaty (usuń: przytrzymaj 2s) · szary = brak startu · niebieski z różową ramką = do odczytu · niebieski = odczytany dziś · zielony = wybrany</span>
+      <div class="tool-tiles">
+        <button id="editMachinesHoldBtn" class="tt-grey" type="button" title="Przytrzymaj 2s aby otworzyć edycję automatów w punkcie">
           Edytuj automaty<span id="editMachinesHoldBar" class="hold-bar hold-bar-amber"></span>
         </button>
-        <button class="b-blue" style="padding:7px 12px; font-size:12px;" type="button" onclick="safeRun(() => toggleAddBox('machine'))">+ Automat</button>
+        <button class="tt-blue" type="button" onclick="safeRun(() => toggleAddBox('machine'))">+ Automat</button>
       </div>
     </div>
 
