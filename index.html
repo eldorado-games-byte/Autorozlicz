@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#111111">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="LC TEST">
-  <title>Lucky Cash TEST A3</title>
+  <title>Lucky Cash TEST A4</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -196,6 +196,16 @@
     }
     html.tile-img-green #machineButtons button.active .serial-tag { color: #0b4a17 !important; }
 
+    /* U10: ramka na przyciski nad kafelkami */
+    .tool-frame { border: 1px solid #334155; border-radius: 14px; background: #0f172a; padding: 12px 10px; margin: 0 0 12px; }
+    .tool-frame .tool-tiles { margin: 0; }
+    /* U12: rok i data tej samej wielkości (iPhone poszerza pole daty) */
+    .grid2 > div { min-width: 0; }
+    #yearInput, #dateInput { display: block; width: 100%; min-width: 0; max-width: 100%; height: 44px; font-size: 15px; line-height: 1.2; }
+    #dateInput { -webkit-appearance: none; appearance: none; text-align: left; }
+    #dateInput::-webkit-date-and-time-value { text-align: left; }
+    /* U15: większe przyciski pod formularzem automatu */
+    button.big-action { min-height: 56px; font-size: 16px; font-weight: 800; border-radius: 14px; }
     /* U8: wszystkie kafelki automatów tej samej wielkości */
     #machineButtons { grid-auto-rows: 1fr; align-items: stretch !important; }
     #machineButtons > button { height: 100%; }
@@ -791,17 +801,55 @@
   </style>
 </head>
 <body>
-  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka A3 · osobne dane, nie rusza prawdziwej aplikacji</div><h1>Lucky Cash <span class="sub" style="font-weight:600;">TEST A3</span></h1>
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka A4 · osobne dane, nie rusza prawdziwej aplikacji</div><h1>Lucky Cash <span class="sub" style="font-weight:600;">TEST A4</span></h1>
   <div id="statusSub" class="sub">Gotowe</div>
   <div id="csvAgeBar" class="warn-card-banner" style="position:sticky; top:0; z-index:20; margin:0 0 10px 0;"></div>
 
-  <div id="activePointBanner" class="active-point-banner">
-    <div class="active-point-main">
-      <span class="active-point-kicker">Aktualnie rozliczany punkt</span>
-      <span id="activePointBannerName" class="active-point-name">Kino Kołobrzeg</span>
+  <div class="card">
+    <span class="label label-compact" style="margin-bottom:4px;">Punkt</span>
+    <div class="point-row">
+      <select id="pointSelect" onchange="safeRun(() => selectPoint(this.value))"></select>
+      <button class="b-blue" style="padding:11px 10px;" type="button" onclick="safeRun(() => toggleAddBox('point'))">+ Punkt</button>
+      <button id="deletePointBtn" class="b-red" style="padding:11px 10px;" type="button" title="Przytrzymaj 3s aby usunąć punkt">Usuń<span id="deletePointHoldBar" class="hold-bar"></span></button>
     </div>
-    <div id="activePointBannerMeta" class="active-point-meta">Rok 2026 · Podział 50/50 (kontrahent: punkt)</div>
+
+    <div id="addPointBox" class="add-box hidden">
+      <span class="label label-compact" style="margin-bottom:4px;">Nazwa nowego punktu</span>
+      <div class="name-confirm-row">
+        <input id="newPointInput" type="text" placeholder="Np. Dąbki">
+        <button class="b-green" style="padding:10px 12px;" type="button" onclick="safeRun(confirmAddPoint)">Zatwierdź</button>
+        <button class="b-slate" style="padding:10px 10px;" type="button" onclick="safeRun(() => toggleAddBox('point', false))">X</button>
+      </div>
+      <label class="check-item-box" style="margin-bottom:8px;">
+        <input id="newPointOwnCheck" type="checkbox">
+        <span>Punkt własny 100% (bez podziału ÷ 2)</span>
+      </label>
+      <label class="check-item-box" style="margin-bottom:8px;">
+        <input id="newPointAutoSnCheck" type="checkbox" checked>
+        <span>Przydziel numery seryjne automatycznie (pierwsza konfiguracja — kolejne wolne z rejestru; potem możesz zmienić)</span>
+      </label>
+      <span class="label label-compact" style="margin-bottom:4px;">Domyślne automaty dla nowego punktu (możesz odznaczyć, edytować lub dobrać inne z listy):</span>
+      <div id="newPointMachineChecks" class="check-list"></div>
+      <span class="label label-compact" style="margin-bottom:4px;">Dodatkowy automat z listy wszystkich zdefiniowanych</span>
+      <select id="newPointCatalogSelect" style="margin-bottom:8px;" onchange="safeRun(() => onNewPointCatalogPick(this.value))"></select>
+      <span class="label label-compact" style="margin-bottom:4px;">Dodatkowy automat ręcznie (opcjonalnie)</span>
+      <div class="grid2" style="margin-bottom:8px;">
+        <div><span class="label">Nazwa automatu</span><input id="newPointExtraMachineInput" type="text" placeholder="Np. Nowy automat"></div>
+        <div><span class="label">Nr seryjny (unikatowy)</span><input id="newPointExtraSerialInput" type="text" readonly placeholder="(przypisz w punkcie)"></div>
+      </div>
+      <div class="grid2" style="margin-bottom:0;">
+        <button class="b-green" type="button" onclick="safeRun(confirmAddPoint)">Dodaj punkt</button>
+        <button class="b-slate" type="button" onclick="safeRun(() => toggleAddBox('point', false))">Anuluj</button>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div><span class="label">Rok rozliczenia</span><input id="yearInput" type="number" placeholder="2026" onchange="safeRun(onYearChange)"></div>
+      <div><span class="label">Data wpisu</span><input id="dateInput" type="date" onchange="safeRun(onDateChange)"></div>
+    </div>
+
   </div>
+
 
   <div class="card">
     <div class="grid4" style="margin-bottom: 6px;">
@@ -901,49 +949,12 @@
     </div>
   </div>
 
-  <div class="card">
-    <span class="label label-compact" style="margin-bottom:4px;">Punkt</span>
-    <div class="point-row">
-      <select id="pointSelect" onchange="safeRun(() => selectPoint(this.value))"></select>
-      <button class="b-blue" style="padding:11px 10px;" type="button" onclick="safeRun(() => toggleAddBox('point'))">+ Punkt</button>
-      <button id="deletePointBtn" class="b-red" style="padding:11px 10px;" type="button" title="Przytrzymaj 3s aby usunąć punkt">Usuń<span id="deletePointHoldBar" class="hold-bar"></span></button>
+  <div id="activePointBanner" class="active-point-banner">
+    <div class="active-point-main">
+      <span class="active-point-kicker">Aktualnie rozliczany punkt</span>
+      <span id="activePointBannerName" class="active-point-name">Kino Kołobrzeg</span>
     </div>
-
-    <div id="addPointBox" class="add-box hidden">
-      <span class="label label-compact" style="margin-bottom:4px;">Nazwa nowego punktu</span>
-      <div class="name-confirm-row">
-        <input id="newPointInput" type="text" placeholder="Np. Dąbki">
-        <button class="b-green" style="padding:10px 12px;" type="button" onclick="safeRun(confirmAddPoint)">Zatwierdź</button>
-        <button class="b-slate" style="padding:10px 10px;" type="button" onclick="safeRun(() => toggleAddBox('point', false))">X</button>
-      </div>
-      <label class="check-item-box" style="margin-bottom:8px;">
-        <input id="newPointOwnCheck" type="checkbox">
-        <span>Punkt własny 100% (bez podziału ÷ 2)</span>
-      </label>
-      <label class="check-item-box" style="margin-bottom:8px;">
-        <input id="newPointAutoSnCheck" type="checkbox" checked>
-        <span>Przydziel numery seryjne automatycznie (pierwsza konfiguracja — kolejne wolne z rejestru; potem możesz zmienić)</span>
-      </label>
-      <span class="label label-compact" style="margin-bottom:4px;">Domyślne automaty dla nowego punktu (możesz odznaczyć, edytować lub dobrać inne z listy):</span>
-      <div id="newPointMachineChecks" class="check-list"></div>
-      <span class="label label-compact" style="margin-bottom:4px;">Dodatkowy automat z listy wszystkich zdefiniowanych</span>
-      <select id="newPointCatalogSelect" style="margin-bottom:8px;" onchange="safeRun(() => onNewPointCatalogPick(this.value))"></select>
-      <span class="label label-compact" style="margin-bottom:4px;">Dodatkowy automat ręcznie (opcjonalnie)</span>
-      <div class="grid2" style="margin-bottom:8px;">
-        <div><span class="label">Nazwa automatu</span><input id="newPointExtraMachineInput" type="text" placeholder="Np. Nowy automat"></div>
-        <div><span class="label">Nr seryjny (unikatowy)</span><input id="newPointExtraSerialInput" type="text" readonly placeholder="(przypisz w punkcie)"></div>
-      </div>
-      <div class="grid2" style="margin-bottom:0;">
-        <button class="b-green" type="button" onclick="safeRun(confirmAddPoint)">Dodaj punkt</button>
-        <button class="b-slate" type="button" onclick="safeRun(() => toggleAddBox('point', false))">Anuluj</button>
-      </div>
-    </div>
-
-    <div class="grid2">
-      <div><span class="label">Rok rozliczenia</span><input id="yearInput" type="number" placeholder="2026" onchange="safeRun(onYearChange)"></div>
-      <div><span class="label">Data wpisu</span><input id="dateInput" type="date" onchange="safeRun(onDateChange)"></div>
-    </div>
-
+    <div id="activePointBannerMeta" class="active-point-meta">Rok 2026 · Podział 50/50 (kontrahent: punkt)</div>
   </div>
 
   <div class="card">
@@ -952,15 +963,17 @@
       <button class="b-slate" style="padding:5px 10px; font-size:11px;" type="button" onclick="safeRun(cancelEditEntry)">Anuluj edycję</button>
     </div>
 
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
-      <span class="label label-compact" style="margin:0 0 4px;">Automaty (usuń: przytrzymaj 2s) · szary = brak startu · niebieski z różową ramką = do odczytu · niebieski = odczytany dziś · zielony = wybrany</span>
+    <div class="tool-frame">
       <div class="tool-tiles">
-        <button id="editMachinesHoldBtn" class="tt-grey" type="button" title="Przytrzymaj 2s aby otworzyć edycję automatów w punkcie">
+        <button id="editMachinesHoldBtn" class="tt-grey" type="button" title="Przytrzymaj 2 s, aby otworzyć edycję automatów w punkcie">
           Edytuj automaty<span id="editMachinesHoldBar" class="hold-bar hold-bar-amber"></span>
         </button>
-        <button class="tt-blue" type="button" onclick="safeRun(() => toggleAddBox('machine'))">+ Automat</button>
+        <button id="addMachineHoldBtn" class="tt-blue" type="button" title="Przytrzymaj 1 s, aby dodać automat">
+          + Automat<span id="addMachineHoldBar" class="hold-bar"></span>
+        </button>
       </div>
     </div>
+    <span class="label label-compact" style="margin:0 0 4px;">Automaty (usuń: przytrzymaj 2s) · szary = brak startu · niebieski z różową ramką = do odczytu · niebieski = odczytany dziś · zielony = wybrany</span>
 
     <div id="editMachinesBox" class="edit-machines-box hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
@@ -1301,8 +1314,8 @@
 
     <div id="machineIndividualSummary" class="machine-summary-card"></div>
 
-    <button id="confirmSaveBtn" class="b-blue" style="width:100%;" type="button" onclick="safeRun(() => uiConfirm(true))">Zapisz odczyt i następny</button>
-    <button class="b-cyan" style="width:100%; margin-top:8px;" type="button" onclick="safeRun(runSettlementSummary)">Podlicz</button>
+    <button id="confirmSaveBtn" class="b-blue big-action" style="width:100%;" type="button" onclick="safeRun(() => uiConfirm(true))">Zapisz odczyt i następny</button>
+    <button id="podliczBtn" class="b-cyan big-action" style="width:100%; margin-top:18px;" type="button" onclick="safeRun(runSettlementSummary)">Podlicz</button>
   </div>
 
   <div id="settlementCard" class="settlement-card hidden">
@@ -3016,7 +3029,7 @@
     function paintTemplateMachineSelect() {
       const sel = document.getElementById("templateMachineSelect");
       if (!sel) return;
-      sel.innerHTML = '<option value="">-- Wybierz szablon z listy --</option>' +
+      sel.innerHTML = '<option value="">-- Wybierz automat z listy --</option>' +
         getAllAvailableMachines().map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
     }
 
@@ -3369,6 +3382,16 @@
         2000,
         () => { toggleEditMachinesBox(true); msg("Edycja automatów w punkcie: " + st.pointName); },
         () => msg("Przytrzymaj „Edytuj automaty” przez 2 sekundy, aby otworzyć edycję w punkcie")
+      );
+    }
+
+    function setupAddMachineHold() {
+      bindHoldAction(
+        document.getElementById("addMachineHoldBtn"),
+        document.getElementById("addMachineHoldBar"),
+        1000,
+        () => toggleAddBox("machine"),
+        () => msg("Przytrzymaj „+ Automat” przez 1 sekundę, aby dodać automat")
       );
     }
 
@@ -7586,6 +7609,7 @@
       const descEl = document.getElementById("modeDesc");
       const isStart = st.phase === "start";
       ["serviceMeterBox", "refundsMeterBox"].forEach(id => { const el = document.getElementById(id); if (el) el.classList.toggle("hidden", isStart); });
+      { const pb = document.getElementById("podliczBtn"); if (pb) pb.classList.toggle("hidden", isStart); }
       startBtn.classList.toggle("phase-active", isStart);
       endBtn.classList.toggle("phase-active", !isStart);
       if (isStart) {
@@ -8049,6 +8073,7 @@
         if (window.__corruptState) setTimeout(() => safeRun(() => msg("UWAGA: zapis danych w przeglądarce był uszkodzony — uruchomiono bez niego (kopia uszkodzonego zapisu została zachowana). Wczytaj ostatni plik CSV albo kopię automatyczną.")), 600);
         setupPointHoldToDelete();
         setupEditMachinesHold();
+        setupAddMachineHold();
         setupStartUnlockHold();
         bindResetAllButton();
         prepareMachineForm(st.activeMachine);
