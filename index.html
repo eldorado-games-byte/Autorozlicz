@@ -7,10 +7,9 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#111111">
-  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <meta name="apple-mobile-web-app-title" content="Lucky Cash">
-  <title>Lucky Cash V20.74</title>
+  <meta name="apple-mobile-web-app-title" content="LC TEST">
+  <title>Lucky Cash TEST A</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -773,7 +772,7 @@
   </style>
 </head>
 <body>
-  <h1>Lucky Cash <span class="sub" style="font-weight:600;">V20.74</span></h1>
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka A · osobne dane, nie rusza prawdziwej aplikacji</div><h1>Lucky Cash <span class="sub" style="font-weight:600;">TEST A</span></h1>
   <div id="statusSub" class="sub">Gotowe</div>
   <div id="csvAgeBar" class="warn-card-banner" style="position:sticky; top:0; z-index:20; margin:0 0 10px 0;"></div>
 
@@ -1412,8 +1411,8 @@
   <div id="printReport"></div>
 <button id="nextFieldBtn" type="button" style="display:none; position:fixed; right:10px; z-index:9999; padding:12px 18px; border-radius:14px; border:2px solid #7dd3fc; background:#0369a1; color:#fff; font-size:15px; font-weight:800; box-shadow:0 4px 14px rgba(0,0,0,.5);">Następne pole ▶</button>
 <script>
-    const STORAGE_KEY = "ROZLICZ_PRO_LITE_V20_02";
-    const CSV_BACKUP_KEY = "ROZLICZ_PRO_BACKUP_BEFORE_CSV";
+    const STORAGE_KEY = "LUCKYCASH_TEST_DANE";
+    const CSV_BACKUP_KEY = "LUCKYCASH_TEST_KOPIA_PRZED_CSV";
     const FALLBACK_STORAGE_KEYS = [];
     const OWN_100_POINTS = ["Kino Kołobrzeg", "Kino Pobierowo", "Kino Władysławowo"];
     const DEFAULT_POINTS = ["Kino Kołobrzeg", "Kino Pobierowo", "Kino Władysławowo"];
@@ -1510,6 +1509,9 @@
       bnStart: "", bnLeft: "", bnSpent: "",
       lastKnownEnd: {},
       lastPrizeStock: {},
+      meterToggles: {},
+      meterOff: {},
+      startEst: {},
       eventsByPoint: {},
       pointAdjustments: {},
       records: Object.fromEntries(DEFAULT_POINTS.map(p => [p, []]))
@@ -1617,13 +1619,13 @@
 
     function hasFilledNumber(v) {
       if (v === "" || v === null || v === undefined) return false;
-      const clean = String(v).replace(",", ".").trim();
+      const clean = String(v).replace(/[\s\u00a0]/g, "").replace(",", ".");
       if (clean === "") return false;
       return Number.isFinite(Number(clean));
     }
 
     function isExactZeroFilled(v) {
-      return hasFilledNumber(v) && Number(String(v).replace(",", ".").trim()) === 0;
+      return hasFilledNumber(v) && Number(String(v).replace(/[\s\u00a0]/g, "").replace(",", ".")) === 0;
     }
 
     function clearAllFieldErrors() {
@@ -1650,7 +1652,7 @@
     }
 
     function normalizeLegacyMachineName(rawName) {
-      const clean = String(rawName || "").trim();
+      const clean = String(rawName || "").trim().replace(/#\d+$/, "");
       if (!clean) return "";
       const low = clean.toLowerCase();
       if (low === "speed win") return "Spin Win";
@@ -1710,7 +1712,7 @@
         if (isValidSerialNumber(rawSlot)) return rawSlot;
       }
       if (slotId && String(slotId).includes("::")) {
-        const tail = String(slotId).split("::").slice(1).join("::").trim();
+        const tail = String(slotId).split("::").slice(1).join("::").trim().replace(/#\d+$/, "");
         if (isValidSerialNumber(tail)) return tail;
       }
       if (!hasDuplicateModelInPoint(pointName, machineName)) {
@@ -1754,14 +1756,14 @@
       const normM = normalizeLegacyMachineName(machineName).toLowerCase();
       if (!normM) return false;
       const list = Array.isArray(st.pointMachines && st.pointMachines[pointName]) ? st.pointMachines[pointName] : [];
-      return list.filter(m => normalizeLegacyMachineName(m).toLowerCase() === normM).length > 1;
+      return list.filter(m => normalizeLegacyMachineName(String(m).split("::")[0] || m).toLowerCase() === normM).length > 1;
     }
 
     function getActiveSlotIdForPoint(pointName) {
       const list = getMachinesForPoint(pointName);
       if (st.activeSlotId && list.includes(st.activeSlotId)) return st.activeSlotId;
       const normM = normalizeLegacyMachineName(st.activeMachine);
-      const matchByModel = list.find(m => normalizeLegacyMachineName(m) === normM);
+      const matchByModel = list.find(m => normalizeLegacyMachineName(String(m).split("::")[0] || m) === normM);
       if (matchByModel) return matchByModel;
       return list[0] || "";
     }
@@ -1878,14 +1880,14 @@
 
     function numVal(v) {
       if (v === "" || v === null || v === undefined) return 0;
-      const n = Number(String(v).replace(",", ".").trim());
+      const n = Number(String(v).replace(/[\s\u00a0]/g, "").replace(",", "."));
       return Number.isFinite(n) ? n : 0;
     }
 
     function isExplicitZeroInput(v) {
       if (v === 0) return true;
       if (typeof v === "string") {
-        const t = v.trim().replace(",", ".");
+        const t = v.replace(/[\s\u00a0]/g, "").replace(",", ".");
         return t !== "" && Number.isFinite(Number(t)) && Number(t) === 0;
       }
       return false;
@@ -1955,15 +1957,17 @@
       return sn ? (base + "::SN::" + sn.toUpperCase()) : ("PM::" + base);
     }
 
+    // Czy ten numer seryjny występuje w punkcie przy więcej niż jednym automacie (SN jest już przypisany do bieżącego slotu, więc „duplikat” = 2 lub więcej trafień)
     function hasDuplicateSerialInPoint(pointName, machineName, serialVal) {
       const cleanSn = String(serialVal || "").trim().toUpperCase();
       if (!cleanSn) return false;
-      const normM = normalizeLegacyMachineName(machineName);
-      return getMachinesForPoint(pointName).some((slot, i) => {
-        const otherNorm = normalizeLegacyMachineName(slot);
-        const otherSn = String(getSlotSerial(pointName, slot, otherNorm) || "").trim().toUpperCase();
-        return !(otherNorm === normM && i === getMachinesForPoint(pointName).indexOf(st.activeSlotId)) && otherSn === cleanSn;
+      let hits = 0;
+      getMachinesForPoint(pointName).forEach(slot => {
+        const m = normalizeLegacyMachineName(String(slot).split("::")[0] || slot);
+        const sn = String(getSlotSerial(pointName, slot, m) || "").trim().toUpperCase();
+        if (sn === cleanSn) hits++;
       });
+      return hits > 1;
     }
 
     function getActiveMachineDisplayLabel() {
@@ -2046,7 +2050,9 @@
 
     function snapSpec(rec, name) {
       const base = getMachineSpecBase(name || rec.machine);
-      const sp = applyTierOverride(base, Number(rec.specTiers), !(rec.specBn === 0 || rec.specBn === "0" || rec.specBn === false));
+      const tiers = Math.max(1, Math.min(5, Number(rec.specTiers) || base.prizeTiers || 1));
+      const defs = (MACHINE_SPECS[normalizeLegacyMachineName(name || rec.machine)] || {}).prizeDefs || base.prizeDefs || [];
+      const sp = cloneSpecWithOverrides(base, { prizeTiers: tiers, hasPrizeCounter: true, hasBanknotes: !(rec.specBn === 0 || rec.specBn === "0" || rec.specBn === false), prizeDefs: (defs.length >= tiers ? defs : base.prizeDefs).slice(0, tiers) });
       return (rec.cardInCounter !== undefined) ? Object.assign({}, sp, { cardInCounter: Boolean(rec.cardInCounter) }) : sp;
     }
 
@@ -2170,9 +2176,10 @@
       if (!ok) msg("UWAGA: nie udało się zapisać w przeglądarce (brak miejsca?) — zapisz CSV od razu!");
       else if (toastText) msg(toastText);
       scheduleAutoSnapshot();
+      try { updateCsvBar(); } catch (e) {}
     }
 
-    const UNDO_OP_KEY = "ROZLICZ_PRO_UNDO_OP";
+    const UNDO_OP_KEY = "LUCKYCASH_TEST_COFNIJ";
     function pushUndoOp(label) {
       try { localStorage.setItem(UNDO_OP_KEY, JSON.stringify({ label, ts: Date.now(), state: JSON.stringify(st) })); } catch (e) {}
       updateUndoOpButton();
@@ -2204,6 +2211,8 @@
     }
     function resetAllData() {
       pushUndoOp("Zacznij od zera");
+      const u = readUndoOp();
+      if (!u || u.label !== "Zacznij od zera" || Date.now() - u.ts > 10000) { msg("NIE skasowano danych: nie udało się zrobić kopii do cofnięcia (brak miejsca?). Najpierw zapisz CSV."); return; }
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       location.reload();
     }
@@ -2343,6 +2352,21 @@
       }
     }
 
+    // Znacznik czasu zdarzenia (serwis/zwrot/dołożenie) zgodny z wybraną datą wpisu; zdarzenie nie może wypaść przed ostatnim rozliczeniem automatu (okres zamknięty i zamrożony)
+    function eventTsForDate(dateStr, seqNum, pointName, machineName, serialVal) {
+      let ts = buildEntryTimestamp(dateStr, seqNum);
+      try {
+        const sn = serialVal || "";
+        if (sn) {
+          const yr = Number(st.year) || new Date().getFullYear();
+          const ends = getSettlementRecordsForInstanceYear(pointName, machineName, yr, sn);
+          const lastEnd = ends[ends.length - 1];
+          if (lastEnd) { const lt = parseEventTs(lastEnd); if (ts <= lt) ts = lt + 1 + ((Number(seqNum) || 0) % 100); }
+        }
+      } catch (e) {}
+      return ts;
+    }
+
     function addMoneyEvent(kind) {
       if (st.phase === "end" && isEndSettlementLocked()) {
         msg("Najpierw ustal numer seryjny (SN) i liczniki początkowe (START).");
@@ -2371,7 +2395,7 @@
         type: kind,
         year: yr,
         date: dtLabel,
-        ts: Date.now(),
+        ts: eventTsForDate(d, seq, st.pointName, st.activeMachine, sn),
         _seq: seq,
         machine: st.activeMachine,
         serial: sn,
@@ -2443,7 +2467,9 @@
       const d = st.entryDate || todayDateStr();
       const dtLabel = eventDateTimeLabel(d);
       const yr = Number(st.year) || Number(d.slice(0, 4)) || new Date().getFullYear();
-      const instKey = getInstanceKey(st.pointName, st.activeMachine);
+      const topSn = getCurrentTypedOrSavedSerial(st.pointName, st.activeMachine);
+      if (!topSn) { msg("Najpierw nadaj automatowi numer seryjny (SN) z rejestru — bez niego dołożenie nie trafi do historii."); return; }
+      const instKey = getInstanceKey(st.pointName, st.activeMachine, topSn);
       ensurePointStructure(st.pointName);
       const tierLabel = TIER_LABELS[tierKey] || "nagroda 1";
       const isBn = tierKey === "bn";
@@ -2467,7 +2493,7 @@
         type: "topup",
         year: yr,
         date: dtLabel,
-        ts: Date.now(),
+        ts: eventTsForDate(st.entryDate || todayDateStr(), seq, st.pointName, st.activeMachine, getCurrentTypedOrSavedSerial(st.pointName, st.activeMachine)),
         _seq: seq,
         machine: st.activeMachine,
         serial: getCurrentTypedOrSavedSerial(st.pointName, st.activeMachine),
@@ -2989,7 +3015,10 @@
     }
 
     function onNewMachineNameInput() {
-      fillNewMachineSerial(document.getElementById("newMachineInput").value);
+      const typed = normalizeLegacyMachineName(document.getElementById("newMachineInput").value).toLowerCase();
+      const known = getAllAvailableMachines().find(m => m.toLowerCase() === typed);
+      if (known) { document.getElementById("templateMachineSelect").value = known; onTemplateMachinePick(known); }
+      else fillNewMachineSerial(document.getElementById("newMachineInput").value);
     }
 
     function toggleAddBox(type, forceState) {
@@ -3147,7 +3176,17 @@
             h += "<div class='sub' style='margin:2px 0 0;'>Dotyczy nowych wpisów. Stare wpisy zachowują swój mnożnik.</div>";
             h += "<span class='label' style='margin-top:8px;display:block;'>Etykieta / opis automatu (widoczna obok nazwy)</span><input type='text' class='js-pm-label' maxlength='30' placeholder='Np. C25' value='" + escapeHtml(regLabelOf(String(curSn).toUpperCase()) || "") + "'>";
             h += "<span class='label' style='margin-top:8px;display:block;'>Twój udział w zysku tego automatu (%) — standard dla punktu: " + defaultSharePct(st.pointName) + "</span><input type='number' class='js-pm-share' min='0' max='100' step='1' value='" + shareNow + "'>";
+            const meterState = getLastStateForSn(st.pointName, mName, curSn);
+            if (meterState) {
+              const keys = meterKeysForSpec(effSp);
+              const cb = k => { const m = stateMeter(meterState, k); const on = Boolean(m && (m.has || m.pending)); return "<label class='check-item-box' style='margin:4px 0 0;'><input type='checkbox' class='js-pm-meter' data-key='" + k + "' data-init='" + (on ? "1" : "0") + "'" + (on ? " checked" : "") + "><span>" + escapeHtml(meterKeyLabel(splitMeterKey(k).kind)) + "</span></label>"; };
+              h += "<span class='label' style='margin-top:8px;display:block;'>Liczniki tego automatu</span>";
+              if (isMultiSpec(effSp)) effSp.counters.forEach((lbl, i) => { h += "<div class='sub' style='margin:6px 0 0;font-weight:700;'>" + escapeHtml(lbl) + "</div><div class='grid2' style='margin:0;'>" + keys.filter(k => k.indexOf("s" + i + ".") === 0).map(cb).join("") + "</div>"; });
+              else h += "<div class='grid2' style='margin:0;'>" + keys.map(cb).join("") + "</div>";
+              h += "<div class='sub' style='margin:4px 0 0;'>Wymiana licznika: odznacz, zaznacz ponownie i zapisz. Nowy licznik liczy się od pierwszego wpisanego stanu.</div>";
+            }
             box.innerHTML = h;
+            box.querySelectorAll(".js-pm-meter").forEach(el => el.addEventListener("change", () => { if (!el.checked) el.dataset.wasOff = "1"; }));
           }
           card.appendChild(box);
         }
@@ -3171,8 +3210,26 @@
     }
 
     function savePointMachinesEdit() {
+      // Zabezpieczenie: nie wolno usunąć krzyżykiem automatu, który ma wpisy (do zdjęcia służy suwak/przytrzymanie „Zdejmij automat”, które pilnuje rozliczenia końcowego)
+      {
+        const keptOrig = new Set(Array.from(document.querySelectorAll("#editMachinesList .edit-machine-card")).map(c => c.dataset.origSlot || ""));
+        const blocked = [];
+        getMachinesForPoint(st.pointName).forEach(slot => {
+          if (keptOrig.has(slot)) return;
+          const model = normalizeLegacyMachineName(String(slot).split("::")[0] || slot);
+          const sn = String(getSlotSerial(st.pointName, slot, model) || "").trim();
+          if (sn && getLastRecordForInstance(st.pointName, model, sn)) blocked.push(model + " [" + sn + "]");
+        });
+        if (blocked.length > 0) {
+          msg("Nie zapisano: automat " + blocked.join(", ") + " ma już wpisy. Zdejmij go przyciskiem „Zdejmij automat” (po rozliczeniu końcowym), a nie krzyżykiem.");
+          return;
+        }
+        // porządki: numery seryjne usuniętych slotów
+        getMachinesForPoint(st.pointName).forEach(slot => { if (!keptOrig.has(slot) && st.pointSlotSerials) delete st.pointSlotSerials[getSlotKey(st.pointName, slot)]; });
+      }
       const keptSlots = [];
       const dupWarnings = [];
+      const meterNotes = [];
       const prevActiveSlot = getActiveSlotIdForPoint(st.pointName);
       let nextActiveSlot = "";
 
@@ -3208,6 +3265,18 @@
             if (!st.serialSpec) st.serialSpec = {};
             if (Object.keys(ov).length === 0) delete st.serialSpec[snKey];
             else st.serialSpec[snKey] = ov;
+            card.querySelectorAll(".js-pm-meter").forEach(el => {
+              const wasOn = el.dataset.init === "1";
+              const turnOff = wasOn && !el.checked;
+              const turnOn = el.checked && (!wasOn || el.dataset.wasOff === "1");
+              if (!turnOff && !turnOn) return;
+              const gk = snGlobalKey(origName, newSn);
+              if (!st.meterToggles) st.meterToggles = {};
+              if (!st.meterToggles[gk]) st.meterToggles[gk] = {};
+              const lastRec = getLastRecordForSn(origName, newSn);
+              st.meterToggles[gk][el.dataset.key] = { on: turnOn, afterId: lastRec ? lastRec.id : "", date: todayDateStr(), ts: Date.now(), _seq: nextSeq() };
+              meterNotes.push(origName + " [" + newSn + "] " + meterKeyLabel(el.dataset.key, getMachineSpec(origName, newSn)) + (turnOn ? (wasOn ? ": wymiana — wpisz stan nowego licznika" : ": włączony — wpisz jego stan") : ": wyłączony"));
+            });
           }
         }
 
@@ -3258,8 +3327,8 @@
 
       toggleEditMachinesBox(false);
       rebuildLastKnownFromRecords();
-      recalc();
-      const baseToast = "Zapisano zmiany automatów w punkcie: " + st.pointName + " (" + st.pointMachines[st.pointName].length + ")";
+      if (!editingRecordId) prepareMachineForm(st.activeMachine); else recalc();
+      const baseToast = "Zapisano zmiany automatów w punkcie: " + st.pointName + " (" + st.pointMachines[st.pointName].length + ")" + (meterNotes.length ? " · " + meterNotes.join("; ") : "");
       saveState(dupWarnings.length > 0 ? baseToast + " · Uwaga: powtórzony SN: " + dupWarnings.join(", ") : baseToast);
       try { renderDynamicMachineSections(); } catch (e) {}
       uiPaint();
@@ -3288,6 +3357,8 @@
     function confirmAddPoint() {
       const name = (document.getElementById("newPointInput").value || "").trim();
       if (!name) { msg("Wpisz nazwę punktu przed dodaniem"); return; }
+      if (hasCaseInsensitive(st.points, name)) { msg("Punkt „" + name + "” już istnieje — wybierz go z listy albo podaj inną nazwę."); return; }
+      if (/::|[;"#]/.test(name)) { msg("Nazwa punktu nie może zawierać znaków :: ; \" #"); return; }
       const isOwn = document.getElementById("newPointOwnCheck").checked;
       const selectedSlots = [];
       const serialPairs = [];
@@ -3371,7 +3442,8 @@
         }
       }
       const recCount = (st.records[target] || []).length;
-      const warnExtra = recCount > 0 ? "\nUwaga: ten punkt ma " + recCount + " zapisanych wpisów — zostaną usunięte." : "";
+      const nSet = ((st.settlements && st.settlements[target]) || []).length;
+      const warnExtra = (recCount > 0 ? "\nUwaga: ten punkt ma " + recCount + " zapisanych wpisów — zostaną usunięte." : "") + (nSet > 0 ? "\nUwaga: usunięta zostanie też historia rozliczeń (" + nSet + ") z numerami dokumentów. Zrób najpierw kopię CSV." : "");
       if (!confirm("Czy na pewno usunąć cały punkt „" + target + "”?" + warnExtra)) return;
       pushUndoOp("usunięcie punktu " + target);
 
@@ -3417,7 +3489,18 @@
       const isNoPrize = isNoPrizeMachineName(name);
       const tiers = isNoPrize ? 0 : Number(document.getElementById("newMachineTiersSelect").value);
 
-      setCustomSpec(name, {
+      const isKnownModel = Boolean(MACHINE_SPECS[name] || (st.customSpecs && st.customSpecs[name]));
+      if (isKnownModel) {
+        const bs = getMachineSpecBase(name), ov = {};
+        const wantTiers = isNoPrize ? 0 : tiers, wantMult = numVal(document.getElementById("newMachineMultInput").value) || bs.mult;
+        const wantBn = !isNoPrize && document.getElementById("newMachineBanknotesCheck").checked, wantCard = document.getElementById("newMachineCardInCounterCheck").checked;
+        if (wantTiers > 0 && wantTiers < bs.prizeTiers) ov.prizeTiers = wantTiers;
+        if (wantBn !== Boolean(bs.hasBanknotes)) ov.hasBanknotes = wantBn;
+        if (wantCard !== Boolean(bs.cardInCounter)) ov.cardInCounter = wantCard;
+        if (wantMult > 0 && wantMult !== Number(bs.mult)) ov.mult = wantMult;
+        const k = String(serialVal).toUpperCase();
+        if (Object.keys(ov).length) st.serialSpec[k] = Object.assign({}, st.serialSpec[k] || {}, ov);
+      } else setCustomSpec(name, {
         mult: numVal(document.getElementById("newMachineMultInput").value) || baseSpec.mult || 1,
         prizeTiers: Number.isFinite(tiers) ? tiers : baseSpec.prizeTiers,
         hasBanknotes: isNoPrize ? false : document.getElementById("newMachineBanknotesCheck").checked,
@@ -3509,8 +3592,8 @@
       const elecReversal = hasElec && hasMeterReversal(elecStart, elecEnd);
       const mechActive = hasMeterActivity(mechStart, mechEnd);
       const elecActive = hasElec && hasMeterActivity(elecStart, elecEnd);
-      const mechHasEnd = hasEndReading(mechEnd);
-      const elecHasEnd = hasElec && hasEndReading(elecEnd);
+      const mechHasEnd = hasEndReading(mechEnd) && hasFilledNumber(mechStart);
+      const elecHasEnd = hasElec && hasEndReading(elecEnd) && hasFilledNumber(elecStart);
 
       let chosenRaw = 0, sourceLabel = "Brak liczników", hasConflict = false, requiresSelection = false;
       if (!mechHasEnd && !elecHasEnd) {
@@ -3717,18 +3800,12 @@
       const yr = Number(yearVal) || st.year;
       const settledIds = getSettledRecordIds(pointName);
       const arr = getRecordsForPointAndYear(pointName, yr).filter(r => isEndSettlementRecord(r) && !settledIds.has(r.id)).slice().sort(compareChronological);
-      const latestByInst = new Map();
-      arr.forEach((item, idx) => {
-        const baseKey = getInstanceKey(pointName, item.machine, item.serial);
-        const dupKey = hasDuplicateSerialInPoint(pointName, item.machine, item.serial) ? baseKey + "::M::" + normalizeLegacyMachineName(item.machine) + "::" + idx : baseKey;
-        latestByInst.set(dupKey, item);
-      });
-      return Array.from(latestByInst.values());
+      return arr;
     }
 
     function aggregateSettlementRows(pointName, yearVal, rowsList) {
       const yr = Number(yearVal) || st.year;
-      let meterGrossSum = 0, cardOutSum = 0, machineTurnoverSum = 0, machineCardSum = 0, expectedCashSum = 0, serviceSum = 0, machineRefundsSum = 0, prizesCount = 0, prizesCost = 0, settlementCount = 0;
+      let meterGrossSum = 0, cardOutSum = 0, machineTurnoverSum = 0, machineCardSum = 0, expectedCashSum = 0, serviceSum = 0, machineRefundsSum = 0, prizesCount = 0, prizesCost = 0, settlementCount = 0, banknotesCostSum = 0;
       let hasCardOut = false, hasCardIn = false;
       const shareList = []; let shareSum = 0;
 
@@ -3749,6 +3826,7 @@
         machineRefundsSum += periodRefund;
         prizesCount += calc.prizesCount;
         prizesCost += calc.prizesCost;
+        banknotesCostSum += ((calc.prizes && calc.prizes.prizeItems) || []).filter(it => it.isBanknotes).reduce((a, it) => a + (Number(it.cost) || 0), 0);
       });
 
       machineTurnoverSum = cleanNum(machineTurnoverSum);
@@ -3776,7 +3854,7 @@
         machineTurnover: machineTurnoverSum, meterGross: cleanNum(meterGrossSum), cardOut: cleanNum(cardOutSum),
         machineCardSum, pointCard: 0, card: totalCard,
         serviceTotal: serviceSum, machineRefunds: machineRefundsSum, pointAdjRefunds: 0, refunds: totalRefunds,
-        cashExtracted, turnover, prizesCount, prizesCost,
+        cashExtracted, turnover, prizesCount, prizesCost, banknotesCost: cleanNum(banknotesCostSum),
         netProfit, halfProfit, myBaseShare: halfProfit, contractorShare: cleanNum(netProfit - halfProfit), shareText, restText,
         eldoradoTotalDue: own100 ? netProfit : cleanNum(halfProfit + prizesCost - totalCard),
         eldoradoPaysPoint: own100 ? 0 : cleanNum(halfProfit - cashExtracted),
@@ -3805,9 +3883,19 @@
       saveState();
     }
 
-    function ptCode(pt) {
+    function ptCodeBase(pt, nWords) {
       const w = String(pt || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l").replace(/Ł/g, "L").toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
-      return (w.slice(0, 2).map(x => x.slice(0, 3)).join("-")) || "PKT";
+      return (w.slice(0, nWords).map(x => x.slice(0, 3)).join("-")) || "PKT";
+    }
+    // Kod punktu w numerze dokumentu; gdy dwa punkty miałyby ten sam kod (np. „Dźwirzyno Wyzwolenia Salon” i „… Restauracja”), dokładamy trzeci wyraz, a w ostateczności numer
+    function ptCode(pt) {
+      const others = (st.points || []).filter(p => p !== pt);
+      let c = ptCodeBase(pt, 2);
+      if (!others.some(p => ptCodeBase(p, 2) === c)) return c;
+      c = ptCodeBase(pt, 3);
+      if (!others.some(p => ptCodeBase(p, 3) === c)) return c;
+      const same = (st.points || []).filter(p => ptCodeBase(p, 3) === c);
+      return c + "-" + (Math.max(0, same.indexOf(pt)) + 1);
     }
     function settlementNoFor(pt, yr, n) { return "R/" + yr + "/" + ptCode(pt) + "/" + String(n).padStart(2, "0"); }
 
@@ -3925,8 +4013,25 @@
         if (hintEl) hintEl.textContent = spec.cardInCounter ? CARD_IN_MSG : CARD_OUT_MSG;
       }
 
-      document.getElementById("stdPrizeMechSlot").classList.toggle("hidden", !showPrizeCounters);
-      document.getElementById("stdPrizeElecSlot").classList.toggle("hidden", !showPrizeCounters);
+      const meterHidden = k => !isStartMode && Boolean(st.meterOff && st.meterOff[k]);
+      const estLbl = (inp, base, k) => {
+        const lab = inp && inp.parentElement ? inp.parentElement.querySelector(".label") : null;
+        if (lab) lab.textContent = base + (st.startEst && st.startEst[k] ? " · szac." : "");
+      };
+      if (!isMultiCounter) {
+        const mechBlock = document.getElementById("stdMechCashBlock"), elecBlock = document.getElementById("stdElecCashBlock");
+        mechBlock.classList.toggle("hidden", meterHidden("mech"));
+        elecBlock.classList.toggle("hidden", meterHidden("elec"));
+        if (mechBlock.parentElement) mechBlock.parentElement.classList.toggle("hidden", meterHidden("mech") && (!showPrizeCounters || meterHidden("prizeMech")));
+        const elecBox = document.getElementById("elecMeterBox");
+        if (elecBox) elecBox.classList.toggle("hidden", meterHidden("elec") && (!showPrizeCounters || meterHidden("prizeElec")));
+        estLbl(document.getElementById("mechStartInput"), "Mechaniczny początkowy", "mech");
+        estLbl(document.getElementById("elecStartInput"), "Elektroniczny początkowy", "elec");
+        estLbl(document.getElementById("prizeMechStartInput"), "Mechaniczny początkowy", "prizeMech");
+        estLbl(document.getElementById("prizeElecStartInput"), "Elektroniczny początkowy", "prizeElec");
+      }
+      document.getElementById("stdPrizeMechSlot").classList.toggle("hidden", !showPrizeCounters || meterHidden("prizeMech"));
+      document.getElementById("stdPrizeElecSlot").classList.toggle("hidden", !showPrizeCounters || meterHidden("prizeElec"));
       document.getElementById("standardMetersWrap").classList.toggle("hidden", isMultiCounter);
       document.getElementById("multiMetersWrap").classList.toggle("hidden", !isMultiCounter);
 
@@ -3953,7 +4058,8 @@
             g.style.marginBottom = "0";
             pairs.forEach(([colLbl, prop, badgeId, isZeroStart]) => {
               const col = document.createElement("div");
-              col.innerHTML = `<span class='label label-single-line'>${colLbl}</span>`;
+              const estKey = "s" + idx + "." + prop.replace(/(Start|End)$/, "");
+              col.innerHTML = `<span class='label label-single-line'>${colLbl}${prop.endsWith("Start") && st.startEst && st.startEst[estKey] ? " · szac." : ""}</span>`;
               const inp = document.createElement("input");
               inp.id = `subInp_${idx}_${prop}`;
               inp.type = "number";
@@ -3997,9 +4103,13 @@
             cRevMsg.id = cashMsgId;
             cRevMsg.className = "meter-reversal-msg hidden";
             cashBlock.appendChild(cRevMsg);
+            const cashHidden = meterHidden("s" + idx + "." + startKey.replace(/Start$/, ""));
+            const prizeHidden = !showPrizeCounters || meterHidden("s" + idx + "." + pStartKey.replace(/Start$/, ""));
+            cashBlock.classList.toggle("hidden", cashHidden);
+            if (cashHidden && prizeHidden) slot.classList.add("hidden");
             slot.appendChild(cashBlock);
 
-            if (showPrizeCounters) {
+            if (showPrizeCounters && !prizeHidden) {
               const pSub = document.createElement("div");
               pSub.id = prizeRowId;
               pSub.className = "prize-sub-slot";
@@ -4106,8 +4216,16 @@
       const spec = getMachineSpec(normName);
       const sn = getCurrentTypedOrSavedSerial(st.pointName, normName);
       const instKey = sn ? getInstanceKey(st.pointName, normName, sn) : "";
-      const lastEnd = (instKey && st.lastKnownEnd[instKey]) || (sn && st.lastKnownBySn && st.lastKnownBySn[snGlobalKey(normName, sn)]) || null;
+      const lastEnd = getLastStateForSn(st.pointName, normName, sn);
       const lastStock = (instKey && st.lastPrizeStock[instKey]) || null;
+      st.meterOff = {};
+      st.startEst = {};
+      if (lastEnd) meterKeysForSpec(spec).forEach(k => {
+        const m = stateMeter(lastEnd, k);
+        if (!m) return;
+        if (!m.has && !m.pending) st.meterOff[k] = true;
+        if (m.has && m.est) st.startEst[k] = true;
+      });
       const savedStartRec = (sn && !lastEnd && st.phase === "end") ? findSavedStartRecordForInstance(st.pointName, normName, st.year, sn) : null;
 
       st.pulseMult = spec.mult === 1 ? "" : String(spec.mult);
@@ -4124,7 +4242,7 @@
         st[p + "Issued"] = "";
         const def = (p === "sp") ? getPrizeDefForTier(spec, 0) : getPrizeDefForTier(spec, idx - 1);
         const savedVal = (spec.prizeTiers > 0 && lastStock && numVal(lastStock[p + "Val"]) > 0) ? numVal(lastStock[p + "Val"]) : (savedStartRec ? numVal(savedStartRec[p + "Val"]) : 0);
-        const effectiveVal = def.val > 0 ? def.val : savedVal;
+        const effectiveVal = savedVal > 0 ? savedVal : def.val;
         st[p + "Val"] = effectiveVal > 0 ? String(effectiveVal) : "";
       });
 
@@ -4215,6 +4333,7 @@
       if (!rec) return;
       if (settlementOfRecord(st.pointName, id)) { msg(lockedRecordMsg(st.pointName, id)); return; }
 
+      if (!editingRecordId) preEditForm = { entryDate: st.entryDate, year: st.year, phase: st.phase };
       editingRecordId = rec.id;
       const normM = normalizeLegacyMachineName(rec.machine);
       st.activeMachine = normM;
@@ -4242,7 +4361,14 @@
       st.prizeMechEnd = hasEndReading(rec.prizeMechEnd ?? rec.prizeCounterEnd) ? blankIfZero(rec.prizeMechEnd ?? rec.prizeCounterEnd) : "";
       st.prizeElecStart = hasMeaningfulMeterReading(rec.prizeElecStart, rec.prizeElecEnd) ? blankIfZero(rec.prizeElecStart) : "";
       st.prizeElecEnd = hasEndReading(rec.prizeElecEnd) ? blankIfZero(rec.prizeElecEnd) : "";
-      st.subCounters = Array.isArray(rec.subCounters) ? rec.subCounters.map(sc => Object.assign({}, sc)) : [];
+      {
+        const tmp = clearEstimates(JSON.parse(JSON.stringify(rec)));
+        ["mech", "elec", "prizeMech", "prizeElec"].forEach(k => { if (rec.est && rec.est[k]) st[k + "End"] = ""; });
+        st.subCounters = Array.isArray(tmp.subCounters) ? tmp.subCounters.map(sc => Object.assign({}, sc)) : [];
+        st.meterOff = {};
+        st.startEst = {};
+        meterKeysForSpec(spec).forEach(k => { const m = recMeter(tmp, k); if (!hasFilledNumber(m.s) && !hasEndReading(m.e)) st.meterOff[k] = true; });
+      }
 
       PRIZE_PREFIXES.forEach(p => {
         ["Start", "Left", "Issued", "Val"].forEach(sfx => { st[p + sfx] = blankIfZero(rec[p + sfx]); });
@@ -4258,8 +4384,15 @@
       try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) {}
     }
 
+    let preEditForm = null;
+    function restorePreEditForm() {
+      if (!preEditForm) return;
+      st.entryDate = preEditForm.entryDate || todayDateStr(); st.year = preEditForm.year || Number(st.entryDate.slice(0, 4)); st.phase = preEditForm.phase || st.phase;
+      preEditForm = null;
+    }
     function cancelEditEntry() {
       editingRecordId = null;
+      restorePreEditForm();
       prepareMachineForm(st.activeMachine);
       uiPaint();
       msg("Anulowano edycję wpisu");
@@ -4347,6 +4480,11 @@
           if (mLbl) mLbl.textContent = "różnica: " + res.mechDiff + (res.mechReversal && !isStartMode ? " · BŁĄD: koniec < start" : "");
           const eLbl = document.getElementById("subElecLbl_" + idx);
           if (eLbl) eLbl.textContent = "różnica: " + res.elecDiff + (res.elecReversal && !isStartMode ? " · BŁĄD: koniec < start" : "");
+          if (!isStartMode) {
+            const ce = estimatePair(cur.mechStart, cur.mechEnd, cur.elecStart, cur.elecEnd);
+            if (ce.estA && mLbl) mLbl.textContent = "szac. stan: " + ce.eA;
+            if (ce.estB && eLbl) eLbl.textContent = "szac. stan: " + ce.eB;
+          }
 
           if (showPrizeCounters) {
             const pmRev = !isStartMode && hasMeterReversal(cur.prizeMechStart, cur.prizeMechEnd);
@@ -4413,6 +4551,16 @@
       document.getElementById("elecDiffLabel").textContent = "różnica: " + calc.elecDiff + (calc.elecReversal && !isStartMode ? " · BŁĄD: koniec < start" : "");
       document.getElementById("prizeMechDiffLabel").textContent = "różnica: " + calc.prizes.previewMechDiff + (pmRevMain ? " · BŁĄD: koniec < start" : "");
       document.getElementById("prizeElecDiffLabel").textContent = "różnica: " + calc.prizes.previewElecDiff + (peRevMain ? " · BŁĄD: koniec < start" : "");
+      if (!isStartMode && !isMultiSpec(spec)) {
+        const ce = estimatePair(st.mechStart, st.mechEnd, st.elecStart, st.elecEnd);
+        if (ce.estA) document.getElementById("mechDiffLabel").textContent = "szac. stan: " + ce.eA;
+        if (ce.estB) document.getElementById("elecDiffLabel").textContent = "szac. stan: " + ce.eB;
+        if (showPrizeCounters) {
+          const pe = estimatePair(st.prizeMechStart, st.prizeMechEnd, st.prizeElecStart, st.prizeElecEnd);
+          if (pe.estA) document.getElementById("prizeMechDiffLabel").textContent = "szac. stan: " + pe.eA;
+          if (pe.estB) document.getElementById("prizeElecDiffLabel").textContent = "szac. stan: " + pe.eB;
+        }
+      }
       document.getElementById("singleMetersSummaryLabel").textContent = calc.hasAnyReversal && !isStartMode ? "BŁĄD licznika" : ("przyjęto: " + calc.chosenRaw);
       document.getElementById("multiMetersDiffLabel").textContent = calc.hasAnyReversal && !isStartMode ? "BŁĄD licznika" : ("suma różnic: " + calc.chosenRaw);
       document.getElementById("prizesCostLabel").textContent = "wydane: " + calc.prizesCount + " szt. · koszt: " + calc.prizesCost;
@@ -4540,9 +4688,39 @@
       ["Grudziądz Sala Zabaw", [[ZB,1]]],
       ["Łazy Ośrodek", [[C,1]]],
       ["Niechorze Latarnia", [[ZB,1]]],
-      ["Dąbki Kochańska", [[C,4],[FT,1],[LS,1],[SS,1],[SC,1],[L7,1],[T2,1]]]
+      ["Dąbki Kochańska", [[C,4],[FT,1],[LS,1],[SS,1],[SC,1],[L7,1],[T2,1]]],
+      ["Warszawa Sala Zabaw Małe Zamieszanie", [[CM,1],[BU,1]]]
     ];
     const SEED_SHARES = { "Kołobrzeg Kemping": { "Cymbergaj": 40, "Zbijak": 40 } };
+
+    const LATE_SEED_POINTS = ["Warszawa Sala Zabaw Małe Zamieszanie"]; // punkty dopisane po pierwszej wersji listy — dodawane raz do istniejących danych
+    // Dopisuje do istniejących danych punkty ze startowej listy, których jeszcze brakuje (nie rusza istniejących punktów ani wpisów)
+    function addMissingSeedPoints() {
+      if (!st.seededV51) return;
+      if (!st.seededExtra) st.seededExtra = {};
+      let changed = false;
+      SEED_POINTS.filter(x => LATE_SEED_POINTS.includes(x[0])).forEach(([pName, list]) => {
+        if (st.seededExtra[pName] || st.points.includes(pName)) { st.seededExtra[pName] = true; return; }
+        const slots = [];
+        list.forEach(([model, n]) => {
+          ensureCatalogHasMachine(model);
+          for (let i = 0; i < n; i++) {
+            const pool = regFreeUnits(model, "");
+            const sn = pool.length ? pool[0] : "";
+            const slotId = makeSlotId(model, sn, slots);
+            slots.push(slotId);
+            setSlotSerial(pName, slotId, model, sn);
+            if (sn) setMachineSerial(pName, model, sn);
+          }
+        });
+        st.points.push(pName);
+        if (!st.records) st.records = {};
+        if (!st.records[pName]) st.records[pName] = [];
+        st.pointMachines[pName] = slots;
+        st.seededExtra[pName] = true; changed = true;
+      });
+      if (changed) { try { saveState(); } catch (e) {} }
+    }
 
     function seedPointsV51() {
       if (st.seededV51) return;
@@ -4595,7 +4773,7 @@
       Object.keys(reg.models).forEach(m => {
         const mm = reg.models[m];
         for (let i = 1; i <= mm.count; i++) {
-          const sn = (mm.prefix + String(i).padStart(mm.count > 99 ? 3 : 2, "0")).toUpperCase();
+          const sn = (mm.prefix + String(i).padStart(2, "0")).toUpperCase();
           if (!reg.units[sn]) reg.units[sn] = { model: m, label: "" };
         }
       });
@@ -4759,16 +4937,27 @@
         spec.counters.forEach((lbl, idx) => {
           const sc = (st.subCounters || [])[idx] || {};
           const id = prop => "subInp_" + idx + "_" + prop;
-          groups.push({ label: lbl + " · gotówka", s: [sc.mechStart, sc.elecStart], e: [sc.mechEnd, sc.elecEnd], sId: id("mechStart"), eId: id("mechEnd") });
-          if (showPrize) groups.push({ prizeCounter: true, label: lbl + " · licznik nagród", s: [sc.prizeMechStart, sc.prizeElecStart], e: [sc.prizeMechEnd, sc.prizeElecEnd], sId: id("prizeMechStart"), eId: id("prizeMechEnd") });
+          groups.push({ label: lbl + " · gotówka", s: [sc.mechStart, sc.elecStart], e: [sc.mechEnd, sc.elecEnd], sId: id("mechStart"), eId: id("mechEnd"), eId2: id("elecEnd") });
+          if (showPrize) groups.push({ prizeCounter: true, label: lbl + " · licznik nagród", s: [sc.prizeMechStart, sc.prizeElecStart], e: [sc.prizeMechEnd, sc.prizeElecEnd], sId: id("prizeMechStart"), eId: id("prizeMechEnd"), eId2: id("prizeElecEnd") });
         });
       } else {
-        groups.push({ label: "licznik gotówki", s: [st.mechStart, st.elecStart], e: [st.mechEnd, st.elecEnd], sId: "mechStartInput", eId: "mechEndInput" });
-        if (showPrize) groups.push({ prizeCounter: true, label: "licznik nagród", s: [st.prizeMechStart, st.prizeElecStart], e: [st.prizeMechEnd, st.prizeElecEnd], sId: "prizeMechStartInput", eId: "prizeMechEndInput" });
+        groups.push({ label: "licznik gotówki", s: [st.mechStart, st.elecStart], e: [st.mechEnd, st.elecEnd], sId: "mechStartInput", eId: "mechEndInput", eId2: "elecEndInput" });
+        if (showPrize) groups.push({ prizeCounter: true, label: "licznik nagród", s: [st.prizeMechStart, st.prizeElecStart], e: [st.prizeMechEnd, st.prizeElecEnd], sId: "prizeMechStartInput", eId: "prizeMechEndInput", eId2: "prizeElecEndInput" });
       }
       groups.forEach(g => {
-        if (!pairOk(g.s[0], g.s[1])) issues.push({ label: g.label + " — START (mechaniczny lub elektroniczny)", id: g.sId, skippable: true, startField: true, group: g.label, prizeCounter: Boolean(g.prizeCounter) });
-        if (isEnd && !pairOk(g.e[0], g.e[1])) issues.push({ label: g.label + " — KONIEC (mechaniczny lub elektroniczny)", id: g.eId, skippable: true, startField: false, group: g.label, prizeCounter: Boolean(g.prizeCounter) });
+        const hasS0 = F(g.s[0]), hasS1 = spec.hasElec !== false && F(g.s[1]);
+        const countable = (hasS0 && F(g.e[0])) || (hasS1 && F(g.e[1]));
+        const anyEnd = F(g.e[0]) || (spec.hasElec !== false && F(g.e[1]));
+        if (!g.prizeCounter) {
+          if (!hasS0 && !hasS1) {
+            if (!isEnd) issues.push({ label: g.label + " — START: wpisz przynajmniej jeden licznik (mechaniczny lub elektroniczny)", id: g.sId, skippable: false, startField: true });
+            else if (!anyEnd) issues.push({ label: g.label + " — brak licznika ze stanem START. Włącz licznik w „Edytuj automaty” i wpisz jego stan albo zapisz „Początek sezonu”", id: g.eId, skippable: false, startField: false });
+            return;
+          }
+          if (isEnd && !countable) issues.push({ label: g.label + " — KONIEC licznika " + (hasS0 && hasS1 ? "mechanicznego lub elektronicznego" : (hasS0 ? "mechanicznego" : "elektronicznego")), id: hasS0 ? g.eId : g.eId2, skippable: false, startField: false });
+        } else if (isEnd && (hasS0 || hasS1) && !countable) {
+          issues.push({ label: g.label + " — KONIEC (mechaniczny lub elektroniczny)", id: hasS0 ? g.eId : g.eId2, skippable: true, startField: false, group: g.label, prizeCounter: true });
+        }
       });
       if (showPrize) {
         const prefixes = spec.prizeTiers === 1 ? ["sp"] : Array.from({ length: spec.prizeTiers }, (_, i) => "t" + (i + 1));
@@ -4876,53 +5065,124 @@
       }
     }
 
+    // ===== Liczniki (paczka A): licznik X, włączanie, stany szacowane =====
+    // Klucz licznika: "mech" | "elec" | "prizeMech" | "prizeElec", a dla stanowisk "s0.mech", "s1.prizeElec" itd.
+    const MK = {
+      mech: ["mech", "hasMech", "mechStart", "mechEnd"],
+      elec: ["elec", "hasElec", "elecStart", "elecEnd"],
+      prizeMech: ["prizeMech", "hasPrizeMech", "prizeMechStart", "prizeMechEnd"],
+      prizeElec: ["prizeElec", "hasPrizeElec", "prizeElecStart", "prizeElecEnd"]
+    };
+    function isMultiSpec(spec) { return Array.isArray(spec.counters) && spec.counters.length > 0; }
+    function specHasPrizeCounters(spec) { return spec.prizeTiers > 0 && spec.hasPrizeCounter !== false; }
+    function meterKeysForSpec(spec) {
+      const kinds = ["mech", "elec"].concat(specHasPrizeCounters(spec) ? ["prizeMech", "prizeElec"] : []);
+      if (!isMultiSpec(spec)) return kinds;
+      const out = [];
+      spec.counters.forEach((_, i) => kinds.forEach(k => out.push("s" + i + "." + k)));
+      return out;
+    }
+    function splitMeterKey(key) {
+      const m = /^s(\d+)\.(.+)$/.exec(String(key));
+      return m ? { idx: Number(m[1]), kind: m[2] } : { idx: null, kind: String(key) };
+    }
+    function meterKeyLabel(key, spec) {
+      const { idx, kind } = splitMeterKey(key);
+      const nm = { mech: "mechaniczny gotówki", elec: "elektroniczny gotówki", prizeMech: "mechaniczny nagród", prizeElec: "elektroniczny nagród" }[kind] || kind;
+      return (idx !== null && spec && isMultiSpec(spec) ? (spec.counters[idx] || ("stanowisko " + (idx + 1))) + ": " : "") + nm;
+    }
+    // odczyt licznika z wpisu (rekordu albo formularza)
+    function recMeter(rec, key) {
+      const { idx, kind } = splitMeterKey(key);
+      const o = idx === null ? rec : (((rec && rec.subCounters) || [])[idx] || {});
+      const f = MK[kind];
+      return { s: o ? o[f[2]] : "", e: o ? o[f[3]] : "", est: Boolean(o && o.est && o.est[kind]), o, kind };
+    }
+    function setRecStart(rec, key, val) {
+      const { idx, kind } = splitMeterKey(key);
+      const o = idx === null ? rec : ((rec.subCounters || [])[idx]);
+      if (o) o[MK[kind][2]] = String(val);
+    }
+    // stan licznika po ostatnim wpisie
+    function stateMeter(state, key) {
+      if (!state) return null;
+      const { idx, kind } = splitMeterKey(key);
+      const o = idx === null ? state : ((state.subs || [])[idx]);
+      if (!o) return null;
+      return { has: Boolean(o[MK[kind][1]]), val: o[MK[kind][0]], pending: Boolean(state.pending && state.pending[key]), est: Boolean(state.est && state.est[key]) };
+    }
+    // 1.3: spisany jeden licznik — drugi (ze startem) dostaje stan szacowany: start + ta sama różnica
+    function estimatePair(sA, eA, sB, eB) {
+      const cA = hasFilledNumber(sA) && hasEndReading(eA);
+      const cB = hasFilledNumber(sB) && hasEndReading(eB);
+      const out = { eA, eB, estA: false, estB: false };
+      if (cA && !cB && hasFilledNumber(sB) && !hasEndReading(eB)) { out.eB = String(cleanNum(numVal(sB) + calcMeterDiff(sA, eA))); out.estB = true; }
+      else if (cB && !cA && hasFilledNumber(sA) && !hasEndReading(eA)) { out.eA = String(cleanNum(numVal(sA) + calcMeterDiff(sB, eB))); out.estA = true; }
+      return out;
+    }
+    function clearEstimates(rec) {
+      const strip = o => {
+        if (!o || !o.est) return;
+        Object.keys(o.est).forEach(k => { if (o.est[k] && MK[k]) o[MK[k][3]] = ""; });
+        delete o.est;
+      };
+      strip(rec);
+      ((rec && rec.subCounters) || []).forEach(strip);
+      return rec;
+    }
+    function applyEstimatesToRecord(rec, spec) {
+      clearEstimates(rec);
+      if (!rec || rec.phase !== "end") return rec;
+      const pair = (o, a, b) => {
+        const r = estimatePair(o[MK[a][2]], o[MK[a][3]], o[MK[b][2]], o[MK[b][3]]);
+        if (r.estA) { o[MK[a][3]] = r.eA; o.est = Object.assign({}, o.est, { [a]: true }); }
+        if (r.estB) { o[MK[b][3]] = r.eB; o.est = Object.assign({}, o.est, { [b]: true }); }
+      };
+      const prize = specHasPrizeCounters(spec);
+      if (isMultiSpec(spec)) {
+        (rec.subCounters || []).forEach(sc => { if (!sc) return; pair(sc, "mech", "elec"); if (prize) pair(sc, "prizeMech", "prizeElec"); });
+      } else {
+        pair(rec, "mech", "elec");
+        if (prize) pair(rec, "prizeMech", "prizeElec");
+      }
+      return rec;
+    }
+    // stan liczników po wpisie: start „Początku sezonu” zawsze ustawia starty (puste = licznik X),
+    // odczyt końcowy (prawdziwy albo szacowany) ustawia nowy stan, licznik bez wartości zostaje X / czeka na pierwszy odczyt
+    function nextMeterState(prev, rec, spec) {
+      const multi = isMultiSpec(spec);
+      const state = multi ? { subs: spec.counters.map(() => ({})) } : {};
+      state.pending = {};
+      state.est = {};
+      const isStartRec = rec.phase === "start";
+      meterKeysForSpec(spec).forEach(key => {
+        const { idx, kind } = splitMeterKey(key);
+        const o = idx === null ? state : state.subs[idx];
+        const m = recMeter(rec, key);
+        const p = stateMeter(prev, key);
+        let has = false, val = 0;
+        if (isStartRec) { has = hasFilledNumber(m.s); val = numVal(m.s); }
+        else if (hasEndReading(m.e)) { has = true; val = numVal(m.e); if (m.est) state.est[key] = true; }
+        else if (hasFilledNumber(m.s)) { has = true; val = numVal(m.s); }
+        else if (p && p.pending) state.pending[key] = true;
+        o[MK[kind][0]] = val;
+        o[MK[kind][1]] = has;
+      });
+      return state;
+    }
+    function getLastStateForSn(pointName, machineName, sn) {
+      if (!isValidSerialNumber(sn)) return null;
+      return (st.lastKnownBySn && st.lastKnownBySn[snGlobalKey(machineName, sn)]) || (st.lastKnownEnd && st.lastKnownEnd[getInstanceKey(pointName, machineName, sn)]) || null;
+    }
+
     function updateLastKnownEndForEntry(pointName, entry) {
       const normM = normalizeLegacyMachineName(entry.machine);
       const spec = getSpecFor(entry, normM);
       if (!isValidSerialNumber(entry.serial)) return;
       const instKey = getInstanceKey(pointName, normM, entry.serial);
-      const isStartOnly = entry.phase === "start" && !hasEndReading(entry.mechEnd) && !hasEndReading(entry.elecEnd) &&
-        !(Array.isArray(entry.subCounters) && entry.subCounters.some(sc => hasEndReading(sc.mechEnd) || hasEndReading(sc.elecEnd)));
-      if (isStartOnly) return;
-
-      const pmVal = spec.hasPrizeCounter ? (hasEndReading(entry.prizeMechEnd) ? numVal(entry.prizeMechEnd) : numVal(entry.prizeMechStart)) : 0;
-      const peVal = spec.hasPrizeCounter ? (hasEndReading(entry.prizeElecEnd) ? numVal(entry.prizeElecEnd) : numVal(entry.prizeElecStart)) : 0;
-      const hasPM = spec.hasPrizeCounter && hasMeaningfulMeterReading(entry.prizeMechStart ?? entry.prizeCounterStart, entry.prizeMechEnd ?? entry.prizeCounterEnd);
-      const hasPE = spec.hasPrizeCounter && hasMeaningfulMeterReading(entry.prizeElecStart, entry.prizeElecEnd);
-
-      if (Array.isArray(spec.counters) && spec.counters.length > 0) {
-        const rawSubs = Array.isArray(entry.subCounters) ? entry.subCounters : [];
-        st.lastKnownEnd[instKey] = {
-          subs: spec.counters.map((_, idx) => {
-            const item = rawSubs[idx] || {};
-            return {
-              mech: hasEndReading(item.mechEnd) ? numVal(item.mechEnd) : numVal(item.mechStart),
-              hasMech: hasMeaningfulMeterReading(item.mechStart, item.mechEnd),
-              elec: hasEndReading(item.elecEnd) ? numVal(item.elecEnd) : numVal(item.elecStart),
-              hasElec: hasMeaningfulMeterReading(item.elecStart, item.elecEnd),
-              prizeMech: spec.hasPrizeCounter ? (hasEndReading(item.prizeMechEnd) ? numVal(item.prizeMechEnd) : numVal(item.prizeMechStart)) : 0,
-              hasPrizeMech: spec.hasPrizeCounter && hasMeaningfulMeterReading(item.prizeMechStart, item.prizeMechEnd),
-              prizeElec: spec.hasPrizeCounter ? (hasEndReading(item.prizeElecEnd) ? numVal(item.prizeElecEnd) : numVal(item.prizeElecStart)) : 0,
-              hasPrizeElec: spec.hasPrizeCounter && hasMeaningfulMeterReading(item.prizeElecStart, item.prizeElecEnd)
-            };
-          }),
-          prizeMech: pmVal,
-          hasPrizeMech: hasPM,
-          prizeElec: peVal,
-          hasPrizeElec: hasPE
-        };
-      } else {
-        st.lastKnownEnd[instKey] = {
-          mech: hasEndReading(entry.mechEnd) ? numVal(entry.mechEnd) : numVal(entry.mechStart),
-          hasMech: hasMeaningfulMeterReading(entry.mechStart, entry.mechEnd),
-          elec: hasEndReading(entry.elecEnd) ? numVal(entry.elecEnd) : numVal(entry.elecStart),
-          hasElec: hasMeaningfulMeterReading(entry.elecStart, entry.elecEnd),
-          prizeMech: pmVal,
-          hasPrizeMech: hasPM,
-          prizeElec: peVal,
-          hasPrizeElec: hasPE
-        };
-      }
+      const prev = (st.lastKnownBySn && st.lastKnownBySn[snGlobalKey(normM, entry.serial)]) || st.lastKnownEnd[instKey] || null;
+      st.lastKnownEnd[instKey] = nextMeterState(prev, entry, spec);
+      if (entry.phase === "start") return;
 
       if (spec.prizeTiers > 0 && spec.hasPrizeCounter !== false) {
         const computeNextRemaining = (startKey, leftKey, issuedKey) => {
@@ -4992,17 +5252,50 @@
       st.lastPrizeStock = {};
       st.lastKnownBySn = {};
       const all = [];
-      Object.keys(st.records || {}).forEach(pn => (st.records[pn] || []).forEach(r => all.push({ pn, r })));
+      const recIds = new Set();
+      Object.keys(st.records || {}).forEach(pn => (st.records[pn] || []).forEach(r => { all.push({ pn, r }); if (r && r.id) recIds.add(r.id); }));
+      // przełącznik licznika działa zaraz po wpisie, który był ostatni w chwili przełączenia (niezależnie od dat późniejszych wpisów)
+      const anchored = {};
+      Object.keys(st.meterToggles || {}).forEach(snKey => Object.keys(st.meterToggles[snKey] || {}).forEach(key => {
+        const t = st.meterToggles[snKey][key];
+        if (!t) return;
+        const item = { toggle: true, snKey, key, on: Boolean(t.on), r: { date: t.date, ts: t.ts, _seq: t._seq } };
+        if (t.afterId && recIds.has(t.afterId)) (anchored[t.afterId] = anchored[t.afterId] || []).push(item);
+        else all.push(item);
+      }));
       all.sort((x, y) => compareChronological(x.r, y.r));
-      all.forEach(({ pn, r }) => {
+      const instBySn = {};
+      const applyItem = item => {
+        if (item.toggle) {
+          // 1.2: wyłączenie = licznik X; włączenie (także po wyłączeniu = wymiana) = czeka na pierwszy odczyt
+          const prev = st.lastKnownBySn[item.snKey];
+          if (!prev) return;
+          const nx = JSON.parse(JSON.stringify(prev));
+          nx.pending = nx.pending || {}; nx.est = nx.est || {};
+          const { idx, kind } = splitMeterKey(item.key);
+          const o = idx === null ? nx : (nx.subs || [])[idx];
+          if (!o || !MK[kind]) return;
+          o[MK[kind][1]] = false; o[MK[kind][0]] = 0;
+          delete nx.est[item.key];
+          if (item.on) nx.pending[item.key] = true; else delete nx.pending[item.key];
+          st.lastKnownBySn[item.snKey] = nx;
+          if (instBySn[item.snKey]) st.lastKnownEnd[instBySn[item.snKey]] = nx;
+          return;
+        }
+        const { pn, r } = item;
         const normM = normalizeLegacyMachineName(r.machine);
         const instKey = isValidSerialNumber(r.serial) ? getInstanceKey(pn, normM, r.serial) : "";
-        const before = instKey ? st.lastKnownEnd[instKey] : null;
         updateLastKnownEndForEntry(pn, r);
         seedStockFromStartOnlyRecord(pn, r);
-        if (instKey && st.lastKnownEnd[instKey] !== before) st.lastKnownBySn[snGlobalKey(normM, r.serial)] = st.lastKnownEnd[instKey];
+        if (instKey && st.lastKnownEnd[instKey]) {
+          const snKey = snGlobalKey(normM, r.serial);
+          st.lastKnownBySn[snKey] = st.lastKnownEnd[instKey];
+          instBySn[snKey] = instKey;
+        }
         if (instKey && r.removed) delete st.lastPrizeStock[instKey];
-      });
+        (anchored[r.id] || []).sort((a, b) => (Number(a.r._seq) || 0) - (Number(b.r._seq) || 0)).forEach(applyItem);
+      };
+      all.forEach(applyItem);
       // dołożenia, których nie obejmuje żaden zapisany wpis — dodawane do stanu
       const consumed = getConsumedTopupIds();
       Object.keys(st.eventsByPoint || {}).forEach(pName => {
@@ -5036,7 +5329,7 @@
             if (r.phase === "start" && !hasEndReading((r.subCounters && r.subCounters[idx] && r.subCounters[idx].mechEnd)) && !hasEndReading((r.subCounters && r.subCounters[idx] && r.subCounters[idx].elecEnd))) return;
             const sc = (r.subCounters && r.subCounters[idx]) || {};
             const endVal = useElec ? numVal(sc.elecEnd) : numVal(sc.mechEnd);
-            if (hasEndReading(useElec ? sc.elecEnd : sc.mechEnd)) chain.push(shortDayMonth(r.date) + ": " + endVal);
+            if (hasEndReading(useElec ? sc.elecEnd : sc.mechEnd)) chain.push(shortDayMonth(r.date) + ": " + endVal + (sc.est && sc.est[useElec ? "elec" : "mech"] ? " szac." : ""));
           });
           return label + " — start: " + chain.join(" · ");
         }).join(" | ");
@@ -5047,7 +5340,7 @@
       rows.forEach(r => {
         if (r.phase === "start" && !hasEndReading(r.mechEnd) && !hasEndReading(r.elecEnd)) return;
         const endVal = useElec ? numVal(r.elecEnd) : numVal(r.mechEnd);
-        if (hasEndReading(useElec ? r.elecEnd : r.mechEnd)) chain.push(shortDayMonth(r.date) + ": " + endVal);
+        if (hasEndReading(useElec ? r.elecEnd : r.mechEnd)) chain.push(shortDayMonth(r.date) + ": " + endVal + (r.est && r.est[useElec ? "elec" : "mech"] ? " szac." : ""));
       });
       return "Start: " + chain.join(" · ");
     }
@@ -5166,8 +5459,6 @@
         }
       }
       if (saveLocked) return;
-      saveLocked = true;
-      setTimeout(() => { saveLocked = false; }, 1500);
 
       const reversals = collectMeterReversals(Object.assign({}, st, { machine: normM }), st.phase === "start");
       if (reversals.length > 0) {
@@ -5182,6 +5473,8 @@
         msg("Wybierz licznik (Mechaniczny lub Elektroniczny), ponieważ różnice nie są równe.");
         return;
       }
+      saveLocked = true;                                   // blokada podwójnego kliknięcia dopiero po przejściu walidacji
+      setTimeout(() => { saveLocked = false; }, 1500);
 
       clearAllFieldErrors();
       ensurePointStructure(st.pointName);
@@ -5240,17 +5533,37 @@
         if (Array.isArray(entry.subCounters)) entry.subCounters.forEach(sc => { sc.mechEnd = ""; sc.elecEnd = ""; sc.prizeMechEnd = ""; sc.prizeElecEnd = ""; });
       }
 
+      applyEstimatesToRecord(entry, spec);
+      let propagation = null;
+      if (existingRec) {
+        propagation = propagateCorrection(st.pointName, existingRec, entry, spec);
+        if (propagation.blocked) { msg("Nie zapisano: następny odczyt tego automatu (" + shortDayMonth(propagation.blocked) + ") jest już rozliczony, a zaczyna się od starego stanu. Cofnij najpierw to rozliczenie."); return; }
+      }
       if (existingRec) {
         const i = st.records[st.pointName].findIndex(r => r.id === existingRec.id);
         if (i >= 0) st.records[st.pointName][i] = entry;
+        if (propagation) propagation.changed.forEach(ch => {
+          const j = st.records[st.pointName].findIndex(r => r.id === ch.id);
+          if (j >= 0) st.records[st.pointName][j] = ch;
+        });
         editingRecordId = null;
+        restorePreEditForm();
       } else {
         st.records[st.pointName].push(entry);
       }
 
       prizeRemindKey = "";
       rebuildLastKnownFromRecords();
-      let statusMsg = (existingRec ? "Zaktualizowano wpis: " : "Zapisano: ") + normM + " [SN: " + rawSerial + "] (" + (st.phase === "start" ? "start" : "rozliczenie") + ")" + dupSerialWarn;
+      const firstReads = [];
+      if (entry.phase === "end") meterKeysForSpec(spec).forEach(k => { const m = recMeter(entry, k); if (hasEndReading(m.e) && !hasFilledNumber(m.s)) firstReads.push(meterKeyLabel(k, spec)); });
+      const estNames = [];
+      if (entry.phase === "end") meterKeysForSpec(spec).forEach(k => { const m = recMeter(entry, k); if (m.est) estNames.push(meterKeyLabel(k, spec) + " " + m.e); });
+      let propNote = "";
+      if (propagation && propagation.changed.length) {
+        propNote = " · poprawiono też start w następnym odczycie: " + propagation.changed.map(r => shortDayMonth(r.date)).join(", ");
+        if (propagation.conflicts.length) propNote += " · UWAGA: w odczycie " + propagation.conflicts.map(shortDayMonth).join(", ") + " liczniki się teraz różnią — otwórz go i wybierz licznik";
+      }
+      let statusMsg = (existingRec ? "Zaktualizowano wpis: " : "Zapisano: ") + normM + " [SN: " + rawSerial + "] (" + (st.phase === "start" ? "start" : "rozliczenie") + ")" + dupSerialWarn + (firstReads.length ? " · licznik " + firstReads.join(" i ") + ": pierwszy odczyt, liczony od następnego spisu" : "") + (estNames.length ? " · szac.: " + estNames.join(", ") : "") + propNote;
 
       if (advanceToNext && !existingRec) {
         const curIdx = list.indexOf(nextSlot);
@@ -5270,6 +5583,70 @@
 
       saveState(statusMsg);
       uiPaint();
+    }
+
+    // 3.1 / 3.2: poprawka starszego wpisu przechodzi na następne odczyty tego automatu (do najbliższego „Początku sezonu”)
+    function propagateCorrection(pt, oldRec, newRec, spec) {
+      const out = { changed: [], conflicts: [], blocked: "" };
+      const normM = normalizeLegacyMachineName(newRec.machine);
+      const snU = String(newRec.serial || "").trim().toUpperCase();
+      const later = (st.records[pt] || []).filter(r => r.id !== newRec.id && normalizeLegacyMachineName(r.machine) === normM &&
+        String(r.serial || "").trim().toUpperCase() === snU && compareChronological(r, newRec) > 0).sort(compareChronological);
+      if (!later.length) return out;
+      const keys = meterKeysForSpec(spec);
+      const stateVal = (rec, key) => {
+        const m = recMeter(rec, key);
+        if (rec.phase !== "start" && hasEndReading(m.e)) return m.e;
+        return hasFilledNumber(m.s) ? m.s : null;
+      };
+      let carry = {};
+      keys.forEach(k => { const a = stateVal(oldRec, k), b = stateVal(newRec, k); if (b !== null && (a === null || numVal(a) !== numVal(b))) carry[k] = b; });
+      const remaining = (rec, sK, lK, iK) => {
+        if (rec.phase !== "start" && hasFilledNumber(rec[lK])) return numVal(rec[lK]);
+        if (rec.phase !== "start" && hasFilledNumber(rec[iK])) return numVal(rec[sK]) - numVal(rec[iK]);
+        return numVal(rec[sK]);
+      };
+      const stockDelta = [];
+      PRIZE_PREFIXES.map(p => [p + "Start", p + "Left", p + "Issued"]).concat([["bnStart", "bnLeft", "bnSpent"]]).forEach(([sK, lK, iK]) => {
+        const d = cleanNum(remaining(newRec, sK, lK, iK) - remaining(oldRec, sK, lK, iK));
+        if (d !== 0) stockDelta.push([sK, lK, iK, d]);
+      });
+      for (let i = 0; i < later.length; i++) {
+        const orig = later[i];
+        if (orig.phase === "start") break;
+        const L = JSON.parse(JSON.stringify(orig));
+        let touched = false;
+        Object.keys(carry).forEach(k => {
+          const m = recMeter(L, k);
+          if (!hasFilledNumber(m.s)) return;
+          if (numVal(m.s) !== numVal(carry[k])) { setRecStart(L, k, blankIfZero(carry[k])); touched = true; }
+        });
+        if (i === 0) stockDelta.forEach(([sK, lK, iK, d]) => {
+          if (!hasFilledNumber(L[sK])) return;
+          L[sK] = String(cleanNum(numVal(L[sK]) + d));
+          if (hasFilledNumber(L[lK])) L[iK] = String(cleanNum(numVal(L[sK]) - numVal(L[lK])));
+          touched = true;
+        });
+        if (!touched) break;
+        if (settlementOfRecord(pt, L.id)) { out.blocked = L.date; return out; }
+        applyEstimatesToRecord(L, getSpecFor(L, normM));
+        const nextCarry = {};
+        keys.forEach(k => { const a = stateVal(orig, k), b = stateVal(L, k); if (b !== null && (a === null || numVal(a) !== numVal(b))) nextCarry[k] = b; });
+        out.changed.push(L);
+        if (computeRowNumbers(Object.assign({}, L, { pointName: pt })).requiresSelection) out.conflicts.push(L.date);
+        carry = nextCarry;
+        if (!Object.keys(carry).length) break;
+      }
+      return out;
+    }
+
+    function getLastRecordForSn(model, sn) {
+      const m = normalizeLegacyMachineName(model), snU = String(sn || "").trim().toUpperCase();
+      let last = null;
+      Object.keys(st.records || {}).forEach(pn => (st.records[pn] || []).forEach(r => {
+        if (normalizeLegacyMachineName(r.machine) === m && String(r.serial || "").trim().toUpperCase() === snU && (!last || compareChronological(r, last) > 0)) last = r;
+      }));
+      return last;
     }
 
     function getLastRecordForInstance(pt, model, sn) {
@@ -5327,6 +5704,7 @@
       const res = performRemoval(pt, slot, model, sn);
       if (!res.ok) { msg("Najpierw rozlicz automat " + model + " [" + sn + "] (rozliczenie końcowe), potem go usuń. Jeśli nic nie grało, wpisz końcowe liczniki takie same jak początkowe."); return res; }
       try { localStorage.setItem(UNDO_OP_KEY, JSON.stringify({ label: "zdjęcie automatu " + model, ts: Date.now(), state: undoSnap })); } catch (e) {}
+      try { updateUndoOpButton(); } catch (e) {}
       editingRecordId = null;
       st.activeMachine = normalizeLegacyMachineName(String(st.activeSlotId).split("::")[0] || model);
       rebuildLastKnownFromRecords();
@@ -5522,25 +5900,32 @@
         rows.push(["⚠ Brak odczytu (powód)", item.skips.map(x => x.g + ": " + x.reason).join(" | ")]);
       }
 
+      const fv = v => (v !== "" && v !== undefined && v !== null);
+      const meterRow = (label, o, k, diff) => {
+        const sV = o[k + "Start"], eV = o[k + "End"];
+        if (!fv(sV) && !fv(eV)) return;                                   // licznik X — bez pustego wiersza
+        const est = o.est && o.est[k];
+        rows.push([label, (fv(sV) ? sV : "—") + " → " + (fv(eV) ? eV + (est ? " szac." : "") : "—") + (est ? "" : " (różn.: " + diff + ")")]);
+      };
       if (Array.isArray(spec.counters) && spec.counters.length > 0) {
         const subs = normalizeSubCountersArray(item.subCounters, spec);
         spec.counters.forEach((lbl, idx) => {
-          const sc = subs[idx] || {};
+          const sc = Object.assign({}, subs[idx] || {}, { est: ((item.subCounters || [])[idx] || {}).est });
           const r = resolveSinglePair(sc.mechStart, sc.mechEnd, sc.elecStart, sc.elecEnd, sc.choice || "", true, isStartOnly);
-          rows.push([lbl + " — gotówka mech.", (sc.mechStart !== "" ? sc.mechStart : "—") + " → " + (sc.mechEnd !== "" ? sc.mechEnd : "—") + " (różn.: " + r.mechDiff + ")"]);
-          rows.push([lbl + " — gotówka elektr.", (sc.elecStart !== "" ? sc.elecStart : "—") + " → " + (sc.elecEnd !== "" ? sc.elecEnd : "—") + " (różn.: " + r.elecDiff + ")"]);
-          rows.push([lbl + " — przyjęto", isStartOnly ? "stan startowy" : (r.chosenRaw + " (" + r.sourceLabel + ")")]);
+          meterRow(lbl + " — gotówka mech.", sc, "mech", r.mechDiff);
+          meterRow(lbl + " — gotówka elektr.", sc, "elec", r.elecDiff);
+          rows.push([lbl + " — przyjęto", isStartOnly ? "stan startowy" : (r.chosenRaw + (sc.est && (sc.est.mech || sc.est.elec) ? "" : " (" + r.sourceLabel + ")"))]);
           if (showPrizes) {
-            rows.push([lbl + " — nagrody mech.", (sc.prizeMechStart !== "" ? sc.prizeMechStart : "—") + " → " + (sc.prizeMechEnd !== "" ? sc.prizeMechEnd : "—") + " (różn.: " + calcPrizeCounterDiff(sc.prizeMechStart, sc.prizeMechEnd) + ")"]);
-            rows.push([lbl + " — nagrody elektr.", (sc.prizeElecStart !== "" ? sc.prizeElecStart : "—") + " → " + (sc.prizeElecEnd !== "" ? sc.prizeElecEnd : "—") + " (różn.: " + calcPrizeCounterDiff(sc.prizeElecStart, sc.prizeElecEnd) + ")"]);
+            meterRow(lbl + " — nagrody mech.", sc, "prizeMech", calcPrizeCounterDiff(sc.prizeMechStart, sc.prizeMechEnd));
+            meterRow(lbl + " — nagrody elektr.", sc, "prizeElec", calcPrizeCounterDiff(sc.prizeElecStart, sc.prizeElecEnd));
           }
         });
       } else {
-        rows.push(["Licznik mech. gotówki", (item.mechStart !== "" ? item.mechStart : "—") + " → " + (item.mechEnd !== "" ? item.mechEnd : "—") + " (różn.: " + calc.mechDiff + ")"]);
-        rows.push(["Licznik elektr. gotówki", (item.elecStart !== "" ? item.elecStart : "—") + " → " + (item.elecEnd !== "" ? item.elecEnd : "—") + " (różn.: " + calc.elecDiff + ")"]);
+        meterRow("Licznik mech. gotówki", item, "mech", calc.mechDiff);
+        meterRow("Licznik elektr. gotówki", item, "elec", calc.elecDiff);
         if (showPrizes) {
-          rows.push(["Licznik mech. nagród", (item.prizeMechStart !== "" ? item.prizeMechStart : "—") + " → " + (item.prizeMechEnd !== "" ? item.prizeMechEnd : "—") + " (różn.: " + calc.prizes.previewMechDiff + ")"]);
-          rows.push(["Licznik elektr. nagród", (item.prizeElecStart !== "" ? item.prizeElecStart : "—") + " → " + (item.prizeElecEnd !== "" ? item.prizeElecEnd : "—") + " (różn.: " + calc.prizes.previewElecDiff + ")"]);
+          meterRow("Licznik mech. nagród", item, "prizeMech", calc.prizes.previewMechDiff);
+          meterRow("Licznik elektr. nagród", item, "prizeElec", calc.prizes.previewElecDiff);
         }
       }
 
@@ -5571,13 +5956,111 @@
       }).join("");
     }
 
+    // 2.2: kilka odczytów tego samego automatu w jednym okresie = jeden wiersz
+    function plForm(n, one, few, many) { const d = n % 10, dd = n % 100; return n + " " + (n === 1 ? one : (d >= 2 && d <= 4 && !(dd >= 12 && dd <= 14) ? few : many)); }
+    function plAutomat(n) { return plForm(n, "automat", "automaty", "automatów"); }
+    function plOdczyt(n) { const d = n % 10, dd = n % 100; return n + (n === 1 ? " odczyt" : (d >= 2 && d <= 4 && !(dd >= 12 && dd <= 14) ? " odczyty" : " odczytów")); }
+    function groupRowsByInstance(rows) {
+      const map = new Map();
+      (rows || []).forEach(r => {
+        const k = normalizeLegacyMachineName(r.machine) + "::" + String(r.serial || "").trim().toUpperCase();
+        if (!map.has(k)) map.set(k, []);
+        map.get(k).push(r);
+      });
+      return Array.from(map.values()).map(g => g.slice().sort(compareChronological));
+    }
+    function usedMeterOf(o, choice) {
+      const est = (o && o.est) || {};
+      if (choice === "elec" || est.mech) return "elec";
+      if (choice === "mech" || est.elec) return "mech";
+      if (hasFilledNumber(o.mechStart) && hasEndReading(o.mechEnd)) return "mech";
+      if (hasFilledNumber(o.elecStart) && hasEndReading(o.elecEnd)) return "elec";
+      return "";
+    }
+    function summarizeGroup(pt, group) {
+      const first = group[0], last = group[group.length - 1];
+      const mName = normalizeLegacyMachineName(first.machine);
+      const spec = getSpecFor(first, mName);
+      const sum = { turnover: 0, meterAmount: 0, card: 0, service: 0, refunds: 0, cash: 0, prizesCost: 0, afterPrizes: 0, share: 0 };
+      const prizeAgg = new Map();
+      const shares = new Set();
+      group.forEach(r => {
+        const sv = getServiceForRecord(pt, mName, r.year, r), rf = getRefundForRecord(pt, mName, r.year, r);
+        const c = computeRowNumbers(Object.assign({}, r, { pointName: pt, serviceDeduct: sv, refundsDeduct: rf }));
+        sum.turnover += c.machineTurnover; sum.meterAmount += c.meterTurnoverAmount; sum.card += c.cardAmount;
+        sum.service += sv; sum.refunds += rf; sum.cash += c.expectedCashOnPoint; sum.prizesCost += c.prizesCost;
+        sum.afterPrizes += c.machineTurnoverAfterPrizes; sum.share += c.fiftyPercentTurnover;
+        shares.add(c.sharePct);
+        ((c.prizes && c.prizes.prizeItems) || []).forEach(it => {
+          const key = it.isBanknotes ? "bn" : it.label + "|" + (it.prizeName || "");
+          if (!prizeAgg.has(key)) prizeAgg.set(key, { label: it.label, prizeName: it.prizeName, isBanknotes: it.isBanknotes, count: 0, cost: 0, units: new Set() });
+          const a = prizeAgg.get(key);
+          a.count = cleanNum(a.count + (Number(it.count) || 0)); a.cost = cleanNum(a.cost + (Number(it.cost) || 0));
+          if (!it.isBanknotes && (Number(it.count) || 0) !== 0) a.units.add(cleanNum(it.unitVal));
+        });
+      });
+      Object.keys(sum).forEach(k => { sum[k] = cleanNum(sum[k]); });
+      const pairs = isMultiSpec(spec)
+        ? spec.counters.map((lbl, i) => ({ lbl, get: r => ((r.subCounters || [])[i]) || {}, choice: r => (((r.subCounters || [])[i]) || {}).choice }))
+        : [{ lbl: "", get: r => r, choice: r => r.conflictChoice }];
+      const meterLines = pairs.map(pp => {
+        const used = group.map(r => usedMeterOf(pp.get(r), pp.choice(r)));
+        const consistent = used.length > 0 && used.every(u => u && u === used[0]);
+        let diff = 0;
+        const fine = [];
+        group.forEach((r, j) => {
+          const o = pp.get(r), u = used[j];
+          if (!u) return;
+          diff += calcMeterDiff(o[u + "Start"], o[u + "End"]);
+          fine.push(shortDayMonth(r.date) + " " + (u === "mech" ? "mech." : "elektr.") + " " + numVal(o[u + "Start"]) + "→" + numVal(o[u + "End"]));
+        });
+        const u0 = used[0];
+        return { lbl: pp.lbl, consistent, meter: u0, start: consistent ? numVal(pp.get(first)[u0 + "Start"]) : null, end: consistent ? numVal(pp.get(last)[u0 + "End"]) : null, diff: cleanNum(diff), fine: fine.join(" · ") };
+      });
+      return { mName, serial: String(first.serial || ""), spec, group, sum, prizeAgg: Array.from(prizeAgg.values()), shares: Array.from(shares), meterLines, dates: group.map(r => shortDayMonth(r.date)) };
+    }
+    function groupPrizeText(a) {
+      if (a.isBanknotes) return "Banknoty: " + fmtPln(a.cost);
+      const nm = a.label + (a.prizeName ? " (" + a.prizeName + ")" : "");
+      return nm + ": " + a.count + " szt." + (a.units.size === 1 ? " × " + fmtPln(Array.from(a.units)[0]) : "") + " = " + fmtPln(a.cost);
+    }
+    function buildGroupRowsHtml(g) {
+      const rows = [
+        ["Nr seryjny (SN)", g.serial || "brak"],
+        ["Odczyty w okresie", plOdczyt(g.group.length) + ": " + g.dates.join(", ")],
+        ["Wpłata kartą", fmtPln(g.sum.card)],
+        ["Serwis (okres)", fmtPln(g.sum.service)],
+        ["Zwroty (okres)", fmtPln(g.sum.refunds)]
+      ];
+      let html = rows.map(([k, v]) => `<tr><th>${escapeHtml(k)}</th><td>${escapeHtml(v)}</td></tr>`).join("");
+      g.meterLines.forEach(ml => {
+        const lbl = (ml.lbl ? ml.lbl + " — " : "") + "licznik gotówki" + (ml.consistent ? (ml.meter === "mech" ? " mech." : " elektr.") : "");
+        const val = ml.consistent ? ml.start + " → " + ml.end + " (różn.: " + ml.diff + ")" : "przyrost: " + ml.diff;
+        html += `<tr><th>${escapeHtml(lbl)}</th><td>${escapeHtml(val)}` + (ml.consistent ? "" : `<div style="font-size:10px;color:#64748b;margin-top:2px;">${escapeHtml(ml.fine)}</div>`) + `</td></tr>`;
+      });
+      const tail = [
+        ["Obrót wg liczników", fmtPln(g.sum.meterAmount)],
+        ["Obrót łączny automatu", fmtPln(g.sum.turnover)],
+        ["Gotówka wyjęta z automatu", fmtPln(g.sum.cash)]
+      ];
+      g.prizeAgg.filter(a => a.isBanknotes ? a.cost > 0 : (a.count !== 0 || a.cost !== 0)).forEach(a => {
+        const t = groupPrizeText(a);
+        tail.push(a.isBanknotes ? ["Banknoty (wydane zł)", fmtPln(a.cost)] : [t.slice(0, t.indexOf(": ")), t.slice(t.indexOf(": ") + 2)]);
+      });
+      tail.push(["Kwota do podziału", fmtPln(g.sum.afterPrizes)]);
+      tail.push([g.shares.length === 1 ? g.shares[0] + "% do podziału" : "Udział (wg automatu)", fmtPln(g.sum.share)]);
+      html += tail.map(([k, v], idx) => `<tr class="${idx === tail.length - 1 ? "tbl-hi" : ""}"><th>${escapeHtml(k)}</th><td>${escapeHtml(v)}</td></tr>`).join("");
+      return html;
+    }
+
     function getClientTableReadingPair(item, spec, isStartOnly) {
       if (Array.isArray(spec.counters) && spec.counters.length > 0) {
         const subs = normalizeSubCountersArray(item.subCounters, spec);
         let sSum = 0, eSum = 0, diffSum = 0, hasAny = false;
         spec.counters.forEach((_, idx) => {
           const sc = subs[idx] || {};
-          const useElec = sc.choice === "elec" || (!hasMeaningfulMeterReading(sc.mechStart, sc.mechEnd) && hasMeaningfulMeterReading(sc.elecStart, sc.elecEnd));
+          const rawSc = ((item.subCounters || [])[idx]) || {};
+          const useElec = sc.choice === "elec" || Boolean(rawSc.est && rawSc.est.mech) || (!hasMeaningfulMeterReading(sc.mechStart, sc.mechEnd) && hasMeaningfulMeterReading(sc.elecStart, sc.elecEnd));
           const sVal = useElec ? sc.elecStart : sc.mechStart;
           const eVal = useElec ? sc.elecEnd : sc.mechEnd;
           if (hasMeaningfulMeterReading(sVal, eVal)) hasAny = true;
@@ -5593,7 +6076,7 @@
           diffText: isStartOnly ? "start" : String(diffSum)
         };
       }
-      const useElec = item.conflictChoice === "elec" || (!hasMeaningfulMeterReading(item.mechStart, item.mechEnd) && hasMeaningfulMeterReading(item.elecStart, item.elecEnd));
+      const useElec = item.conflictChoice === "elec" || Boolean(item.est && item.est.mech) || (!hasMeaningfulMeterReading(item.mechStart, item.mechEnd) && hasMeaningfulMeterReading(item.elecStart, item.elecEnd));
       const sVal = useElec ? item.elecStart : item.mechStart;
       const eVal = useElec ? item.elecEnd : item.mechEnd;
       const hasAny = hasMeaningfulMeterReading(sVal, eVal);
@@ -5613,7 +6096,26 @@
         return;
       }
 
-      const mainHtml = rows.map(item => {
+      const mainHtml = groupRowsByInstance(rows).map(group => {
+        if (group.length > 1) {
+          const g = summarizeGroup(pointName, group);
+          const snL = g.serial ? ` <span style="color:#93c5fd;">[${escapeHtml(g.serial)}]</span>` : "";
+          const allOk = g.meterLines.every(ml => ml.consistent);
+          const sT = allOk ? String(cleanNum(g.meterLines.reduce((a, ml) => a + ml.start, 0))) : "—";
+          const eT = allOk ? String(cleanNum(g.meterLines.reduce((a, ml) => a + ml.end, 0))) : "—";
+          const dT = String(cleanNum(g.meterLines.reduce((a, ml) => a + ml.diff, 0)));
+          const parts = [
+            plOdczyt(group.length) + ": " + g.dates.join(", "),
+            `Obrót: ${fmtPln(g.sum.turnover)}`, `Karta: ${fmtPln(g.sum.card)}`, `Serwis: ${fmtPln(g.sum.service)}`, `Zwroty: ${fmtPln(g.sum.refunds)}`,
+            `Gotówka: ${fmtPln(g.sum.cash)}`, `Do podziału: ${fmtPln(g.sum.afterPrizes)}`
+          ];
+          const pz = g.prizeAgg.filter(a => a.isBanknotes ? a.cost > 0 : (a.count !== 0 || a.cost !== 0)).map(groupPrizeText);
+          if (pz.length) parts.push("Nagrody: " + pz.join("; "));
+          const fine = allOk ? "" : `<div style="font-size:10px;color:#94a3b8;margin-top:2px;">Stany liczników: ${escapeHtml(g.meterLines.map(ml => (ml.lbl ? ml.lbl + ": " : "") + ml.fine).join(" | "))}</div>`;
+          return `<tr><td><strong>${escapeHtml(g.mName)}</strong>${snL}</td><td>${escapeHtml(sT)}</td><td>${escapeHtml(eT)}</td><td><strong>${escapeHtml(dT)}</strong></td></tr>` +
+            `<tr class="client-sub-row"><td colspan="4">${escapeHtml(parts.join(" · "))}${fine}</td></tr>`;
+        }
+        const item = group[0];
         const mName = normalizeLegacyMachineName(item.machine);
         const spec = getSpecFor(item, mName);
         const isStartOnly = !isEndSettlementRecord(item);
@@ -5761,7 +6263,8 @@
 
       document.getElementById("settlementTitle").textContent = "Rozliczenie: " + st.pointName + " (" + yr + ")";
       document.getElementById("ownPointBadge").classList.toggle("hidden", !totals.own100);
-      document.getElementById("settlementCount").textContent = totals.count + " rozliczonych automatów";
+      { const pr = getLatestSettlementsPerInstance(st.pointName, yr); const nA = groupRowsByInstance(pr).length;
+        document.getElementById("settlementCount").textContent = plAutomat(nA) + (pr.length !== nA ? " · " + plOdczyt(pr.length) : ""); }
 
       renderClientSettlementTable(st.pointName, yr, totals);
 
@@ -5807,7 +6310,7 @@
 
     function getTaxCfgForPoint(pt) {
       const t = (st.taxByPoint && st.taxByPoint[pt]) || {};
-      return { on: Boolean(t.on), mode: t.mode === "full" ? "full" : "card", doc: ["rachunek", "fv"].includes(t.doc) ? t.doc : "none", docAmt: Number(t.docAmt) > 0 ? Number(t.docAmt) : 0, prizesFv: t.prizesFv !== false, extraCash: Number(t.extraCash) > 0 ? Number(t.extraCash) : 0, simOn: Boolean(t.simOn), simRate: (Number(t.simRate) > 0 && Number(t.simRate) < 100) ? Number(t.simRate) : 8.5 };
+      return { on: Boolean(t.on), mode: t.mode === "full" ? "full" : "card", doc: ["rachunek", "fv"].includes(t.doc) ? t.doc : "none", docAmt: Number(t.docAmt) > 0 ? Number(t.docAmt) : 0, prizesVatPct: (t.prizesVatPct !== undefined && t.prizesVatPct !== "" && Number(t.prizesVatPct) >= 0 && Number(t.prizesVatPct) <= 100) ? Number(t.prizesVatPct) : 50, extraCash: Number(t.extraCash) > 0 ? Number(t.extraCash) : 0, simOn: Boolean(t.simOn), simRate: (Number(t.simRate) > 0 && Number(t.simRate) < 100) ? Number(t.simRate) : 8.5 };
     }
 
     // Czysta funkcja: G wpływ brutto, C karta, P nagrody brutto, c udział kontrahenta (0..1)
@@ -5824,7 +6327,11 @@
       const rd = x => Math.round((x + 1e-9) * 100) / 100;
       const out = { mode, doc, G, C, C0, X, P, c, notes: [], prelim: false };
       if (mode === "full") {
-        const vatN = vatOf(G), vatP = inp.prizesFv === false ? 0 : vatOf(P), netRev = G - vatN, netP = P - vatP;
+        // VAT z nagród: banknoty (PB) nigdy nie mają VAT-u; od pozostałych nagród odliczamy VAT tylko od części z fakturą VAT (vatPct, domyślnie 100)
+        const PB = Math.max(0, Math.min(Number(inp.PB) || 0, P));
+        const vp = inp.vatPct !== undefined && inp.vatPct !== null ? Math.max(0, Math.min(100, Number(inp.vatPct) || 0)) / 100 : (inp.prizesFv === false ? 0 : 1);
+        const vatN = vatOf(G), vatP = vatOf(P - PB) * vp, netRev = G - vatN, netP = P - vatP;
+        out.PB = PB;
         out.vatNal = vatN; out.vatOdlNagrody = vatP; out.netRev = netRev; out.netP = netP;
         let docBr = 0, docNet = 0, docVat = 0, client, ed;
         const inc0 = netRev - netP;
@@ -5841,7 +6348,7 @@
         out.vatPay = vatN - vatP - docVat;
         out.kup = netP + docNet;
         out.income = netRev - netP - docNet;
-        out.pit = out.income * r.pit; out.zdr = out.income * r.zdr; out.taxInc = out.pit + out.zdr;
+        out.pit = Math.max(0, out.income) * r.pit; out.zdr = Math.max(0, out.income) * r.zdr; out.taxInc = out.pit + out.zdr;   // strata w okresie: podatku nie liczymy (nie ma „ujemnego podatku”)
         if (doc === "fv") {
           // Faktura VAT na część należności: część pokryta fakturą — bez potrąceń (VAT z faktury odliczony w całości);
           // część bez dokumentu — bez wydzielania VAT, potrącenie PIT + zdrowotna (uzgodnione z księgową; parametry w st.taxCfg)
@@ -5856,7 +6363,7 @@
           ed = G - P - out.vatPay - client - out.taxInc;
         } else {
           out.uncovered = doc === "none" ? out.due : Math.max(0, out.due - docNet);
-          out.clientPit = rd(out.uncovered * r.pit); out.clientZdr = rd(out.uncovered * r.zdr); out.clientDeduct = rd(out.clientPit + out.clientZdr);
+          out.clientPit = rd(Math.max(0, out.uncovered) * r.pit); out.clientZdr = rd(Math.max(0, out.uncovered) * r.zdr); out.clientDeduct = rd(out.clientPit + out.clientZdr);
           out.edTax = out.taxInc - out.clientDeduct;
           client = (doc === "none" ? 0 : docNet) + out.uncovered - out.clientDeduct;
           ed = inc0 - (doc === "none" ? 0 : docNet) - out.uncovered - out.edTax;
@@ -5909,7 +6416,8 @@
       const pt = st.pointName;
       if (!st.taxByPoint) st.taxByPoint = {};
       const cur = Object.assign({}, getTaxCfgForPoint(pt));
-      if (field === "on" || field === "prizesFv" || field === "simOn") cur[field] = Boolean(value);
+      if (field === "on" || field === "simOn") cur[field] = Boolean(value);
+      else if (field === "prizesVatPct") { const v = Number(String(value).replace(",", ".")); cur.prizesVatPct = (Number.isFinite(v) && v >= 0 && v <= 100) ? v : 50; }
       else if (field === "simRate") { const v = Number(String(value).replace(",", ".")); cur.simRate = (v > 0 && v < 100) ? v : 8.5; }
       else if (field === "docAmt") cur.docAmt = Number(String(value).replace(",", ".")) || 0;
       else if (field === "extraCash") cur.extraCash = Math.max(0, Number(String(value).replace(",", ".")) || 0);
@@ -5933,7 +6441,7 @@
     }
 
     function computeTaxForTotals(totals, cfg, ignoreExtra) {
-      return computeTaxSettlement({ G: totals.machineTurnover, C: totals.card, X: (cfg.mode === "card" && !ignoreExtra) ? cfg.extraCash : 0, P: totals.prizesCost, c: taxContractorShare(totals), mode: cfg.mode, doc: cfg.doc, docAmt: cfg.docAmt, prizesFv: cfg.prizesFv }, taxRates());
+      return computeTaxSettlement({ G: totals.machineTurnover, C: totals.card, X: (cfg.mode === "card" && !ignoreExtra) ? cfg.extraCash : 0, P: totals.prizesCost, PB: totals.banknotesCost || 0, vatPct: cfg.prizesVatPct, c: taxContractorShare(totals), mode: cfg.mode, doc: cfg.doc, docAmt: cfg.docAmt }, taxRates());
     }
 
     // Prosta tabelka dla klienta (ekran i PDF) — bez wewnętrznych szacunków podatkowych Eldorado
@@ -5952,8 +6460,8 @@
       if (res.mode === "full") {
         h += row("− VAT " + pctTxt(rt.vat) + " od wpływu", "− " + money(res.vatNal)) +
           exp("Wpływ to kwota brutto — " + pctTxt(rt.vat) + " z niej to VAT należny państwu, nie jest to dochód.");
-        if (res.vatOdlNagrody > 0) h += row("+ VAT odliczony z zakupu nagród", money(res.vatOdlNagrody)) + exp("VAT zapłacony przy zakupie nagród pomniejsza VAT do zapłaty.");
-        h += row("− Koszt nagród (netto)", "− " + money(res.netP));
+        if (res.vatOdlNagrody > 0) h += row("+ VAT odliczony z zakupu nagród", money(res.vatOdlNagrody)) + exp("VAT zapłacony przy zakupie nagród, z których możemy go odliczyć (faktury VAT od płatników VAT), pomniejsza VAT do zapłaty. Od banknotów i nagród bez faktury VAT nie odliczamy.");
+        h += row("− Koszt nagród" + (res.vatOdlNagrody > 0 ? " (po odliczeniu VAT, gdzie możliwe)" : ""), "− " + money(res.netP));
         h += row("= Dochód do podziału", money(res.inc0), true);
         h += row("Należna część punktu (" + sharePct + ")", money(res.due));
         if (cfg.doc === "none") {
@@ -6105,7 +6613,7 @@
     }
 
 
-    // ===== Symulacja podatku klienta (ryczałt) — poglądowa, V20.74 =====
+    // ===== Symulacja podatku klienta (ryczałt) — poglądowa, V20.83 =====
     const SIM_DISCLAIMER = "Symulacja jest poglądowa i nie stanowi doradztwa podatkowego. Pokazuje szacunkowe koszty związane z rozliczeniem automatów.";
     const SIM_INFO_DEFAULT = "Symulacja pokazuje orientacyjnie, ile mniej więcej zostanie Ci po podatkach przy każdym wariancie dokumentu. Zakładamy, że rozliczasz się ryczałtem od przychodów ewidencjonowanych w podanej stawce (8,5% do 100 000 zł przychodu rocznie, 12,5% od nadwyżki ponad ten próg). Ryczałt liczymy tylko od kwoty udokumentowanej rachunkiem lub fakturą (przy fakturze od kwoty netto). Dla części bez dokumentu własnych podatków nie liczymy — omów to ze swoją księgową.\nSkładka zdrowotna: przy najmie prywatnym zwykle nie wynika z samego najmu; przy działalności na ryczałcie jest stała miesięczna, zależna od rocznego przychodu (2026: 498,35 zł do 60 000 zł, 830,58 zł do 300 000 zł, 1495,04 zł powyżej) — nie rośnie od każdej wypłaty. Przy skali i podatku liniowym podatek i składka zależą od całego rocznego dochodu i kosztów, więc ich tu nie liczymy — wyliczy je księgowa.";
     function simInfoText() { const t = st.taxCfg && typeof st.taxCfg.simInfo === "string" ? st.taxCfg.simInfo : ""; return t.trim() ? t : SIM_INFO_DEFAULT; }
@@ -6162,7 +6670,7 @@
           '<div><span class="label">Dokument od punktu</span><select onchange="safeRun(() => setTaxField(\'doc\', this.value))"><option value="none"' + (cfg.doc === "none" ? " selected" : "") + '>Brak dokumentu</option><option value="rachunek"' + (cfg.doc === "rachunek" ? " selected" : "") + '>Rachunek (bez VAT)</option><option value="fv"' + (cfg.doc === "fv" ? " selected" : "") + '>Faktura VAT (23%)</option></select></div></div>';
         if (cfg.doc !== "none") h += '<span class="label" style="margin-top:6px;display:block;">Kwota dokumentu (0 = wylicz automatycznie)</span><input type="number" min="0" step="0.01" value="' + (cfg.docAmt || "") + '" placeholder="0" onchange="safeRun(() => setTaxField(\'docAmt\', this.value))">';
         if (cfg.mode === "card") h += '<span class="label" style="margin-top:6px;display:block;">Dodaj gotówkę (ręcznie, do rozliczenia podatkowego)</span><input type="number" min="0" step="0.01" value="' + (cfg.extraCash || "") + '" placeholder="0" onchange="safeRun(() => setTaxField(\'extraCash\', this.value))"><div class="sub" style="margin:2px 0 4px;">Część gotówki z automatu liczona jak płatność kartą. Tylko do rozliczenia z klientem i PDF — nie zmienia liczników ani statystyk; po „Rozlicz punkt” pole się zeruje.</div>';
-        if (cfg.mode === "full") h += '<label class="check-item-box" style="margin:6px 0 0;"><input type="checkbox" ' + (cfg.prizesFv ? "checked " : "") + 'onchange="safeRun(() => setTaxField(\'prizesFv\', this.checked))"><span>Nagrody na fakturze VAT (odliczam VAT z nagród)</span></label>';
+        if (cfg.mode === "full") h += '<span class="label" style="margin-top:6px;display:block;">Jaka część nagród ma odliczalny VAT, % (faktura VAT od płatnika)</span><input type="number" min="0" max="100" step="1" value="' + cfg.prizesVatPct + '" onchange="safeRun(() => setTaxField(\'prizesVatPct\', this.value))"><div class="sub" style="margin:2px 0 4px;">Nagrody bez faktury albo od firmy bez VAT = bez odliczenia. Banknoty zawsze liczone bez VAT. Zmienia tylko Twoje rozliczenie z urzędem i udział punktu w trybie 100%.</div>';
         if (!totals.own100 && totals.machineTurnover > 0) {
           const cmp = docComparison(totals, cfg);
           if (cfg.doc !== "none" && cfg.docAmt > 0) {
@@ -6203,10 +6711,9 @@
       const settledIds = getSettledRecordIds(pt);
       const recordIds = getRecordsForPointAndYear(pt, yr).filter(r => isEndSettlementRecord(r) && !settledIds.has(r.id)).map(r => r.id);
       const totals = aggregateSettlementRows(pt, yr, rows);
-      const included = rows.map(item => {
-        const mName = normalizeLegacyMachineName(item.machine);
-        const calc = computeRowNumbers(Object.assign({}, item, { pointName: pt, serviceDeduct: getServiceForRecord(pt, mName, yr, item), refundsDeduct: getRefundForRecord(pt, mName, yr, item) }));
-        return { machine: mName, serial: String(item.serial || ""), turnover: cleanNum(calc.machineTurnover), prizes: cleanNum(calc.prizesCost), afterPrizes: cleanNum(calc.machineTurnoverAfterPrizes) };
+      const included = groupRowsByInstance(rows).map(group => {
+        const g = summarizeGroup(pt, group);
+        return { machine: g.mName, serial: g.serial, readings: group.length, turnover: g.sum.turnover, prizes: g.sum.prizesCost, afterPrizes: g.sum.afterPrizes };
       });
       const has = new Set(included.map(m => m.machine + "::" + m.serial.toUpperCase()));
       const missing = [];
@@ -6244,7 +6751,7 @@
       const yr = Number(document.getElementById("yearInput").value) || st.year;
       const snap = buildSettlementSnapshot(pt, yr);
       if (!snap) { reportNote("Brak nowych (nierozliczonych) wpisów końcowych w tym punkcie — nie ma czego rozliczać."); return; }
-      const names = snap.machines.map(m => m.machine + (m.serial ? " [" + m.serial + "]" : "")).join(", ");
+      const names = snap.machines.map(m => m.machine + (m.serial ? " [" + m.serial + "]" : "") + (m.readings > 1 ? " (" + plOdczyt(m.readings) + ")" : "")).join(", ");
       const miss = snap.notIncluded.length ? "\nBez odczytu (przyjęto 0): " + snap.notIncluded.map(m => m.machine + " [" + m.serial + "]").join(", ") : "";
       if (!confirm("Rozliczyć punkt „" + pt + "” (" + yr + ")?\nRazem do podziału: " + fmtPln(snap.totals.toSplit) + "\nAutomaty: " + names + miss + "\n\nWpisy zostaną oznaczone jako rozliczone (nie zmieniają się liczniki ani historia).")) return;
       pushUndoOp("rozliczenie punktu " + pt);
@@ -6282,7 +6789,8 @@
       const box = document.getElementById("settlementHistory");
       const stat = document.getElementById("settleStatus");
       const list = ((st.settlements && st.settlements[pt]) || []).filter(en => Number(en.year) === Number(yr));
-      const pending = getLatestSettlementsPerInstance(pt, yr).length;
+      const pendingRows = getLatestSettlementsPerInstance(pt, yr);
+      const pending = groupRowsByInstance(pendingRows).length + " · nierozliczone odczyty: " + pendingRows.length;
       const actList = list.filter(en => !en.voided);
       const voidedN = list.length - actList.length;
       if (stat) stat.textContent = (actList.length ? "Ostatnie rozliczenie: " + actList[actList.length - 1].date : "Punkt jeszcze nie był rozliczony w tym roku") + (voidedN ? " (anulowane: " + voidedN + ")" : "") + " · nierozliczone automaty: " + pending;
@@ -6467,16 +6975,16 @@
         "t4_start", "t4_zostalo", "t4_wydane", "t4_wartosc",
         "t5_start", "t5_zostalo", "t5_wydane", "t5_wartosc",
         "bn_start", "bn_zostalo", "bn_wydane",
-        "obrot_z_automatow", "gotowka_na_punkcie", "koszt_nagrod", "do_podzialu", "udzial_50", "stanowiska_json", "typ_wpisu", "brak_odczytu", "zuzyte_dolozenia", "zdjety", "progi_nagrod", "banknoty_wl", "udzial_pct"
+        "obrot_z_automatow", "gotowka_na_punkcie", "koszt_nagrod", "do_podzialu", "udzial_50", "stanowiska_json", "typ_wpisu", "brak_odczytu", "zuzyte_dolozenia", "zdjety", "progi_nagrod", "banknoty_wl", "udzial_pct", "id_wpisu", "ts", "seq", "szac"
       ];
       const lines = [headers.join(";")];
       const metaRow = new Array(headers.length).fill("");
       metaRow[0] = "__meta__";
       metaRow[headers.indexOf("typ_wpisu")] = "meta";
       metaRow[headers.indexOf("stanowiska_json")] = JSON.stringify({
-        v: "V20.74", savedAt: new Date().toISOString(), registry: st.registry, points: st.points, ownPoints: st.ownPoints,
+        v: "V20.83", savedAt: new Date().toISOString(), registry: st.registry, points: st.points, ownPoints: st.ownPoints,
         catalogMachines: st.catalogMachines, customSpecs: st.customSpecs, serialSpec: st.serialSpec, taxByPoint: st.taxByPoint, taxCfg: st.taxCfg, settlements: st.settlements, terminalByPoint: st.terminalByPoint, machineSerials: st.machineSerials,
-        pointSlotSerials: st.pointSlotSerials, pointMachines: st.pointMachines, seasonClosed: st.seasonClosed
+        pointSlotSerials: st.pointSlotSerials, pointMachines: st.pointMachines, seasonClosed: st.seasonClosed, meterToggles: st.meterToggles
       });
       lines.push(metaRow.map(csvEscape).join(";"));
       const metaIdx = lines.length - 1;
@@ -6490,7 +6998,7 @@
           const pRef = getRefundForRecord(pName, mName, r.year, r);
           const c = computeRowNumbers(Object.assign({}, r, { serviceDeduct: pServ, refundsDeduct: pRef }));
           lines.push([
-            pName, ownFlag, r.year, r.date, mName, r.serial || "", r.phase || "end", c.pulseMult || r.pulseMult || 1,
+            pName, ownFlag, r.year, r.date, mName, r.serial || "", r.phase || "end", r.pulseMult || 1,
             c.cardInCounter ? "1" : "0", c.cardAmount, pServ, pRef,
             r.mechStart ?? "", r.mechEnd ?? "", r.elecStart ?? "", r.elecEnd ?? "", r.conflictChoice || "",
             r.prizeMechStart ?? r.prizeCounterStart ?? "", r.prizeMechEnd ?? r.prizeCounterEnd ?? "", r.prizeElecStart ?? "", r.prizeElecEnd ?? "",
@@ -6507,7 +7015,8 @@
             Array.isArray(r.topupIds) && r.topupIds.length > 0 ? JSON.stringify(r.topupIds) : "",
             r.removed ? JSON.stringify(r.removed) : "",
             hasSnap(r) ? r.specTiers : "", hasSnap(r) ? ((r.specBn === 0 || r.specBn === "0") ? "0" : "1") : "",
-            (r.sharePct !== undefined && r.sharePct !== "") ? r.sharePct : ""
+            (r.sharePct !== undefined && r.sharePct !== "") ? r.sharePct : "",
+            r.id || "", r.ts || "", r._seq || "", r.est && Object.keys(r.est).length ? JSON.stringify(r.est) : ""
           ].map(csvEscape).join(";"));
         });
 
@@ -6518,7 +7027,8 @@
             pName, ownFlag, ev.year || st.year, ev.date || "", normalizeLegacyMachineName(ev.machine), ev.serial || "", "zdarzenie", "",
             "", "", ev.type === "service" ? (ev.amount ?? "") : "", ev.type === "refund" ? (ev.amount ?? "") : "",
             "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "",
-            "", "", "", "", "", ev.tierKey ? JSON.stringify({ tierKey: ev.tierKey, tierLabel: ev.tierLabel, qty: ev.qty, id: ev.id }) : "", typ + ":" + ile
+            "", "", "", "", "", ev.tierKey ? JSON.stringify({ tierKey: ev.tierKey, tierLabel: ev.tierLabel, qty: ev.qty, id: ev.id }) : (ev.id ? JSON.stringify({ id: ev.id }) : ""), typ + ":" + ile,
+            "", "", "", "", "", "", "", ev.ts || "", ev._seq || "", ""
           ].map(csvEscape).join(";"));
         });
       });
@@ -6538,7 +7048,7 @@
     }
 
     function dataSig() {
-      const str = JSON.stringify([st.points, st.ownPoints, st.pointMachines, st.pointSlotSerials, st.registry, st.records, st.eventsByPoint, st.customSpecs, st.seasonClosed, st.serialSpec]);
+      const str = JSON.stringify([st.points, st.ownPoints, st.pointMachines, st.pointSlotSerials, st.registry, st.records, st.eventsByPoint, st.customSpecs, st.seasonClosed, st.serialSpec, st.settlements, st.taxByPoint, st.taxCfg, st.terminalByPoint, st.machineSerials]);
       let h = 5381;
       for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0;
       return h + ":" + str.length;
@@ -6582,7 +7092,7 @@
 
     function uiSaveCsv() {
       const csvStr = buildCsvString();
-      const fileName = "LuckyCash_" + timestampFileStr() + ".csv";
+      const fileName = "LuckyCash_TEST_" + timestampFileStr() + ".csv";
       try {
         const file = new File([csvStr], fileName, { type: "text/csv" });
         if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -6597,7 +7107,7 @@
 
     function uiSendCsvMail() {
       const csvStr = buildCsvString();
-      const fileName = "LuckyCash_" + timestampFileStr() + ".csv";
+      const fileName = "LuckyCash_TEST_" + timestampFileStr() + ".csv";
       const file = new File([csvStr], fileName, { type: "text/csv" });
       if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
         navigator.share({ files: [file], title: "Kopia Lucky Cash " + timestampFileStr(), text: "Kopia zapasowa Lucky Cash (CSV)." })
@@ -6642,7 +7152,15 @@
       if (items.length === 0) return null;
       const totals = computePointCurrentPeriodTotals(pt, yr);
       let machinesHtml = "", sumRows = "";
-      items.forEach(item => {
+      groupRowsByInstance(items).forEach(group => {
+        if (group.length > 1) {
+          const g = summarizeGroup(pt, group);
+          const snG = g.serial ? " [" + escapeHtml(g.serial) + "]" : "";
+          machinesHtml += '<div class="machine-block"><h3>' + escapeHtml(g.mName) + snG + " · " + escapeHtml(plOdczyt(group.length)) + '</h3><table><tbody>' + compactRowsHtml(buildGroupRowsHtml(g)) + '</tbody></table></div>';
+          sumRows += "<tr><td>" + escapeHtml(g.mName) + snG + "</td><td>" + fmtPln(g.sum.afterPrizes) + "</td></tr>";
+          return;
+        }
+        const item = group[0];
         const mName = normalizeLegacyMachineName(item.machine);
         const ps = getServiceForRecord(pt, mName, item.year, item), pr = getRefundForRecord(pt, mName, item.year, item);
         const calc = computeRowNumbers(Object.assign({}, item, { serviceDeduct: ps, refundsDeduct: pr }));
@@ -6715,7 +7233,7 @@
       setTimeout(() => window.print(), 150);
     }
 
-    const IDB_NAME = "AutoRozliczBackups", IDB_STORE = "snaps";
+    const IDB_NAME = "LuckyCashTestKopie", IDB_STORE = "snaps";
     let snapTimer = null, lastSnapSig = "";
 
     function idbOpen() {
@@ -6790,7 +7308,7 @@
     function uiDownloadCsv() {
       const csvStr = buildCsvString();
       const blob = new Blob([csvStr], { type: "text/csv;charset=utf-8;" });
-      const fileName = "LuckyCash_" + timestampFileStr() + ".csv";
+      const fileName = "LuckyCash_TEST_" + timestampFileStr() + ".csv";
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -6821,9 +7339,6 @@
       const text = String(rawText || "").replace(/^\uFEFF/, "");
       const rawLines = text.split(/\r?\n/).filter(l => l.trim() !== "");
       if (rawLines.length < 2) { msg("Plik CSV jest pusty lub niepoprawny"); return; }
-
-      try { localStorage.setItem(CSV_BACKUP_KEY, JSON.stringify(st)); } catch (e) {}
-      updateUndoCsvButton();
 
       const firstCells = parseCsvLine(rawLines[0]).map(h => h.trim().toLowerCase());
       const hasHeader = firstCells.includes("punkt") && firstCells.includes("automat");
@@ -6904,20 +7419,20 @@
           if (typWpisu.startsWith("dolozono_nagrody")) {
             const qty = numVal(typWpisu.split(":")[1] || extraObj.qty || 0);
             importedEvents[pName].push({
-              id: extraObj.id || ("ev_csv_" + i + "_" + seq), type: "topup", year: yr, date: dt, ts: parseDateStrToTs(dt, Date.now()) + seq,
-              _seq: seq, machine: mName, serial: sn, tierKey: extraObj.tierKey || "sp", tierLabel: extraObj.tierLabel || "nagroda 1", qty: cleanNum(qty)
+              id: extraObj.id || ("ev_csv_" + i + "_" + seq), type: "topup", year: yr, date: dt, ts: Number(getCol(cells, "ts")) || (parseDateStrToTs(dt, Date.now()) + seq),
+              _seq: Number(getCol(cells, "seq")) || seq, machine: mName, serial: sn, tierKey: extraObj.tierKey || "sp", tierLabel: extraObj.tierLabel || "nagroda 1", qty: cleanNum(qty)
             });
           } else if (typWpisu.startsWith("serwis")) {
             const amt = numVal(typWpisu.split(":")[1] || getCol(cells, "serwis_okres", 10) || 0);
             importedEvents[pName].push({
-              id: "ev_csv_" + i + "_" + seq, type: "service", year: yr, date: dt, ts: parseDateStrToTs(dt, Date.now()) + seq,
-              _seq: seq, machine: mName, serial: sn, amount: cleanNum(amt)
+              id: extraObj.id || ("ev_csv_" + i + "_" + seq), type: "service", year: yr, date: dt, ts: Number(getCol(cells, "ts")) || (parseDateStrToTs(dt, Date.now()) + seq),
+              _seq: Number(getCol(cells, "seq")) || seq, machine: mName, serial: sn, amount: cleanNum(amt)
             });
           } else if (typWpisu.startsWith("zwrot")) {
             const amt = numVal(typWpisu.split(":")[1] || getCol(cells, "zwroty_okres", 11) || 0);
             importedEvents[pName].push({
-              id: "ev_csv_" + i + "_" + seq, type: "refund", year: yr, date: dt, ts: parseDateStrToTs(dt, Date.now()) + seq,
-              _seq: seq, machine: mName, serial: sn, amount: cleanNum(amt)
+              id: extraObj.id || ("ev_csv_" + i + "_" + seq), type: "refund", year: yr, date: dt, ts: Number(getCol(cells, "ts")) || (parseDateStrToTs(dt, Date.now()) + seq),
+              _seq: Number(getCol(cells, "seq")) || seq, machine: mName, serial: sn, amount: cleanNum(amt)
             });
           }
           importedCount++;
@@ -6934,8 +7449,8 @@
         const refAmt = numVal(getCol(cells, "zwroty_okres", 11));
 
         importedRecords[pName].push({
-          id: "rec_csv_" + i + "_" + seq, year: yr, date: dt, ts: parseDateStrToTs(dt, Date.now()) + seq,
-          _seq: seq, machine: mName, serial: sn, phase,
+          id: getCol(cells, "id_wpisu") || ("rec_csv_" + i + "_" + seq), year: yr, date: dt, ts: Number(getCol(cells, "ts")) || (parseDateStrToTs(dt, Date.now()) + seq),
+          _seq: Number(getCol(cells, "seq")) || seq, machine: mName, serial: sn, phase,
           pulseMult: numVal(getCol(cells, "mnoznik", 7)) || getMachineSpecBase(mName).mult,
           cardInCounter: cardFlag === "1", machineCard: cardAmt, cardAmount: cardAmt,
           serviceDeduct: servAmt, refundsDeduct: refAmt,
@@ -6958,12 +7473,13 @@
           specBn: (() => { const v = getCol(cells, "banknoty_wl", 60); return v === "0" ? 0 : (v === "1" ? 1 : undefined); })(),
           removed: (() => { try { const o = JSON.parse(getCol(cells, "zdjety", 58) || "null"); return o && typeof o === "object" ? o : undefined; } catch (e) { return undefined; } })(),
           topupIds: (() => { try { const a = JSON.parse(getCol(cells, "zuzyte_dolozenia", 57) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } })(),
-          skips: (() => { try { const a = JSON.parse(getCol(cells, "brak_odczytu", 56) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } })()
+          skips: (() => { try { const a = JSON.parse(getCol(cells, "brak_odczytu", 56) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } })(),
+          est: (() => { try { const o = JSON.parse(getCol(cells, "szac") || "null"); return o && typeof o === "object" ? o : undefined; } catch (e) { return undefined; } })()
         });
         importedCount++;
       }
 
-      if (importedCount === 0) { msg("Nie znaleziono poprawnych wierszy do wczytania w pliku CSV"); return; }
+      if (importedCount === 0 && !(metaObj && Array.isArray(metaObj.points) && metaObj.points.length > 0)) { msg("Nie znaleziono poprawnych wierszy do wczytania w pliku CSV"); return; }
 
       const nRec = Object.values(importedRecords).reduce((a, b) => a + b.length, 0);
       const nEv = Object.values(importedEvents).reduce((a, b) => a + b.length, 0);
@@ -6990,6 +7506,8 @@
         (metaObj && metaObj.savedAt ? "\nZapisany: " + new Date(metaObj.savedAt).toLocaleString("pl-PL") : "") +
         (warns.length ? "\n\n" + warns.join("\n") : "\n\n✓ Suma kontrolna się zgadza — plik jest cały.") +
         "\n\nObecne dane zostaną ZASTĄPIONE (można cofnąć).")) { msg("Anulowano wczytywanie CSV"); return; }
+      try { localStorage.setItem(CSV_BACKUP_KEY, JSON.stringify(st)); } catch (e) {}
+      updateUndoCsvButton();
       editingRecordId = null;
       st.points = metaObj && Array.isArray(metaObj.points) ? metaObj.points.slice() : Array.from(importedPoints);
       st.ownPoints = metaObj && Array.isArray(metaObj.ownPoints) ? metaObj.ownPoints.slice() : Array.from(importedOwnPoints);
@@ -7012,6 +7530,7 @@
       st.activeMachine = normalizeLegacyMachineName((st.activeSlotId || "").split("::")[0] || st.activeSlotId || "");
 
       st.seasonClosed = (metaObj && metaObj.seasonClosed) || {};
+      st.meterToggles = (metaObj && metaObj.meterToggles && typeof metaObj.meterToggles === "object") ? metaObj.meterToggles : {};
       if (metaObj) {
         if (metaObj.registry) st.registry = metaObj.registry;
         if (metaObj.serialSpec && typeof metaObj.serialSpec === "object") st.serialSpec = metaObj.serialSpec;
@@ -7022,6 +7541,7 @@
         if (Array.isArray(metaObj.catalogMachines)) st.catalogMachines = Array.from(new Set(CATALOG_MACHINES.concat(metaObj.catalogMachines)));
         if (metaObj.machineSerials) st.machineSerials = metaObj.machineSerials;
       }
+      st.seqCounter = Math.max(Number(st.seqCounter) || 100, ...Object.values(st.records).concat(Object.values(st.eventsByPoint)).flat().map(x => Number(x._seq) || 0));
       regInit();
       st.csvSig = dataSig();
       st.lastCsvAt = (metaObj && metaObj.savedAt && Date.parse(metaObj.savedAt)) || Date.now();
@@ -7071,7 +7591,7 @@
       "Spin Win": "spinwin", "Gift Wheel": "giftwheel", "Super Shop": "supershop", "Sky Carnival": "skycarnival",
       "Cute Party": "cutepary", "Fancy Toyland": "fancytoyland", "Happy Moment": "happymoment", "Winner Time": "winnertime",
       "Hello Kitty łapka": "hellokitty", "Treasure Alliance": "treasure", "Łapa duża": "lapaduza", "Lucky 7": "lucky7",
-      "Bokser": "bokser", "Bujak": "bujak", "Buldożer": "buldozer"
+      "Bokser": "bokser", "Bujak": "bujak", "Buldożer": "buldozer", "Młot": "mlot"
     };
     const MEDIA_AR = {"supershop": 1.0, "cymbergaj": 1.3333, "teddy2go": 0.6486, "treasure": 1.1043, "cutepary": 0.6377, "zbijak": 0.5625, "buldozer": 0.5625, "giftwheel": 0.5625, "lapaduza": 0.5625, "skycarnival": 0.5625, "lucky7": 0.5625, "bokser": 0.7385, "fancytoyland": 0.5625, "winnertime": 0.5625, "hellokitty": 0.5625, "bujak": 0.5625, "pinkdate": 0.5625, "spinwin": 0.6234, "happymoment": 0.5625, "luckystar": 1.7778};
     const tileMediaCache = {};
@@ -7085,7 +7605,9 @@
         w = document.createElement("div");
         w.className = "pt-media";
         const im = document.createElement("img");
-        im.src = def.img; im.alt = ""; im.draggable = false;
+        im.alt = ""; im.draggable = false;
+        im.onerror = () => { w.style.display = "none"; };   // brak pliku grafiki — kafelek bez obrazka, bez ikony „zepsutego obrazka”
+        im.src = def.img;
         w.appendChild(im);
         if (def.video) {
           const v = document.createElement("video");
@@ -7296,8 +7818,8 @@
       } else {
         sumBox.classList.remove("hidden");
         sumBox.innerHTML = totals.own100
-          ? "Podsumowanie punktu własnego (" + totals.count + " rozliczeń): dochód 100% = " + fmtPln(totals.netProfit)
-          : "Podsumowanie punktu (" + totals.count + " rozliczeń): do podziału = " + fmtPln(totals.turnover) + " · udział " + totals.shareText + " = " + fmtPln(totals.halfProfit);
+          ? "Podsumowanie punktu własnego (" + plOdczyt(totals.count) + " do rozliczenia): dochód 100% = " + fmtPln(totals.netProfit)
+          : "Podsumowanie punktu (" + plOdczyt(totals.count) + " do rozliczenia): do podziału = " + fmtPln(totals.turnover) + " · udział " + totals.shareText + " = " + fmtPln(totals.halfProfit);
       }
     }
 
@@ -7316,19 +7838,23 @@
     }
 
     function loadState() {
-      let raw = null;
+      let parsed = null;
       try {
-        raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          for (const fk of FALLBACK_STORAGE_KEYS) {
-            const candidate = localStorage.getItem(fk);
-            if (candidate) { raw = candidate; break; }
+        const keys = [STORAGE_KEY].concat(FALLBACK_STORAGE_KEYS);
+        for (let ki = 0; ki < keys.length && !parsed; ki++) {
+          let candidate = null;
+          try { candidate = localStorage.getItem(keys[ki]); } catch (e) {}
+          if (!candidate) continue;
+          try { const obj = JSON.parse(candidate); if (obj && typeof obj === "object") parsed = obj; }
+          catch (e) {
+            // uszkodzony zapis: zachowujemy kopię, żeby kolejny zapis go nie skasował
+            try { localStorage.setItem("LUCKYCASH_TEST_USZKODZONE_" + keys[ki], candidate); } catch (e2) {}
+            window.__corruptState = true;
           }
         }
       } catch (e) {}
 
-      if (raw) {
-        const parsed = JSON.parse(raw);
+      {
         if (parsed && typeof parsed === "object") {
           const prevSlotSerials = Object.assign({}, st.pointSlotSerials || {}, parsed.pointSlotSerials || {});
           const prevSerials = Object.assign({}, st.machineSerials || {}, parsed.machineSerials || {});
@@ -7366,6 +7892,9 @@
       if (!st.taxCfg || typeof st.taxCfg !== "object") st.taxCfg = { vat: 23, pit: 19, zdr: 4.9 };
       if (!st.lastKnownEnd || typeof st.lastKnownEnd !== "object") st.lastKnownEnd = {};
       if (!st.lastPrizeStock || typeof st.lastPrizeStock !== "object") st.lastPrizeStock = {};
+      if (!st.meterToggles || typeof st.meterToggles !== "object") st.meterToggles = {};
+      if (!st.meterOff || typeof st.meterOff !== "object") st.meterOff = {};
+      if (!st.startEst || typeof st.startEst !== "object") st.startEst = {};
       if (!st.eventsByPoint || typeof st.eventsByPoint !== "object") st.eventsByPoint = {};
       if (!st.pointAdjustments || typeof st.pointAdjustments !== "object") st.pointAdjustments = {};
       if (!st.records || typeof st.records !== "object") st.records = {};
@@ -7373,6 +7902,7 @@
 
       regInit();
       seedPointsV51();
+      try { regInit(); addMissingSeedPoints(); } catch (e) {}
       st.points.forEach(p => ensurePointStructure(p));
       if (!st.points.includes(st.pointName)) st.pointName = st.points[0];
       ensurePointStructure(st.pointName);
@@ -7395,7 +7925,7 @@
     // ===== PWA: praca bez internetu + ochrona danych =====
     (function setupPwa() {
       try {
-        if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+        if (false) { // wersja testowa: bez service workera, żeby nie mieszać pamięci podręcznej z prawdziwą aplikacją
           window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
         }
         if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
@@ -7448,15 +7978,50 @@
       });
     })();
 
+    // Robocze (jeszcze niezapisane) pola końcowe: prepareMachineForm() je zeruje, więc po starcie aplikacji przywracamy to, co było wpisane
+    function captureEndDraft() {
+      const d = { machine: st.activeMachine, point: st.pointName, slot: st.activeSlotId, phase: st.phase, f: {}, subs: [] };
+      const keys = ["mechEnd", "elecEnd", "machineCard", "prizeMechEnd", "prizeElecEnd", "bnLeft", "bnSpent"].concat(PRIZE_PREFIXES.reduce((a, p) => a.concat([p + "Left", p + "Issued"]), []));
+      keys.forEach(k => { if (st[k] !== undefined && st[k] !== null && String(st[k]).trim() !== "") d.f[k] = st[k]; });
+      (Array.isArray(st.subCounters) ? st.subCounters : []).forEach((sc, i) => {
+        const o = {}; ["mechEnd", "elecEnd", "prizeMechEnd", "prizeElecEnd", "choice"].forEach(k => { if (sc && sc[k] !== undefined && String(sc[k]).trim() !== "") o[k] = sc[k]; });
+        d.subs[i] = o;
+      });
+      return d;
+    }
+    function restoreEndDraft(d) {
+      try {
+        if (!d || d.phase !== "end" || st.phase !== "end" || d.point !== st.pointName || d.machine !== st.activeMachine || d.slot !== st.activeSlotId) return;
+        let any = false;
+        Object.keys(d.f).forEach(k => { st[k] = d.f[k]; any = true; });
+        (d.subs || []).forEach((o, i) => { if (st.subCounters && st.subCounters[i]) Object.keys(o).forEach(k => { st.subCounters[i][k] = o[k]; any = true; }); });
+        if (any) { syncInputsFromState(); recalc(); }
+      } catch (e) {}
+    }
+
+    // Zapis roboczych liczników w trakcie wpisywania (z opóźnieniem), żeby wpisana wartość nie zginęła przy zamknięciu aplikacji bez klikania poza polem
+    (function bindDraftAutosave() {
+      let t = null;
+      document.addEventListener("input", ev => {
+        const el = ev.target;
+        if (!el || el.tagName !== "INPUT" || el.type !== "number") return;
+        clearTimeout(t);
+        t = setTimeout(() => { try { saveState(); } catch (e) {} }, 700);
+      });
+    })();
+
     (function initApp() {
       safeRun(() => {
         ensureMultiPrizeTierBoxesRendered();
         loadState();
+        const draftBeforePrepare = captureEndDraft();
+        if (window.__corruptState) setTimeout(() => safeRun(() => msg("UWAGA: zapis danych w przeglądarce był uszkodzony — uruchomiono bez niego (kopia uszkodzonego zapisu została zachowana). Wczytaj ostatni plik CSV albo kopię automatyczną.")), 600);
         setupPointHoldToDelete();
         setupEditMachinesHold();
         setupStartUnlockHold();
         bindResetAllButton();
         prepareMachineForm(st.activeMachine);
+        restoreEndDraft(draftBeforePrepare);
         uiPaint();
         updateUndoCsvButton();
         bindUndoOpButton();
