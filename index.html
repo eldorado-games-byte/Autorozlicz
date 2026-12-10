@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#111111">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="LC TEST">
-  <title>Lucky Cash TEST C21</title>
+  <title>Lucky Cash TEST C22</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -1484,13 +1484,13 @@
     .mode-start #confirmSaveBtn, .mode-end #confirmSaveBtn { background: var(--m-grad); color: var(--m-on); }
     .mode-start #confirmSaveBtn:active:not(:disabled), .mode-end #confirmSaveBtn:active:not(:disabled) { background: var(--m-hover); }
     #confirmSaveBtn { position: sticky; bottom: 10px; z-index: 15; box-shadow: 0 8px 22px rgba(0,0,0,.55); }
-    /* U68/U69: „Zapisz” gotowy do zapisu — bez powiększania: poświata od spodu płynnie przechodzi z koloru trybu w pomarańcz, jakby przycisk się zapalał */
+    /* U68/U70: „Zapisz” gotowy do zapisu — bez powiększania, od spodu płynnie zapala się delikatna czerwona poświata */
     #confirmSaveBtn.lc-save-ready { animation: lcSaveGlow 2.4s ease-in-out infinite; }
     @keyframes lcSaveGlow {
-      0%, 100% { box-shadow: 0 8px 22px rgba(0,0,0,.55), 0 12px 26px -6px color-mix(in srgb, var(--m-primary, #22c55e) 55%, transparent), inset 0 1px 0 rgba(255,255,255,.25); }
-      50% { box-shadow: 0 8px 22px rgba(0,0,0,.45), 0 14px 34px -2px rgba(251, 146, 60, 0.85), 0 4px 14px rgba(249, 115, 22, 0.55), inset 0 1px 0 rgba(255,255,255,.35); }
+      0%, 100% { box-shadow: 0 8px 22px rgba(0,0,0,.5), 0 12px 24px -8px rgba(239, 68, 68, 0.32), inset 0 1px 0 rgba(255,255,255,.2); }
+      50% { box-shadow: 0 8px 22px rgba(0,0,0,.4), 0 16px 34px -4px rgba(239, 68, 68, 0.78), 0 5px 14px rgba(220, 38, 38, 0.5), inset 0 1px 0 rgba(255,255,255,.3); }
     }
-    @media (prefers-reduced-motion: reduce) { #confirmSaveBtn.lc-save-ready { animation: none; box-shadow: 0 8px 22px rgba(0,0,0,.45), 0 14px 34px -2px rgba(251, 146, 60, 0.85); } }
+    @media (prefers-reduced-motion: reduce) { #confirmSaveBtn.lc-save-ready { animation: none; box-shadow: 0 8px 22px rgba(0,0,0,.4), 0 16px 34px -4px rgba(239, 68, 68, 0.78); } }
     #confirmSaveBtn:disabled { opacity: 1 !important; background: #334155 !important; color: #94a3b8 !important; filter: none !important; }
     .meter-reversal-row .block-top-meta { color: #fecaca !important; }
     .meter-reversal-row .block-top-bar { flex-wrap: wrap; }
@@ -2204,17 +2204,82 @@
       vertical-align: middle;
     }
     .hidden { display: none !important; }
+
+    /* ==========================================================================
+       U70: kolorystyka trybu odczytu wg wzorca od użytkownika („Turkus + Pomarańcz” / „Złoto + Koral”)
+       — liczniki gotówki w turkusie albo złocie, liczniki nagród w przygaszonym fiolecie, zapis w pomarańczu albo koralu.
+       Zielony (początek sezonu) i niebieski (nagrody i serwis) zostają.
+       ========================================================================== */
+    :root {
+      --lc-ro-bg: rgba(15, 23, 42, 0.78); --lc-ro-border: rgba(148, 163, 184, 0.22); --lc-ro-text: #94A3B8; --lc-act-bg: #090E1A; --lc-muted: #94A3B8;
+      --lc-prize-bg: linear-gradient(180deg, rgba(139, 92, 246, 0.11) 0%, rgba(15, 23, 42, 0.94) 100%);
+      --lc-prize-border: rgba(139, 92, 246, 0.48); --lc-prize-input: #8B5CF6; --lc-prize-glow: 0 0 12px rgba(139, 92, 246, 0.28); --lc-prize-label: #C4B5FD;
+      --lc-prize-pill-bg: rgba(139, 92, 246, 0.18); --lc-prize-pill-border: rgba(167, 139, 250, 0.30); --lc-prize-pill-text: #DDD6FE;
+      /* wariant 1 (domyślny): turkus + pomarańcz */
+      --lc-cash-bg: linear-gradient(180deg, rgba(20, 184, 166, 0.12) 0%, rgba(15, 23, 42, 0.94) 100%);
+      --lc-cash-border: rgba(20, 184, 166, 0.52); --lc-cash-input: #14B8A6; --lc-cash-glow: 0 0 12px rgba(20, 184, 166, 0.30); --lc-cash-label: #2DD4BF;
+      --lc-cash-pill-bg: rgba(20, 184, 166, 0.16); --lc-cash-pill-border: rgba(45, 212, 191, 0.32); --lc-cash-pill-text: #5EEAD4;
+      --lc-read-bg: linear-gradient(180deg, #F59E0B 0%, #D97706 100%); --lc-read-glow: 0 0 18px rgba(245, 158, 11, 0.35); --lc-read-icon: #F59E0B; --lc-read-border: rgba(245, 158, 11, 0.28);
+      --lc-read-pill-bg: rgba(245, 158, 11, 0.12); --lc-read-pill-border: rgba(245, 158, 11, 0.35); --lc-read-pill-text: #FBBF24;
+      --lc-save-bg: linear-gradient(180deg, #F97316 0%, #EA580C 100%); --lc-save-shadow: 0 6px 20px rgba(234, 88, 12, 0.38); --lc-save-border: rgba(255, 255, 255, 0.15);
+    }
+    html[data-lc-theme="zloto"] {
+      --lc-cash-bg: linear-gradient(180deg, rgba(212, 175, 55, 0.13) 0%, rgba(15, 23, 42, 0.94) 100%);
+      --lc-cash-border: rgba(212, 175, 55, 0.54); --lc-cash-input: #D4AF37; --lc-cash-glow: 0 0 12px rgba(212, 175, 55, 0.30); --lc-cash-label: #F3D078;
+      --lc-cash-pill-bg: rgba(212, 175, 55, 0.16); --lc-cash-pill-border: rgba(243, 208, 120, 0.34); --lc-cash-pill-text: #FDE68A;
+      --lc-read-bg: linear-gradient(180deg, #DF9F28 0%, #B87A14 100%); --lc-read-glow: 0 0 18px rgba(212, 175, 55, 0.32); --lc-read-icon: #DF9F28; --lc-read-border: rgba(212, 175, 55, 0.28);
+      --lc-read-pill-bg: rgba(212, 175, 55, 0.12); --lc-read-pill-border: rgba(212, 175, 55, 0.35); --lc-read-pill-text: #F3D078;
+      --lc-save-bg: linear-gradient(180deg, #F06449 0%, #DC4C36 100%); --lc-save-shadow: 0 6px 20px rgba(220, 76, 54, 0.38); --lc-save-border: rgba(255, 255, 255, 0.16);
+    }
+    /* pasek ostrzeżenia o kopii — dyskretny bursztyn */
+    .lc-notice.lc-ui:not(.is-saved):not(.is-neutral) { border-color: rgba(245, 158, 11, 0.40); color: #FDE68A; }
+    /* przyciski trybów — kolory wg wzorca */
+    .lc-mode-dock { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.16); }
+    .lc-mode-btn.green:not(.is-active), .lc-mode-btn.amber:not(.is-active), .lc-mode-btn.blue:not(.is-active) { background: rgba(30, 41, 59, 0.45); box-shadow: none; }
+    .lc-mode-btn.green:not(.is-active) { border-color: rgba(16, 185, 129, 0.28); }
+    .lc-mode-btn.amber:not(.is-active) { border-color: var(--lc-read-border); }
+    .lc-mode-btn.blue:not(.is-active) { border-color: rgba(56, 189, 248, 0.28); }
+    .lc-mode-btn.green:not(.is-active) svg { color: #10B981; }
+    .lc-mode-btn.amber:not(.is-active) svg { color: var(--lc-read-icon); }
+    .lc-mode-btn.blue:not(.is-active) svg { color: #38BDF8; }
+    .lc-mode-btn:not(.is-active) .lbl { color: #CBD5E1; }
+    .lc-mode-btn.amber.is-active { background: var(--lc-read-bg); border-color: rgba(255, 255, 255, 0.28); box-shadow: var(--lc-read-glow), inset 0 1px 0 rgba(255, 255, 255, 0.30); }
+    .lc-mode-btn.amber.is-active::after { border-color: rgba(255, 255, 255, 0.38); }
+    /* pigułka trybu odczytu */
+    .mode-end .mode-pill { background: var(--lc-read-pill-bg); border-color: var(--lc-read-pill-border); color: var(--lc-read-pill-text); }
+    .mode-end .mode-pill .mode-dot { background: var(--lc-read-pill-text); }
+    /* liczniki nagród — przygaszony fiolet (we wszystkich trybach) */
+    .prize-sub-slot { background: var(--lc-prize-bg); border: 1px solid var(--lc-prize-border); }
+    .prize-sub-slot .label { color: var(--lc-muted); }
+    .prize-sub-slot .label.lc-edit-lbl { color: var(--lc-prize-label) !important; }
+    .prize-sub-slot input[readonly], .prize-sub-slot input:disabled { background: var(--lc-ro-bg) !important; border-color: var(--lc-ro-border) !important; color: var(--lc-ro-text) !important; }
+    .prize-sub-slot input.lc-edit-inp { background: var(--lc-act-bg) !important; border: 1.5px solid var(--lc-prize-input) !important; box-shadow: var(--lc-prize-glow) !important; color: #F8FAFC; }
+    .prize-sub-slot .lc-diff-row .block-top-meta { background: var(--lc-prize-pill-bg); border: 1px solid var(--lc-prize-pill-border); color: var(--lc-prize-pill-text); }
+    /* liczniki gotówki w trybie odczytu — turkus albo złoto */
+    .mode-end .cash-counter-block { background: var(--lc-cash-bg); border: 1px solid var(--lc-cash-border); }
+    .mode-end .cash-counter-block .label { color: var(--lc-muted); }
+    .mode-end .cash-counter-block .label.lc-edit-lbl { color: var(--lc-cash-label) !important; }
+    .mode-end .cash-counter-block input[readonly], .mode-end .cash-counter-block input:disabled { background: var(--lc-ro-bg) !important; border-color: var(--lc-ro-border) !important; color: var(--lc-ro-text) !important; }
+    .mode-end .cash-counter-block input.lc-edit-inp { background: var(--lc-act-bg) !important; border: 1.5px solid var(--lc-cash-input) !important; box-shadow: var(--lc-cash-glow) !important; color: #F8FAFC; }
+    .mode-end .cash-counter-block .lc-diff-row .block-top-meta { background: var(--lc-cash-pill-bg); border: 1px solid var(--lc-cash-pill-border); color: var(--lc-cash-pill-text); }
+    /* puste pole przy zapisie zostaje czerwonawe (ma pierwszeństwo przed kolorami powyżej) */
+    .mode-end .cash-counter-block input.lc-edit-inp.missing-start-field, .prize-sub-slot input.lc-edit-inp.missing-start-field, .mode-end .cash-counter-block input.missing-start-field {
+      border-color: #f87171 !important; background: #2a1016 !important; box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.5) !important; animation: lcMissingPulse 1.6s ease-in-out infinite;
+    }
+    /* przycisk zapisu odczytu — pomarańcz albo koral */
+    .mode-end #confirmSaveBtn:not(:disabled) { background: var(--lc-save-bg); border: 1px solid var(--lc-save-border); box-shadow: var(--lc-save-shadow), 0 8px 22px rgba(0, 0, 0, 0.45); color: #FFFFFF; }
+    .mode-end #confirmSaveBtn:active:not(:disabled) { background: var(--lc-save-bg); filter: brightness(0.92); }
   </style>
 </head>
 <body>
   <div class="lc-toast" id="lc-toast" aria-live="polite"></div>
   <div id="saveBadge" class="save-badge" aria-live="polite"></div>
   <!-- U56: górna część wg kodu „Crystal Unified” od użytkownika (nagłówek, karty, przyciski 3D); id i funkcje bez zmian -->
-  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C21 · osobne dane, nie rusza prawdziwej aplikacji</div>
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C22 · osobne dane, nie rusza prawdziwej aplikacji</div>
   <header class="lc-header lc-ui" id="lcHeader">
     <div class="lc-header-top">
       <div class="lc-title-cluster">
-        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C21</span>
+        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C22</span>
       </div>
       <button type="button" class="lc-sound-toggle" id="lcSoundBtn" aria-pressed="true"><span class="lc-sound-led"></span><span id="lcSoundText">Dźwięk: WŁ</span></button>
     </div>
@@ -2478,6 +2543,7 @@
         <span class="lbl">Nagrody i<br>serwis</span>
       </button>
     </div>
+    <div id="lcThemeSwitch" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;border:1px dashed #b91c1c;border-radius:12px;font-size:12px;color:#fecaca;"><span style="font-weight:800;">TEST · kolory odczytu:</span><button type="button" class="lc-theme-opt" data-v="turkus" onclick="lcSetTheme('turkus')">1 Turkus + Pomarańcz</button><button type="button" class="lc-theme-opt" data-v="zloto" onclick="lcSetTheme('zloto')">2 Złoto + Koral</button><style>#lcThemeSwitch .lc-theme-opt{padding:7px 12px;font-size:12px;font-weight:800;border-radius:9px;background:#1e293b;color:#e2e8f0;border:1px solid #475569;min-height:34px}#lcThemeSwitch .lc-theme-opt.is-on{background:#b91c1c;border-color:#fca5a5;color:#fff}</style></div>
     <div id="modePill" class="mode-pill"><span class="mode-dot"></span><span id="modePillText">Tryb</span></div>
     <div id="svcInfoLine" class="svc-info hidden"></div>
     <div id="modeBanner" class="hidden"><strong id="modeTitle"></strong><span id="modeDesc"></span></div>
@@ -3510,6 +3576,14 @@
         inp.classList.toggle("lc-edit-inp", on);   // U67: grubsza ramka pola do wpisania
       });
     }
+    // U70: wariant kolorystyki trybu odczytu — turkus + pomarańcz (domyślny) albo złoto + koral
+    const LC_THEME_KEY = "LUCKYCASH_MOTYW";
+    function lcThemeVal() { try { return localStorage.getItem(LC_THEME_KEY) === "zloto" ? "zloto" : "turkus"; } catch (e) { return "turkus"; } }
+    function lcApplyTheme(v) {
+      document.documentElement.setAttribute("data-lc-theme", v);
+      document.querySelectorAll(".lc-theme-opt").forEach(b => b.classList.toggle("is-on", b.dataset.v === v));
+    }
+    function lcSetTheme(v) { try { localStorage.setItem(LC_THEME_KEY, v); } catch (e) {} lcApplyTheme(v); if (typeof lcNavClick === "function") lcNavClick(); }
     function lcScheduleFitNames() {
       if (lcFitRaf) return;
       try { lcFitRaf = requestAnimationFrame(lcFitNames); } catch (e) { lcFitNames(); }
@@ -10834,6 +10908,7 @@
     (function initApp() {
       safeRun(() => {
         lcSyncSoundUi();                                   // U56: przełącznik dźwięku w nagłówku
+        lcApplyTheme(lcThemeVal());                         // U70: kolorystyka trybu odczytu (turkus / złoto)
         ensureMultiPrizeTierBoxesRendered();
         loadState();
         const draftBeforePrepare = captureEndDraft();
