@@ -12,25 +12,31 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Odpal 50 000 testów logiki, podatków i kopii
         run: ITERATIONS=50000 node tests/fuzzer.mjs
 
   robot-przegladarkowy:
     name: Robot przeglądarkowy (iPhone)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Instalacja Playwrighta
         run: npm init -y && npm i -D @playwright/test && npx playwright install --with-deps chromium
       - name: Odpal klikacza na aplikacji
         run: |
-          npx --yes http-server . -p 8080 -s &
+          npx --yes http-server . -p 8080 -s >/dev/null 2>&1 &
+          SRV_PID=$!
           sleep 2
+          set +e
           APP_URL="http://127.0.0.1:8080/index.html" npx playwright test tests/robot.spec.js --reporter=list
+          CODE=$?
+          kill $SRV_PID 2>/dev/null || true
+          exit $CODE
       - name: Zapisz zrzut ekranu w razie błędu
         if: failure()
         uses: actions/upload-artifact@v4
