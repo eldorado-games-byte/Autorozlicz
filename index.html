@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#111111">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="LC TEST">
-  <title>Lucky Cash TEST C10</title>
+  <title>Lucky Cash TEST C11</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -280,23 +280,277 @@
       transform: translateY(3px) scale(.97); box-shadow: 0 1px 0 rgba(0,0,0,.45) !important; filter: brightness(.9);
     }
     .action-row-header { align-items: center; }
-    /* U52: dokładanie nagród — ramka na każdą nagrodę */
-    .topup-cards { display: flex; flex-direction: column; gap: 10px; }
-    .topup-card { display: grid; grid-template-columns: minmax(0, 1fr) 104px; grid-template-rows: auto auto; column-gap: 10px; row-gap: 8px; align-items: stretch;
-      padding: 11px; border-radius: 14px; border: 1px solid var(--m-border, #334155); background: #0f172a; transition: box-shadow .25s ease, border-color .25s ease; }
-    .topup-card .tc-head { grid-column: 1; grid-row: 1; min-width: 0; }
-    .topup-card .tc-name { display: block; font-size: 16px; font-weight: 800; color: #f1f5f9; line-height: 1.25; white-space: normal; overflow-wrap: anywhere; }
-    .topup-card .tc-meta { display: block; margin-top: 3px; font-size: 13.5px; color: #cbd5e1; line-height: 1.3; }
-    .topup-card .tc-meta b { color: #ffffff; font-size: 15px; white-space: nowrap; }
-    .topup-card .tc-added { display: block; margin-top: 2px; color: #86efac; font-weight: 800; }
-    .topup-card .tc-qty { grid-column: 1; grid-row: 2; width: 100%; min-height: 48px; font-size: 19px; font-weight: 700; box-sizing: border-box; }
-    .topup-card .topup-card-btn { grid-column: 2; grid-row: 1 / span 2; width: 100%; min-height: 96px; margin: 0; padding: 6px; font-size: 18px; font-weight: 900; border-radius: 13px; color: #ffffff;
-      background: linear-gradient(180deg, #22c55e 0%, #15803d 100%); border: 0; box-shadow: 0 4px 0 #0b4d26, inset 0 1px 0 rgba(255,255,255,.28);
-      transition: transform .09s ease, box-shadow .09s ease, filter .09s ease; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-    .topup-card .topup-card-btn:active:not(:disabled), .topup-card .topup-card-btn.is-pressed:not(:disabled) { transform: translateY(3px) scale(.97); box-shadow: 0 1px 0 #0b4d26; filter: brightness(.92); }
-    .topup-card .topup-card-btn:disabled { background: #334155; color: #94a3b8; box-shadow: none; }
-    @keyframes tcAdded { 0% { box-shadow: 0 0 0 3px rgba(34,197,94,.9); border-color: #22c55e; } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
-    .topup-card.just-added { animation: tcAdded 1.4s ease-out; }
+    /* U53: „Fizyczne nagrody” — CSS 1:1 z kodu od użytkownika (kolory, wymiary, cienie, animacje), zawężony do #topupActionBox,
+       żeby style aplikacji (button, input, tryby) go nie zmieniały. Pominięte: *, html/body, .lc-wrapper i część „Kopiuj kod”. */
+    #topupActionBox .lc-rewards-box, #topupActionBox .lc-rewards-box * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    #topupActionBox .lc-rewards-box, .lc-toast { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-text-size-adjust: 100%; line-height: 1.35; color: #f8fafc; }
+    /* style przycisków aplikacji (hover, pozycja) nie dotyczą tej sekcji */
+    #topupActionBox .lc-rewards-box button { position: static; overflow: visible; }
+    #topupActionBox .lc-rewards-box button:hover { filter: none; }
+    /* Sekcja Fizyczne nagrody */
+    #topupActionBox .lc-rewards-box {
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 14px 10px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    #topupActionBox .lc-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3px;
+      gap: 8px;
+    }
+    #topupActionBox .lc-section-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: #f8fafc;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    /* Dyskretny przełącznik dźwięku po prawej */
+    #topupActionBox .lc-sound-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0b1120;
+      border: 1px solid #2b3b59;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    #topupActionBox .lc-sound-toggle:active {
+      transform: scale(0.97);
+    }
+    #topupActionBox .lc-sound-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.75);
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+    #topupActionBox .lc-sound-toggle.is-muted {
+      color: #64748b;
+      border-color: #1e293b;
+    }
+    #topupActionBox .lc-sound-toggle.is-muted .lc-sound-dot {
+      background: #475569;
+      box-shadow: none;
+    }
+    #topupActionBox .lc-cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    /* Pojedyncza karta nagrody */
+    #topupActionBox .lc-card {
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 8px 10px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    }
+    /* Górny wiersz: nazwa + koszt w jednej linii */
+    #topupActionBox .lc-card-top {
+      width: 100%;
+      font-size: 13px;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: -0.015em;
+      color: #f8fafc;
+    }
+    #topupActionBox .lc-card-top strong {
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    #topupActionBox .lc-card-price {
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    /* Dolny układ 2-kolumnowy */
+    #topupActionBox .lc-card-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-top: 6px;
+      gap: 6px;
+    }
+    /* Lewa kolumna: wyśrodkowane Dołożono i obniżona pigułka Stan */
+    #topupActionBox .lc-info-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 50px;
+      min-width: 0;
+    }
+    #topupActionBox .lc-added-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: #94a3b8;
+      white-space: nowrap;
+      margin-top: 4px;
+      transition: color 0.2s ease;
+    }
+    #topupActionBox .lc-added-text.is-active {
+      color: #34d399;
+      font-weight: 700;
+    }
+    #topupActionBox .lc-stock-pill {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.15;
+      white-space: nowrap;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #34d399;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    #topupActionBox .lc-stock-pill.is-banknotes {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: #fbbf24;
+    }
+    #topupActionBox .lc-stock-pill.is-updated {
+      transform: scale(1.04);
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.35);
+    }
+    #topupActionBox .lc-stock-pill.is-banknotes.is-updated {
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.35);
+    }
+    /* Prawa kolumna: input 72x44 + przycisk neonowy min-width 108x44 */
+    #topupActionBox .lc-controls-col {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    #topupActionBox .lc-qty-input {
+      width: 72px;
+      height: 44px;
+      background: #0b1120;
+      border: 1.5px solid #2b3b59;
+      border-radius: 10px;
+      color: #f8fafc;
+      text-align: center;
+      font-size: 16px !important;
+      font-weight: 700;
+      padding: 0 4px;
+      outline: none;
+      touch-action: manipulation;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    #topupActionBox .lc-qty-input::placeholder {
+      color: #64748b;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    #topupActionBox .lc-qty-input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22);
+    }
+    #topupActionBox .lc-qty-input::-webkit-inner-spin-button,
+    #topupActionBox .lc-qty-input::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    #topupActionBox .lc-qty-input[type="number"] {
+      -moz-appearance: textfield;
+    }
+    /* Zielony przycisk 3D z podwójną obwódką i miękkim wciśnięciem w osi Z */
+    #topupActionBox .lc-neon-btn {
+      min-width: 108px;
+      height: 44px;
+      border-radius: 11px;
+      border: none;
+      background: linear-gradient(180deg, #34d399 0%, #10b981 55%, #059669 100%);
+      color: #052e16;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      padding: 0 10px;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+      box-shadow:
+        0 0 0 2px #0b1120,
+        0 0 0 3.5px rgba(52, 211, 153, 0.78),
+        0 0 12px rgba(16, 185, 129, 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      transform: scale(1);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    #topupActionBox .lc-neon-btn:active,
+    #topupActionBox .lc-neon-btn.is-pressed {
+      transform: scale(0.98);
+      filter: brightness(0.95);
+      box-shadow:
+        0 0 0 2px #0b1120,
+        0 0 0 3.5px rgba(110, 231, 183, 0.92),
+        0 0 16px rgba(16, 185, 129, 0.42),
+        inset 0 2px 5px rgba(0, 0, 0, 0.25);
+    }
+    /* Dymek potwierdzenia */
+    .lc-toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid #334155;
+      color: #f8fafc;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 50;
+      white-space: nowrap;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+    .lc-toast.is-visible {
+      opacity: 1;
+    }
+    /* dostosowanie do aplikacji: automat bez początku sezonu — przycisk nieaktywny */
+    #topupActionBox .lc-neon-btn:disabled { filter: grayscale(0.6) brightness(0.8) !important; opacity: 0.45 !important; box-shadow: 0 0 0 2px #0b1120 !important; }
+    /* w trybie „Nagrody i serwis” sekcja stoi sama (bez ramki „Fizyczne nagrody” aplikacji i bez dawnego nagłówka dokładania) */
+    #topupActionBox.lc-host { background: none; border: 0; padding: 0; margin-top: 0; }
+    #topupActionBox.lc-host > .label { display: none; }
+    /* sekcja prawie na całą szerokość karty automatu (jak w kodzie: 10 px od brzegu ekranu), żeby nic się nie ścieśniało */
+    body.mode-service #topupActionBox.lc-host .lc-rewards-box { margin: 0 -11px; }
+    body.mode-service #prizesSectionBox.lc-host-parent { background: none; border: 0; padding: 0; }
+    body.mode-service #prizesSectionBox.lc-host-parent > .meter-title { display: none; }
     #topupActionBox #topupFeedback { display: none !important; }
     /* U50: potwierdzenie zapisu — formularz zjeżdża w dół, duży zielony komunikat */
     .save-sheet { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
@@ -971,8 +1225,9 @@
   </style>
 </head>
 <body>
+  <div class="lc-toast" id="lc-toast" aria-live="polite"></div>
   <div id="saveBadge" class="save-badge" aria-live="polite"></div>
-  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C10 · osobne dane, nie rusza prawdziwej aplikacji</div><h1>Lucky Cash <span class="sub" style="font-weight:600;">TEST C10</span></h1>
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C11 · osobne dane, nie rusza prawdziwej aplikacji</div><h1>Lucky Cash <span class="sub" style="font-weight:600;">TEST C11</span></h1>
   <div id="statusSub" class="sub">Gotowe</div>
   <div id="otherWindowBar" class="warn-card-banner hidden" style="position:sticky; top:0; z-index:21; margin:0 0 10px 0; background:#450a0a; border-color:#ef4444;">Dane zmieniono w innym oknie — odśwież. <button class="b-red" style="padding:6px 12px; margin-left:8px;" type="button" onclick="location.reload()">Odśwież</button></div>
   <div id="csvAgeBar" class="warn-card-banner" style="position:sticky; top:0; z-index:20; margin:0 0 10px 0;"></div>
@@ -2741,7 +2996,8 @@
       syncQuickTopupButtons();
     }
 
-    function addPrizeTopup(btnEl, explicitQty, tierOverride) {
+    function addPrizeTopup(btnEl, explicitQty, tierOverride, opts) {
+      const quiet = !!(opts && opts.quiet);
       const spec = getMachineSpec(st.activeMachine);
       if (spec.prizeTiers === 0) return;
       if (editingRecordId) { msg("Nagrody dokładasz poza edycją: zakończ edycję („Zapisz” albo „Anuluj edycję”), potem naciśnij „Dołóż”."); return; }
@@ -2800,10 +3056,10 @@
       uiPaint();
 
       const unitTxt = isBn ? " zł" : " szt.";
-      flashButtonFeedback(btnEl || document.getElementById("topupBtnConfirm"), "Dodano +" + cleanNum(qty) + " ✓");
+      if (!quiet) flashButtonFeedback(btnEl || document.getElementById("topupBtnConfirm"), "Dodano +" + cleanNum(qty) + " ✓");
       flashInputAdded(startInpId);
       showTopupFeedback("Dodano +" + cleanNum(qty) + unitTxt + " (" + tierLabel + ") · stan pocz. teraz: " + newStartTotal + unitTxt);
-      showSaveBadge("Dołożono +" + cleanNum(qty) + unitTxt, tierLabel + " · " + getActiveMachineDisplayLabel(), "Stan teraz: " + newStartTotal + unitTxt);
+      if (!quiet) showSaveBadge("Dołożono +" + cleanNum(qty) + unitTxt, tierLabel + " · " + getActiveMachineDisplayLabel(), "Stan teraz: " + newStartTotal + unitTxt);
       return true;
     }
 
@@ -2821,45 +3077,180 @@
       return rows;
     }
 
+    // U53: „Fizyczne nagrody” — wygląd, dźwięk i działanie 1:1 wg kodu od użytkownika (klasy lc-*), podpięte do danych aplikacji
+    // (dołożenie zapisuje się jak dotąd: historia, „Cofnij”, stan pocz. najbliższego spisu)
+    const LC_SOUND_KEY = "LUCKYCASH_DZWIEK_DOLOZ";      // osobny klucz — tylko ustawienie dźwięku, dane aplikacji bez zmian
+    let lcSoundEnabled = (() => { try { return localStorage.getItem(LC_SOUND_KEY) !== "0"; } catch (e) { return true; } })();
+    let lcAudioCtx = null, lcToastTimer = null;
+
+    /* Dźwięk #1: „Miękki silikon” (160Hz -> 95Hz, 55ms) + delikatna wibracja */
+    function lcPlaySoftSilicone() {
+      if (!lcSoundEnabled) return;
+      try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+      try {
+        const AudioContextRef = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextRef) return;
+        if (!lcAudioCtx) lcAudioCtx = new AudioContextRef();
+        if (lcAudioCtx.state === "suspended") lcAudioCtx.resume();
+        const now = lcAudioCtx.currentTime;
+        const osc = lcAudioCtx.createOscillator();
+        const filter = lcAudioCtx.createBiquadFilter();
+        const gain = lcAudioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(160, now);
+        osc.frequency.exponentialRampToValueAtTime(95, now + 0.055);
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(340, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.14, now + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(lcAudioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.06);
+      } catch (e) {}
+    }
+
+    function lcShowToast(text) {
+      const toastEl = document.getElementById("lc-toast");
+      if (!toastEl) return;
+      toastEl.textContent = text;
+      toastEl.classList.add("is-visible");
+      clearTimeout(lcToastTimer);
+      lcToastTimer = setTimeout(() => { toastEl.classList.remove("is-visible"); }, 1600);
+    }
+
+    function lcToggleSound() {
+      lcSoundEnabled = !lcSoundEnabled;
+      try { localStorage.setItem(LC_SOUND_KEY, lcSoundEnabled ? "1" : "0"); } catch (e) {}
+      const btn = document.getElementById("lc-sound-toggle"), lbl = document.getElementById("lc-sound-label");
+      if (btn) { btn.setAttribute("aria-pressed", lcSoundEnabled ? "true" : "false"); btn.classList.toggle("is-muted", !lcSoundEnabled); }
+      if (lbl) lbl.textContent = lcSoundEnabled ? "Dźwięk: WŁ" : "Dźwięk: WYŁ";
+      if (lcSoundEnabled) lcPlaySoftSilicone();
+    }
+
+    function lcFmtNum(n) { const v = cleanNum(n); return Number.isInteger(v) ? String(v) : String(v).replace(".", ","); }
+
     function renderTopupCards() {
       const box = document.getElementById("topupCards");
       if (!box) return;
       const on = serviceMode && st.phase === "end";
       const rows = on ? topupCardRows() : [];
+      const host = document.getElementById("topupActionBox"), sec = document.getElementById("prizesSectionBox");
+      if (host) host.classList.toggle("lc-host", rows.length > 0);
+      if (sec) sec.classList.toggle("lc-host-parent", rows.length > 0);
       const keep = {};
-      box.querySelectorAll("input.tc-qty").forEach(inp => { if (inp.value !== "") keep[inp.id] = inp.value; });
-      const focusedId = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains("tc-qty") ? document.activeElement.id : "";
+      box.querySelectorAll("input.lc-qty-input").forEach(inp => { if (inp.value !== "") keep[inp.id] = inp.value; });
+      const focusedId = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains("lc-qty-input") ? document.activeElement.id : "";
       if (!rows.length) { box.innerHTML = ""; return; }
       const sn = getCurrentTypedOrSavedSerial(st.pointName, st.activeMachine);
       const ups = isValidSerialNumber(sn) ? getUnconsumedTopups(st.pointName, st.activeMachine, sn) : [];
       const added = k => cleanNum(ups.filter(ev => (ev.tierKey || "sp") === k).reduce((a, ev) => a + numVal(ev.qty), 0));
       const locked = isEndSettlementLocked();
-      box.innerHTML = rows.map(r => {
-        const unit = r.bn ? " zł" : " szt.";
-        const stockTxt = r.bn ? fmtPln(r.stock) : r.stock + " szt.";
+      const cards = rows.map((r, i) => {
+        const step = r.bn ? 50 : (i === 0 ? 10 : 1);
+        const defLabel = r.bn ? "+ Dołóż 50 zł" : "+ Dołóż " + step;
+        const addedUnit = r.bn ? "zł" : "szt.";
         const a = added(r.key);
-        const meta = (r.price > 0 ? escapeHtml(fmtPln(r.price)) + "/szt. · " : "") + "stan: <b>" + escapeHtml(stockTxt) + "</b>" +
-          (a > 0 ? '<span class="tc-added">dołożone od ostatniego spisu: +' + escapeHtml(String(a)) + escapeHtml(unit) + "</span>" : "");
-        return '<div class="topup-card" data-tier="' + r.key + '">' +
-          '<div class="tc-head"><span class="tc-name">' + escapeHtml(r.title) + '</span><span class="tc-meta">' + meta + "</span></div>" +
-          '<input id="topupCardQty_' + r.key + '" class="tc-qty" type="number" min="0" step="' + (r.bn ? "0.01" : "1") + '" inputmode="' + (r.bn ? "decimal" : "numeric") + '" placeholder="' + (r.bn ? "Ile zł" : "Ile szt.") + '"' +
-          ' onkeydown="if (event.key === \'Enter\') { event.preventDefault(); safeRun(() => addPrizeTopupCard(\'' + r.key + '\', document.getElementById(\'topupCardBtn_' + r.key + '\'))); }">' +
-          '<button id="topupCardBtn_' + r.key + '" class="topup-card-btn" type="button"' + (locked ? " disabled" : "") + ' onclick="safeRun(() => addPrizeTopupCard(\'' + r.key + '\', this))">Dołóż</button>' +
-          "</div>";
+        const nr = r.bn ? "" : "Nagroda " + (i + 1);
+        return '<article class="lc-card" data-tier="' + r.key + '" data-step="' + step + '" data-default-btn="' + escapeHtml(defLabel) + '" data-added-unit="' + addedUnit + '" data-name="' + escapeHtml(r.title) + '"' + (r.bn ? ' data-banknotes="1"' : "") + ">" +
+          '<div class="lc-card-top"><strong>' + escapeHtml(r.title) + "</strong>" + (r.bn ? "" : ' <span class="lc-card-price">· ' + escapeHtml(fmtPln(r.price)) + "/szt.</span>") + "</div>" +
+          '<div class="lc-card-bottom">' +
+            '<div class="lc-info-col">' +
+              '<div class="lc-added-text' + (a > 0 ? " is-active" : "") + '">Dołożono: +' + escapeHtml(lcFmtNum(a)) + " " + addedUnit + "</div>" +
+              '<span class="lc-stock-pill' + (r.bn ? " is-banknotes" : "") + '">Stan: ' + escapeHtml(lcFmtNum(r.stock)) + (r.bn ? " PLN" : " szt.") + "</span>" +
+            "</div>" +
+            '<div class="lc-controls-col">' +
+              '<input id="topupCardQty_' + r.key + '" type="number" inputmode="numeric" min="1" step="1" class="lc-qty-input" placeholder="' + (r.bn ? "Ile zł" : "Ile szt.") + '" aria-label="' + (r.bn ? "Kwota dla Banknoty" : "Ilość dla " + nr) + '">' +
+              '<button id="topupCardBtn_' + r.key + '" type="button" class="lc-neon-btn"' + (locked ? " disabled" : "") + ">" + escapeHtml(defLabel) + "</button>" +
+            "</div>" +
+          "</div>" +
+        "</article>";
       }).join("");
-      Object.keys(keep).forEach(id => { const el = document.getElementById(id); if (el) el.value = keep[id]; });
-      if (focusedId) { const el = document.getElementById(focusedId); if (el) try { el.focus({ preventScroll: true }); } catch (e) {} }
+      box.innerHTML = '<section class="lc-rewards-box">' +
+        '<div class="lc-header-row"><h2 class="lc-section-title">Fizyczne nagrody</h2>' +
+          '<button type="button" class="lc-sound-toggle' + (lcSoundEnabled ? "" : " is-muted") + '" id="lc-sound-toggle" aria-pressed="' + (lcSoundEnabled ? "true" : "false") + '">' +
+          '<span class="lc-sound-dot"></span><span id="lc-sound-label">Dźwięk: ' + (lcSoundEnabled ? "WŁ" : "WYŁ") + "</span></button></div>" +
+        '<div class="lc-cards-stack">' + cards + "</div></section>";
+      Object.keys(keep).forEach(id => { const el = document.getElementById(id); if (el) { el.value = keep[id]; lcSyncBtnLabel(el.closest(".lc-card"), false); } });
+      if (focusedId) { const el = document.getElementById(focusedId); if (el) { try { el.focus({ preventScroll: true }); } catch (e) {} lcSyncBtnLabel(el.closest(".lc-card"), true); } }
+      lcBindCards(box);
     }
 
+    function lcFormatCustomBtn(card, valNum) { return card.getAttribute("data-banknotes") === "1" ? "+ Dołóż " + valNum + " zł" : "+ Dołóż " + valNum; }
+
+    /* napis na przycisku: w trakcie wpisywania „+ Dołóż N”, w pustym polu samo „Dołóż”, po wyjściu z pustego pola domyślny */
+    function lcSyncBtnLabel(card, focused) {
+      if (!card) return;
+      const input = card.querySelector(".lc-qty-input"), btn = card.querySelector(".lc-neon-btn");
+      if (!input || !btn) return;
+      const raw = input.value.trim(), parsed = parseInt(raw, 10);
+      if (raw !== "" && !isNaN(parsed) && parsed > 0) btn.textContent = lcFormatCustomBtn(card, parsed);
+      else btn.textContent = focused ? "Dołóż" : card.getAttribute("data-default-btn");
+    }
+
+    function lcBindCards(box) {
+      if (box.dataset.lcBound === "1") return;
+      box.dataset.lcBound = "1";
+      /* 1. Wejście kursorem w pole (focus): natychmiast znika przypisana liczba -> samo „Dołóż” */
+      box.addEventListener("focusin", ev => { if (ev.target.classList && ev.target.classList.contains("lc-qty-input")) lcSyncBtnLabel(ev.target.closest(".lc-card"), true); });
+      /* 2. Wpisywanie liczby (input): pojawia się wpisana wartość na guziku, po skasowaniu wraca samo „Dołóż” */
+      box.addEventListener("input", ev => { if (ev.target.classList && ev.target.classList.contains("lc-qty-input")) lcSyncBtnLabel(ev.target.closest(".lc-card"), true); });
+      /* 3. Opuszczenie pola (blur), gdy pole jest puste: wraca domyślna wartość (+ Dołóż 10 / 1 / 50 zł) */
+      box.addEventListener("focusout", ev => {
+        const input = ev.target;
+        if (!(input.classList && input.classList.contains("lc-qty-input"))) return;
+        const raw = input.value.trim(), parsed = parseInt(raw, 10);
+        if (raw === "" || isNaN(parsed) || parsed <= 0) { input.value = ""; const card = input.closest(".lc-card"); const btn = card && card.querySelector(".lc-neon-btn"); if (btn) btn.textContent = card.getAttribute("data-default-btn"); }
+      });
+      /* Zapobieganie utracie fokusu pola na telefonie przy dotknięciu przycisku gdy pole jest puste */
+      box.addEventListener("mousedown", ev => {
+        const btn = ev.target.closest && ev.target.closest(".lc-neon-btn");
+        if (!btn) return;
+        const input = btn.closest(".lc-card").querySelector(".lc-qty-input");
+        if (document.activeElement === input && input.value.trim() === "") ev.preventDefault();
+      });
+      box.addEventListener("click", ev => {
+        if (ev.target.closest && ev.target.closest("#lc-sound-toggle")) { safeRun(() => lcToggleSound()); return; }
+        const btn = ev.target.closest && ev.target.closest(".lc-neon-btn");
+        if (btn && !btn.disabled) safeRun(() => lcCardClick(btn.closest(".lc-card"), btn));
+      });
+    }
+
+    /* 4. Kliknięcie przycisku neonowego */
+    function lcCardClick(card, btn) {
+      const input = card.querySelector(".lc-qty-input");
+      const tier = card.getAttribute("data-tier");
+      const defaultBtnLabel = card.getAttribute("data-default-btn");
+      const defaultStep = parseInt(card.getAttribute("data-step"), 10) || 1;
+      const addedUnit = card.getAttribute("data-added-unit") || "szt.";
+      const rewardName = card.getAttribute("data-name") || "";
+      const raw = input.value.trim();
+      const isFocused = document.activeElement === input;
+      /* Jeśli kursor jest w pustym polu (przycisk pokazuje samo „Dołóż”), nie dodajemy domyślnej liczby */
+      if (isFocused && raw === "") { input.focus(); lcShowToast("Wpisz ilość lub dotknij poza polem"); return; }
+      const amount = raw === "" ? defaultStep : parseInt(raw, 10);
+      if (isNaN(amount) || amount <= 0) { input.value = ""; btn.textContent = isFocused ? "Dołóż" : defaultBtnLabel; return; }
+      input.value = "";                                   // żeby odświeżenie ramek nie przywróciło wpisanej liczby
+      if (!addPrizeTopup(btn, amount, tier, { quiet: true })) { input.value = raw; return; }
+      lcPlaySoftSilicone();
+      const card2 = document.querySelector('#topupCards .lc-card[data-tier="' + tier + '"]') || card;
+      const btn2 = card2.querySelector(".lc-neon-btn"), input2 = card2.querySelector(".lc-qty-input"), stanEl = card2.querySelector(".lc-stock-pill");
+      btn2.classList.add("is-pressed");
+      setTimeout(() => btn2.classList.remove("is-pressed"), 180);
+      stanEl.classList.add("is-updated");
+      setTimeout(() => stanEl.classList.remove("is-updated"), 260);
+      input2.value = "";
+      if (isFocused || document.activeElement === input2) input2.blur();
+      btn2.textContent = defaultBtnLabel;
+      lcShowToast("Dołożono +" + amount + " " + addedUnit + " (" + rewardName + ")");
+    }
+
+    // zgodność wstecz (testy/robot): dołożenie z ramki o podanej nagrodzie i wpisanej ilości
     function addPrizeTopupCard(tierKey, btnEl) {
-      const inp = document.getElementById("topupCardQty_" + tierKey);
-      const qty = numVal(inp && inp.value);
-      if (!(qty > 0)) { msg("Wpisz, ile dokładasz (" + (tierKey === "bn" ? "kwota w zł" : "liczba sztuk") + ")"); if (inp) { flashInputAdded(inp.id); try { inp.focus(); } catch (e) {} } return; }
-      if (!addPrizeTopup(btnEl, qty, tierKey)) return;
-      const inp2 = document.getElementById("topupCardQty_" + tierKey);
-      if (inp2) { inp2.value = ""; try { inp2.blur(); } catch (e) {} }
-      const card = document.querySelector('#topupCards .topup-card[data-tier="' + tierKey + '"]');
-      if (card) { card.classList.remove("just-added"); void card.offsetWidth; card.classList.add("just-added"); }
+      const card = document.querySelector('#topupCards .lc-card[data-tier="' + tierKey + '"]');
+      if (card) lcCardClick(card, btnEl || card.querySelector(".lc-neon-btn"));
     }
 
     // 21.1: zapisany odczyt, który obejmuje dane dołożenie / serwis / zwrot (null = wpis z bieżącego okresu)
@@ -9059,7 +9450,7 @@
 
     // U50: przyciski wyraźnie się „wciskają” także przy krótkim dotknięciu (iPhone pokazuje :active tylko z obsługą dotyku)
     (function setupPressFx() {
-      const SEL = ".phase-toggle button, .topup-card-btn, #confirmSaveBtn, #addServiceBtn, #addRefundBtn, #saveServiceBtn, #saveRefundBtn, #topupBtnConfirm, #topupQuickBtn1, #topupQuickBtn2, #topupQuickBtn3";
+      const SEL = ".phase-toggle button, #confirmSaveBtn, #addServiceBtn, #addRefundBtn, #saveServiceBtn, #saveRefundBtn, #topupBtnConfirm, #topupQuickBtn1, #topupQuickBtn2, #topupQuickBtn3";
       try { document.addEventListener("touchstart", () => {}, { passive: true }); } catch (e) {}
       const release = (btn) => {
         const t0 = Number(btn.dataset.pressT0 || 0), left = Math.max(0, 140 - (Date.now() - t0));
