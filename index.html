@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#111111">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="LC TEST">
-  <title>Lucky Cash TEST C4</title>
+  <title>Lucky Cash TEST C8</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -217,8 +217,90 @@
     .phase-toggle button svg { width: 18px; height: 18px; flex: 0 0 auto; }
     .mode-start .phase-toggle button.phase-active, .mode-end .phase-toggle button.phase-active { background: var(--m-grad); color: var(--m-on); box-shadow: 0 0 0 1px var(--m-border), 0 4px 14px var(--m-glow); }
     .mode-start .phase-toggle button.phase-active:active, .mode-end .phase-toggle button.phase-active:active { background: var(--m-hover); }
+    /* U48: tryb „Nagrody i serwis” — niebieski */
+    .mode-service {
+      --m-primary: #3B82F6; --m-grad: linear-gradient(180deg, #4F8FF7 0%, #2563EB 100%); --m-hover: #1D4ED8;
+      --m-text: #7FB2FF; --m-border: rgba(59, 130, 246, 0.45); --m-input-border: rgba(79, 143, 247, 0.52);
+      --m-badge: rgba(59, 130, 246, 0.14); --m-tint: rgba(59, 130, 246, 0.06); --m-glow: rgba(59, 130, 246, 0.26); --m-on: #FFFFFF;
+    }
+    body.mode-service::before {
+      content: ""; position: fixed; top: 0; left: 0; right: 0; height: 160px; z-index: -1; pointer-events: none;
+      background: radial-gradient(ellipse 80% 100% at 50% 0%, var(--m-glow) 0%, transparent 70%);
+    }
+    .mode-service .machine-tag, .mode-service .action-machine-line { color: var(--m-text); }
+    .mode-service input:focus, .mode-service select:focus { border-color: var(--m-primary); box-shadow: 0 0 0 2px var(--m-badge); outline: none; }
+    .mode-service .meter-box { border-color: var(--m-border); }
+    /* w trybie „Nagrody i serwis” nie ma liczników ani zapisu odczytu */
+    body.mode-service #machineCardBox, body.mode-service #startUnlockRow, body.mode-service #standardMetersWrap, body.mode-service #multiMetersWrap,
+    body.mode-service #meterReversalBanner, body.mode-service #conflictBox, body.mode-service #machineIndividualSummary, body.mode-service #confirmSaveBtn,
+    body.mode-service #podliczBtn, body.mode-service #settlementCard, body.mode-service #singlePrizeBox, body.mode-service #multiPrizeBox,
+    body.mode-service #prizesCostLabel { display: none !important; }
+    .svc-info { margin: 0 0 10px; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--m-border); background: var(--m-tint); color: #dbeafe; font-size: 13px; line-height: 1.35; }
+    .svc-stock { margin: 4px 0 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--m-border); background: linear-gradient(var(--m-tint), var(--m-tint)), #0f172a; }
+    .svc-stock .svc-stock-title { display: block; font-size: 12px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; color: var(--m-text); margin-bottom: 6px; }
+    .svc-stock .svc-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 5px 0; border-top: 1px dashed #1e293b; font-size: 14px; color: #e2e8f0; }
+    .svc-stock .svc-row:first-of-type { border-top: 0; }
+    .svc-stock .svc-row b { font-size: 16px; color: #ffffff; white-space: nowrap; }
+    .svc-stock .svc-row span { color: #cbd5e1; }
+    .svc-history { margin-top: 10px; }
+    /* U48 / U50: przyciski trybów — wypukłe, każdy w swoim kolorze, wyraźnie się wciskają */
+    .phase-toggle { grid-template-columns: repeat(3, 1fr) !important; gap: 7px !important; padding: 6px !important; }
+    #phaseStartBtn { --b-col: #24B47E; --b-grad: linear-gradient(180deg, #2DC48B 0%, #1C986A 100%); --b-glow: rgba(36, 180, 126, 0.35); --b-edge: #0f5c40; }
+    #phaseEndBtn { --b-col: #D4841C; --b-grad: linear-gradient(180deg, #DF9628 0%, #B46510 100%); --b-glow: rgba(212, 132, 28, 0.32); --b-edge: #6b3c08; }
+    #phaseServiceBtn { --b-col: #3B82F6; --b-grad: linear-gradient(180deg, #4F8FF7 0%, #2563EB 100%); --b-glow: rgba(59, 130, 246, 0.35); --b-edge: #173c8c; }
+    .phase-toggle button {
+      flex-direction: column; gap: 4px !important; min-height: 62px; padding: 8px 4px !important; font-size: 12.5px; line-height: 1.15; text-align: center;
+      background: linear-gradient(180deg, #2a3750 0%, #1b2537 100%) !important; color: #cbd5e1 !important;
+      border: 1px solid color-mix(in srgb, var(--b-col) 45%, transparent) !important; border-radius: 13px !important;
+      box-shadow: 0 4px 0 #0a0f1a, inset 0 1px 0 rgba(255,255,255,.08) !important;
+      transition: transform .09s ease, box-shadow .09s ease, filter .09s ease; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+    }
+    .phase-toggle button svg { width: 22px !important; height: 22px !important; color: var(--b-col); }
+    .phase-toggle button.phase-active {
+      background: var(--b-grad) !important; color: #ffffff !important; border-color: transparent !important;
+      box-shadow: 0 2px 0 var(--b-edge), 0 6px 18px var(--b-glow), inset 0 1px 0 rgba(255,255,255,.25) !important; transform: translateY(2px);
+    }
+    .phase-toggle button.phase-active svg { color: #ffffff; }
+    .phase-toggle button:active, .phase-toggle button.is-pressed { transform: translateY(4px) scale(.96) !important; box-shadow: 0 0 0 #0a0f1a, inset 0 2px 6px rgba(0,0,0,.35) !important; filter: brightness(.92); }
+    /* U50: przycisk zapisu i przyciski serwisu / zwrotu / dołożenia — większe i „klikające” */
+    #confirmSaveBtn { transition: transform .09s ease, filter .09s ease, box-shadow .09s ease; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    #confirmSaveBtn:active:not(:disabled), #confirmSaveBtn.is-pressed:not(:disabled) { transform: translateY(3px) scale(.97); filter: brightness(.9); box-shadow: 0 3px 10px rgba(0,0,0,.5); }
+    #addServiceBtn, #addRefundBtn {
+      padding: 11px 18px !important; font-size: 16px !important; font-weight: 800; min-height: 46px; min-width: 112px; border-radius: 13px;
+      box-shadow: 0 4px 0 #7a4a06, inset 0 1px 0 rgba(255,255,255,.28); transition: transform .09s ease, box-shadow .09s ease, filter .09s ease;
+      -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+    }
+    #saveServiceBtn, #saveRefundBtn, #topupBtnConfirm, #topupQuickBtn1, #topupQuickBtn2, #topupQuickBtn3 {
+      min-height: 46px; font-size: 15px; font-weight: 800; border-radius: 12px; box-shadow: 0 4px 0 rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18);
+      transition: transform .09s ease, box-shadow .09s ease, filter .09s ease; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+    }
+    #addServiceBtn:active:not(:disabled), #addRefundBtn:active:not(:disabled), #addServiceBtn.is-pressed:not(:disabled), #addRefundBtn.is-pressed:not(:disabled),
+    #saveServiceBtn:active, #saveRefundBtn:active, #topupBtnConfirm:active, #topupQuickBtn1:active, #topupQuickBtn2:active, #topupQuickBtn3:active,
+    #saveServiceBtn.is-pressed, #saveRefundBtn.is-pressed, #topupBtnConfirm.is-pressed, #topupQuickBtn1.is-pressed, #topupQuickBtn2.is-pressed, #topupQuickBtn3.is-pressed {
+      transform: translateY(3px) scale(.97); box-shadow: 0 1px 0 rgba(0,0,0,.45) !important; filter: brightness(.9);
+    }
+    .action-row-header { align-items: center; }
+    /* U50: potwierdzenie zapisu — formularz zjeżdża w dół, duży zielony komunikat */
+    .save-sheet { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
+    .save-sheet * { pointer-events: none !important; }
+    .save-sheet .save-paper { position: absolute; border-radius: 16px; box-shadow: 0 -6px 26px rgba(0,0,0,.5); transition: transform .55s cubic-bezier(.5,0,.75,.2); will-change: transform; overflow: hidden; }
+    .save-sheet.go .save-paper { transform: translateY(105vh) rotate(1.5deg); }
+    .save-sheet .save-paper > * { position: absolute; margin: 0 !important; box-sizing: border-box; }
+    @keyframes formSlideIn { from { transform: translateY(-22px); opacity: .25; } to { transform: none; opacity: 1; } }
+    .form-slide-in { animation: formSlideIn .42s ease-out .18s both; }
+    .save-badge {
+      position: fixed; left: 50%; top: 40%; z-index: 70; min-width: 72vw; max-width: 92vw; padding: 16px 20px 15px; border-radius: 20px; text-align: center;
+      background: linear-gradient(180deg, #22c55e 0%, #15803d 100%); color: #ffffff; box-shadow: 0 14px 40px rgba(0,0,0,.55), 0 0 0 2px rgba(187,247,208,.35);
+      opacity: 0; transform: translate(-50%, -50%) scale(.85); transition: opacity .18s ease, transform .22s cubic-bezier(.2,1.4,.4,1); pointer-events: none;
+    }
+    .save-badge.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    .save-badge .sb-check { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,.22); font-size: 28px; font-weight: 900; margin-bottom: 6px; }
+    .save-badge .sb-title { display: block; font-size: 21px; font-weight: 900; letter-spacing: .01em; }
+    .save-badge .sb-sub { display: block; font-size: 14px; font-weight: 700; margin-top: 3px; color: #dcfce7; }
+    .save-badge .sb-next { display: block; font-size: 15px; font-weight: 800; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.3); }
+    @media (prefers-reduced-motion: reduce) { .save-sheet .save-paper, .form-slide-in { transition: none; animation: none; } }
     .mode-pill { display: none; }
-    .mode-start .mode-pill, .mode-end .mode-pill {
+    .mode-start .mode-pill, .mode-end .mode-pill, .mode-service .mode-pill {
       display: flex; align-items: center; justify-content: center; gap: 8px; width: fit-content; max-width: 100%; margin: 0 auto 10px;
       padding: 5px 14px; border-radius: 999px; background: var(--m-badge); border: 1px solid var(--m-border);
       color: var(--m-text); font-size: 12px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; text-align: center;
@@ -871,7 +953,8 @@
   </style>
 </head>
 <body>
-  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C4 · osobne dane, nie rusza prawdziwej aplikacji</div><h1>Lucky Cash <span class="sub" style="font-weight:600;">TEST C4</span></h1>
+  <div id="saveBadge" class="save-badge" aria-live="polite"></div>
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C8 · osobne dane, nie rusza prawdziwej aplikacji</div><h1>Lucky Cash <span class="sub" style="font-weight:600;">TEST C8</span></h1>
   <div id="statusSub" class="sub">Gotowe</div>
   <div id="otherWindowBar" class="warn-card-banner hidden" style="position:sticky; top:0; z-index:21; margin:0 0 10px 0; background:#450a0a; border-color:#ef4444;">Dane zmieniono w innym oknie — odśwież. <button class="b-red" style="padding:6px 12px; margin-left:8px;" type="button" onclick="location.reload()">Odśwież</button></div>
   <div id="csvAgeBar" class="warn-card-banner" style="position:sticky; top:0; z-index:20; margin:0 0 10px 0;"></div>
@@ -1098,8 +1181,10 @@
     <div class="phase-toggle">
       <button id="phaseStartBtn" type="button" onclick="safeRun(() => setPhase('start'))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Początek sezonu</span></button>
       <button id="phaseEndBtn" type="button" onclick="safeRun(() => setPhase('end'))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4.5 17a9 9 0 1 1 15 0"/><path d="M12 13l4-4"/><circle cx="12" cy="13" r="1.4" fill="currentColor"/></svg><span>Odczyt liczników</span></button>
+      <button id="phaseServiceBtn" type="button" onclick="safeRun(() => setServiceMode(true))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="12" height="11" rx="1.5"/><path d="M9 9v11M3 13h12"/><path d="M9 9c-1.6 0-3.2-.8-3.2-2.3C5.8 5.4 7 4.8 8 5.6 8.7 6.2 9 7.6 9 9zM9 9c1.6 0 3.2-.8 3.2-2.3 0-1.3-1.2-1.9-2.2-1.1C9.3 6.2 9 7.6 9 9z"/><path d="M20.5 4.5l-2.1 2.1M17.3 9.8l-1.6 1.6a1.4 1.4 0 0 0 2 2l1.6-1.6a3 3 0 0 0 1.7-4.3l-1.7 1.7-1.3-.3-.3-1.3 1.7-1.7a3 3 0 0 0-4.3 1.7"/></svg><span>Nagrody i serwis</span></button>
     </div>
     <div id="modePill" class="mode-pill"><span class="mode-dot"></span><span id="modePillText">Tryb</span></div>
+    <div id="svcInfoLine" class="svc-info hidden"></div>
     <div id="modeBanner" class="hidden"><strong id="modeTitle"></strong><span id="modeDesc"></span></div>
 
     <div id="missingStartBanner" class="start-alert-banner hidden">
@@ -1169,12 +1254,12 @@
           <div class="grid2" style="margin-bottom:0;">
             <div>
               <span class="label label-single-line">Mechaniczny początkowy</span>
-              <input id="mechStartInput" type="number" placeholder="0" oninput="safeRun(() => { clearFieldError('mechStartInput'); recalc(); })" onchange="safeRun(recalcAndSave)">
+              <input id="mechStartInput" type="number" min="0" placeholder="0" oninput="safeRun(() => { clearFieldError('mechStartInput'); recalc(); })" onchange="safeRun(recalcAndSave)">
               <span id="mechStartZeroBadge" class="zero-start-badge hidden">START = 0 · reset / nowy licznik</span>
             </div>
             <div>
               <span class="label label-single-line">Mechaniczny końcowy</span>
-              <input id="mechEndInput" data-end-field="1" type="number" placeholder="0" oninput="safeRun(() => { clearFieldError('mechEndInput'); recalc(); })" onchange="safeRun(recalcAndSave)">
+              <input id="mechEndInput" data-end-field="1" type="number" min="0" placeholder="0" oninput="safeRun(() => { clearFieldError('mechEndInput'); recalc(); })" onchange="safeRun(recalcAndSave)">
             </div>
           </div>
           <div id="mechReversalMsg" class="meter-reversal-msg hidden"></div>
@@ -1214,12 +1299,12 @@
           <div class="grid2" style="margin-bottom:0;">
             <div>
               <span class="label label-single-line">Elektroniczny początkowy</span>
-              <input id="elecStartInput" type="number" placeholder="0" oninput="safeRun(() => { clearFieldError('elecStartInput'); recalc(); })" onchange="safeRun(recalcAndSave)">
+              <input id="elecStartInput" type="number" min="0" placeholder="0" oninput="safeRun(() => { clearFieldError('elecStartInput'); recalc(); })" onchange="safeRun(recalcAndSave)">
               <span id="elecStartZeroBadge" class="zero-start-badge hidden">START = 0 · reset / nowy licznik</span>
             </div>
             <div>
               <span class="label label-single-line">Elektroniczny końcowy</span>
-              <input id="elecEndInput" data-end-field="1" type="number" placeholder="0" oninput="safeRun(() => { clearFieldError('elecEndInput'); recalc(); })" onchange="safeRun(recalcAndSave)">
+              <input id="elecEndInput" data-end-field="1" type="number" min="0" placeholder="0" oninput="safeRun(() => { clearFieldError('elecEndInput'); recalc(); })" onchange="safeRun(recalcAndSave)">
             </div>
           </div>
           <div id="elecReversalMsg" class="meter-reversal-msg hidden"></div>
@@ -1307,10 +1392,11 @@
         </div>
       </div>
 
-      <div class="quick-action-box">
+      <div id="svcStockBox" class="svc-stock hidden"></div>
+      <div id="topupActionBox" class="quick-action-box">
         <span class="label label-compact" style="margin-bottom:6px;">
           <span class="action-title-stack">
-            <span>Dołóż nagrody w trakcie okresu (powiększa stan pocz. na ten okres)</span>
+            <span>Dołóż nagrody (doliczą się do stanu pocz. najbliższego spisu liczników)</span>
             <span class="action-machine-line js-active-machine-name"></span>
           </span>
         </span>
@@ -1367,6 +1453,7 @@
       </div>
       <div id="refundSummaryLine" class="sub" style="margin:0;">Zwroty w okresie: 0 zł</div>
     </div>
+    <div id="svcHistoryBox" class="history-box svc-history hidden"></div>
 
     <div id="machineIndividualSummary" class="machine-summary-card"></div>
 
@@ -1621,6 +1708,7 @@
     let topupFeedbackTimer = null;
     let editingRecordId = null;
     let startUnlockKey = "";
+    let serviceMode = false;          // U48: widok „Nagrody i serwis” — tylko ekran (st.phase zostaje „end”, dane bez zmian)
     let snUnlockKey = "";
     let showZeroTiers = false;
     function computePrizeStockSummary() {
@@ -2582,6 +2670,7 @@
       recalc();
       saveState((isService ? "Zapisano serwisowe wrzuty monet " : "Zapisano zwrot ") + cleanNum(amt) + " zł (" + dtLabel + ")" + (attachTo ? " · doliczono do odczytu z " + shortDayMonth(attachTo.rec.date) : " · liczy się do następnego odczytu"));
       uiPaint();
+      showSaveBadge((isService ? "Zapisano serwis " : "Zapisano zwrot ") + fmtPln(cleanNum(amt)), getActiveMachineDisplayLabel(), attachTo ? "Doliczono do odczytu z " + shortDayMonth(attachTo.rec.date) : "Liczy się do następnego spisu liczników");
     }
 
     function getQuickTopupPresetsForMachine(machineName) {
@@ -2632,6 +2721,10 @@
     function addPrizeTopup(btnEl, explicitQty) {
       const spec = getMachineSpec(st.activeMachine);
       if (spec.prizeTiers === 0) return;
+      if (editingRecordId) { msg("Nagrody dokładasz poza edycją: zakończ edycję („Zapisz” albo „Anuluj edycję”), potem naciśnij „Dołóż”."); return; }
+      if (st.phase === "start") { msg("Na początku sezonu cały zapas nagród wpisz w „Stan pocz.”. Dokładanie jest w trybie „Nagrody i serwis”."); return; }
+      if (!serviceMode) { msg("Nagrody dokładasz w trybie „Nagrody i serwis” — po spisie liczników."); return; }
+      if (isEndSettlementLocked()) { msg("Najpierw wpisz początek sezonu tego automatu (stany początkowe), potem dokładaj nagrody."); return; }
       if (st.seasonClosed && st.seasonClosed[st.pointName + "::" + (Number(st.year) || new Date().getFullYear())]) { msg("Sezon tego punktu jest zakończony — nie można dokładać nagród."); return; }
       const tierKey = document.getElementById("topupTierSelect").value;
       const qty = explicitQty !== undefined ? numVal(explicitQty) : numVal(document.getElementById("topupQtyInput").value);
@@ -2687,6 +2780,7 @@
       flashButtonFeedback(btnEl || document.getElementById("topupBtnConfirm"), "Dodano +" + cleanNum(qty) + " ✓");
       flashInputAdded(startInpId);
       showTopupFeedback("Dodano +" + cleanNum(qty) + unitTxt + " (" + tierLabel + ") · stan pocz. teraz: " + newStartTotal + unitTxt);
+      showSaveBadge("Dołożono +" + cleanNum(qty) + unitTxt, tierLabel + " · " + getActiveMachineDisplayLabel(), "Stan teraz: " + newStartTotal + unitTxt);
     }
 
     // 21.1: zapisany odczyt, który obejmuje dane dołożenie / serwis / zwrot (null = wpis z bieżącego okresu)
@@ -2705,7 +2799,13 @@
       const ev = (st.eventsByPoint[pt] || []).find(e => e.id === id);
       if (!ev) return;
       const inRec = eventIncludedIn(pt, ev);
-      if (inRec) { msg("Ten wpis jest już w zapisanym " + (inRec.phase === "start" ? "początku sezonu" : "odczycie") + " z " + shortDayMonth(inRec.date) + ". Popraw go w tym wpisie."); return; }
+      if (inRec) {
+        if (ev.type === "service" || ev.type === "refund") {
+          if (moneyEventEditable(pt, ev, inRec)) { fixMoneyEventById(id); return; }
+          msg(moneyEventLockText(pt, ev, inRec)); return;
+        }
+        msg("Ten wpis jest już w zapisanym " + (inRec.phase === "start" ? "początku sezonu" : "odczycie") + " z " + shortDayMonth(inRec.date) + ". Popraw go w tym wpisie."); return;
+      }
       pushUndoOp("usunięcie wpisu z historii automatu");
       st.eventsByPoint[pt] = (st.eventsByPoint[pt] || []).filter(e => e.id !== id);
       let what = ev.type === "service" ? "serwis " + ev.amount + " zł" : (ev.type === "refund" ? "zwrot " + ev.amount + " zł" : "dołożenie " + ev.qty + " (" + (ev.tierLabel || "nagroda") + ")");
@@ -2728,12 +2828,63 @@
       uiPaint();
     }
 
+    // przegląd 10: serwis/zwrot, który jest już w zapisanym, ale jeszcze nierozliczonym odczycie, można poprawić (0 = usuń);
+    // odczyt przelicza się sam. Po „Rozlicz punkt” (albo po zakończeniu sezonu) zostaje zablokowany.
+    function moneyEventEditable(pt, ev, inRec) {
+      if (!ev || !inRec || inRec.phase !== "end" || (ev.type !== "service" && ev.type !== "refund")) return false;
+      if (settlementOfRecord(pt, inRec.id)) return false;
+      const yr = Number(ev.year) || Number(inRec.year);
+      return !(st.seasonClosed && st.seasonClosed[pt + "::" + yr]);
+    }
+
+    function moneyEventLockText(pt, ev, inRec) {
+      const what = ev.type === "service" ? "Ten serwis" : "Ten zwrot";
+      const yr = Number(ev.year) || Number(inRec.year);
+      if (st.seasonClosed && st.seasonClosed[pt + "::" + yr]) return what + " jest w odczycie z " + shortDayMonth(inRec.date) + ", a sezon punktu jest zakończony — nie można go zmienić.";
+      return what + " jest w rozliczonym odczycie z " + shortDayMonth(inRec.date) + ". Żeby go poprawić, najpierw cofnij rozliczenie punktu.";
+    }
+
+    function fixMoneyEventById(id) {
+      const pt = st.pointName;
+      const ev = (st.eventsByPoint[pt] || []).find(e => e.id === id);
+      if (!ev || (ev.type !== "service" && ev.type !== "refund")) return;
+      const inRec = eventIncludedIn(pt, ev);
+      if (!inRec) return;
+      if (!moneyEventEditable(pt, ev, inRec)) { msg(moneyEventLockText(pt, ev, inRec)); return; }
+      const isService = ev.type === "service";
+      const oldAmt = cleanNum(numVal(ev.amount));
+      const ans = prompt((isService ? "Serwis" : "Zwrot") + " w zapisanym odczycie z " + shortDayMonth(inRec.date) + ": " + fmtPln(oldAmt) +
+        ".\n\nWpisz właściwą kwotę w zł (0 = usuń " + (isService ? "ten serwis" : "ten zwrot") + "). Odczyt przeliczy się sam.", String(oldAmt));
+      if (ans === null) return;
+      const v = Number(String(ans).trim().replace(",", "."));
+      if (String(ans).trim() === "" || !Number.isFinite(v) || v < 0) { msg("Nieprawidłowa kwota — nic nie zmieniono."); return; }
+      const newAmt = cleanNum(v);
+      if (newAmt === oldAmt) { msg("Kwota bez zmian."); return; }
+      pushUndoOp("poprawka " + (isService ? "serwisu" : "zwrotu"));
+      if (newAmt === 0) st.eventsByPoint[pt] = (st.eventsByPoint[pt] || []).filter(e => e.id !== id);
+      else ev.amount = newAmt;
+      const rec = (st.records[pt] || []).find(r => r.id === inRec.id);
+      if (rec) {
+        const fk = isService ? "frozenService" : "frozenRefunds", dk = isService ? "serviceDeduct" : "refundsDeduct";
+        if (rec[fk] !== undefined && rec[fk] !== null) {
+          rec[fk] = cleanNum(Math.max(0, numVal(rec[fk]) - oldAmt + newAmt));
+          rec[dk] = rec[fk];
+        }
+      }
+      recalc();
+      saveState((isService ? "Serwis" : "Zwrot") + " w odczycie z " + shortDayMonth(inRec.date) + ": " + (newAmt === 0 ? "usunięto " + fmtPln(oldAmt) : fmtPln(oldAmt) + " → " + fmtPln(newAmt)));
+      uiPaint();
+      showSaveBadge(newAmt === 0 ? (isService ? "Usunięto serwis" : "Usunięto zwrot") : (isService ? "Poprawiono serwis" : "Poprawiono zwrot"),
+        newAmt === 0 ? fmtPln(oldAmt) : fmtPln(oldAmt) + " → " + fmtPln(newAmt), "Odczyt z " + shortDayMonth(inRec.date) + " przeliczony");
+    }
+
     function bindEventDeleteButtons(root) {
       (root || document).querySelectorAll(".ev-del-btn").forEach(btn => {
         const bar = btn.querySelector(".hold-bar");
         bindHoldAction(btn, bar, 1500, () => deleteEventById(btn.dataset.ev), () => msg("Przytrzymaj „Usuń” przez 1,5 sekundy, aby usunąć wpis"));
       });
       (root || document).querySelectorAll(".ev-lock-btn").forEach(btn => { btn.onclick = () => safeRun(() => deleteEventById(btn.dataset.ev)); });
+      (root || document).querySelectorAll(".ev-fix-btn").forEach(btn => { btn.onclick = () => safeRun(() => fixMoneyEventById(btn.dataset.ev)); });
     }
 
     function hasPositiveStartInState(data, machineName) {
@@ -3048,7 +3199,7 @@
         } : null;
       });
 
-      ["addServiceBtn", "saveServiceBtn", "addRefundBtn", "saveRefundBtn"].forEach(id => {
+      ["addServiceBtn", "saveServiceBtn", "addRefundBtn", "saveRefundBtn"].concat(serviceMode ? ["topupBtnConfirm", "topupQuickBtn1", "topupQuickBtn2", "topupQuickBtn3"] : []).forEach(id => {
         const b = document.getElementById(id);
         if (b) {
           b.disabled = lockEndFields;
@@ -3061,9 +3212,10 @@
         banner.classList.toggle("hidden", !lockByMissing);
         if (lockByMissing) {
           document.getElementById("missingStartBannerTitle").textContent =
-            "Odczyt zablokowany — brak stanu początkowego dla: " + getActiveMachineDisplayLabel();
-          document.getElementById("missingStartBannerText").textContent =
-            "Pola końcowe i przycisk zapisu są zablokowane do czasu uzupełnienia:";
+            (serviceMode ? "Brak początku sezonu dla: " : "Odczyt zablokowany — brak stanu początkowego dla: ") + getActiveMachineDisplayLabel();
+          document.getElementById("missingStartBannerText").textContent = serviceMode
+            ? "Dołożenia, serwis i zwroty odblokują się po wpisaniu stanów początkowych:"
+            : "Pola końcowe i przycisk zapisu są zablokowane do czasu uzupełnienia:";
           document.getElementById("missingStartBannerList").innerHTML =
             missingReasons.map(r => `<li>${escapeHtml(r)}</li>`).join("");
         }
@@ -3866,20 +4018,20 @@
     function hasMeterReversal(startVal, endVal) {
       if (!hasEndReading(endVal)) return false;
       const s = numVal(startVal), e = numVal(endVal);
-      return e < s;
+      return e < 0 || s < 0 || e < s;     // licznik nie może być ujemny ani się cofnąć
     }
 
     function calcMeterDiff(startVal, endVal) {
       if (!hasEndReading(endVal)) return 0;
       const s = numVal(startVal), e = numVal(endVal);
-      if (e < s) return 0;
+      if (e < 0 || s < 0 || e < s) return 0;
       return cleanNum(e - s);
     }
 
     function calcPrizeCounterDiff(startVal, endVal) {
       if (!hasEndReading(endVal)) return 0;
       const s = numVal(startVal), e = numVal(endVal);
-      if (e < s) return 0;
+      if (e < 0 || s < 0 || e < s) return 0;
       return cleanNum(e - s);
     }
 
@@ -3891,7 +4043,8 @@
       return hasFilledNumber(startVal) || hasFilledNumber(endVal);
     }
 
-    function hasEndReading(endVal) { return endVal !== "" && endVal !== null && endVal !== undefined && (isExplicitZeroInput(endVal) || numVal(endVal) > 0); }
+    // audyt 1: każda wpisana liczba jest odczytem — także ujemna (wtedy to błąd, a nie „brak odczytu”)
+    function hasEndReading(endVal) { return hasFilledNumber(endVal); }
 
     function resolveSinglePair(mechStart, mechEnd, elecStart, elecEnd, choice, hasElec, isStartMode) {
       const mechDiff = calcMeterDiff(mechStart, mechEnd);
@@ -3933,7 +4086,11 @@
         const iss = cleanNum(numVal(sRaw) - numVal(lRaw));
         issEl.value = String(iss);
         issEl.classList.toggle("neg-issued", iss < 0);
-      } else if (issEl) issEl.classList.remove("neg-issued");
+      } else if (issEl) {
+        // przegląd 9: puste „Stan pocz.” albo „Zostało” czyści wyliczone „Wydane” (pole jest tylko do odczytu, nie da się go wyczyścić ręcznie)
+        issEl.value = "";
+        issEl.classList.remove("neg-issued");
+      }
       recalc();
     }
 
@@ -3945,7 +4102,10 @@
         const sp = cleanNum(numVal(sRaw) - numVal(lRaw));
         spEl.value = String(sp);
         spEl.classList.toggle("neg-issued", sp < 0);
-      } else if (spEl) spEl.classList.remove("neg-issued");
+      } else if (spEl) {
+        spEl.value = "";                                     // przegląd 9 (jak przy nagrodach)
+        spEl.classList.remove("neg-issued");
+      }
       recalc();
     }
 
@@ -4125,6 +4285,7 @@
       let meterGrossSum = 0, cardOutSum = 0, machineTurnoverSum = 0, machineCardSum = 0, expectedCashSum = 0, serviceSum = 0, machineRefundsSum = 0, prizesCount = 0, prizesCost = 0, settlementCount = 0, banknotesCostSum = 0;
       let hasCardOut = false, hasCardIn = false;
       const shareList = []; let shareSum = 0;
+      const shareGroups = new Map();                      // przegląd 12: sumy wg udziału (do podatków przy różnych udziałach w punkcie)
 
       (rowsList || []).forEach(item => {
         settlementCount++;
@@ -4143,7 +4304,11 @@
         machineRefundsSum += periodRefund;
         prizesCount += calc.prizesCount;
         prizesCost += calc.prizesCost;
-        banknotesCostSum += ((calc.prizes && calc.prizes.prizeItems) || []).filter(it => it.isBanknotes).reduce((a, it) => a + (Number(it.cost) || 0), 0);
+        const bnItem = ((calc.prizes && calc.prizes.prizeItems) || []).filter(it => it.isBanknotes).reduce((a, it) => a + (Number(it.cost) || 0), 0);
+        banknotesCostSum += bnItem;
+        const sg = shareGroups.get(calc.sharePct) || { s: calc.sharePct, G: 0, C: 0, P: 0, PB: 0 };
+        sg.G += calc.machineTurnover; sg.C += calc.cardAmount; sg.P += calc.prizesCost; sg.PB += bnItem;
+        shareGroups.set(calc.sharePct, sg);
       });
 
       machineTurnoverSum = cleanNum(machineTurnoverSum);
@@ -4177,7 +4342,8 @@
         netProfit, halfProfit, myBaseShare: halfProfit, contractorShare: cleanNum(netProfit - halfProfit), shareText, restText, contractorRatio,
         eldoradoTotalDue: own100 ? netProfit : cleanNum(halfProfit + prizesCost - totalCard),
         eldoradoPaysPoint: own100 ? 0 : cleanNum(halfProfit - cashExtracted),
-        own100, hasBanknotes: hasAnyBanknotesInPointYear(pointName, yr), hasCardIn, hasCardOut
+        own100, hasBanknotes: hasAnyBanknotesInPointYear(pointName, yr), hasCardIn, hasCardOut,
+        shareGroups: Array.from(shareGroups.values()).map(g => ({ s: g.s, G: cleanNum(g.G), C: cleanNum(g.C), P: cleanNum(g.P), PB: cleanNum(g.PB) }))
       };
     }
 
@@ -4381,6 +4547,7 @@
               col.innerHTML = `<span class='label label-single-line'>${colLbl}${prop.endsWith("Start") && st.startEst && st.startEst[estKey] ? " · szac." : ""}</span>`;
               const inp = document.createElement("input");
               inp.id = `subInp_${idx}_${prop}`;
+              inp.min = "0";
               inp.type = "number";
               inp.min = "0";
               inp.placeholder = "0";
@@ -5409,7 +5576,8 @@
       }
     }
 
-    function setPhase(phase) {
+    function setPhase(phase, keepService) {
+      if (!keepService) serviceMode = false;
       st.phase = phase;
       if (phase === "start") st.machineCard = "";
       else if (isEndSettlementLocked()) clearEndPhaseValuesInState();
@@ -5421,9 +5589,131 @@
       if (phase === "end") {
         const missing = getMissingStartChecklist(st.pointName, st.activeMachine, st.year, st);
         if (missing.length > 0) {
-          msg("Odczyt zablokowany — brakuje: " + missing.join(" oraz "));
+          msg((serviceMode ? "Ten automat nie ma jeszcze początku sezonu — brakuje: " : "Odczyt zablokowany — brakuje: ") + missing.join(" oraz "));
+        } else if (serviceMode) {
+          msg("Tryb „Nagrody i serwis”: wybierz automat. Dołożone nagrody i serwis trafią do najbliższego spisu liczników.");
         }
       }
+    }
+
+    // U48: tryb „Nagrody i serwis” — dokładanie nagród, serwis i zwroty bez spisywania liczników
+    function setServiceMode(on) {
+      if (on && editingRecordId) { msg("Najpierw zakończ edycję wpisu („Zapisz” albo „Anuluj edycję”), potem przejdź do „Nagrody i serwis”."); return; }
+      serviceMode = Boolean(on);
+      setPhase("end", true);
+      if (serviceMode) { const sc = document.getElementById("settlementCard"); if (sc) sc.classList.add("hidden"); }
+    }
+
+    function svcStockRowsHtml() {
+      const spec = getMachineSpec(st.activeMachine);
+      if (!spec || spec.prizeTiers === 0 || spec.hasPrizeCounter === false) return "";
+      const tiers = spec.prizeTiers === 1 ? ["sp"] : PRIZE_PREFIXES.slice(1, 1 + spec.prizeTiers);
+      const val = id => { const el = document.getElementById(id); return el ? el.value : ""; };
+      let h = "";
+      tiers.forEach((p, i) => {
+        const nameEl = document.getElementById(p + "PrizeNameDesc");
+        const nm = nameEl && !nameEl.classList.contains("hidden") ? nameEl.textContent.trim() : "";
+        const v = numVal(val(p + "ValInput"));
+        const cnt = cleanNum(numVal(val(p + "StartInput")));
+        h += `<div class="svc-row"><span>Nagroda ${i + 1}${nm ? " · " + escapeHtml(nm) : ""}${v > 0 ? " (" + escapeHtml(fmtPln(v)) + ")" : ""}</span><b>${cnt} szt.</b></div>`;
+      });
+      if (spec.hasBanknotes) h += `<div class="svc-row"><span>Banknoty</span><b>${escapeHtml(fmtPln(cleanNum(numVal(val("bnStartInput")))))}</b></div>`;
+      return h;
+    }
+
+    function paintServicePanel() {
+      const info = document.getElementById("svcInfoLine"), stock = document.getElementById("svcStockBox"), hist = document.getElementById("svcHistoryBox");
+      const on = serviceMode && st.phase === "end";
+      [info, stock, hist].forEach(el => { if (el && !on) { el.classList.add("hidden"); el.innerHTML = ""; } });
+      if (!on) return;
+      const spec = getMachineSpec(st.activeMachine);
+      const hasPrizes = spec && spec.prizeTiers > 0 && spec.hasPrizeCounter !== false;
+      if (info) {
+        info.innerHTML = "<b>" + escapeHtml(getActiveMachineDisplayLabel()) + "</b> — " +
+          (hasPrizes ? "dołóż nagrody albo wpisz serwis / zwrot. " : "ten automat nie ma nagród: tylko serwis i zwrot. ") +
+          "Wszystko trafi do najbliższego spisu liczników.";
+        info.classList.remove("hidden");
+      }
+      if (stock) {
+        const rows = hasPrizes ? svcStockRowsHtml() : "";
+        stock.innerHTML = rows ? '<span class="svc-stock-title">Stan nagród w automacie (do następnego spisu)</span>' + rows : "";
+        stock.classList.toggle("hidden", !rows);
+      }
+      if (hist) {
+        const yr = Number(st.year) || new Date().getFullYear();
+        const ev = buildMachineEventsHtml(st.pointName, st.activeMachine, yr);
+        hist.innerHTML = ev || '<div class="sub" style="margin:0;">Brak dołożeń, serwisu i zwrotów w tym roku.</div>';
+        hist.classList.remove("hidden");
+        if (ev) bindEventDeleteButtons(hist);
+      }
+    }
+
+    // U50: duży, wyraźny komunikat (zapis odczytu, dołożenie, serwis)
+    let saveBadgeTimer = null;
+    function showSaveBadge(title, sub, next) {
+      const el = document.getElementById("saveBadge");
+      if (!el) return;
+      el.innerHTML = '<span class="sb-check">✓</span><span class="sb-title">' + escapeHtml(title) + "</span>" +
+        (sub ? '<span class="sb-sub">' + escapeHtml(sub) + "</span>" : "") + (next ? '<span class="sb-next">' + escapeHtml(next) + "</span>" : "");
+      el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
+      if (saveBadgeTimer) clearTimeout(saveBadgeTimer);
+      saveBadgeTimer = setTimeout(() => { el.classList.remove("show"); saveBadgeTimer = null; }, next ? 2000 : 1500);
+    }
+
+    // U50: obraz formularza sprzed zapisu (widoczna część) — po zapisie zjeżdża w dół jak zamykana kartka
+    function captureFormSheet() {
+      try {
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return null;
+        const first = document.querySelector(".phase-toggle"), last = document.getElementById("confirmSaveBtn");
+        if (!first || !last || first.parentElement !== last.parentElement) return null;
+        const card = first.parentElement, cr = card.getBoundingClientRect(), vh = window.innerHeight || 800;
+        const fr = first.getBoundingClientRect();
+        const top = Math.max(0, fr.top - 6), bottom = Math.min(vh, cr.bottom);
+        if (bottom - top < 40) return null;
+        const sheet = document.createElement("div");
+        sheet.className = "save-sheet"; sheet.setAttribute("aria-hidden", "true");
+        const paper = document.createElement("div");
+        paper.className = "save-paper";
+        const bg = getComputedStyle(card).backgroundColor;
+        paper.style.cssText = "left:" + cr.left + "px; top:" + top + "px; width:" + cr.width + "px; height:" + (bottom - top) + "px; background:" + (bg && bg !== "rgba(0, 0, 0, 0)" ? bg : "#111827") + ";";
+        for (let n = first; n; n = n.nextElementSibling) {
+          if (n === last) break;
+          const r = n.getBoundingClientRect();
+          if (n.offsetParent === null || r.bottom <= top || r.top >= bottom || r.height === 0) continue;
+          const c = n.cloneNode(true);
+          [c].concat(Array.from(c.querySelectorAll("*"))).forEach(x => {
+            ["id", "name", "for", "onclick", "oninput", "onchange", "data-end-field"].forEach(a => x.removeAttribute(a));
+            x.classList.remove("js-active-machine-name");
+            if ("disabled" in x) x.disabled = true;
+            x.tabIndex = -1;
+          });
+          c.querySelectorAll("video").forEach(v => v.remove());
+          c.style.left = (r.left - cr.left) + "px"; c.style.top = (r.top - top) + "px"; c.style.width = r.width + "px";
+          paper.appendChild(c);
+        }
+        sheet.appendChild(paper);
+        return sheet;
+      } catch (e) { return null; }
+    }
+
+    function playSaveTransition(sheet, scrollToForm) {
+      try {
+        const first = document.querySelector(".phase-toggle");
+        if (scrollToForm) {
+          const anchor = document.getElementById("snPickWrap") || first;
+          if (anchor) { const y = anchor.getBoundingClientRect().top + window.scrollY - 8; if (Math.abs(y - window.scrollY) > 4) window.scrollTo(0, Math.max(0, y)); }
+        }
+        if (!sheet) return;
+        document.body.appendChild(sheet);
+        if (first) {
+          const anim = [];
+          for (let n = first; n; n = n.nextElementSibling) { anim.push(n); if (n.id === "confirmSaveBtn") break; }
+          anim.forEach(n => { n.classList.remove("form-slide-in"); void n.offsetWidth; n.classList.add("form-slide-in"); });
+          setTimeout(() => anim.forEach(n => n.classList.remove("form-slide-in")), 800);
+        }
+        requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add("go")));
+        setTimeout(() => { if (sheet.parentNode) sheet.parentNode.removeChild(sheet); }, 700);
+      } catch (e) {}
     }
 
     // ===== Liczniki (paczka A): licznik X, włączanie, stany szacowane =====
@@ -5718,7 +6008,9 @@
             ? `<span style="color:#fbbf24; font-weight:700;">Serwis −${ev.amount} zł</span>`
             : `<span style="color:#f87171; font-weight:700;">Zwrot −${ev.amount} zł</span>`);
         const inRec = eventIncludedIn(pointName, ev);
-        const btn = inRec
+        const btn = (inRec && moneyEventEditable(pointName, ev, inRec))
+          ? `<button type="button" class="ev-fix-btn" data-ev="${escapeHtml(ev.id)}" title="W odczycie z ${escapeHtml(shortDayMonth(inRec.date))} (jeszcze nierozliczonym) — popraw kwotę" style="padding:3px 8px; font-size:11px; min-width:auto;">Popraw</button>`
+          : inRec
           ? `<button type="button" class="ev-lock-btn" data-ev="${escapeHtml(ev.id)}" title="W zapisanym wpisie z ${escapeHtml(shortDayMonth(inRec.date))}" style="padding:3px 8px; font-size:11px; min-width:auto; opacity:.55;">🔒</button>`
           : `<button type="button" class="del-btn ev-del-btn" data-ev="${escapeHtml(ev.id)}" title="Przytrzymaj 1,5 s, aby usunąć" style="padding:3px 8px; font-size:11px; min-width:auto; position:relative; overflow:hidden;">Usuń<span class="hold-bar"></span></button>`;
         return `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:3px 0; border-top:1px dashed #1e293b;"><span>${escapeHtml(ev.date || "")} · ${badge}</span>${btn}</div>`;
@@ -5917,12 +6209,29 @@
         if (dateMove && dateMove.error) { saveLocked = false; msg(dateMove.error); return; }
         if (dateMove) entry.ts = dateMove.ts;
       }
+      if (!existingRec && entry.phase === "end") {
+        // przegląd 10: serwis/zwrot z datą późniejszą niż ten odczyt, a już policzony w nim (kwota zamrożona przy zapisie), przypinamy do tego
+        // odczytu — inaczej następny odczyt policzyłby go drugi raz (np. serwis wpisany z datą 10.06, a odczyt zapisany z datą 08.06)
+        const endsBefore = getSettlementRecordsForInstanceYear(st.pointName, normM, yr, rawSerial);
+        const lastS = endsBefore[endsBefore.length - 1];
+        const lo = lastS ? parseEventTs(lastS) : -Infinity;
+        if (lo < entry.ts) {
+          const late = getEventsForInstanceYear(st.pointName, normM, yr, rawSerial)
+            .filter(ev => (ev.type === "service" || ev.type === "refund") && parseEventTs(ev) > entry.ts && parseEventTs(ev) > lo)
+            .sort((a, b) => parseEventTs(a) - parseEventTs(b));
+          if (late.length) {
+            const span = Number.isFinite(lo) ? Math.min(1, (entry.ts - lo) / (late.length + 1)) : 1;
+            late.forEach((ev, k) => { ev.ts = entry.ts - span * (late.length - k); });
+          }
+        }
+      }
 
       applyEstimatesToRecord(entry, spec);
       let propagation = null;
       if (existingRec) {
         propagation = propagateCorrection(st.pointName, existingRec, entry, spec);
-        if (propagation.blocked) { msg("Nie zapisano: następny odczyt tego automatu (" + shortDayMonth(propagation.blocked) + ") jest już rozliczony, a zaczyna się od starego stanu. Cofnij najpierw to rozliczenie."); return; }
+        if (propagation.blocked) { saveLocked = false; msg("Nie zapisano: następny odczyt tego automatu (" + shortDayMonth(propagation.blocked) + ") jest już rozliczony, a zaczyna się od starego stanu. Cofnij najpierw to rozliczenie."); return; }
+        if (propagation.reversed) { saveLocked = false; msg("Nie zapisano: poprawiony koniec jest większy niż stan w następnym odczycie z " + shortDayMonth(propagation.reversed.date) + " (" + propagation.reversed.text + "). Popraw najpierw tamten odczyt albo wpisz mniejszą wartość."); return; }
       }
       if (existingRec) {
         const i = st.records[st.pointName].findIndex(r => r.id === existingRec.id);
@@ -5951,6 +6260,9 @@
       }
       let statusMsg = (existingRec ? "Zaktualizowano wpis: " : "Zapisano: ") + normM + " [SN: " + rawSerial + "] (" + (st.phase === "start" ? "początek sezonu" : "odczyt") + ")" + dupSerialWarn + (firstReads.length ? " · licznik " + firstReads.join(" i ") + ": pierwszy odczyt, liczony od następnego spisu" : "") + (estNames.length ? " · szac.: " + estNames.join(", ") : "") + propNote;
 
+      const sheetSnap = captureFormSheet();               // U50: obraz formularza sprzed zapisu (przed przejściem do następnego automatu)
+      const savedLabel = normM + " [" + rawSerial + "]" + (st.phase === "start" ? " · początek sezonu" : " · odczyt");
+      let nextLabel = existingRec ? "" : null;
       if (advanceToNext && !existingRec) {
         const curIdx = list.indexOf(nextSlot);
         if (curIdx >= 0 && curIdx + 1 < list.length) {
@@ -5959,9 +6271,11 @@
           st.activeMachine = normalizeLegacyMachineName(nextS.split("::")[0] || nextS);
           prepareMachineForm(st.activeMachine);
           statusMsg += " → następny: " + getActiveMachineDisplayLabel();
+          nextLabel = "Następny: " + getActiveMachineDisplayLabel();
         } else {
           prepareMachineForm(normM);
           statusMsg += " → koniec listy w punkcie";
+          nextLabel = "To był ostatni automat w punkcie";
         }
       } else {
         prepareMachineForm(normM);
@@ -5969,6 +6283,8 @@
 
       saveState(statusMsg);
       uiPaint();
+      playSaveTransition(sheetSnap, Boolean(advanceToNext && !existingRec));
+      showSaveBadge(existingRec ? "Zaktualizowano" : "Zapisano", savedLabel, nextLabel || "");
     }
 
     // 3.1 / 3.2: poprawka starszego wpisu przechodzi na następne odczyty tego automatu (do najbliższego „Początku sezonu”)
@@ -5985,8 +6301,8 @@
         if (rec.phase !== "start" && hasEndReading(m.e)) return m.e;
         return hasFilledNumber(m.s) ? m.s : null;
       };
-      let carry = {};
-      keys.forEach(k => { const a = stateVal(oldRec, k), b = stateVal(newRec, k); if (b !== null && (a === null || numVal(a) !== numVal(b))) carry[k] = b; });
+      let carry = {}, carryOld = {};
+      keys.forEach(k => { const a = stateVal(oldRec, k), b = stateVal(newRec, k); if (b !== null && (a === null || numVal(a) !== numVal(b))) { carry[k] = b; carryOld[k] = a; } });
       const remaining = (rec, sK, lK, iK) => {
         if (rec.phase !== "start" && hasFilledNumber(rec[lK])) return numVal(rec[lK]);
         if (rec.phase !== "start" && hasFilledNumber(rec[iK])) return numVal(rec[sK]) - numVal(rec[iK]);
@@ -6005,6 +6321,9 @@
         Object.keys(carry).forEach(k => {
           const m = recMeter(L, k);
           if (!hasFilledNumber(m.s)) return;
+          // przegląd 11: start następnego odczytu poprawiamy tylko wtedy, gdy stykał się ze starym stanem; inny start oznacza
+          // wymianę / reset licznika — zostaje bez zmian (inaczej poprawka odczytu sprzed wymiany nadpisałaby start nowego licznika)
+          if (carryOld[k] !== null && carryOld[k] !== undefined && numVal(m.s) !== numVal(carryOld[k])) return;
           if (numVal(m.s) !== numVal(carry[k])) { setRecStart(L, k, blankIfZero(carry[k])); touched = true; }
         });
         if (i === 0) stockDelta.forEach(([sK, lK, iK, d]) => {
@@ -6016,11 +6335,13 @@
         if (!touched) break;
         if (settlementOfRecord(pt, L.id)) { out.blocked = L.date; return out; }
         applyEstimatesToRecord(L, getSpecFor(L, normM));
-        const nextCarry = {};
-        keys.forEach(k => { const a = stateVal(orig, k), b = stateVal(L, k); if (b !== null && (a === null || numVal(a) !== numVal(b))) nextCarry[k] = b; });
+        const revL = collectMeterReversals(Object.assign({}, L, { machine: normM }), false);
+        if (revL.length) { out.changed = []; out.reversed = { date: L.date, text: revL[0].text }; return out; }
+        const nextCarry = {}, nextOld = {};
+        keys.forEach(k => { const a = stateVal(orig, k), b = stateVal(L, k); if (b !== null && (a === null || numVal(a) !== numVal(b))) { nextCarry[k] = b; nextOld[k] = a; } });
         out.changed.push(L);
         if (computeRowNumbers(Object.assign({}, L, { pointName: pt })).requiresSelection) out.conflicts.push(L.date);
-        carry = nextCarry;
+        carry = nextCarry; carryOld = nextOld;
         if (!Object.keys(carry).length) break;
       }
       return out;
@@ -6244,6 +6565,15 @@
 
     function deleteRecordById(id) {
       if (settlementOfRecord(st.pointName, id)) { msg(lockedRecordMsg(st.pointName, id)); return; }
+      {
+        const rec = (st.records[st.pointName] || []).find(r => r.id === id);
+        if (rec) {
+          const t = parseEventTs(rec);
+          const newer = getRecordsForInstanceYear(st.pointName, normalizeLegacyMachineName(rec.machine), rec.year, String(rec.serial || ""))
+            .filter(r => r.id !== id && parseEventTs(r) > t).sort(compareChronological);
+          if (newer.length) { msg("Nie usunięto: ten automat ma nowszy wpis (" + shortDayMonth(newer[newer.length - 1].date) + "). Usuwaj od najnowszego albo popraw ten wpis edycją."); return; }
+        }
+      }
       pushUndoOp("usunięcie wpisu");
       if (editingRecordId === id) leaveEditMode();
       st.records[st.pointName] = (st.records[st.pointName] || []).filter(item => item.id !== id);
@@ -6386,7 +6716,10 @@
         : [{ lbl: "", get: r => r, choice: r => r.conflictChoice }];
       const meterLines = pairs.map(pp => {
         const used = group.map(r => usedMeterOf(pp.get(r), pp.choice(r)));
-        const consistent = used.length > 0 && used.every(u => u && u === used[0]);
+        // przegląd 11: jeden zakres „start → koniec” tylko wtedy, gdy liczniki się stykają (koniec odczytu = start następnego);
+        // po wymianie / resecie licznika pokazujemy sam przyrost i rozbicie na odczyty
+        const contiguous = group.every((r, j) => j === 0 || !used[j] || numVal(pp.get(r)[used[j] + "Start"]) === numVal(pp.get(group[j - 1])[used[j] + "End"]));
+        const consistent = used.length > 0 && used.every(u => u && u === used[0]) && contiguous;
         let diff = 0;
         const fine = [];
         group.forEach((r, j) => {
@@ -6533,7 +6866,7 @@
         const snLabel = item.serial ? ` <span style="color:#93c5fd;">[${escapeHtml(item.serial)}]</span>` : "";
 
         const prizeLines = (calc.prizes.prizeItems || [])
-          .filter(it => it.isBanknotes ? it.cost > 0 : (it.count > 0 || it.cost > 0))
+          .filter(it => it.isBanknotes ? it.cost !== 0 : (it.count !== 0 || it.cost !== 0))
           .map(it => it.isBanknotes
             ? `Banknoty: ${fmtPln(it.cost)}`
             : `${it.label}${it.prizeName ? " (" + escapeHtml(it.prizeName) + ")" : ""}: ${it.count} szt. × ${fmtPln(it.unitVal)} = ${fmtPln(it.cost)}`);
@@ -6723,34 +7056,71 @@
 
     // Czysta funkcja: G wpływ brutto, C karta, P nagrody brutto, c udział kontrahenta (0..1)
     function computeTaxSettlement(inp, rates) {
+      const res0 = computeTaxSettlementRaw(inp, rates);
+      // U43: przy stracie nikt nie wystawia rachunku ani faktury — gdy kwota dokumentu nie jest wpisana, a automatyczna wyszłaby
+      // zerowa albo ujemna, okres liczy się dokładnie jak „bez dokumentu” (strata i podatek od karty dzielą się z punktem)
+      if (res0.doc !== "none" && !(Number(inp.docAmt) > 0) && (res0.c > 0 || res0.mixedShares) && res0.autoDocRaw !== undefined && res0.autoDocRaw <= 0) {
+        const res = computeTaxSettlementRaw(Object.assign({}, inp, { doc: "none", docAmt: 0 }), rates);
+        res.lossNoDoc = true;
+        res.docRequested = res0.doc;
+        res.notes.push("Strata w okresie — " + (res0.doc === "fv" ? "faktura nie jest potrzebna" : "rachunek nie jest potrzebny") + ", rozliczenie jak bez dokumentu.");
+        return res;
+      }
+      return res0;
+    }
+
+    function computeTaxSettlementRaw(inp, rates) {
       const r = rates || { vat: 0.23, pit: 0.19, zdr: 0.049 };
       const vatOf = x => cleanNum(x * r.vat / (1 + r.vat));
-      const G = Number(inp.G) || 0, C0 = Math.min(Number(inp.C) || 0, Number(inp.G) || 0), P = Number(inp.P) || 0;
-      const c = Math.max(0, Math.min(1, Number(inp.c) || 0)), e = 1 - c;
+      // audyt 2: przy ujemnym wpływie (G < 0) nie ma podatku od karty — C0 i X nie schodzą poniżej zera
+      const G = Number(inp.G) || 0, C0 = Math.max(0, Math.min(Number(inp.C) || 0, Math.max(0, G))), P = Number(inp.P) || 0;
+      let c = Math.max(0, Math.min(1, Number(inp.c) || 0));
       const mode = inp.mode === "full" ? "full" : "card", doc = inp.doc || "none";
+      // przegląd 12: różne udziały w punkcie — grupy { c: część punktu 0..1, G, C, P, PB }
+      const mix = Array.isArray(inp.shares) && inp.shares.length >= 2
+        ? inp.shares.map(g => ({ c: Math.max(0, Math.min(1, Number(g.c) || 0)), G: Number(g.G) || 0, C: Number(g.C) || 0, P: Number(g.P) || 0, PB: Number(g.PB) || 0 })) : null;
+      const mixGP = mix ? (Number.isFinite(Number(inp.contractorAmt)) && inp.contractorAmt !== undefined && inp.contractorAmt !== null ? Number(inp.contractorAmt) : mix.reduce((a, g) => a + g.c * (g.G - g.P), 0)) : 0;
       // Ręcznie dodana gotówka (tylko tryb „Tylko karta”): część gotówki z automatu rozliczana podatkowo jak płatność kartą; nie zmienia G
-      const X = mode === "card" ? Math.max(0, Math.min(Number(inp.X) || 0, G - C0)) : 0;
+      const X = mode === "card" ? Math.max(0, Math.min(Number(inp.X) || 0, Math.max(0, G) - C0)) : 0;
       const C = C0 + X;
       const inc = r.pit + r.zdr;
       const rd = x => Math.round((x + 1e-9) * 100) / 100;
       const out = { mode, doc, G, C, C0, X, P, c, notes: [], prelim: false };
+      if (mix) out.mixedShares = true;
       if (mode === "full") {
         // VAT z nagród: banknoty (PB) nigdy nie mają VAT-u; od pozostałych nagród odliczamy VAT tylko od części z fakturą VAT (vatPct, domyślnie 100)
         const PB = Math.max(0, Math.min(Number(inp.PB) || 0, P));
         const vp = inp.vatPct !== undefined && inp.vatPct !== null ? Math.max(0, Math.min(100, Number(inp.vatPct) || 0)) / 100 : (inp.prizesFv === false ? 0 : 1);
-        const vatN = vatOf(G), vatP = vatOf(P - PB) * vp, netRev = G - vatN, netP = P - vatP;
+        const vatN = vatOf(Math.max(0, G)), vatP = vatOf(Math.max(0, P - PB)) * vp, netRev = G - vatN, netP = P - vatP;
         out.PB = PB;
         out.vatNal = vatN; out.vatOdlNagrody = vatP; out.netRev = netRev; out.netP = netP;
         let docBr = 0, docNet = 0, docVat = 0, client, ed;
         const inc0 = netRev - netP;
         out.inc0 = inc0;
-        out.recRachunek = rd(c * inc0);                       // na tyle powinien opiewać rachunek (kwota netto, którą klient dostaje fizycznie)
-        out.recVatShare = rd(c * (vatN - vatP));              // część VAT od wpływu przypadająca na klienta
-        out.due = doc === "fv" ? c * (G - P) : c * inc0;
+        let dueInc0 = c * inc0, vatShare = c * (vatN - vatP), dueGP = c * (G - P);
+        if (mix) {
+          // każda grupa automatów ze swoim udziałem: dochód po VAT liczony osobno, potem suma
+          dueInc0 = 0; vatShare = 0;
+          mix.forEach(g => {
+            const pb = Math.max(0, Math.min(g.PB, g.P));
+            const vN = vatOf(Math.max(0, g.G)), vP = vatOf(Math.max(0, g.P - pb)) * vp;
+            dueInc0 += g.c * (g.G - vN - (g.P - vP)); vatShare += g.c * (vN - vP);
+          });
+          dueGP = mixGP;
+          const base0 = doc === "fv" ? G - P : inc0;
+          c = base0 > 0 ? Math.max(0, Math.min(1, (doc === "fv" ? dueGP : dueInc0) / base0)) : c;
+          out.c = c;
+        }
+        out.recRachunek = rd(Math.max(0, dueInc0));          // na tyle powinien opiewać rachunek (kwota netto, którą klient dostaje fizycznie)
+        out.recVatShare = rd(Math.max(0, vatShare));         // część VAT od wpływu przypadająca na klienta
+        out.due = doc === "fv" ? dueGP : dueInc0;
+        // audyt 3: automatyczna kwota dokumentu przy stracie nie może być ujemna
         if (doc === "rachunek") {
-          docNet = Number(inp.docAmt) > 0 ? Number(inp.docAmt) : out.due; docBr = docNet;
+          out.autoDocRaw = out.due;
+          docNet = Number(inp.docAmt) > 0 ? Number(inp.docAmt) : Math.max(0, out.due); docBr = docNet;
         } else if (doc === "fv") {
-          docBr = Number(inp.docAmt) > 0 ? Number(inp.docAmt) : out.due; docNet = docBr / (1 + r.vat); docVat = docBr - docNet;
+          out.autoDocRaw = out.due;
+          docBr = Number(inp.docAmt) > 0 ? Number(inp.docAmt) : Math.max(0, out.due); docNet = docBr / (1 + r.vat); docVat = docBr - docNet;
         }
         out.docBr = docBr; out.docNet = docNet; out.vatOdlDok = docVat;
         out.vatPay = vatN - vatP - docVat;
@@ -6781,23 +7151,35 @@
         out.prelim = doc !== "none";                          // wewnętrzne kwoty Eldorado dla dokumentu w trybie karta — nie są pokazywane
         const base = G - P, vatC = rd(vatOf(C)), netC = rd(C - vatC);
         const pitC = rd(netC * r.pit), zdrC = rd(netC * r.zdr), T = rd(vatC + pitC + zdrC);
-        out.base = base; out.due = c * base; out.vatNal = vatC; out.netRev = netC; out.vatOdlNagrody = 0; out.netP = 0;
+        if (mix) {
+          // podatek od karty dzielimy udziałami ważonymi płatnościami kartą (ręcznie doliczoną gotówkę — według gotówki automatów);
+          // należna część punktu = dokładnie część punktu z głównego rozliczenia
+          const sCash = mix.reduce((a, g) => a + Math.max(0, g.G - g.C), 0);
+          const w = mix.map(g => Math.max(0, g.C) + (X > 0 && sCash > 0 ? X * Math.max(0, g.G - g.C) / sCash : 0));
+          const sw = w.reduce((a, x) => a + x, 0);
+          if (sw > 0) c = Math.max(0, Math.min(1, mix.reduce((a, g, i) => a + g.c * w[i], 0) / sw));
+          else { const sG = mix.reduce((a, g) => a + Math.max(0, g.G), 0); if (sG > 0) c = Math.max(0, Math.min(1, mix.reduce((a, g) => a + g.c * Math.max(0, g.G), 0) / sG)); }
+          out.c = c;
+        }
+        out.base = base; out.due = mix ? mixGP : c * base; out.vatNal = vatC; out.netRev = netC; out.vatOdlNagrody = 0; out.netP = 0;
         out.cardVat = vatC; out.cardPit = pitC; out.cardZdr = zdrC; out.cardTax = T;
         const vatCl = rd(c * vatC);                           // VAT od karty przypadający na klienta
-        out.recRachunek = rd(out.due - vatCl); out.recVatShare = vatCl;
+        out.recRachunek = rd(Math.max(0, out.due - vatCl)); out.recVatShare = Math.max(0, vatCl);
         let docBr = 0, docNet = 0, docVat = 0, client, deduct, uncov = out.due, frac = 1;
         if (doc === "none") {
           deduct = rd(c * T); client = rd(out.due - deduct);
         } else if (doc === "fv") {
-          docBr = Number(inp.docAmt) > 0 ? Number(inp.docAmt) : out.due; docNet = docBr / (1 + r.vat); docVat = docBr - docNet;
-          uncov = Math.max(0, out.due - docBr); frac = out.due > 0 ? Math.min(1, uncov / out.due) : 0;
+          out.autoDocRaw = out.due;
+          docBr = Number(inp.docAmt) > 0 ? Number(inp.docAmt) : Math.max(0, out.due); docNet = docBr / (1 + r.vat); docVat = docBr - docNet;
+          uncov = Math.max(0, out.due - docBr); frac = out.due > 0 ? Math.min(1, uncov / out.due) : (docBr > 0 ? 0 : 1);
           deduct = rd(c * T * frac); client = rd(docBr + uncov - deduct);
         } else {
           // rachunek nie pozwala odliczyć VAT: VAT od karty przypadający na klienta potrącamy w całości,
           // PIT i zdrowotną — proporcjonalnie do części udziału bez dokumentu
           out.dueNet = rd(out.due - vatCl);
-          docBr = Number(inp.docAmt) > 0 ? Number(inp.docAmt) : out.dueNet; docNet = docBr;
-          uncov = Math.max(0, out.dueNet - docBr); frac = out.dueNet > 0 ? Math.min(1, uncov / out.dueNet) : 0;
+          out.autoDocRaw = out.dueNet;
+          docBr = Number(inp.docAmt) > 0 ? Number(inp.docAmt) : Math.max(0, out.dueNet); docNet = docBr;
+          uncov = Math.max(0, out.dueNet - docBr); frac = out.dueNet > 0 ? Math.min(1, uncov / out.dueNet) : (docBr > 0 ? 0 : 1);
           out.pzDed = rd(c * (pitC + zdrC) * frac);
           deduct = rd(vatCl + out.pzDed); client = rd(docBr + uncov - out.pzDed);
           out.clientVat = vatCl;
@@ -6850,19 +7232,26 @@
     }
 
     function computeTaxForTotals(totals, cfg, ignoreExtra) {
-      return computeTaxSettlement({ G: totals.machineTurnover, C: totals.card, X: (cfg.mode === "card" && !ignoreExtra) ? cfg.extraCash : 0, P: totals.prizesCost, PB: totals.banknotesCost || 0, vatPct: cfg.prizesVatPct, c: taxContractorShare(totals), mode: cfg.mode, doc: cfg.doc, docAmt: cfg.docAmt }, taxRates());
+      // przegląd 12: przy różnych udziałach w punkcie należna część punktu liczona jest automat po automacie (grupy wg udziału),
+      // a nie jednym uśrednionym procentem; przy jednakowych udziałach — bez zmian
+      const mixed = !totals.own100 && Array.isArray(totals.shareGroups) && totals.shareGroups.length >= 2;
+      const shares = mixed ? totals.shareGroups.map(g => ({ c: Math.max(0, Math.min(1, (100 - Number(g.s)) / 100)), G: g.G, C: g.C, P: g.P, PB: g.PB })) : undefined;
+      return computeTaxSettlement({ G: totals.machineTurnover, C: totals.card, X: (cfg.mode === "card" && !ignoreExtra) ? cfg.extraCash : 0, P: totals.prizesCost, PB: totals.banknotesCost || 0, vatPct: cfg.prizesVatPct, c: taxContractorShare(totals), mode: cfg.mode, doc: cfg.doc, docAmt: cfg.docAmt,
+        shares, contractorAmt: mixed ? totals.contractorShare : undefined }, taxRates());
     }
 
     // Prosta tabelka dla klienta (ekran i PDF) — bez wewnętrznych szacunków podatkowych Eldorado
     function taxClientRowsHtml(res, cfg) {
+      if (res && res.lossNoDoc) cfg = Object.assign({}, cfg, { doc: "none", docAmt: 0 });
       const rt = taxRates();
       const row = (a, b, strong) => '<tr><td>' + a + '</td><td style="text-align:right;' + (strong ? "font-weight:800;" : "") + '">' + b + '</td></tr>';
       const exp = t => '<tr class="exp-row"><td colspan="2">' + t + '</td></tr>';
       const pctTxt = v => (Math.round(v * 1000) / 10).toString().replace(".", ",") + "%";
       const cut = v => Math.round(v * 100) / 100;
       const money = v => fmtPln(cut(v));
-      const sharePct = pctTxt(res.c);
-      let h = row("Wpływ z automatu (brutto)", money(res.G)) +
+      const sharePct = res.mixedShares ? "wg udziałów automatów" : pctTxt(res.c);
+      let h = (res.lossNoDoc ? exp("<b>Strata w okresie</b> — " + (res.docRequested === "fv" ? "faktura nie jest potrzebna" : "rachunek nie jest potrzebny") + ", rozliczenie jak bez dokumentu.") : "") +
+        row("Wpływ z automatu (brutto)", money(res.G)) +
         exp("w tym gotówka " + money(res.G - res.C0) + ", karta " + money(res.C0));
       if (res.mode === "card" && res.X > 0) h += row("Gotówka doliczona do rozliczenia podatkowego (ręcznie)", money(res.X)) +
         exp("To część gotówki z automatu, którą uwzględniamy w rozliczeniu podatkowym tak jak płatność kartą. Nie zwiększa wpływu z automatu — jest już w nim zawarta.");
@@ -7139,8 +7528,8 @@
       }
       if (cfg.on) {
         const res = computeTaxForTotals(totals, cfg, true);
-        if (cfg.mode === "full") tax = { mode: "full", doc: cfg.doc, docBr: res.docBr, vatNal: res.vatNal, vatOdl: cleanNum(res.vatOdlNagrody + res.vatOdlDok), vatPay: res.vatPay, kup: res.kup, income: res.income, pit: res.pit, zdr: res.zdr, clientDeduct: res.clientDeduct, edTax: res.edTax, client: res.client, ed: res.ed };
-        else if (cfg.doc === "none") tax = { mode: "card", doc: "none", vatNal: res.vatNal, pit: res.pit, zdr: res.zdr, clientDeduct: res.clientDeduct, edTax: res.edTax, client: res.client, ed: res.ed };
+        if (cfg.mode === "full") tax = { mode: "full", doc: res.doc, lossNoDoc: res.lossNoDoc || undefined, docBr: res.docBr, vatNal: res.vatNal, vatOdl: cleanNum(res.vatOdlNagrody + res.vatOdlDok), vatPay: res.vatPay, kup: res.kup, income: res.income, pit: res.pit, zdr: res.zdr, clientDeduct: res.clientDeduct, edTax: res.edTax, client: res.client, ed: res.ed };
+        else if (res.doc === "none") tax = { mode: "card", doc: "none", lossNoDoc: res.lossNoDoc || undefined, vatNal: res.vatNal, pit: res.pit, zdr: res.zdr, clientDeduct: res.clientDeduct, edTax: res.edTax, client: res.client, ed: res.ed };
         else tax = { mode: "card", doc: cfg.doc, docBr: res.docBr, clientDeduct: res.clientDeduct, client: res.client };
       }
       return {
@@ -7324,13 +7713,18 @@
       const flowAll = allPoints.reduce((t, pn) => { const f = computePrizeFlow(pn, yr).tot; return { a: cleanNum(t.a + f.addPcs), i: cleanNum(t.i + f.issPcs), r: cleanNum(t.r + f.retPcs) }; }, { a: 0, i: 0, r: 0 });
       document.getElementById("yrPrizeFlow").textContent = flowAll.a + " / " + flowAll.i + " / " + flowAll.r + " szt.";
       {
-        const agg = { n: 0, deduct: 0, fv: 0, rach: 0, vatPay: 0, inc: 0, net: 0, fullN: 0 };
+        const agg = { n: 0, deduct: 0, fv: 0, fvVat: 0, rach: 0, vatPay: 0, inc: 0, net: 0, fullN: 0 };
         Object.keys(st.settlements || {}).forEach(pt => (st.settlements[pt] || []).forEach(en => {
           if (Number(en.year) !== yr || en.voided) return;
           agg.n++;
           const tx = en.tax; if (!tx) return;
           agg.deduct += tx.clientDeduct || 0;
-          if (tx.doc === "fv") agg.fv += tx.docBr || 0;
+          if (tx.doc === "fv") {
+            agg.fv += tx.docBr || 0;
+            // audyt 8: VAT z faktury według stawki z dnia rozliczenia
+            const vrEn = en.ratesRaw && Number.isFinite(Number(en.ratesRaw.vat)) ? Number(en.ratesRaw.vat) / 100 : taxRates().vat;
+            agg.fvVat += Number.isFinite(Number(tx.vatOdlDok)) ? Number(tx.vatOdlDok) : (tx.docBr || 0) * vrEn / (1 + vrEn);
+          }
           if (tx.doc === "rachunek") agg.rach += tx.docBr || 0;
           if (tx.mode === "full") { agg.fullN++; agg.vatPay += tx.vatPay || 0; agg.inc += (tx.pit || 0) + (tx.zdr || 0); agg.net += tx.ed || 0; }
         }));
@@ -7339,7 +7733,7 @@
         document.getElementById("yrTaxCount").textContent = String(agg.n);
         document.getElementById("yrTaxDeduct").textContent = fmtPln(agg.deduct);
         document.getElementById("yrTaxFv").textContent = fmtPln(agg.fv);
-        document.getElementById("yrTaxFvVat").textContent = fmtPln(agg.fv * vr / (1 + vr));
+        document.getElementById("yrTaxFvVat").textContent = fmtPln(agg.fvVat);
         document.getElementById("yrTaxRach").textContent = fmtPln(agg.rach);
         document.getElementById("yrTaxFullBox").classList.toggle("hidden", agg.fullN === 0);
         document.getElementById("yrTaxVatPay").textContent = fmtPln(agg.vatPay);
@@ -8045,7 +8439,10 @@
         if (metaObj.machineSerials) st.machineSerials = metaObj.machineSerials;
       }
       st.seqCounter = Math.max(Number(st.seqCounter) || 100, ...Object.values(st.records).concat(Object.values(st.eventsByPoint)).flat().map(x => Number(x._seq) || 0));
+      st.entryDate = todayDateStr();
+      st.year = Number(st.entryDate.slice(0, 4)) || st.year;
       regInit();
+      migrateSharePoints();
       st.csvSig = dataSig();
       st.lastCsvAt = (metaObj && metaObj.savedAt && Date.parse(metaObj.savedAt)) || Date.now();
       rebuildLastKnownFromRecords();
@@ -8067,15 +8464,26 @@
       const titleEl = document.getElementById("modeTitle");
       const descEl = document.getElementById("modeDesc");
       const isStart = st.phase === "start";
+      if (isStart) serviceMode = false;
+      const isService = serviceMode && !isStart;
+      const svcBtn = document.getElementById("phaseServiceBtn");
       ["serviceMeterBox", "refundsMeterBox"].forEach(id => { const el = document.getElementById(id); if (el) el.classList.toggle("hidden", isStart); });
-      { const pb = document.getElementById("podliczBtn"); if (pb) pb.classList.toggle("hidden", isStart); }
+      { const pb = document.getElementById("podliczBtn"); if (pb) pb.classList.toggle("hidden", isStart || isService); }
+      // U49: „Dołóż nagrody” tylko w trybie „Nagrody i serwis” (po spisie liczników i rozliczeniu punktu)
+      { const tb = document.getElementById("topupActionBox"); if (tb) tb.classList.toggle("hidden", !isService); }
       startBtn.classList.toggle("phase-active", isStart);
-      endBtn.classList.toggle("phase-active", !isStart);
+      endBtn.classList.toggle("phase-active", !isStart && !isService);
+      if (svcBtn) svcBtn.classList.toggle("phase-active", isService);
       document.body.classList.toggle("mode-start", isStart);
-      document.body.classList.toggle("mode-end", !isStart);
+      document.body.classList.toggle("mode-end", !isStart && !isService);
+      document.body.classList.toggle("mode-service", isService);
       const pill = document.getElementById("modePillText");
-      if (pill) pill.textContent = isStart ? "Tryb: Początek sezonu (stany startowe)" : "Tryb: Odczyt liczników (bieżący odczyt)";
-      if (isStart) {
+      if (pill) pill.textContent = isStart ? "Tryb: Początek sezonu (stany startowe)" : (isService ? "Tryb: Nagrody i serwis (bez spisu liczników)" : "Tryb: Odczyt liczników (bieżący odczyt)");
+      paintServicePanel();
+      if (isService) {
+        titleEl.textContent = "Tryb: nagrody i serwis";
+        descEl.textContent = "Dołóż nagrody, wpisz serwis albo zwrot. Bez spisywania liczników.";
+      } else if (isStart) {
         titleEl.textContent = "Tryb: początek sezonu";
         descEl.textContent = "Wpisz stany początkowe liczników (także 0, jeśli licznik jest wyzerowany/nowy) oraz fizyczne nagrody początkowe.";
       } else {
@@ -8537,6 +8945,24 @@
         if (nxt) { nxt.focus(); try { nxt.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {} }
         else { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); btn.style.display = "none"; }
       });
+    })();
+
+    // U50: przyciski wyraźnie się „wciskają” także przy krótkim dotknięciu (iPhone pokazuje :active tylko z obsługą dotyku)
+    (function setupPressFx() {
+      const SEL = ".phase-toggle button, #confirmSaveBtn, #addServiceBtn, #addRefundBtn, #saveServiceBtn, #saveRefundBtn, #topupBtnConfirm, #topupQuickBtn1, #topupQuickBtn2, #topupQuickBtn3";
+      try { document.addEventListener("touchstart", () => {}, { passive: true }); } catch (e) {}
+      const release = (btn) => {
+        const t0 = Number(btn.dataset.pressT0 || 0), left = Math.max(0, 140 - (Date.now() - t0));
+        setTimeout(() => btn.classList.remove("is-pressed"), left);
+      };
+      document.addEventListener("pointerdown", (ev) => {
+        const btn = ev.target && ev.target.closest ? ev.target.closest(SEL) : null;
+        if (!btn || btn.disabled) return;
+        btn.dataset.pressT0 = String(Date.now());
+        btn.classList.add("is-pressed");
+        const up = () => { release(btn); ["pointerup", "pointercancel", "pointerleave"].forEach(t => btn.removeEventListener(t, up)); };
+        ["pointerup", "pointercancel", "pointerleave"].forEach(t => btn.addEventListener(t, up));
+      }, { passive: true });
     })();
 
     // Robocze (jeszcze niezapisane) pola końcowe: prepareMachineForm() je zeruje, więc po starcie aplikacji przywracamy to, co było wpisane
