@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#111111">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="LC TEST">
-  <title>Lucky Cash TEST C20</title>
+  <title>Lucky Cash TEST C21</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -1484,13 +1484,13 @@
     .mode-start #confirmSaveBtn, .mode-end #confirmSaveBtn { background: var(--m-grad); color: var(--m-on); }
     .mode-start #confirmSaveBtn:active:not(:disabled), .mode-end #confirmSaveBtn:active:not(:disabled) { background: var(--m-hover); }
     #confirmSaveBtn { position: sticky; bottom: 10px; z-index: 15; box-shadow: 0 8px 22px rgba(0,0,0,.55); }
-    /* U68: „Zapisz” gotowy do zapisu — jasna, płynnie pulsująca obwódka w kolorze trybu */
-    #confirmSaveBtn.lc-save-ready { animation: lcSaveReadyPulse 1.4s ease-in-out infinite; }
-    @keyframes lcSaveReadyPulse {
-      0%, 100% { box-shadow: 0 8px 22px rgba(0,0,0,.55), 0 0 0 2px rgba(255,255,255,.85), 0 0 0 5px var(--m-primary, #f59e0b); }
-      50% { box-shadow: 0 8px 22px rgba(0,0,0,.55), 0 0 0 3px #ffffff, 0 0 0 8px var(--m-primary, #f59e0b), 0 0 28px var(--m-primary, #f59e0b); }
+    /* U68/U69: „Zapisz” gotowy do zapisu — bez powiększania: poświata od spodu płynnie przechodzi z koloru trybu w pomarańcz, jakby przycisk się zapalał */
+    #confirmSaveBtn.lc-save-ready { animation: lcSaveGlow 2.4s ease-in-out infinite; }
+    @keyframes lcSaveGlow {
+      0%, 100% { box-shadow: 0 8px 22px rgba(0,0,0,.55), 0 12px 26px -6px color-mix(in srgb, var(--m-primary, #22c55e) 55%, transparent), inset 0 1px 0 rgba(255,255,255,.25); }
+      50% { box-shadow: 0 8px 22px rgba(0,0,0,.45), 0 14px 34px -2px rgba(251, 146, 60, 0.85), 0 4px 14px rgba(249, 115, 22, 0.55), inset 0 1px 0 rgba(255,255,255,.35); }
     }
-    @media (prefers-reduced-motion: reduce) { #confirmSaveBtn.lc-save-ready { animation: none; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--m-primary, #f59e0b); } }
+    @media (prefers-reduced-motion: reduce) { #confirmSaveBtn.lc-save-ready { animation: none; box-shadow: 0 8px 22px rgba(0,0,0,.45), 0 14px 34px -2px rgba(251, 146, 60, 0.85); } }
     #confirmSaveBtn:disabled { opacity: 1 !important; background: #334155 !important; color: #94a3b8 !important; filter: none !important; }
     .meter-reversal-row .block-top-meta { color: #fecaca !important; }
     .meter-reversal-row .block-top-bar { flex-wrap: wrap; }
@@ -2210,11 +2210,11 @@
   <div class="lc-toast" id="lc-toast" aria-live="polite"></div>
   <div id="saveBadge" class="save-badge" aria-live="polite"></div>
   <!-- U56: górna część wg kodu „Crystal Unified” od użytkownika (nagłówek, karty, przyciski 3D); id i funkcje bez zmian -->
-  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C20 · osobne dane, nie rusza prawdziwej aplikacji</div>
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C21 · osobne dane, nie rusza prawdziwej aplikacji</div>
   <header class="lc-header lc-ui" id="lcHeader">
     <div class="lc-header-top">
       <div class="lc-title-cluster">
-        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C20</span>
+        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C21</span>
       </div>
       <button type="button" class="lc-sound-toggle" id="lcSoundBtn" aria-pressed="true"><span class="lc-sound-led"></span><span id="lcSoundText">Dźwięk: WŁ</span></button>
     </div>
@@ -2919,7 +2919,7 @@
   </div>
 
   <div id="printReport"></div>
-<button id="nextFieldBtn" type="button" style="display:none; position:fixed; right:10px; z-index:9999; padding:12px 18px; border-radius:14px; border:2px solid #7dd3fc; background:#0369a1; color:#fff; font-size:15px; font-weight:800; box-shadow:0 4px 14px rgba(0,0,0,.5);">Następne pole ▶</button>
+<button id="nextFieldBtn" type="button" style="display:none; position:fixed; right:10px; z-index:9999; padding:7px 13px; min-height:36px; border-radius:11px; border:1.5px solid #7dd3fc; background:#0369a1; color:#fff; font-size:13.5px; font-weight:800; box-shadow:0 4px 12px rgba(0,0,0,.45);">Następne pole ▶</button>
 <script>
     const STORAGE_KEY = "LUCKYCASH_TEST_DANE";
     const CSV_BACKUP_KEY = "LUCKYCASH_TEST_KOPIA_PRZED_CSV";
@@ -10717,10 +10717,15 @@
       const place = () => {
         const vv = window.visualViewport;
         const bottomGap = vv ? Math.max(0, window.innerHeight - (vv.height + vv.offsetTop)) : 0;
-        btn.style.bottom = (bottomGap + 10) + "px";
+        btn.style.bottom = (bottomGap + 8) + "px";
       };
       document.addEventListener("focusin", (ev) => {
-        if (isField(ev.target) && ev.target.type === "number") { btn.style.display = "block"; place(); syncLabel(); lcSaveReady(false); }
+        if (isField(ev.target) && ev.target.type === "number") {
+          btn.style.display = "block"; place(); syncLabel(); lcSaveReady(false);
+          // U69: po wejściu w pole wpisu przesuń je (z podpisem i blokiem) na górę widocznej części — nad pasek autouzupełniania iOS
+          const el = ev.target;
+          if (!lcSkipFocusScroll && inForm(el)) setTimeout(() => { if (document.activeElement === el) lcScrollFieldTop(el); }, 360);
+        }
         else btn.style.display = "none";
       });
       document.addEventListener("focusout", () => setTimeout(() => {
@@ -10732,7 +10737,7 @@
         const list = fields();
         const i = list.indexOf(document.activeElement);
         const nxt = list[i + 1];
-        if (nxt) { nxt.focus(); try { nxt.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {} syncLabel(); }
+        if (nxt) { lcSkipFocusScroll = true; nxt.focus(); lcSkipFocusScroll = false; lcScrollFieldTop(nxt); syncLabel(); }
         else {
           const wasForm = inForm(document.activeElement);
           if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -10744,6 +10749,24 @@
         }
       });
     })();
+
+    // U69: aktywne pole na górę widocznej części ekranu (pod przyklejonym paskiem kopii) — razem z blokiem licznika, jeśli się mieści
+    let lcSkipFocusScroll = false;
+    function lcScrollFieldTop(el) {
+      if (!el) return;
+      const bar = document.getElementById("csvAgeBar");
+      const margin = (bar && bar.offsetHeight ? bar.offsetHeight : 0) + 12;
+      const vvH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      const lbl = el.parentElement ? el.parentElement.querySelector(":scope > .label") : null;
+      const box = el.closest ? el.closest(".cash-counter-block, .prize-sub-slot, .tier-box, .card-entry-box") : null;
+      let target = lbl || el;
+      if (box) {
+        const br = box.getBoundingClientRect(), er = el.getBoundingClientRect();
+        if (er.bottom - br.top < (vvH - margin) * 0.82) target = box;
+      }
+      target.style.scrollMarginTop = margin + "px";
+      try { target.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) { try { target.scrollIntoView(true); } catch (e2) {} }
+    }
 
     // U68: „Zapisz” podświetlony po przejściu wszystkich pól; gaśnie po dotknięciu, po wejściu w pole albo po 10 s
     let lcSaveReadyTimer = 0;
