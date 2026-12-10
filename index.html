@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#111111">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="LC TEST">
-  <title>Lucky Cash TEST C16</title>
+  <title>Lucky Cash TEST C17</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -406,21 +406,45 @@
     /* U50: przycisk zapisu i przyciski serwisu / zwrotu / dołożenia — większe i „klikające” */
     #confirmSaveBtn { transition: transform .09s ease, filter .09s ease, box-shadow .09s ease; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     #confirmSaveBtn:active:not(:disabled), #confirmSaveBtn.is-pressed:not(:disabled) { transform: translateY(3px) scale(.97); filter: brightness(.9); box-shadow: 0 3px 10px rgba(0,0,0,.5); }
+    /* U60: „+ Serwis” i „+ Zwrot” — reguła wyglądu „+ Punkt” (połysk, ciemna przerwa, zewnętrzna obwódka) w kolorach przycisku „Odczyt liczników” */
     #addServiceBtn, #addRefundBtn {
       padding: 11px 18px !important; font-size: 16px !important; font-weight: 800; min-height: 46px; min-width: 112px; border-radius: 13px;
-      box-shadow: 0 4px 0 #7a4a06, inset 0 1px 0 rgba(255,255,255,.28); transition: transform .09s ease, box-shadow .09s ease, filter .09s ease;
+      border: none; color: #ffffff; letter-spacing: -0.01em;
+      background: linear-gradient(180deg, #f5b027 0%, #c97a0c 52%, #965304 100%);
+      text-shadow: 0 1px 2px rgba(60, 30, 2, 0.55);
+      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.5), inset 0 -2px 4px rgba(92, 48, 2, 0.5), 0 0 0 2px #162032, 0 0 0 3.5px rgba(253, 224, 150, 0.8), 0 6px 16px rgba(201, 122, 12, 0.35);
+      transform: scale(1); filter: none;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.18s ease;
       -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+    }
+    #addServiceBtn:hover:not(:disabled), #addRefundBtn:hover:not(:disabled) { filter: none; }
+    #addServiceBtn:active:not(:disabled), #addRefundBtn:active:not(:disabled), #addServiceBtn.is-pressed:not(:disabled), #addRefundBtn.is-pressed:not(:disabled) {
+      transform: scale(0.974); filter: brightness(0.96);
+      box-shadow: inset 0 3px 7px rgba(60, 30, 2, 0.6), 0 0 0 2px #162032, 0 0 0 3.5px rgba(254, 236, 180, 0.95);
     }
     #saveServiceBtn, #saveRefundBtn, #topupBtnConfirm, #topupQuickBtn1, #topupQuickBtn2, #topupQuickBtn3 {
       min-height: 46px; font-size: 15px; font-weight: 800; border-radius: 12px; box-shadow: 0 4px 0 rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18);
       transition: transform .09s ease, box-shadow .09s ease, filter .09s ease; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
     }
-    #addServiceBtn:active:not(:disabled), #addRefundBtn:active:not(:disabled), #addServiceBtn.is-pressed:not(:disabled), #addRefundBtn.is-pressed:not(:disabled),
     #saveServiceBtn:active, #saveRefundBtn:active, #topupBtnConfirm:active, #topupQuickBtn1:active, #topupQuickBtn2:active, #topupQuickBtn3:active,
     #saveServiceBtn.is-pressed, #saveRefundBtn.is-pressed, #topupBtnConfirm.is-pressed, #topupQuickBtn1.is-pressed, #topupQuickBtn2.is-pressed, #topupQuickBtn3.is-pressed {
       transform: translateY(3px) scale(.97); box-shadow: 0 1px 0 rgba(0,0,0,.45) !important; filter: brightness(.9);
     }
     .action-row-header { align-items: center; }
+    /* U61: dolny „Podlicz” — kolor i wygląd górnego „Podlicz” (turkus: połysk, ciemna przerwa, obwódka); rozmiar bez zmian */
+    #podliczBtn {
+      border: none; color: #ffffff; letter-spacing: -0.01em;
+      background: linear-gradient(180deg, var(--teal-top) 0%, var(--teal-mid) 50%, var(--teal-bot) 100%);
+      text-shadow: 0 1px 2px rgba(8, 47, 73, 0.55);
+      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.48), inset 0 -2px 3px rgba(14, 116, 144, 0.48), 0 0 0 2px #1e293b, 0 0 0 3.2px var(--teal-ring), 0 4px 12px var(--teal-glow);
+      transform: scale(1); filter: none; -webkit-tap-highlight-color: transparent;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.18s ease;
+    }
+    #podliczBtn:hover:not(:disabled) { filter: none; }
+    #podliczBtn:active:not(:disabled), #podliczBtn.is-pressed:not(:disabled) {
+      transform: scale(0.974); filter: brightness(0.96);
+      box-shadow: inset 0 3px 7px rgba(8, 47, 73, 0.6), 0 0 0 2px #1e293b, 0 0 0 3.2px rgba(103, 232, 249, 0.9);
+    }
     /* U56: górna część aplikacji — CSS 1:1 z kodu „Crystal Unified” od użytkownika, zawężony do .lc-ui (nagłówek, karty, baner punktu).
        Pominięte: *, html/body, .lc-shell, podgląd raportu, „Kopiuj kod” i jego dymek (aplikacja ma własne). */
     :root {
@@ -1485,6 +1509,32 @@
     }
     html.tile-img-grey .tool-tiles button.tt-grey { border-image: url("./tile-grey.png") 70 fill / 18px / 5px stretch; background: transparent; box-shadow: none; }
     html.tile-img-blue .tool-tiles button.tt-blue { border-image: url("./tile-blue.png") 70 fill / 18px / 5px stretch; background: transparent; box-shadow: none; }
+    /* U59: „Edytuj automaty” (szary) i „+ Automat” (niebieski) — ta sama reguła wyglądu co „+ Punkt”: gradient, połysk u góry, ciemna przerwa, zewnętrzna obwódka, biały napis z cieniem */
+    .tool-tiles #editMachinesHoldBtn, .tool-tiles #addMachineHoldBtn {
+      min-height: 48px; height: 48px; padding: 0 12px; border: none; border-image: none; border-radius: 13px;
+      font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; color: #ffffff;
+      transform: scale(1); filter: none; -webkit-tap-highlight-color: transparent;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.18s ease;
+    }
+    .tool-tiles #addMachineHoldBtn {
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 48%, var(--sky-bot) 100%);
+      text-shadow: 0 1px 2px rgba(6, 28, 48, 0.5);
+      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.55), inset 0 -2px 4px rgba(8, 47, 73, 0.42), 0 0 0 2px #0f172a, 0 0 0 3.5px var(--sky-ring), 0 6px 16px var(--sky-glow);
+    }
+    .tool-tiles #editMachinesHoldBtn {
+      background: linear-gradient(180deg, #8a96a8 0%, #5b6779 48%, #3d4758 100%);
+      text-shadow: 0 1px 2px rgba(15, 23, 42, 0.6);
+      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.5), inset 0 -2px 4px rgba(15, 23, 42, 0.45), 0 0 0 2px #0f172a, 0 0 0 3.5px rgba(160, 174, 192, 0.75), 0 6px 16px rgba(51, 65, 85, 0.35);
+    }
+    .tool-tiles #editMachinesHoldBtn:hover, .tool-tiles #addMachineHoldBtn:hover { filter: none; }
+    .tool-tiles #addMachineHoldBtn:active, .tool-tiles #addMachineHoldBtn.is-pressed {
+      transform: scale(0.974); filter: brightness(0.96);
+      box-shadow: inset 0 3px 7px rgba(5, 26, 46, 0.62), 0 0 0 2px #0f172a, 0 0 0 3.5px rgba(125, 211, 252, 0.95);
+    }
+    .tool-tiles #editMachinesHoldBtn:active, .tool-tiles #editMachinesHoldBtn.is-pressed {
+      transform: scale(0.974); filter: brightness(0.96);
+      box-shadow: inset 0 3px 7px rgba(15, 23, 42, 0.6), 0 0 0 2px #0f172a, 0 0 0 3.5px rgba(203, 213, 225, 0.95);
+    }
 
     /* ===== Kafelki ze zdjęciami / animacją (prototyp) ===== */
     html #machineButtons button.photo-tile.photo-tile.photo-tile {
@@ -2042,8 +2092,34 @@
       #printReport .pr-final { font-size: 14px; font-weight: 800; border: 2px solid #000; padding: 6px; margin-top: 8px; }
     }
     .exp-row td { font-size: 11px; color: #94a3b8; padding-top: 0; }
-    .edit-btn { background: #0369a1; color: #e0f2fe; padding: 8px 11px; font-size: 12px; border-radius: 8px; }
-    .del-btn { background: #7f1d1d; color: #fecaca; padding: 8px 11px; font-size: 12px; border-radius: 8px; min-width: 66px; }
+    /* U62: „Edytuj” w podsumowaniu — wygląd górnego niebieskiego „+ Punkt” (Crystal Sky); rozmiar bez zmian */
+    .edit-btn {
+      padding: 8px 11px; font-size: 12px; font-weight: 800; border-radius: 9px; margin: 0 2px; border: none; color: #ffffff;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 48%, var(--sky-bot) 100%);
+      text-shadow: 0 1px 2px rgba(6, 28, 48, 0.5);
+      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.55), inset 0 -2px 4px rgba(8, 47, 73, 0.42), 0 0 0 2px #0f172a, 0 0 0 3.5px var(--sky-ring), 0 4px 12px var(--sky-glow);
+      transform: scale(1); -webkit-tap-highlight-color: transparent;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.18s ease;
+    }
+    .edit-btn:hover:not(:disabled) { filter: none; }
+    .edit-btn:active:not(:disabled), .edit-btn.is-pressed:not(:disabled) {
+      transform: scale(0.974); filter: brightness(0.96);
+      box-shadow: inset 0 3px 7px rgba(5, 26, 46, 0.62), 0 0 0 2px #0f172a, 0 0 0 3.5px rgba(125, 211, 252, 0.95);
+    }
+    /* U62: „Usuń” w podsumowaniu i historii — wygląd górnego „Usuń punkt” (rubin: połysk, ciemna przerwa, różowa obwódka); rozmiar bez zmian */
+    .del-btn {
+      padding: 8px 11px; font-size: 12px; font-weight: 800; border-radius: 9px; min-width: 66px; margin: 0 2px; border: none; color: #ffffff;
+      background: linear-gradient(180deg, var(--rubin-top) 0%, var(--rubin-mid) 48%, var(--rubin-bot) 100%);
+      text-shadow: 0 1px 2px rgba(56, 8, 16, 0.55);
+      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.45), inset 0 -2px 4px rgba(69, 10, 10, 0.48), 0 0 0 2px #0f172a, 0 0 0 3.5px var(--rubin-ring), 0 4px 12px var(--rubin-glow);
+      transform: scale(1); -webkit-tap-highlight-color: transparent;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.18s ease;
+    }
+    .del-btn:hover:not(:disabled) { filter: none; }
+    .del-btn:active:not(:disabled), .del-btn.is-pressed:not(:disabled) {
+      transform: scale(0.974); filter: brightness(0.95);
+      box-shadow: inset 0 3px 7px rgba(56, 8, 16, 0.68), 0 0 0 2px #0f172a, 0 0 0 3.5px rgba(251, 207, 232, 0.92);
+    }
     .sum-box { background: #0f172a; border: 1px solid #38bdf8; border-radius: 8px; padding: 10px; margin-top: 8px; font-weight: 700; font-size: 13px; line-height: 1.45; }
     .bottom-save-wrap { margin-top: 10px; }
     .badge-own {
@@ -2065,11 +2141,11 @@
   <div class="lc-toast" id="lc-toast" aria-live="polite"></div>
   <div id="saveBadge" class="save-badge" aria-live="polite"></div>
   <!-- U56: górna część wg kodu „Crystal Unified” od użytkownika (nagłówek, karty, przyciski 3D); id i funkcje bez zmian -->
-  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C16 · osobne dane, nie rusza prawdziwej aplikacji</div>
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C17 · osobne dane, nie rusza prawdziwej aplikacji</div>
   <header class="lc-header lc-ui" id="lcHeader">
     <div class="lc-header-top">
       <div class="lc-title-cluster">
-        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C16</span>
+        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C17</span>
       </div>
       <button type="button" class="lc-sound-toggle" id="lcSoundBtn" aria-pressed="true"><span class="lc-sound-led"></span><span id="lcSoundText">Dźwięk: WŁ</span></button>
     </div>
