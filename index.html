@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#111111">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="LC TEST">
-  <title>Lucky Cash TEST C11</title>
+  <title>Lucky Cash TEST C12</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -218,10 +218,11 @@
     .mode-start .phase-toggle button.phase-active, .mode-end .phase-toggle button.phase-active { background: var(--m-grad); color: var(--m-on); box-shadow: 0 0 0 1px var(--m-border), 0 4px 14px var(--m-glow); }
     .mode-start .phase-toggle button.phase-active:active, .mode-end .phase-toggle button.phase-active:active { background: var(--m-hover); }
     /* U48: tryb „Nagrody i serwis” — niebieski */
+    /* U54: niebieski = „Crystal Sky” z kodu od użytkownika (te same barwy co przycisk „Dołóż”) */
     .mode-service {
-      --m-primary: #3B82F6; --m-grad: linear-gradient(180deg, #4F8FF7 0%, #2563EB 100%); --m-hover: #1D4ED8;
-      --m-text: #7FB2FF; --m-border: rgba(59, 130, 246, 0.45); --m-input-border: rgba(79, 143, 247, 0.52);
-      --m-badge: rgba(59, 130, 246, 0.14); --m-tint: rgba(59, 130, 246, 0.06); --m-glow: rgba(59, 130, 246, 0.26); --m-on: #FFFFFF;
+      --m-primary: #2695db; --m-grad: linear-gradient(180deg, #63bfff 0%, #2695db 46%, #1b82c7 52%, #1574b5 100%); --m-hover: #1574b5;
+      --m-text: #8fd3ff; --m-border: rgba(96, 194, 255, 0.45); --m-input-border: rgba(96, 194, 255, 0.50);
+      --m-badge: rgba(38, 149, 219, 0.16); --m-tint: rgba(38, 149, 219, 0.06); --m-glow: rgba(38, 149, 219, 0.28); --m-on: #FFFFFF;
     }
     body.mode-service::before {
       content: ""; position: fixed; top: 0; left: 0; right: 0; height: 160px; z-index: -1; pointer-events: none;
@@ -247,7 +248,7 @@
     .phase-toggle { grid-template-columns: repeat(3, 1fr) !important; gap: 7px !important; padding: 6px !important; }
     #phaseStartBtn { --b-col: #24B47E; --b-grad: linear-gradient(180deg, #2DC48B 0%, #1C986A 100%); --b-glow: rgba(36, 180, 126, 0.35); --b-edge: #0f5c40; }
     #phaseEndBtn { --b-col: #D4841C; --b-grad: linear-gradient(180deg, #DF9628 0%, #B46510 100%); --b-glow: rgba(212, 132, 28, 0.32); --b-edge: #6b3c08; }
-    #phaseServiceBtn { --b-col: #3B82F6; --b-grad: linear-gradient(180deg, #4F8FF7 0%, #2563EB 100%); --b-glow: rgba(59, 130, 246, 0.35); --b-edge: #173c8c; }
+    #phaseServiceBtn { --b-col: #2695db; --b-grad: linear-gradient(180deg, #63bfff 0%, #2695db 46%, #1b82c7 52%, #1574b5 100%); --b-glow: rgba(21, 116, 181, 0.35); --b-edge: #0d4a75; }
     .phase-toggle button {
       flex-direction: column; gap: 4px !important; min-height: 62px; padding: 8px 4px !important; font-size: 12.5px; line-height: 1.15; text-align: center;
       background: linear-gradient(180deg, #2a3750 0%, #1b2537 100%) !important; color: #cbd5e1 !important;
@@ -262,6 +263,14 @@
     }
     .phase-toggle button.phase-active svg { color: #ffffff; }
     .phase-toggle button:active, .phase-toggle button.is-pressed { transform: translateY(4px) scale(.96) !important; box-shadow: 0 0 0 #0a0f1a, inset 0 2px 6px rgba(0,0,0,.35) !important; filter: brightness(.92); }
+    /* U54: wybrany „Nagrody i serwis” wygląda jak przycisk Crystal Sky (połysk, ciemna przerwa, podwójna neonowa obwódka) */
+    .phase-toggle #phaseServiceBtn.phase-active {
+      text-shadow: 0 1px 2px rgba(6, 28, 48, 0.55);
+      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.58), inset 0 -2px 4px rgba(8, 47, 73, 0.45), 0 0 0 2px #0d1526, 0 0 0 3.5px rgba(96, 194, 255, 0.78), 0 4px 12px rgba(21, 116, 181, 0.35) !important;
+    }
+    .phase-toggle #phaseServiceBtn:active, .phase-toggle #phaseServiceBtn.is-pressed {
+      box-shadow: inset 0 3px 7px rgba(5, 26, 46, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.25), 0 0 0 2px #0d1526, 0 0 0 3.5px rgba(125, 211, 252, 0.95), 0 1px 4px rgba(21, 116, 181, 0.25) !important;
+    }
     /* U50: przycisk zapisu i przyciski serwisu / zwrotu / dołożenia — większe i „klikające” */
     #confirmSaveBtn { transition: transform .09s ease, filter .09s ease, box-shadow .09s ease; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     #confirmSaveBtn:active:not(:disabled), #confirmSaveBtn.is-pressed:not(:disabled) { transform: translateY(3px) scale(.97); filter: brightness(.9); box-shadow: 0 3px 10px rgba(0,0,0,.5); }
@@ -542,6 +551,102 @@
     .lc-toast.is-visible {
       opacity: 1;
     }
+    /* U54: wariant Crystal Sky (kod od użytkownika) — zamiast zielonego w sekcji „Fizyczne nagrody” */
+    #topupActionBox .lc-neon-btn.btn-crystal-sky {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 96px;
+      height: 44px;
+      padding: 0 12px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      background: linear-gradient(
+        180deg,
+        #63bfff 0%,
+        #2695db 46%,
+        #1b82c7 52%,
+        #1574b5 100%
+      );
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      text-shadow: 0 1px 2px rgba(6, 28, 48, 0.55);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.58),
+        inset 0 -2px 4px rgba(8, 47, 73, 0.45),
+        0 0 0 2px #0d1526,
+        0 0 0 3.5px rgba(96, 194, 255, 0.78),
+        0 4px 12px rgba(21, 116, 181, 0.35);
+      transform: scale(1);
+      filter: none;
+      transition:
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.22s ease;
+    }
+    /* Miękkie wciśnięcie w osi Z po dotknięciu */
+    #topupActionBox .lc-neon-btn.btn-crystal-sky:active,
+    #topupActionBox .lc-neon-btn.btn-crystal-sky.is-pressed {
+      transform: scale(0.976);
+      filter: brightness(0.95);
+      box-shadow:
+        inset 0 3px 7px rgba(5, 26, 46, 0.65),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25),
+        0 0 0 2px #0d1526,
+        0 0 0 3.5px rgba(125, 211, 252, 0.95),
+        0 1px 4px rgba(21, 116, 181, 0.25);
+    }
+    /* Boczna pigułka stanu (nagrody; banknoty zostają bursztynowe) */
+    #topupActionBox .lc-stock-pill.stan-pill-crystal-sky {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #8fd3ff;
+      background: rgba(38, 149, 219, 0.16);
+      border: 1px solid rgba(96, 194, 255, 0.48);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    #topupActionBox .lc-stock-pill.stan-pill-crystal-sky.is-updated {
+      transform: scale(1.04);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 10px rgba(96, 194, 255, 0.35);
+    }
+    /* Napis „Dołożono” — po dodaniu > 0 */
+    #topupActionBox .lc-added-text.is-active.dolozono-crystal-sky {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #5ebdff;
+    }
+    /* Pole wpisywania ilości (blokada zoomu na iPhone) */
+    #topupActionBox .lc-qty-input.qty-input-crystal-sky {
+      width: 76px;
+      height: 44px;
+      border-radius: 11px;
+      background: #0b1220;
+      border: 1.5px solid rgba(96, 194, 255, 0.34);
+      color: #f8fafc;
+      font-size: 16px !important;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+    }
+    #topupActionBox .lc-qty-input.qty-input-crystal-sky:focus {
+      border-color: #60c2ff;
+      box-shadow: 0 0 0 3px rgba(38, 149, 219, 0.25);
+    }
+    /* kropka „Dźwięk: WŁ” też niebieska (zamiast zielonej) */
+    #topupActionBox .lc-sound-toggle:not(.is-muted) .lc-sound-dot { background: #60c2ff; box-shadow: 0 0 8px rgba(96, 194, 255, 0.75); }
+    /* nazwa automatu pod tytułem „Fizyczne nagrody” */
+    #topupActionBox .lc-title-col { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    #topupActionBox .lc-machine-name { font-size: 14px; font-weight: 700; color: #8fd3ff; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     /* dostosowanie do aplikacji: automat bez początku sezonu — przycisk nieaktywny */
     #topupActionBox .lc-neon-btn:disabled { filter: grayscale(0.6) brightness(0.8) !important; opacity: 0.45 !important; box-shadow: 0 0 0 2px #0b1120 !important; }
     /* w trybie „Nagrody i serwis” sekcja stoi sama (bez ramki „Fizyczne nagrody” aplikacji i bez dawnego nagłówka dokładania) */
@@ -1227,7 +1332,7 @@
 <body>
   <div class="lc-toast" id="lc-toast" aria-live="polite"></div>
   <div id="saveBadge" class="save-badge" aria-live="polite"></div>
-  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C11 · osobne dane, nie rusza prawdziwej aplikacji</div><h1>Lucky Cash <span class="sub" style="font-weight:600;">TEST C11</span></h1>
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C12 · osobne dane, nie rusza prawdziwej aplikacji</div><h1>Lucky Cash <span class="sub" style="font-weight:600;">TEST C12</span></h1>
   <div id="statusSub" class="sub">Gotowe</div>
   <div id="otherWindowBar" class="warn-card-banner hidden" style="position:sticky; top:0; z-index:21; margin:0 0 10px 0; background:#450a0a; border-color:#ef4444;">Dane zmieniono w innym oknie — odśwież. <button class="b-red" style="padding:6px 12px; margin-left:8px;" type="button" onclick="location.reload()">Odśwież</button></div>
   <div id="csvAgeBar" class="warn-card-banner" style="position:sticky; top:0; z-index:20; margin:0 0 10px 0;"></div>
@@ -3086,7 +3191,7 @@
     /* Dźwięk #1: „Miękki silikon” (160Hz -> 95Hz, 55ms) + delikatna wibracja */
     function lcPlaySoftSilicone() {
       if (!lcSoundEnabled) return;
-      try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+      try { if (navigator.vibrate) navigator.vibrate(12); else lcHapticTick(); } catch (e) {}
       try {
         const AudioContextRef = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextRef) return;
@@ -3110,6 +3215,21 @@
         osc.start(now);
         osc.stop(now + 0.06);
       } catch (e) {}
+    }
+
+    // U54: iPhone — Safari nie daje stronom wibracji, ale przełączenie systemowego przełącznika (<input type="checkbox" switch>,
+    // iOS 18 i nowsze) daje lekkie „tyknięcie”. Element jest niewidoczny i od razu usuwany; nie zmienia żadnych ustawień telefonu.
+    function lcHapticTick() {
+      const label = document.createElement("label");
+      label.setAttribute("aria-hidden", "true");
+      label.style.display = "none";
+      const inp = document.createElement("input");
+      inp.type = "checkbox";
+      inp.setAttribute("switch", "");
+      label.appendChild(inp);
+      document.head.appendChild(label);
+      label.click();
+      document.head.removeChild(label);
     }
 
     function lcShowToast(text) {
@@ -3158,18 +3278,19 @@
           '<div class="lc-card-top"><strong>' + escapeHtml(r.title) + "</strong>" + (r.bn ? "" : ' <span class="lc-card-price">· ' + escapeHtml(fmtPln(r.price)) + "/szt.</span>") + "</div>" +
           '<div class="lc-card-bottom">' +
             '<div class="lc-info-col">' +
-              '<div class="lc-added-text' + (a > 0 ? " is-active" : "") + '">Dołożono: +' + escapeHtml(lcFmtNum(a)) + " " + addedUnit + "</div>" +
-              '<span class="lc-stock-pill' + (r.bn ? " is-banknotes" : "") + '">Stan: ' + escapeHtml(lcFmtNum(r.stock)) + (r.bn ? " PLN" : " szt.") + "</span>" +
+              '<div class="lc-added-text dolozono-crystal-sky' + (a > 0 ? " is-active" : "") + '">Dołożono: +' + escapeHtml(lcFmtNum(a)) + " " + addedUnit + "</div>" +
+              '<span class="lc-stock-pill' + (r.bn ? " is-banknotes" : " stan-pill-crystal-sky") + '">Stan: ' + escapeHtml(lcFmtNum(r.stock)) + (r.bn ? " PLN" : " szt.") + "</span>" +
             "</div>" +
             '<div class="lc-controls-col">' +
-              '<input id="topupCardQty_' + r.key + '" type="number" inputmode="numeric" min="1" step="1" class="lc-qty-input" placeholder="' + (r.bn ? "Ile zł" : "Ile szt.") + '" aria-label="' + (r.bn ? "Kwota dla Banknoty" : "Ilość dla " + nr) + '">' +
-              '<button id="topupCardBtn_' + r.key + '" type="button" class="lc-neon-btn"' + (locked ? " disabled" : "") + ">" + escapeHtml(defLabel) + "</button>" +
+              '<input id="topupCardQty_' + r.key + '" type="number" inputmode="numeric" min="1" step="1" class="lc-qty-input qty-input-crystal-sky" placeholder="' + (r.bn ? "Ile zł" : "Ile szt.") + '" aria-label="' + (r.bn ? "Kwota dla Banknoty" : "Ilość dla " + nr) + '">' +
+              '<button id="topupCardBtn_' + r.key + '" type="button" class="lc-neon-btn btn-crystal-sky"' + (locked ? " disabled" : "") + ">" + escapeHtml(defLabel) + "</button>" +
             "</div>" +
           "</div>" +
         "</article>";
       }).join("");
       box.innerHTML = '<section class="lc-rewards-box">' +
-        '<div class="lc-header-row"><h2 class="lc-section-title">Fizyczne nagrody</h2>' +
+        '<div class="lc-header-row"><div class="lc-title-col"><h2 class="lc-section-title">Fizyczne nagrody</h2>' +
+          '<span class="lc-machine-name">' + escapeHtml(normalizeLegacyMachineName(st.activeMachine)) + "</span></div>" +
           '<button type="button" class="lc-sound-toggle' + (lcSoundEnabled ? "" : " is-muted") + '" id="lc-sound-toggle" aria-pressed="' + (lcSoundEnabled ? "true" : "false") + '">' +
           '<span class="lc-sound-dot"></span><span id="lc-sound-label">Dźwięk: ' + (lcSoundEnabled ? "WŁ" : "WYŁ") + "</span></button></div>" +
         '<div class="lc-cards-stack">' + cards + "</div></section>";
