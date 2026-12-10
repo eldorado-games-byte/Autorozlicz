@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#111111">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="LC TEST">
-  <title>Lucky Cash TEST C8</title>
+  <title>Lucky Cash TEST C10</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -280,6 +280,24 @@
       transform: translateY(3px) scale(.97); box-shadow: 0 1px 0 rgba(0,0,0,.45) !important; filter: brightness(.9);
     }
     .action-row-header { align-items: center; }
+    /* U52: dokładanie nagród — ramka na każdą nagrodę */
+    .topup-cards { display: flex; flex-direction: column; gap: 10px; }
+    .topup-card { display: grid; grid-template-columns: minmax(0, 1fr) 104px; grid-template-rows: auto auto; column-gap: 10px; row-gap: 8px; align-items: stretch;
+      padding: 11px; border-radius: 14px; border: 1px solid var(--m-border, #334155); background: #0f172a; transition: box-shadow .25s ease, border-color .25s ease; }
+    .topup-card .tc-head { grid-column: 1; grid-row: 1; min-width: 0; }
+    .topup-card .tc-name { display: block; font-size: 16px; font-weight: 800; color: #f1f5f9; line-height: 1.25; white-space: normal; overflow-wrap: anywhere; }
+    .topup-card .tc-meta { display: block; margin-top: 3px; font-size: 13.5px; color: #cbd5e1; line-height: 1.3; }
+    .topup-card .tc-meta b { color: #ffffff; font-size: 15px; white-space: nowrap; }
+    .topup-card .tc-added { display: block; margin-top: 2px; color: #86efac; font-weight: 800; }
+    .topup-card .tc-qty { grid-column: 1; grid-row: 2; width: 100%; min-height: 48px; font-size: 19px; font-weight: 700; box-sizing: border-box; }
+    .topup-card .topup-card-btn { grid-column: 2; grid-row: 1 / span 2; width: 100%; min-height: 96px; margin: 0; padding: 6px; font-size: 18px; font-weight: 900; border-radius: 13px; color: #ffffff;
+      background: linear-gradient(180deg, #22c55e 0%, #15803d 100%); border: 0; box-shadow: 0 4px 0 #0b4d26, inset 0 1px 0 rgba(255,255,255,.28);
+      transition: transform .09s ease, box-shadow .09s ease, filter .09s ease; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    .topup-card .topup-card-btn:active:not(:disabled), .topup-card .topup-card-btn.is-pressed:not(:disabled) { transform: translateY(3px) scale(.97); box-shadow: 0 1px 0 #0b4d26; filter: brightness(.92); }
+    .topup-card .topup-card-btn:disabled { background: #334155; color: #94a3b8; box-shadow: none; }
+    @keyframes tcAdded { 0% { box-shadow: 0 0 0 3px rgba(34,197,94,.9); border-color: #22c55e; } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+    .topup-card.just-added { animation: tcAdded 1.4s ease-out; }
+    #topupActionBox #topupFeedback { display: none !important; }
     /* U50: potwierdzenie zapisu — formularz zjeżdża w dół, duży zielony komunikat */
     .save-sheet { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
     .save-sheet * { pointer-events: none !important; }
@@ -954,7 +972,7 @@
 </head>
 <body>
   <div id="saveBadge" class="save-badge" aria-live="polite"></div>
-  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C8 · osobne dane, nie rusza prawdziwej aplikacji</div><h1>Lucky Cash <span class="sub" style="font-weight:600;">TEST C8</span></h1>
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C10 · osobne dane, nie rusza prawdziwej aplikacji</div><h1>Lucky Cash <span class="sub" style="font-weight:600;">TEST C10</span></h1>
   <div id="statusSub" class="sub">Gotowe</div>
   <div id="otherWindowBar" class="warn-card-banner hidden" style="position:sticky; top:0; z-index:21; margin:0 0 10px 0; background:#450a0a; border-color:#ef4444;">Dane zmieniono w innym oknie — odśwież. <button class="b-red" style="padding:6px 12px; margin-left:8px;" type="button" onclick="location.reload()">Odśwież</button></div>
   <div id="csvAgeBar" class="warn-card-banner" style="position:sticky; top:0; z-index:20; margin:0 0 10px 0;"></div>
@@ -1400,6 +1418,8 @@
             <span class="action-machine-line js-active-machine-name"></span>
           </span>
         </span>
+        <!-- U52: dawne sterowanie (lista + Ile + +1/+10/+40) zostaje ukryte — te same id, działa jak dotąd z kodu -->
+        <div id="topupLegacyControls" class="hidden">
         <div class="grid2" style="margin-bottom:6px;">
           <div><select id="topupTierSelect"></select></div>
           <div><input id="topupQtyInput" type="number" min="0.01" step="0.01" placeholder="Ile"></div>
@@ -1410,6 +1430,9 @@
           <button id="topupQuickBtn3" class="b-slate" type="button" onclick="safeRun(() => quickTopupPreset(2, this))">+3</button>
           <button id="topupBtnConfirm" class="b-green" type="button" onclick="safeRun(() => addPrizeTopup(this))">Dołóż</button>
         </div>
+        </div>
+        <!-- U52: osobna ramka dla każdej nagrody: nazwa i stan, pod spodem „Ile”, z prawej duży „Dołóż” -->
+        <div id="topupCards" class="topup-cards"></div>
         <div id="topupFeedback" class="topup-feedback hidden"></div>
       </div>
     </div>
@@ -2718,7 +2741,7 @@
       syncQuickTopupButtons();
     }
 
-    function addPrizeTopup(btnEl, explicitQty) {
+    function addPrizeTopup(btnEl, explicitQty, tierOverride) {
       const spec = getMachineSpec(st.activeMachine);
       if (spec.prizeTiers === 0) return;
       if (editingRecordId) { msg("Nagrody dokładasz poza edycją: zakończ edycję („Zapisz” albo „Anuluj edycję”), potem naciśnij „Dołóż”."); return; }
@@ -2726,7 +2749,7 @@
       if (!serviceMode) { msg("Nagrody dokładasz w trybie „Nagrody i serwis” — po spisie liczników."); return; }
       if (isEndSettlementLocked()) { msg("Najpierw wpisz początek sezonu tego automatu (stany początkowe), potem dokładaj nagrody."); return; }
       if (st.seasonClosed && st.seasonClosed[st.pointName + "::" + (Number(st.year) || new Date().getFullYear())]) { msg("Sezon tego punktu jest zakończony — nie można dokładać nagród."); return; }
-      const tierKey = document.getElementById("topupTierSelect").value;
+      const tierKey = tierOverride || document.getElementById("topupTierSelect").value;
       const qty = explicitQty !== undefined ? numVal(explicitQty) : numVal(document.getElementById("topupQtyInput").value);
       if (qty <= 0) {
         msg("Wpisz liczbę nagród lub kwotę do dołożenia");
@@ -2781,6 +2804,62 @@
       flashInputAdded(startInpId);
       showTopupFeedback("Dodano +" + cleanNum(qty) + unitTxt + " (" + tierLabel + ") · stan pocz. teraz: " + newStartTotal + unitTxt);
       showSaveBadge("Dołożono +" + cleanNum(qty) + unitTxt, tierLabel + " · " + getActiveMachineDisplayLabel(), "Stan teraz: " + newStartTotal + unitTxt);
+      return true;
+    }
+
+    // U52: ramki dokładania — każda nagroda osobno (bez rozwijanej listy i bez +1/+10/+40)
+    function topupCardRows() {
+      const spec = getMachineSpec(st.activeMachine);
+      if (!spec || spec.prizeTiers === 0) return [];
+      const val = id => { const el = document.getElementById(id); return el ? el.value : ""; };
+      const keys = spec.prizeTiers === 1 ? ["sp"] : PRIZE_PREFIXES.slice(1, 1 + spec.prizeTiers);
+      const rows = keys.map((k, i) => {
+        const def = getPrizeDefForTier(spec, i) || {};
+        return { key: k, title: "Nagroda " + (i + 1) + (def.name ? " — " + def.name : ""), price: numVal(val(k + "ValInput")), stock: cleanNum(numVal(val(k + "StartInput"))), bn: false };
+      });
+      if (spec.prizeTiers > 1 && spec.hasBanknotes) rows.push({ key: "bn", title: "Banknoty", price: 0, stock: cleanNum(numVal(val("bnStartInput"))), bn: true });
+      return rows;
+    }
+
+    function renderTopupCards() {
+      const box = document.getElementById("topupCards");
+      if (!box) return;
+      const on = serviceMode && st.phase === "end";
+      const rows = on ? topupCardRows() : [];
+      const keep = {};
+      box.querySelectorAll("input.tc-qty").forEach(inp => { if (inp.value !== "") keep[inp.id] = inp.value; });
+      const focusedId = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains("tc-qty") ? document.activeElement.id : "";
+      if (!rows.length) { box.innerHTML = ""; return; }
+      const sn = getCurrentTypedOrSavedSerial(st.pointName, st.activeMachine);
+      const ups = isValidSerialNumber(sn) ? getUnconsumedTopups(st.pointName, st.activeMachine, sn) : [];
+      const added = k => cleanNum(ups.filter(ev => (ev.tierKey || "sp") === k).reduce((a, ev) => a + numVal(ev.qty), 0));
+      const locked = isEndSettlementLocked();
+      box.innerHTML = rows.map(r => {
+        const unit = r.bn ? " zł" : " szt.";
+        const stockTxt = r.bn ? fmtPln(r.stock) : r.stock + " szt.";
+        const a = added(r.key);
+        const meta = (r.price > 0 ? escapeHtml(fmtPln(r.price)) + "/szt. · " : "") + "stan: <b>" + escapeHtml(stockTxt) + "</b>" +
+          (a > 0 ? '<span class="tc-added">dołożone od ostatniego spisu: +' + escapeHtml(String(a)) + escapeHtml(unit) + "</span>" : "");
+        return '<div class="topup-card" data-tier="' + r.key + '">' +
+          '<div class="tc-head"><span class="tc-name">' + escapeHtml(r.title) + '</span><span class="tc-meta">' + meta + "</span></div>" +
+          '<input id="topupCardQty_' + r.key + '" class="tc-qty" type="number" min="0" step="' + (r.bn ? "0.01" : "1") + '" inputmode="' + (r.bn ? "decimal" : "numeric") + '" placeholder="' + (r.bn ? "Ile zł" : "Ile szt.") + '"' +
+          ' onkeydown="if (event.key === \'Enter\') { event.preventDefault(); safeRun(() => addPrizeTopupCard(\'' + r.key + '\', document.getElementById(\'topupCardBtn_' + r.key + '\'))); }">' +
+          '<button id="topupCardBtn_' + r.key + '" class="topup-card-btn" type="button"' + (locked ? " disabled" : "") + ' onclick="safeRun(() => addPrizeTopupCard(\'' + r.key + '\', this))">Dołóż</button>' +
+          "</div>";
+      }).join("");
+      Object.keys(keep).forEach(id => { const el = document.getElementById(id); if (el) el.value = keep[id]; });
+      if (focusedId) { const el = document.getElementById(focusedId); if (el) try { el.focus({ preventScroll: true }); } catch (e) {} }
+    }
+
+    function addPrizeTopupCard(tierKey, btnEl) {
+      const inp = document.getElementById("topupCardQty_" + tierKey);
+      const qty = numVal(inp && inp.value);
+      if (!(qty > 0)) { msg("Wpisz, ile dokładasz (" + (tierKey === "bn" ? "kwota w zł" : "liczba sztuk") + ")"); if (inp) { flashInputAdded(inp.id); try { inp.focus(); } catch (e) {} } return; }
+      if (!addPrizeTopup(btnEl, qty, tierKey)) return;
+      const inp2 = document.getElementById("topupCardQty_" + tierKey);
+      if (inp2) { inp2.value = ""; try { inp2.blur(); } catch (e) {} }
+      const card = document.querySelector('#topupCards .topup-card[data-tier="' + tierKey + '"]');
+      if (card) { card.classList.remove("just-added"); void card.offsetWidth; card.classList.add("just-added"); }
     }
 
     // 21.1: zapisany odczyt, który obejmuje dane dołożenie / serwis / zwrot (null = wpis z bieżącego okresu)
@@ -5625,7 +5704,7 @@
       const info = document.getElementById("svcInfoLine"), stock = document.getElementById("svcStockBox"), hist = document.getElementById("svcHistoryBox");
       const on = serviceMode && st.phase === "end";
       [info, stock, hist].forEach(el => { if (el && !on) { el.classList.add("hidden"); el.innerHTML = ""; } });
-      if (!on) return;
+      if (!on) { renderTopupCards(); return; }
       const spec = getMachineSpec(st.activeMachine);
       const hasPrizes = spec && spec.prizeTiers > 0 && spec.hasPrizeCounter !== false;
       if (info) {
@@ -5634,11 +5713,8 @@
           "Wszystko trafi do najbliższego spisu liczników.";
         info.classList.remove("hidden");
       }
-      if (stock) {
-        const rows = hasPrizes ? svcStockRowsHtml() : "";
-        stock.innerHTML = rows ? '<span class="svc-stock-title">Stan nagród w automacie (do następnego spisu)</span>' + rows : "";
-        stock.classList.toggle("hidden", !rows);
-      }
+      if (stock) { stock.innerHTML = ""; stock.classList.add("hidden"); }   // U52: stan nagród jest w ramkach dokładania
+      renderTopupCards();
       if (hist) {
         const yr = Number(st.year) || new Date().getFullYear();
         const ev = buildMachineEventsHtml(st.pointName, st.activeMachine, yr);
@@ -6264,18 +6340,29 @@
       const savedLabel = normM + " [" + rawSerial + "]" + (st.phase === "start" ? " · początek sezonu" : " · odczyt");
       let nextLabel = existingRec ? "" : null;
       if (advanceToNext && !existingRec) {
+        // U51: „i następny” idzie do najbliższego automatu, który w tym trybie nie jest jeszcze zrobiony (zrobione pomija,
+        // po końcu listy wraca na początek); komunikat „wszystkie” dopiero wtedy, gdy naprawdę nic nie zostało
         const curIdx = list.indexOf(nextSlot);
-        if (curIdx >= 0 && curIdx + 1 < list.length) {
-          const nextS = list[curIdx + 1];
+        const prog = pointStepProgress(st.pointName, st.phase);
+        let nextS = null;
+        for (let k = 1; curIdx >= 0 && k < list.length; k++) {
+          const s = list[(curIdx + k) % list.length];
+          if (prog.left.indexOf(s) >= 0) { nextS = s; break; }
+        }
+        if (nextS) {
+          const wrapped = list.indexOf(nextS) < curIdx;
           st.activeSlotId = nextS;
           st.activeMachine = normalizeLegacyMachineName(nextS.split("::")[0] || nextS);
           prepareMachineForm(st.activeMachine);
-          statusMsg += " → następny: " + getActiveMachineDisplayLabel();
-          nextLabel = "Następny: " + getActiveMachineDisplayLabel();
+          statusMsg += " → następny: " + getActiveMachineDisplayLabel() + " (zostało " + prog.left.length + " z " + prog.need.length + ")";
+          nextLabel = "Następny: " + getActiveMachineDisplayLabel() + (wrapped ? " (od początku listy)" : "") +
+            " · zostało jeszcze " + prog.left.length + " z " + prog.need.length;
         } else {
           prepareMachineForm(normM);
-          statusMsg += " → koniec listy w punkcie";
-          nextLabel = "To był ostatni automat w punkcie";
+          const allTxt = st.phase === "start" ? "Wszystkie automaty w punkcie mają początek sezonu" : "Wszystkie automaty w punkcie spisane";
+          const noStartTxt = prog.noStart.length ? " · bez początku sezonu: " + prog.noStart.map(slotDisplayLabel).join(", ") : "";
+          statusMsg += " → " + allTxt + noStartTxt;
+          nextLabel = allTxt + noStartTxt;
         }
       } else {
         prepareMachineForm(normM);
@@ -6285,6 +6372,29 @@
       uiPaint();
       playSaveTransition(sheetSnap, Boolean(advanceToNext && !existingRec));
       showSaveBadge(existingRec ? "Zaktualizowano" : "Zapisano", savedLabel, nextLabel || "");
+    }
+
+    // U51: postęp w punkcie dla trybu. Początek sezonu: zrobiony = ma początek sezonu. Odczyt liczników: liczą się automaty
+    // z początkiem sezonu, zrobiony = ma odczyt z datą wpisu (na kafelku: niebieski = odczytany dziś)
+    function slotDisplayLabel(slotId) {
+      const mName = normalizeLegacyMachineName(String(slotId || "").split("::")[0] || slotId);
+      const sn = getSlotSerial(st.pointName, slotId, mName);
+      return mName + (sn ? " [" + sn + "]" : "");
+    }
+    function pointStepProgress(pt, phase) {
+      const yr = Number(st.year) || new Date().getFullYear();
+      const list = getMachinesForPoint(pt);
+      const info = list.map(slotId => {
+        const mName = normalizeLegacyMachineName(String(slotId || "").split("::")[0] || slotId);
+        const sn = getSlotSerial(pt, slotId, mName);
+        const hasStart = hasRecordedOrKnownStart(pt, mName, yr, null, sn);
+        const done = phase === "start" ? hasStart : (hasStart && getTileState(pt, mName, sn, yr) === "done");
+        return { slotId, hasStart, done };
+      });
+      const need = info.filter(x => phase === "start" || x.hasStart).map(x => x.slotId);
+      const left = info.filter(x => (phase === "start" || x.hasStart) && !x.done).map(x => x.slotId);
+      const noStart = phase === "start" ? [] : info.filter(x => !x.hasStart).map(x => x.slotId);
+      return { list, need, left, noStart };
     }
 
     // 3.1 / 3.2: poprawka starszego wpisu przechodzi na następne odczyty tego automatu (do najbliższego „Początku sezonu”)
@@ -8949,7 +9059,7 @@
 
     // U50: przyciski wyraźnie się „wciskają” także przy krótkim dotknięciu (iPhone pokazuje :active tylko z obsługą dotyku)
     (function setupPressFx() {
-      const SEL = ".phase-toggle button, #confirmSaveBtn, #addServiceBtn, #addRefundBtn, #saveServiceBtn, #saveRefundBtn, #topupBtnConfirm, #topupQuickBtn1, #topupQuickBtn2, #topupQuickBtn3";
+      const SEL = ".phase-toggle button, .topup-card-btn, #confirmSaveBtn, #addServiceBtn, #addRefundBtn, #saveServiceBtn, #saveRefundBtn, #topupBtnConfirm, #topupQuickBtn1, #topupQuickBtn2, #topupQuickBtn3";
       try { document.addEventListener("touchstart", () => {}, { passive: true }); } catch (e) {}
       const release = (btn) => {
         const t0 = Number(btn.dataset.pressT0 || 0), left = Math.max(0, 140 - (Date.now() - t0));
