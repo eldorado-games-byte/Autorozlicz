@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#111111">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="LC TEST">
-  <title>Lucky Cash TEST C17</title>
+  <title>Lucky Cash TEST C18</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -431,6 +431,18 @@
       transform: translateY(3px) scale(.97); box-shadow: 0 1px 0 rgba(0,0,0,.45) !important; filter: brightness(.9);
     }
     .action-row-header { align-items: center; }
+    /* U65: w blokach liczników podpisy i pola zawsze równo od góry (podpowiedź „START = 0” pod polem nie przesuwa kolumny obok) */
+    .cash-counter-block .grid2 > div, .prize-sub-slot .grid2 > div, #multiMetersList .grid2 > div { justify-content: flex-start; }
+    /* U66: podpis pola do wpisania w tym trybie — trzy warianty do wyboru (a: kolor trybu, b: jasny biały, c: kolor trybu z płynnym pulsowaniem) */
+    .label.lc-edit-lbl { transition: color 0.3s ease, text-shadow 0.3s ease; }
+    body.lbl-hl-a .label.lc-edit-lbl { color: var(--m-text) !important; font-weight: 800; }
+    body.lbl-hl-b .label.lc-edit-lbl { color: #ffffff !important; font-weight: 800; text-shadow: 0 0 8px rgba(255, 255, 255, 0.38); }
+    body.lbl-hl-c .label.lc-edit-lbl { color: var(--m-text) !important; font-weight: 800; animation: lcLblBreath 2.6s ease-in-out infinite; }
+    @keyframes lcLblBreath {
+      0%, 100% { filter: brightness(1); text-shadow: 0 0 0 rgba(0, 0, 0, 0); }
+      50% { filter: brightness(1.45); text-shadow: 0 0 10px var(--m-primary, #f59e0b); }
+    }
+    @media (prefers-reduced-motion: reduce) { body.lbl-hl-c .label.lc-edit-lbl { animation: none; } }
     /* U61: dolny „Podlicz” — kolor i wygląd górnego „Podlicz” (turkus: połysk, ciemna przerwa, obwódka); rozmiar bez zmian */
     #podliczBtn {
       border: none; color: #ffffff; letter-spacing: -0.01em;
@@ -1681,6 +1693,16 @@
       align-items: flex-start;
       gap: 2px;
     }
+    /* U65: nazwa automatu z [SN] zawsze w jednej linii — w nagłówkach pod tytułem, na całą szerokość, wyrównana do lewej */
+    .meter-title.mt-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; row-gap: 2px; align-items: center; }
+    .meter-title.mt-grid > .meters-main-title, .meter-title.mt-grid > .prizes-sec-heading { display: contents; }
+    .meter-title.mt-grid > .meter-title-right { grid-row: 1; grid-column: 2; }
+    .meter-title.mt-grid > .meters-main-title > span:first-child, .meter-title.mt-grid > .prizes-sec-heading > span:first-child { grid-row: 1; grid-column: 1; font-size: 18px; font-weight: 900; color: #f8fafc; line-height: 1.25; }
+    .meter-title.mt-grid .js-active-machine-name, .meter-title.mt-grid .meters-stations-sub { grid-column: 1 / -1; }
+    .meter-title.mt-grid .js-active-machine-name { font-size: 18px; font-weight: 900; line-height: 1.25; text-align: left; }
+    .js-active-machine-name, .lc-fit-1l { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .action-title-stack { min-width: 0; max-width: 100%; }
+    .lc-nw { white-space: nowrap; }
     .meters-stations-sub { font-size: 14px; font-weight: 800; color: #bae6fd; line-height: 1.2; }
     .prizes-sec-heading {
       font-size: 18px;
@@ -1773,6 +1795,14 @@
       font-size: 12px;
       font-weight: 700;
     }
+    /* U63: liczniki podświetlone w trakcie edycji zapisanego wpisu — puls przy wejściu, potem spokojne świecenie w kolorze trybu */
+    .meter-box.is-edit-focus { border-color: var(--m-primary, #f59e0b) !important; box-shadow: 0 0 0 2px var(--m-primary, #f59e0b), 0 0 18px var(--m-glow, rgba(245, 158, 11, 0.35)); transition: box-shadow 0.4s ease; }
+    .meter-box.is-edit-focus.is-edit-pulse { animation: lcEditPulse 1.1s ease-in-out 2; }
+    @keyframes lcEditPulse {
+      0%, 100% { box-shadow: 0 0 0 2px var(--m-primary, #f59e0b), 0 0 18px var(--m-glow, rgba(245, 158, 11, 0.35)); }
+      50% { box-shadow: 0 0 0 4px var(--m-primary, #f59e0b), 0 0 34px var(--m-primary, #f59e0b); }
+    }
+    .edit-mode-banner { scroll-margin-top: 96px; font-size: 13px !important; }
     .edit-mode-banner {
       background: #1e1b4b;
       border: 1px solid #818cf8;
@@ -2034,6 +2064,12 @@
     .entry-card:last-child { margin-bottom: 0; }
     .entry-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
     .entry-title-wrap { flex: 1; min-width: 0; cursor: pointer; }
+    /* U65: nagłówek wpisu — data z nazwą automatu i [SN] w jednej linii na całą szerokość, pod spodem znaczniki, obok przyciski */
+    .entry-head.ec-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; row-gap: 6px; align-items: center; }
+    .entry-head.ec-grid > .entry-title-wrap { display: contents; }
+    .entry-head.ec-grid .ec-l1 { grid-column: 1 / -1; font-size: 15px; cursor: pointer; }
+    .entry-head.ec-grid .ec-l2 { grid-column: 1; min-width: 0; cursor: pointer; line-height: 1.5; }
+    .entry-head.ec-grid > div:last-child { grid-column: 2; }
     .entry-badge { display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 5px; margin-left: 6px; vertical-align: middle; }
     .entry-badge-start { background: #1e3a8a; color: #bfdbfe; border: 1px solid #60a5fa; }
     .entry-badge-end { background: #064e3b; color: #a7f3d0; border: 1px solid #34d399; }
@@ -2093,7 +2129,7 @@
     }
     .exp-row td { font-size: 11px; color: #94a3b8; padding-top: 0; }
     /* U62: „Edytuj” w podsumowaniu — wygląd górnego niebieskiego „+ Punkt” (Crystal Sky); rozmiar bez zmian */
-    .edit-btn {
+    .edit-btn, .ev-fix-btn {
       padding: 8px 11px; font-size: 12px; font-weight: 800; border-radius: 9px; margin: 0 2px; border: none; color: #ffffff;
       background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 48%, var(--sky-bot) 100%);
       text-shadow: 0 1px 2px rgba(6, 28, 48, 0.5);
@@ -2101,11 +2137,24 @@
       transform: scale(1); -webkit-tap-highlight-color: transparent;
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.18s ease;
     }
-    .edit-btn:hover:not(:disabled) { filter: none; }
-    .edit-btn:active:not(:disabled), .edit-btn.is-pressed:not(:disabled) {
+    .edit-btn:hover:not(:disabled), .ev-fix-btn:hover:not(:disabled) { filter: none; }
+    .edit-btn:active:not(:disabled), .edit-btn.is-pressed:not(:disabled), .ev-fix-btn:active:not(:disabled) {
       transform: scale(0.974); filter: brightness(0.96);
       box-shadow: inset 0 3px 7px rgba(5, 26, 46, 0.62), 0 0 0 2px #0f172a, 0 0 0 3.5px rgba(125, 211, 252, 0.95);
     }
+    /* U64: lista zdarzeń — większe wiersze i przyciski, starsze zablokowane zwinięte */
+    .ev-list-title { display: block; font-size: 12px; color: #93c5fd; margin-bottom: 2px; }
+    .ev-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 4px 9px 0; border-top: 1px dashed #1e293b; font-size: 14px; line-height: 1.3; }
+    .ev-row .ev-txt { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .ev-row .ev-date { color: #94a3b8; font-size: 12.5px; white-space: nowrap; }
+    .ev-row .ev-amt { font-size: 15px; font-weight: 800; white-space: nowrap; }
+    .ev-row .ev-btn { flex: 0 0 auto; min-width: 78px; height: 36px; padding: 0 14px; font-size: 13px; font-weight: 800; border-radius: 10px; margin: 0 4px 0 0; }
+    .ev-row .ev-lock-btn { background: #1e293b; color: #94a3b8; opacity: 0.7; box-shadow: none; }
+    .ev-list .ev-row.ev-old { display: none; }
+    .ev-list.show-old .ev-row.ev-old { display: flex; }
+    .ev-more-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; margin: 6px 0 4px; padding: 9px 12px; min-height: 40px; font-size: 13px; font-weight: 700; color: #93c5fd; background: #0b1120; border: 1px solid #1e3a5f; border-radius: 10px; }
+    .ev-more-btn .ev-more-chev { transition: transform 0.2s ease; color: #64748b; }
+    .ev-more-btn.is-open .ev-more-chev { transform: rotate(180deg); }
     /* U62: „Usuń” w podsumowaniu i historii — wygląd górnego „Usuń punkt” (rubin: połysk, ciemna przerwa, różowa obwódka); rozmiar bez zmian */
     .del-btn {
       padding: 8px 11px; font-size: 12px; font-weight: 800; border-radius: 9px; min-width: 66px; margin: 0 2px; border: none; color: #ffffff;
@@ -2141,11 +2190,11 @@
   <div class="lc-toast" id="lc-toast" aria-live="polite"></div>
   <div id="saveBadge" class="save-badge" aria-live="polite"></div>
   <!-- U56: górna część wg kodu „Crystal Unified” od użytkownika (nagłówek, karty, przyciski 3D); id i funkcje bez zmian -->
-  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C17 · osobne dane, nie rusza prawdziwej aplikacji</div>
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C18 · osobne dane, nie rusza prawdziwej aplikacji</div>
   <header class="lc-header lc-ui" id="lcHeader">
     <div class="lc-header-top">
       <div class="lc-title-cluster">
-        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C17</span>
+        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C18</span>
       </div>
       <button type="button" class="lc-sound-toggle" id="lcSoundBtn" aria-pressed="true"><span class="lc-sound-led"></span><span id="lcSoundText">Dźwięk: WŁ</span></button>
     </div>
@@ -2300,10 +2349,6 @@
   </section>
 
   <div id="machineCard" class="card">
-    <div id="editingEntryBanner" class="edit-mode-banner hidden">
-      <span id="editingEntryBannerText"><strong>Tryb edycji zapisanego wpisu</strong></span>
-      <button class="b-slate" style="padding:5px 10px; font-size:11px;" type="button" onclick="safeRun(cancelEditEntry)">Anuluj edycję</button>
-    </div>
 
     <div class="tool-frame">
       <div class="tool-tiles">
@@ -2413,6 +2458,7 @@
         <span class="lbl">Nagrody i<br>serwis</span>
       </button>
     </div>
+    <div id="lcHlSwitch" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;border:1px dashed #b91c1c;border-radius:12px;font-size:12px;color:#fecaca;"><span style="font-weight:800;">TEST · podświetlenie pól:</span><button type="button" class="lc-hl-opt" data-v="a" onclick="lcSetLabelVariant('a')">A kolor</button><button type="button" class="lc-hl-opt" data-v="b" onclick="lcSetLabelVariant('b')">B biały</button><button type="button" class="lc-hl-opt" data-v="c" onclick="lcSetLabelVariant('c')">C puls</button><style>#lcHlSwitch .lc-hl-opt{padding:7px 12px;font-size:12px;font-weight:800;border-radius:9px;background:#1e293b;color:#e2e8f0;border:1px solid #475569;min-height:34px}#lcHlSwitch .lc-hl-opt.is-on{background:#b91c1c;border-color:#fca5a5;color:#fff}</style></div>
     <div id="modePill" class="mode-pill"><span class="mode-dot"></span><span id="modePillText">Tryb</span></div>
     <div id="svcInfoLine" class="svc-info hidden"></div>
     <div id="modeBanner" class="hidden"><strong id="modeTitle"></strong><span id="modeDesc"></span></div>
@@ -2436,6 +2482,11 @@
       <div id="meterReversalBannerText">Popraw czerwone pola liczników przed zapisaniem odczytu.</div>
     </div>
 
+    <!-- U63: napis edycji stoi tuż nad polami wpisu (Płatność kartą / liczniki), a nie na górze karty -->
+    <div id="editingEntryBanner" class="edit-mode-banner hidden">
+      <span id="editingEntryBannerText"><strong>Tryb edycji zapisanego wpisu</strong></span>
+      <button class="b-slate" style="padding:7px 12px; font-size:12px;" type="button" onclick="safeRun(cancelEditEntry)">Anuluj edycję</button>
+    </div>
     <div id="machineCardBox" class="card-entry-box">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
         <span class="label label-compact" style="margin:0; color:#7dd3fc;">
@@ -2467,8 +2518,8 @@
     </div>
 
     <div id="standardMetersWrap" class="meter-box">
-      <div class="meter-title">
-        <span class="meters-main-title"><span>Liczniki: <span class="machine-tag js-active-machine-name"></span></span></span>
+      <div class="meter-title mt-grid">
+        <span class="meters-main-title"><span>Liczniki</span><span class="machine-tag js-active-machine-name"></span></span>
         <span id="singleMetersSummaryLabel" class="sub meter-title-right" style="margin:0;">przyjęto: 0</span>
       </div>
 
@@ -2572,7 +2623,7 @@
     </div>
 
     <div id="multiMetersWrap" class="meter-box hidden">
-      <div class="meter-title">
+      <div class="meter-title mt-grid">
         <span id="multiMetersTitle" class="meters-main-title">Liczniki automatu</span>
         <span id="multiMetersDiffLabel" class="sub meter-title-right" style="margin:0;">suma różnic: 0</span>
       </div>
@@ -2580,7 +2631,7 @@
     </div>
 
     <div id="prizesSectionBox" class="meter-box">
-      <div class="meter-title">
+      <div class="meter-title mt-grid">
         <span id="prizesSectionTitle" class="prizes-sec-heading"><span>Fizyczne nagrody</span><span class="prizes-machine-centered js-active-machine-name"></span></span>
         <span id="prizesCostLabel" class="sub meter-title-right" style="margin:0;">wydane: 0 szt. · koszt: 0</span>
       </div>
@@ -3413,9 +3464,49 @@
       return sn ? name + (regLabelOf(sn) ? " " + regLabelOf(sn) : "") + " [SN: " + sn + "]" : name;
     }
 
+    // U65: nazwa automatu z [SN] w jednej linii — jeśli się nie mieści, czcionka maleje najwyżej o 18%
+    let lcFitRaf = 0;
+    function lcFitNames() {
+      lcFitRaf = 0;
+      try { lcMarkEditLabels(); } catch (e) {}
+      document.querySelectorAll(".js-active-machine-name, .lc-fit-1l").forEach(el => {
+        if (!el.offsetParent) return;
+        el.style.fontSize = "";
+        const cw = el.clientWidth, sw = el.scrollWidth;
+        if (!cw || sw <= cw + 0.5) return;
+        const base = parseFloat(getComputedStyle(el).fontSize) || 14;
+        el.style.fontSize = Math.max(base * 0.82, base * cw / sw - 0.15).toFixed(2) + "px";
+      });
+    }
+    // U66: podpis pola, które w tym trybie się wpisuje (np. „Elektroniczny końcowy” w odczycie), jest wyróżniony
+    const LC_HL_KEY = "LUCKYCASH_PODSWIETLENIE";
+    function lcLabelVariant() { try { const v = localStorage.getItem(LC_HL_KEY); return v === "b" || v === "c" ? v : "a"; } catch (e) { return "a"; } }
+    function lcApplyLabelVariant(v) {
+      ["a", "b", "c"].forEach(x => document.body.classList.toggle("lbl-hl-" + x, x === v));
+      document.querySelectorAll(".lc-hl-opt").forEach(b => b.classList.toggle("is-on", b.dataset.v === v));
+    }
+    function lcSetLabelVariant(v) { try { localStorage.setItem(LC_HL_KEY, v); } catch (e) {} lcApplyLabelVariant(v); if (typeof lcNavClick === "function") lcNavClick(); }
+    function lcMarkEditLabels() {
+      const isStart = st.phase === "start";
+      document.querySelectorAll("#standardMetersWrap input, #multiMetersWrap input, #prizesSectionBox input, #machineCardBox input").forEach(inp => {
+        const lbl = inp.parentElement && inp.parentElement.querySelector(":scope > .label");
+        if (!lbl) return;
+        const id = inp.id || "";
+        const field = !/ValInput$/.test(id) && !inp.classList.contains("calc-field") && (isStart ? !inp.dataset.endField : !!inp.dataset.endField);
+        const on = field && !serviceMode && !inp.readOnly && !inp.disabled && !!inp.offsetParent;
+        lbl.classList.toggle("lc-edit-lbl", on);
+      });
+    }
+    function lcScheduleFitNames() {
+      if (lcFitRaf) return;
+      try { lcFitRaf = requestAnimationFrame(lcFitNames); } catch (e) { lcFitNames(); }
+    }
+    try { window.addEventListener("resize", lcScheduleFitNames); window.addEventListener("orientationchange", lcScheduleFitNames); } catch (e) {}
+
     function updateActiveMachineTags() {
       const label = getActiveMachineDisplayLabel();
-      document.querySelectorAll(".js-active-machine-name").forEach(el => { el.textContent = label; });
+      document.querySelectorAll(".js-active-machine-name").forEach(el => { el.textContent = label; el.title = label; });
+      lcScheduleFitNames();
       const bannerName = document.getElementById("activePointBannerName");
       const bannerMeta = document.getElementById("activePointBannerMeta");
       if (bannerName) bannerName.textContent = st.pointName || "Punkt";
@@ -4454,6 +4545,21 @@
       });
       (root || document).querySelectorAll(".ev-lock-btn").forEach(btn => { btn.onclick = () => safeRun(() => deleteEventById(btn.dataset.ev)); });
       (root || document).querySelectorAll(".ev-fix-btn").forEach(btn => { btn.onclick = () => safeRun(() => fixMoneyEventById(btn.dataset.ev)); });
+      // U64: rozwijanie / zwijanie starszych zablokowanych zdarzeń (zapamiętane do odświeżenia listy)
+      (root || document).querySelectorAll(".ev-more-btn").forEach(btn => {
+        btn.onclick = () => safeRun(() => {
+          const key = btn.dataset.key, list = btn.closest(".ev-list");
+          const open = !lcEvOpen.has(key);
+          if (open) lcEvOpen.add(key); else lcEvOpen.delete(key);
+          document.querySelectorAll(".ev-more-btn").forEach(b => {
+            if (b.dataset.key !== key) return;
+            const l = b.closest(".ev-list"); if (l) l.classList.toggle("show-old", open);
+            b.classList.toggle("is-open", open); b.setAttribute("aria-expanded", open ? "true" : "false");
+            b.firstChild.textContent = open ? "Ukryj starsze zdarzenia" : "Pokaż starsze zdarzenia (" + b.dataset.n + ")";
+          });
+          if (typeof lcNavClick === "function") lcNavClick();
+        });
+      });
     }
 
     function hasPositiveStartInState(data, machineName) {
@@ -4749,6 +4855,7 @@
     })();
 
     function updateStartGuardsUi() {
+      lcScheduleFitNames();   // U66: po zmianie blokad pól odśwież wyróżnione podpisy
       const isEndMode = st.phase === "end";
       const missingReasons = isEndMode ? getMissingStartChecklist(st.pointName, st.activeMachine, st.year, st) : [];
       const lockByMissing = isEndMode && missingReasons.length > 0;
@@ -6091,7 +6198,7 @@
 
       if (isMultiCounter) {
         document.getElementById("multiMetersTitle").innerHTML =
-          `<span>Liczniki: <span class="machine-tag js-active-machine-name"></span></span><span class="meters-stations-sub">${escapeHtml(formatStationsCountLabel(spec.counters.length))}</span>`;
+          `<span>Liczniki</span><span class="machine-tag js-active-machine-name"></span><span class="meters-stations-sub">${escapeHtml(formatStationsCountLabel(spec.counters.length))}</span>`;
         const list = document.getElementById("multiMetersList");
         list.innerHTML = "";
         st.subCounters = normalizeSubCountersArray(st.subCounters, spec);
@@ -6381,6 +6488,8 @@
         editBanner.classList.toggle("hidden", !editingRecordId);
         if (editingRecordId) document.getElementById("editingEntryBannerText").innerHTML = "<strong>Tryb edycji zapisanego wpisu</strong> — popraw wartości i kliknij „Zapisz poprawiony wpis”.";
       }
+      // U63: liczniki podświetlone przez cały czas edycji zapisanego wpisu
+      ["standardMetersWrap", "multiMetersWrap"].forEach(id => { const el = document.getElementById(id); if (el) { el.classList.toggle("is-edit-focus", !!editingRecordId); if (!editingRecordId) el.classList.remove("is-edit-pulse"); } });
       if (saveBtn) saveBtn.textContent = editingRecordId ? "Zapisz poprawiony wpis" : (st.phase === "start" ? "Zapisz stan początkowy i następny" : "Zapisz odczyt i następny");
       { const ml = document.getElementById("pulseMultLine"); if (ml) ml.textContent = "Mnożnik impulsów: " + String(st.pulseMult === "" ? spec.mult : st.pulseMult); }
 
@@ -6394,6 +6503,7 @@
 
       if (!editingRecordId) preEditForm = { entryDate: st.entryDate, year: st.year, phase: st.phase };
       editingRecordId = rec.id;
+      serviceMode = false;   // U63: edycja wpisu pokazuje liczniki, więc wychodzi z trybu „Nagrody i serwis”
       const normM = normalizeLegacyMachineName(rec.machine);
       st.activeMachine = normM;
       const slots = getMachinesForPoint(st.pointName);
@@ -6440,7 +6550,22 @@
       recalc();
       uiPaint();
       msg("Edytujesz wpis: " + normM + " (" + st.entryDate + ")");
-      try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) {}
+      lcScrollToEditZone();
+    }
+    // U63: po „Edytuj” ekran jedzie do napisu edycji nad licznikami (pod przyklejonym paskiem kopii), liczniki raz mocniej pulsują
+    function lcScrollToEditZone() {
+      const banner = document.getElementById("editingEntryBanner");
+      if (!banner || banner.classList.contains("hidden")) { try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) {} return; }
+      const bar = document.getElementById("csvAgeBar");
+      const barH = bar && bar.offsetHeight ? bar.offsetHeight : 0;
+      const y = banner.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - barH - 14;
+      try { window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
+      ["standardMetersWrap", "multiMetersWrap"].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el || el.classList.contains("hidden")) return;
+        el.classList.remove("is-edit-pulse"); void el.offsetWidth; el.classList.add("is-edit-pulse");
+        setTimeout(() => el.classList.remove("is-edit-pulse"), 2400);
+      });
     }
 
     let preEditForm = null;
@@ -7224,7 +7349,7 @@
       const el = document.getElementById("saveBadge");
       if (!el) return;
       el.innerHTML = '<span class="sb-check">✓</span><span class="sb-title">' + escapeHtml(title) + "</span>" +
-        (sub ? '<span class="sb-sub">' + escapeHtml(sub) + "</span>" : "") + (next ? '<span class="sb-next">' + escapeHtml(next) + "</span>" : "");
+        (sub ? '<span class="sb-sub">' + String(sub).split(" · ").map(x => '<span class="lc-nw">' + escapeHtml(x) + "</span>").join(" · ") + "</span>" : "") + (next ? '<span class="sb-next">' + escapeHtml(next) + "</span>" : "");
       el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
       if (saveBadgeTimer) clearTimeout(saveBadgeTimer);
       saveBadgeTimer = setTimeout(() => { el.classList.remove("show"); saveBadgeTimer = null; }, next ? 2000 : 1500);
@@ -7566,26 +7691,36 @@
       return "Start: " + chain.join(" · ");
     }
 
+    // U64: zablokowane zdarzenia (wliczone w zapisany odczyt) — widać 3 ostatnie, starsze pod „Pokaż starsze”; nic nie jest kasowane
+    const lcEvOpen = new Set();
     function buildMachineEventsHtml(pointName, machineName, yearVal) {
       const sn = getCurrentTypedOrSavedSerial(pointName, machineName);
       if (!isValidSerialNumber(sn)) return "";
       const events = getEventsForInstanceYear(pointName, machineName, yearVal, sn);
       if (events.length === 0) return "";
-      const itemsHtml = events.map(ev => {
+      const rows = events.map(ev => {
         const badge = ev.type === "topup"
-          ? `<span style="color:#4ade80; font-weight:700;">+${ev.qty} (${escapeHtml(ev.tierLabel || "nagroda")})</span>`
+          ? `<span class="ev-amt" style="color:#4ade80;">+${ev.qty} (${escapeHtml(ev.tierLabel || "nagroda")})</span>`
           : (ev.type === "service"
-            ? `<span style="color:#fbbf24; font-weight:700;">Serwis −${ev.amount} zł</span>`
-            : `<span style="color:#f87171; font-weight:700;">Zwrot −${ev.amount} zł</span>`);
+            ? `<span class="ev-amt" style="color:#fbbf24;">Serwis −${ev.amount} zł</span>`
+            : `<span class="ev-amt" style="color:#f87171;">Zwrot −${ev.amount} zł</span>`);
         const inRec = eventIncludedIn(pointName, ev);
-        const btn = (inRec && moneyEventEditable(pointName, ev, inRec))
-          ? `<button type="button" class="ev-fix-btn" data-ev="${escapeHtml(ev.id)}" title="W odczycie z ${escapeHtml(shortDayMonth(inRec.date))} (jeszcze nierozliczonym) — popraw kwotę" style="padding:3px 8px; font-size:11px; min-width:auto;">Popraw</button>`
+        const editable = !!(inRec && moneyEventEditable(pointName, ev, inRec));
+        const locked = !!inRec && !editable;
+        const btn = editable
+          ? `<button type="button" class="ev-btn ev-fix-btn" data-ev="${escapeHtml(ev.id)}" title="W odczycie z ${escapeHtml(shortDayMonth(inRec.date))} (jeszcze nierozliczonym) — popraw kwotę">Popraw</button>`
           : inRec
-          ? `<button type="button" class="ev-lock-btn" data-ev="${escapeHtml(ev.id)}" title="W zapisanym wpisie z ${escapeHtml(shortDayMonth(inRec.date))}" style="padding:3px 8px; font-size:11px; min-width:auto; opacity:.55;">🔒</button>`
-          : `<button type="button" class="del-btn ev-del-btn" data-ev="${escapeHtml(ev.id)}" title="Przytrzymaj 1,5 s, aby usunąć" style="padding:3px 8px; font-size:11px; min-width:auto; position:relative; overflow:hidden;">Usuń<span class="hold-bar"></span></button>`;
-        return `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:3px 0; border-top:1px dashed #1e293b;"><span>${escapeHtml(ev.date || "")} · ${badge}</span>${btn}</div>`;
-      }).join("");
-      return `<div style="margin-top:6px;"><strong style="font-size:11px; color:#93c5fd;">Dołożenia / serwis / zwroty w roku ${yearVal}:</strong>${itemsHtml}</div>`;
+          ? `<button type="button" class="ev-btn ev-lock-btn" data-ev="${escapeHtml(ev.id)}" title="W zapisanym wpisie z ${escapeHtml(shortDayMonth(inRec.date))}">🔒</button>`
+          : `<button type="button" class="ev-btn del-btn ev-del-btn" data-ev="${escapeHtml(ev.id)}" title="Przytrzymaj 1,5 s, aby usunąć">Usuń<span class="hold-bar"></span></button>`;
+        return { locked, html: `<span class="ev-txt"><span class="ev-date">${escapeHtml(ev.date || "")}</span>${badge}</span>${btn}` };
+      });
+      const lockedIdx = rows.map((r, i) => r.locked ? i : -1).filter(i => i >= 0);
+      const hide = new Set(lockedIdx.length > 3 ? lockedIdx.slice(0, lockedIdx.length - 3) : []);
+      const key = [pointName, machineName, sn, yearVal].join("|");
+      const open = lcEvOpen.has(key);
+      const more = hide.size ? `<button type="button" class="ev-more-btn${open ? " is-open" : ""}" data-key="${escapeHtml(key)}" data-n="${hide.size}" aria-expanded="${open ? "true" : "false"}">${open ? "Ukryj starsze zdarzenia" : "Pokaż starsze zdarzenia (" + hide.size + ")"}<span class="ev-more-chev">▾</span></button>` : "";
+      const itemsHtml = rows.map((r, i) => `<div class="ev-row${hide.has(i) ? " ev-old" : ""}">${r.html}</div>`).join("");
+      return `<div class="ev-list${open ? " show-old" : ""}" style="margin-top:6px;"><strong class="ev-list-title">Dołożenia / serwis / zwroty w roku ${yearVal}:</strong>${more}${itemsHtml}</div>`;
     }
 
     function uiConfirm(advanceToNext) {
@@ -10238,7 +10373,7 @@
         const snSpan = document.createElement("span");
         snSpan.className = "serial-tag";
         const startBadge = hasStart ? "" : " · brak startu";
-        snSpan.textContent = sn ? "SN: " + sn + startBadge : "brak SN";
+        if (sn) snSpan.innerHTML = '<span class="lc-nw">SN: ' + escapeHtml(sn) + "</span>" + escapeHtml(startBadge); else snSpan.textContent = "brak SN";
 
         const effState = tileState;
         if (isSelected) selInfo = { mName, alive: effState !== "empty" };
@@ -10276,7 +10411,7 @@
       if (histText || eventsHtml) {
         histBox.classList.remove("hidden");
         histBox.innerHTML =
-          `<strong>Historia liczników i zdarzeń — ${escapeHtml(getActiveMachineDisplayLabel())} (${yr})</strong>` +
+          `<strong>Historia liczników i zdarzeń — <span class="lc-nw">${escapeHtml(getActiveMachineDisplayLabel())}</span> (${yr})</strong>` +
           (histText ? `<div>${escapeHtml(histText)}</div>` : "") + eventsHtml;
         bindEventDeleteButtons(histBox);
       } else {
@@ -10324,7 +10459,10 @@
           const rightSummary = isStartOnly
             ? '<span class="sub" style="margin:0;">stan startowy</span>'
             : '<strong style="color:#4ade80; font-size:12px;">' + calc.sharePct + '%: ' + fmtPln(calc.fiftyPercentTurnover) + '</strong>';
-          titleWrap.innerHTML = formatDateBadgeHtml(item.date) + " <strong>" + escapeHtml(mName) + escapeHtml(snText) + "</strong>" + badgeHtml + " · " + rightSummary;
+          // U65: 1. linia — data i nazwa automatu z [SN] (zawsze w jednej linii), 2. linia — znaczniki i kwota, obok przyciski
+          head.classList.add("ec-grid");
+          titleWrap.innerHTML = '<div class="ec-l1 lc-fit-1l">' + formatDateBadgeHtml(item.date) + " <strong>" + escapeHtml(mName) + escapeHtml(snText) + "</strong></div>" +
+            '<div class="ec-l2">' + badgeHtml + " · " + rightSummary + "</div>";
           titleWrap.onclick = () => safeRun(() => startEditRecordById(item.id));
 
           const actionsWrap = document.createElement("div");
@@ -10361,6 +10499,7 @@
           card.appendChild(tbl);
           listEl.appendChild(card);
         });
+        lcScheduleFitNames();
       }
 
       const sumBox = document.getElementById("pointSumBox");
@@ -10625,6 +10764,7 @@
     (function initApp() {
       safeRun(() => {
         lcSyncSoundUi();                                   // U56: przełącznik dźwięku w nagłówku
+        lcApplyLabelVariant(lcLabelVariant());             // U66: wyróżnienie podpisów pól do wpisania
         ensureMultiPrizeTierBoxesRendered();
         loadState();
         const draftBeforePrepare = captureEndDraft();
