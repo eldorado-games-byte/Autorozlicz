@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#111111">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="LC TEST">
-  <title>Lucky Cash TEST A6</title>
+  <title>Lucky Cash TEST C1</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -196,6 +196,10 @@
     }
     html.tile-img-green #machineButtons button.active .serial-tag { color: #0b4a17 !important; }
 
+    /* 14.1: pole wyliczane — tylko do odczytu */
+    input.calc-field { pointer-events: none; }
+    /* 14.3: wydane na minusie */
+    input.neg-issued { color: #f87171 !important; border-color: #f87171 !important; font-weight: 800; }
     /* U23: wybór punktu */
     .point-pick-title { display: block; font-size: 17px; font-weight: 800; color: #e2e8f0; margin: 0 0 8px; }
     select.point-pick-select { height: 54px; font-size: 18px; font-weight: 700; padding: 8px 12px; }
@@ -816,8 +820,9 @@
   </style>
 </head>
 <body>
-  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka A6 · osobne dane, nie rusza prawdziwej aplikacji</div><h1>Lucky Cash <span class="sub" style="font-weight:600;">TEST A6</span></h1>
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C1 · osobne dane, nie rusza prawdziwej aplikacji</div><h1>Lucky Cash <span class="sub" style="font-weight:600;">TEST C1</span></h1>
   <div id="statusSub" class="sub">Gotowe</div>
+  <div id="otherWindowBar" class="warn-card-banner hidden" style="position:sticky; top:0; z-index:21; margin:0 0 10px 0; background:#450a0a; border-color:#ef4444;">Dane zmieniono w innym oknie — odśwież. <button class="b-red" style="padding:6px 12px; margin-left:8px;" type="button" onclick="location.reload()">Odśwież</button></div>
   <div id="csvAgeBar" class="warn-card-banner" style="position:sticky; top:0; z-index:20; margin:0 0 10px 0;"></div>
 
   <div class="card">
@@ -868,20 +873,19 @@
 
   <div class="card">
     <div class="csv-grid">
-      <button class="b-green" type="button" onclick="safeRun(uiSaveCsv)">Zapisz CSV</button>
-      <button class="b-slate" type="button" onclick="safeRun(triggerCsvImport)">Wczytaj CSV</button>
+      <button class="b-green" type="button" onclick="safeRun(uiSaveBackup)">Zapisz kopię</button>
+      <button class="b-slate" type="button" onclick="safeRun(triggerCsvImport)">Wczytaj kopię</button>
       <button class="b-cyan" type="button" onclick="safeRun(runSettlementSummary)">Podlicz</button>
       <button class="b-indigo" type="button" onclick="safeRun(() => toggleYearSummary())">Rok</button>
     </div>
-    <button class="b-slate csv-wide" type="button" onclick="safeRun(uiSendCsvMail)">✉ Wyślij kopię CSV (mail / udostępnij)</button>
     <div id="undoCsvWrap" class="hidden" style="margin-top:6px;">
-      <button class="b-amber" style="width:100%; padding:8px; font-size:12px;" type="button" onclick="safeRun(undoCsvImport)">Cofnij ostatnie wczytanie CSV</button>
+      <button class="b-amber" style="width:100%; padding:8px; font-size:12px;" type="button" onclick="safeRun(undoCsvImport)">Cofnij ostatnie wczytanie kopii</button>
     </div>
     <div id="undoOpWrap" class="hidden" style="margin-top:6px;">
       <button id="undoOpBtn" class="b-amber" style="width:100%; padding:10px; font-size:12px;" type="button"><span id="undoOpLabel">Cofnij</span><span id="undoOpHoldBar" class="hold-bar hold-bar-amber"></span></button>
     </div>
     <button id="resetAllBtn" class="b-red csv-wide" type="button">🗑 Zacznij od zera — kasuje wszystkie dane (przytrzymaj 10 s)<span id="resetAllBar" class="hold-bar"></span></button>
-    <input id="csvFileInput" type="file" accept=".csv,text/csv" class="hidden" onchange="safeRun(() => handleCsvFile(event))">
+    <input id="csvFileInput" type="file" accept=".json,.csv,application/json,text/csv" class="hidden" onchange="safeRun(() => handleCsvFile(event))">
     <button class="b-slate csv-wide" type="button" onclick="safeRun(toggleAutoBackups)">Kopie automatyczne (w przeglądarce)</button>
     <div id="autoBackupBox" class="hidden" style="margin-top:6px;"><select id="autoBackupSelect" style="margin-bottom:6px;"></select><button class="b-amber" style="width:100%;" type="button" onclick="safeRun(restoreAutoBackup)">Przywróć wybraną kopię</button></div>
   </div>
@@ -905,6 +909,13 @@
     <div class="stat-line"><span>− Zwroty (wszystkie punkty):</span><strong id="yrRefunds">0</strong></div>
     <div class="stat-line"><span>= Łączny obrót wszystkich punktów:</span><strong id="yrTotalTurnover">0</strong></div>
     <div class="sub" style="margin:2px 0 6px;">Karta wliczona w licznik jest już w obrocie wg liczników — nie dolicza się jej drugi raz.</div>
+    <div class="year-subcard" style="margin:8px 0 10px;">
+      <span class="year-subcard-title">Płatności kartą w roku (informacyjnie — nie wchodzą do sumy)</span>
+      <div class="stat-line"><span>Wszystkie płatności kartą:</span><strong id="yrCardAll">0</strong></div>
+      <div class="stat-line"><span>w tym karta w liczniku:</span><strong id="yrCardIn">0</strong></div>
+      <div class="stat-line"><span>w tym karta poza licznikiem:</span><strong id="yrCardOutInfo">0</strong></div>
+      <div class="stat-line"><span>Udział kart w obrocie:</span><strong id="yrCardShare">0%</strong></div>
+    </div>
     <div class="stat-line"><span>Suma wydanych nagród:</span><strong id="yrPrizesCount">0 szt.</strong></div>
     <div class="stat-line"><span id="yrPrizesCostLabel">− Koszt nagród:</span><strong id="yrPrizesCost">0</strong></div>
     <div class="stat-line"><span>Bilans nagród (dołożono / wydano / na magazyn):</span><strong id="yrPrizeFlow">0 / 0 / 0 szt.</strong></div>
@@ -1218,7 +1229,7 @@
         <div class="grid4" style="margin-bottom:0;">
           <div><span class="label">Stan pocz.</span><input id="spStartInput" type="number" min="0" placeholder="0" oninput="safeRun(() => { clearFieldError('spStartInput'); onPrizeStockInput('sp'); })" onchange="safeRun(recalcAndSave)"></div>
           <div><span class="label">Zostało</span><input id="spLeftInput" data-end-field="1" type="number" min="0" placeholder="0" oninput="safeRun(() => { clearFieldError('spLeftInput'); clearFieldError('spIssuedInput'); onPrizeStockInput('sp'); })" onchange="safeRun(recalcAndSave)"></div>
-          <div><span class="label">Wydane</span><input id="spIssuedInput" data-end-field="1" type="number" min="0" placeholder="0" oninput="safeRun(() => { clearFieldError('spLeftInput'); clearFieldError('spIssuedInput'); onPrizeIssuedManual('sp'); })" onchange="safeRun(recalcAndSave)"></div>
+          <div><span class="label">Wydane</span><input id="spIssuedInput" data-end-field="1" class="calc-field" type="number" placeholder="0" readonly tabindex="-1"></div>
           <div><span class="label">Wartość</span><input id="spValInput" type="number" step="0.01" min="0" placeholder="0" oninput="safeRun(recalc)" onchange="safeRun(recalcAndSave)"></div>
         </div>
       </div>
@@ -1240,7 +1251,7 @@
           <div class="grid3" style="margin-bottom:0;">
             <div><span class="label">Kwota pocz.</span><input id="bnStartInput" type="number" step="0.01" min="0" placeholder="0" oninput="safeRun(() => { clearFieldError('bnStartInput'); onBanknoteStockInput(); })" onchange="safeRun(recalcAndSave)"></div>
             <div><span class="label">Zostało zł</span><input id="bnLeftInput" data-end-field="1" type="number" step="0.01" min="0" placeholder="0" oninput="safeRun(() => { clearFieldError('bnLeftInput'); clearFieldError('bnSpentInput'); onBanknoteStockInput(); })" onchange="safeRun(recalcAndSave)"></div>
-            <div><span class="label">Wydane zł</span><input id="bnSpentInput" data-end-field="1" type="number" step="0.01" min="0" placeholder="0" oninput="safeRun(() => { clearFieldError('bnLeftInput'); clearFieldError('bnSpentInput'); onBanknoteSpentManual(); })" onchange="safeRun(recalcAndSave)"></div>
+            <div><span class="label">Wydane zł</span><input id="bnSpentInput" data-end-field="1" class="calc-field" type="number" step="0.01" placeholder="0" readonly tabindex="-1"></div>
           </div>
         </div>
       </div>
@@ -1363,15 +1374,12 @@
     <div id="taxPanel" class="settle-frame"></div>
 
     <div class="settle-frame">
-    <button class="b-indigo" style="width:100%; padding:13px; font-size:14px;" type="button" onclick="safeRun(printPointReport)">📄 Raport punktu do PDF / druku (wszystkie automaty + podsumowanie)</button>
-    <label id="reportCompareWrap" class="check-item-box hidden" style="margin:10px 0 0;"><input type="checkbox" id="reportCompareChk"><span>Dołącz do PDF porównanie: brak dokumentu / rachunek / faktura VAT</span></label>
-    <label id="reportSimWrap" class="check-item-box hidden" style="margin:10px 0 0;"><input type="checkbox" id="reportSimChk"><span>Dołącz do PDF symulację podatku klienta (ryczałt)</span></label>
-    </div>
-
-    <div class="settle-frame">
       <div id="settleStatus" class="sub" style="margin:0 0 8px; text-align:center;"></div>
-      <button class="b-green" style="width:100%; padding:13px; font-size:14px;" type="button" onclick="safeRun(doSettlePoint)">✅ Rozlicz punkt (zapisz rozliczenie w historii)</button>
+      <label id="reportCompareWrap" class="check-item-box hidden" style="margin:0 0 10px;"><input type="checkbox" id="reportCompareChk"><span>Dołącz do PDF porównanie: brak dokumentu / rachunek / faktura VAT</span></label>
+      <label id="reportSimWrap" class="check-item-box hidden" style="margin:0 0 10px;"><input type="checkbox" id="reportSimChk"><span>Dołącz do PDF symulację podatku klienta (ryczałt)</span></label>
+      <button class="b-green" style="width:100%; padding:13px; font-size:14px;" type="button" onclick="safeRun(doSettlePoint)">✅ Rozlicz punkt i raport PDF dla właściciela</button>
       <div id="reportMsg" class="sub" style="margin:8px 0 0; text-align:center; color:#fbbf24;"></div>
+      <button id="reprintReportBtn" class="b-indigo hidden" style="width:100%; padding:11px; font-size:13px; margin-top:14px;" type="button" onclick="safeRun(printPointReport)">📄 PDF ostatniego rozliczenia (ponownie)</button>
     </div>
 
     <div id="settlementHistory" style="margin:0 0 12px;"></div>
@@ -1437,7 +1445,7 @@
     <div id="recordsList"></div>
     <div id="pointSumBox" class="sum-box hidden">Podsumowanie punktu (0): 0</div>
     <div class="bottom-save-wrap">
-      <button class="b-green" style="width:100%;" type="button" onclick="safeRun(uiSaveCsv)">Zapisz CSV</button>
+      <button class="b-green" style="width:100%;" type="button" onclick="safeRun(uiSaveBackup)">Zapisz kopię</button>
     </div>
   </div>
 
@@ -1484,49 +1492,32 @@
     const CARD_IN_MSG = "Karta wliczona w licznik — pomniejsza gotówkę na punkcie (obrót: licznik − serwis − zwroty).";
     const CARD_OUT_MSG = "Karta poza licznikiem — dopisywana do obrotu (obrót: licznik + karta − serwis − zwroty).";
 
-    const TIER_SET_EXTENDED = [
-      { name: "brelok gumowy", val: 4 },
-      { name: "pluszak wisiorek", val: 10 },
-      { name: "gadżet", val: 20 },
-      { name: "gadżet", val: 100 },
-      { name: "perfum/gadżet", val: 200 }
-    ];
-    const TIER_SET_SPIN_GROUP = [
-      { name: "gadżet", val: 10 },
-      { name: "gadżet", val: 20 },
-      { name: "gadżet", val: 100 },
-      { name: "perfum/gadżet", val: 200 },
-      { name: "telefon gadżet", val: 3000 }
-    ];
-    const TIER_SET_KITTY = [{ name: "brelok", val: 4 }, { name: "pluszak wisiorek", val: 10 }, { name: "gadżet", val: 20 }];
-    const TIER_SET_TREASURE = [{ name: "niska nagroda", val: 0 }, { name: "średni gadżet", val: 0 }, { name: "wysoka nagroda", val: 100 }];
-    const TIER_SET_PLUSZ_GADZET = [{ name: "pluszak", val: 10 }, { name: "pluszak/gadżet", val: 20 }];
 
+    // Katalog modeli — domyślne ustawienia (5.4), ustalone w tabeli „Lucky Cash — katalog modeli” 10.12.2026
     const MACHINE_SPECS = {
-      "Teddy2Go":          { mult: 1, prizeTiers: 1, hasBanknotes: false, hasPrizeCounter: true,  hasElec: true, counters: null, cardInCounter: false, prefix: "T2G-", prizeDefs: [{ name: "duży pluszak", val: 150 }] },
-      "Lucky Star":        { mult: 1, prizeTiers: 5, hasBanknotes: true,  hasPrizeCounter: true,  hasElec: true, counters: ["Lewy", "Prawy"], cardInCounter: false, prefix: "LS-", prizeDefs: TIER_SET_EXTENDED },
-      "Pink Date":         { mult: 1, prizeTiers: 1, hasBanknotes: false, hasPrizeCounter: true,  hasElec: true, counters: null, cardInCounter: false, prefix: "PD-",  prizeDefs: [{ name: "duży pluszak", val: 150 }] },
-      "Cymbergaj":         { mult: 1, prizeTiers: 0, hasBanknotes: false, hasPrizeCounter: false, hasElec: true, counters: null, cardInCounter: false, prefix: "CYM-", prizeDefs: [] },
-      "Cymbergaj mały":    { mult: 1, prizeTiers: 0, hasBanknotes: false, hasPrizeCounter: false, hasElec: true, counters: null, cardInCounter: false, prefix: "CYMM-", prizeDefs: [] },
-      "Zbijak":            { mult: 1, prizeTiers: 0, hasBanknotes: false, hasPrizeCounter: false, hasElec: true, counters: null, cardInCounter: false, prefix: "ZB-",  prizeDefs: [] },
-      "Spin Win":          { mult: 1, prizeTiers: 5, hasBanknotes: true,  hasPrizeCounter: true,  hasElec: true, counters: null, cardInCounter: false, prefix: "SPW-", prizeDefs: TIER_SET_SPIN_GROUP },
-      "Gift Wheel":        { mult: 1, prizeTiers: 5, hasBanknotes: true,  hasPrizeCounter: true,  hasElec: true, counters: null, cardInCounter: false, prefix: "GW-",  prizeDefs: TIER_SET_EXTENDED },
-      "Super Shop":        { mult: 5, prizeTiers: 2, hasBanknotes: false, hasPrizeCounter: true,  hasElec: true, counters: null, cardInCounter: false, prefix: "SS-",  prizeDefs: TIER_SET_PLUSZ_GADZET },
-      "Sky Carnival":      { mult: 1, prizeTiers: 5, hasBanknotes: true,  hasPrizeCounter: true,  hasElec: true, counters: null, cardInCounter: false, prefix: "SC-",  prizeDefs: TIER_SET_SPIN_GROUP },
-      "Cute Party":        { mult: 1, prizeTiers: 5, hasBanknotes: true,  hasPrizeCounter: true,  hasElec: true, counters: null, cardInCounter: false, prefix: "CP-",  prizeDefs: TIER_SET_SPIN_GROUP },
-      "Fancy Toyland":     { mult: 1, prizeTiers: 5, hasBanknotes: true,  hasPrizeCounter: true,  hasElec: true, counters: null, cardInCounter: false, prefix: "FT-",  prizeDefs: TIER_SET_EXTENDED },
-      "Happy Moment":      { mult: 5, prizeTiers: 5, hasBanknotes: true,  hasPrizeCounter: true,  hasElec: true, counters: null, cardInCounter: false, prefix: "HM-",  prizeDefs: TIER_SET_EXTENDED },
-      "Winner Time":       { mult: 1, prizeTiers: 5, hasBanknotes: true,  hasPrizeCounter: true,  hasElec: true, counters: null, cardInCounter: false, prefix: "WT-",  prizeDefs: TIER_SET_EXTENDED },
-      "Hello Kitty łapka": { mult: 1, prizeTiers: 3, hasBanknotes: false, hasPrizeCounter: true,  hasElec: true, counters: ["Górny lewy", "Górny prawy", "Dolny lewy", "Dolny prawy"], cardInCounter: false, prefix: "HK-", prizeDefs: TIER_SET_KITTY },
-      "Treasure Alliance": { mult: 1, prizeTiers: 3, hasBanknotes: false, hasPrizeCounter: true,  hasElec: true, counters: null, cardInCounter: false, prefix: "TA-",  prizeDefs: TIER_SET_TREASURE },
-      "Łapa duża":         { mult: 1, prizeTiers: 2, hasBanknotes: false, hasPrizeCounter: true,  hasElec: true, counters: null, cardInCounter: false, prefix: "LD-",  prizeDefs: TIER_SET_PLUSZ_GADZET },
-      "Lucky 7":           { mult: 1, prizeTiers: 1, hasBanknotes: false, hasPrizeCounter: true,  hasElec: true, counters: null, cardInCounter: false, prefix: "L7-",  prizeDefs: [{ name: "Gadżet", val: 500 }] },
-      "Bokser":            { mult: 1, prizeTiers: 0, hasBanknotes: false, hasPrizeCounter: false, hasElec: true, counters: null, cardInCounter: false, prefix: "BOK-", prizeDefs: [] },
-      "Bujak":             { mult: 5, prizeTiers: 0, hasBanknotes: false, hasPrizeCounter: false, hasElec: true, counters: null, cardInCounter: false, prefix: "B-",   prizeDefs: [] }
+      "Teddy2Go": { mult: 1, prizeTiers: 1, hasBanknotes: false, hasPrizeCounter: true, hasElec: true, counters: null, cardInCounter: true, prefix: "T2G-", prizeDefs: [{ name: "duży pluszak", val: 150 }] },
+      "Lucky Star": { mult: 1, prizeTiers: 5, hasBanknotes: true, hasPrizeCounter: true, hasElec: true, counters: ["Lewy", "Prawy"], cardInCounter: false, prefix: "LS-", prizeDefs: [{ name: "brelok gumowy", val: 4 }, { name: "pluszak wisiorek", val: 10 }, { name: "gadżet", val: 20 }, { name: "gadżet", val: 100 }, { name: "perfum/gadżet", val: 200 }] },
+      "Pink Date": { mult: 1, prizeTiers: 1, hasBanknotes: false, hasPrizeCounter: true, hasElec: true, counters: null, cardInCounter: false, prefix: "PD-", prizeDefs: [{ name: "duży pluszak", val: 150 }] },
+      "Cymbergaj": { mult: 1, prizeTiers: 0, hasBanknotes: false, hasPrizeCounter: false, hasElec: true, counters: null, cardInCounter: true, prefix: "CYM-", prizeDefs: [] },
+      "Cymbergaj mały": { mult: 1, prizeTiers: 0, hasBanknotes: false, hasPrizeCounter: false, hasElec: true, counters: null, cardInCounter: true, prefix: "CYMM-", prizeDefs: [] },
+      "Zbijak": { mult: 1, prizeTiers: 0, hasBanknotes: false, hasPrizeCounter: false, hasElec: true, counters: null, cardInCounter: true, prefix: "ZB-", prizeDefs: [] },
+      "Spin Win": { mult: 1, prizeTiers: 5, hasBanknotes: true, hasPrizeCounter: true, hasElec: true, counters: null, cardInCounter: true, prefix: "SPW-", prizeDefs: [{ name: "gadżet", val: 10 }, { name: "gadżet", val: 20 }, { name: "gadżet", val: 100 }, { name: "perfum/gadżet", val: 200 }, { name: "telefon gadżet", val: 3000 }] },
+      "Gift Wheel": { mult: 1, prizeTiers: 5, hasBanknotes: true, hasPrizeCounter: true, hasElec: true, counters: null, cardInCounter: true, prefix: "GW-", prizeDefs: [{ name: "brelok gumowy", val: 4 }, { name: "pluszak wisiorek", val: 10 }, { name: "gadżet", val: 20 }, { name: "gadżet", val: 100 }, { name: "perfum/gadżet", val: 200 }] },
+      "Super Shop": { mult: 5, prizeTiers: 2, hasBanknotes: false, hasPrizeCounter: true, hasElec: true, counters: null, cardInCounter: false, prefix: "SS-", prizeDefs: [{ name: "pluszak", val: 10 }, { name: "pluszak/gadżet", val: 20 }] },
+      "Sky Carnival": { mult: 1, prizeTiers: 5, hasBanknotes: true, hasPrizeCounter: true, hasElec: true, counters: null, cardInCounter: true, prefix: "SC-", prizeDefs: [{ name: "gadżet", val: 10 }, { name: "gadżet", val: 20 }, { name: "gadżet", val: 100 }, { name: "perfum/gadżet", val: 200 }, { name: "telefon gadżet", val: 3000 }] },
+      "Cute Party": { mult: 1, prizeTiers: 5, hasBanknotes: true, hasPrizeCounter: true, hasElec: true, counters: null, cardInCounter: true, prefix: "CP-", prizeDefs: [{ name: "gadżet", val: 10 }, { name: "gadżet", val: 20 }, { name: "gadżet", val: 100 }, { name: "perfum/gadżet", val: 200 }, { name: "telefon gadżet", val: 3000 }] },
+      "Fancy Toyland": { mult: 1, prizeTiers: 5, hasBanknotes: true, hasPrizeCounter: true, hasElec: true, counters: null, cardInCounter: true, prefix: "FT-", prizeDefs: [{ name: "brelok gumowy", val: 4 }, { name: "pluszak wisiorek", val: 10 }, { name: "gadżet", val: 20 }, { name: "gadżet", val: 100 }, { name: "perfum/gadżet", val: 200 }] },
+      "Happy Moment": { mult: 5, prizeTiers: 5, hasBanknotes: true, hasPrizeCounter: true, hasElec: true, counters: null, cardInCounter: false, prefix: "HM-", prizeDefs: [{ name: "brelok gumowy", val: 4 }, { name: "pluszak wisiorek", val: 10 }, { name: "gadżet", val: 20 }, { name: "gadżet", val: 100 }, { name: "perfum/gadżet", val: 200 }] },
+      "Winner Time": { mult: 1, prizeTiers: 5, hasBanknotes: true, hasPrizeCounter: true, hasElec: true, counters: null, cardInCounter: false, prefix: "WT-", prizeDefs: [{ name: "brelok gumowy", val: 4 }, { name: "pluszak wisiorek", val: 10 }, { name: "gadżet", val: 20 }, { name: "gadżet", val: 100 }, { name: "perfum/gadżet", val: 200 }] },
+      "Hello Kitty łapka": { mult: 1, prizeTiers: 3, hasBanknotes: false, hasPrizeCounter: true, hasElec: true, counters: ["Górny lewy", "Górny prawy", "Dolny lewy", "Dolny prawy"], cardInCounter: false, prefix: "HK-", prizeDefs: [{ name: "brelok", val: 4 }, { name: "pluszak wisiorek", val: 10 }, { name: "gadżet", val: 20 }] },
+      "Treasure Alliance": { mult: 1, prizeTiers: 3, hasBanknotes: true, hasPrizeCounter: true, hasElec: true, counters: ["Stanowisko 1", "Stanowisko 2", "Stanowisko 3", "Stanowisko 4"], cardInCounter: true, prefix: "TA-", prizeDefs: [{ name: "brelok gumowy", val: 4 }, { name: "pluszak wisiorek", val: 10 }, { name: "gadżet", val: 20 }] },
+      "Łapa duża": { mult: 1, prizeTiers: 2, hasBanknotes: true, hasPrizeCounter: true, hasElec: true, counters: null, cardInCounter: false, prefix: "LD-", prizeDefs: [{ name: "pluszak", val: 10 }, { name: "pluszak/gadżet", val: 20 }] },
+      "Lucky 7": { mult: 1, prizeTiers: 1, hasBanknotes: false, hasPrizeCounter: true, hasElec: true, counters: null, cardInCounter: true, prefix: "L7-", prizeDefs: [{ name: "Gadżet", val: 500 }] },
+      "Bokser": { mult: 1, prizeTiers: 0, hasBanknotes: false, hasPrizeCounter: false, hasElec: true, counters: null, cardInCounter: true, prefix: "BOK-", prizeDefs: [] },
+      "Bujak": { mult: 5, prizeTiers: 0, hasBanknotes: false, hasPrizeCounter: false, hasElec: true, counters: null, cardInCounter: false, prefix: "B-", prizeDefs: [] },
+      "Buldożer": { mult: 1, prizeTiers: 1, hasBanknotes: false, hasPrizeCounter: true, hasElec: true, counters: null, cardInCounter: true, prefix: "BUL-", prizeDefs: [{ name: "pluszak", val: 1000 }] },
+      "Młot": { mult: 1, prizeTiers: 0, hasBanknotes: false, hasPrizeCounter: false, hasElec: true, counters: null, cardInCounter: true, prefix: "MLT-", prizeDefs: [] }
     };
-
-    MACHINE_SPECS["Młot"] = { mult: 1, prizeTiers: 0, hasBanknotes: false, hasPrizeCounter: false, hasElec: true, counters: null, cardInCounter: false, prefix: "MLT-", prizeDefs: [] };
-    MACHINE_SPECS["Buldożer"] = { mult: 1, prizeTiers: 1, hasBanknotes: false, hasPrizeCounter: true, hasElec: true, counters: null, cardInCounter: false, prefix: "BUL-", prizeDefs: [{ name: "pluszak", val: 0 }] };
     const CATALOG_MACHINES = Object.keys(MACHINE_SPECS);
     const DEFAULT_NEW_POINT_MACHINES = ["Cymbergaj", "Cymbergaj", "Cymbergaj", "Zbijak", "Gift Wheel", "Lucky Star", "Super Shop"];
     const OPTIONAL_NEW_POINT_MACHINES = ["Teddy2Go", "Pink Date", "Spin Win"];
@@ -1745,6 +1736,7 @@
     function isValidSerialNumber(val) {
       const clean = String(val || "").trim();
       if (!clean) return false;
+      if (!/^[0-9A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż-]+$/.test(clean)) return false;   // 26.1: tylko litery, cyfry i „-”
       if (/^[A-Za-z0-9]+-$/.test(clean)) return false;
       return true;
     }
@@ -1983,6 +1975,9 @@
     }
 
     function getCurrentTypedOrSavedSerial(pointName, machineName) {
+      // automat z nadanym numerem: liczy się numer zapisany w automacie (pole formularza mogło zostać po poprzednim automacie tego modelu)
+      const slotSn = getSlotSerial(pointName, getActiveSlotIdForPoint(pointName), machineName);
+      if (isValidSerialNumber(slotSn)) return slotSn;
       const snInp = document.getElementById("machineSerialInput");
       if (snInp && normalizeLegacyMachineName(machineName) === normalizeLegacyMachineName(st.activeMachine)) {
         const typed = snInp.value.trim();
@@ -2048,15 +2043,6 @@
       }
     }
 
-    function getAdjKey(pointName, yearVal) {
-      return String(pointName) + "::" + String(Number(yearVal) || st.year || new Date().getFullYear());
-    }
-
-    function getPointAdjustment(pointName, yearVal) {
-      const item = (st.pointAdjustments && st.pointAdjustments[getAdjKey(pointName, yearVal)]) || {};
-      return { card: cleanNum(Math.abs(numVal(item.card))), refunds: cleanNum(Math.abs(numVal(item.refunds))) };
-    }
-
     function cloneSpecWithOverrides(baseSpec, overrides) {
       const merged = Object.assign({
         mult: 1, prizeTiers: 1, hasBanknotes: false, hasPrizeCounter: true,
@@ -2083,8 +2069,21 @@
       if (!sn) { try { sn = getCurrentTypedOrSavedSerial(pt, normalizeLegacyMachineName((data && (data.machine || data.activeMachine)) || st.activeMachine)); } catch (e) { sn = ""; } }
       const key = String(sn || "").trim().toUpperCase();
       const ov = key && st.serialSpec && st.serialSpec[key];
-      if (ov && ov.sharePct !== undefined && Number.isFinite(Number(ov.sharePct))) return Number(ov.sharePct);
+      if (ov && ov.sharePct !== undefined && ov.sharePt === pt && Number.isFinite(Number(ov.sharePct))) return Number(ov.sharePct);
       return defaultSharePct(pt);
+    }
+
+    // 19.3: starsze dane bez punktu przy udziale — przypisz go do punktu, w którym sztuka teraz stoi
+    function migrateSharePoints() {
+      Object.keys(st.serialSpec || {}).forEach(k => {
+        const ov = st.serialSpec[k];
+        if (!ov || ov.sharePct === undefined || ov.sharePt !== undefined) return;
+        const pt = (st.points || []).find(p => getMachinesForPoint(p).some(slot => {
+          const m = normalizeLegacyMachineName(String(slot).split("::")[0] || slot);
+          return String(getSlotSerial(p, slot, m) || "").trim().toUpperCase() === k;
+        }));
+        if (pt) ov.sharePt = pt; else { delete ov.sharePct; if (Object.keys(ov).length === 0) delete st.serialSpec[k]; }
+      });
     }
 
     function freezeShares() {
@@ -2228,24 +2227,65 @@
 
     function getMachinesForPoint(pName) { ensurePointStructure(pName); return st.pointMachines[pName]; }
 
+    const APP_VERSION = "V21.0";
     function saveState(toastText) {
-      let ok = true;
+      let ok = true, freed = false;
       try { freezeShares(); } catch (e) {}
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) { ok = false; }
-      if (!ok) msg("UWAGA: nie udało się zapisać w przeglądarce (brak miejsca?) — zapisz CSV od razu!");
+      const json = JSON.stringify(st);
+      try { localStorage.setItem(STORAGE_KEY, json); } catch (e) { ok = false; }
+      if (!ok) {
+        // K1: brak miejsca — najpierw usuwamy kopie pomocnicze z małej pamięci i próbujemy jeszcze raz
+        try { [UNDO_OP_KEY, CSV_BACKUP_KEY].forEach(k => { if (localStorage.getItem(k) !== null) { localStorage.removeItem(k); freed = true; } }); } catch (e) {}
+        if (undoOpCache) { undoOpCache = null; freed = true; helperDel("undo"); try { updateUndoOpButton(); } catch (e) {} }
+        try { localStorage.setItem(STORAGE_KEY, json); ok = true; } catch (e) { ok = false; }
+      }
+      if (!ok) { helperPut("emergency", { ts: Date.now(), state: json }); msg("UWAGA: brak miejsca w pamięci przeglądarki — dane zapisano awaryjnie. Naciśnij od razu „Zapisz kopię”!"); }
+      else if (freed) msg("Mało miejsca w pamięci: usunięto kopię do „Cofnij”, a dane zapisano." + (toastText ? " " + toastText : ""));
       else if (toastText) msg(toastText);
       scheduleAutoSnapshot();
       try { updateCsvBar(); } catch (e) {}
     }
 
+    // Kopie pomocnicze (do „Cofnij” i sprzed wczytania kopii) leżą w dużej pamięci przeglądarki (IndexedDB)
     const UNDO_OP_KEY = "LUCKYCASH_TEST_COFNIJ";
-    function pushUndoOp(label) {
-      try { localStorage.setItem(UNDO_OP_KEY, JSON.stringify({ label, ts: Date.now(), state: JSON.stringify(st) })); } catch (e) {}
+    let undoOpCache = null, preImportCache = null;
+    function helperStore(mode) { return idbOpen().then(db => db.transaction(IDB_HELPERS, mode).objectStore(IDB_HELPERS)); }
+    function helperPut(name, obj) {
+      return helperStore("readwrite").then(store => new Promise(res => {
+        const r = store.put(Object.assign({ name }, obj));
+        r.onsuccess = () => res(true); r.onerror = () => res(false);
+      })).catch(() => false);
+    }
+    function helperGet(name) {
+      return helperStore("readonly").then(store => new Promise(res => {
+        const r = store.get(name);
+        r.onsuccess = () => res(r.result || null); r.onerror = () => res(null);
+      })).catch(() => null);
+    }
+    function helperDel(name) {
+      return helperStore("readwrite").then(store => new Promise(res => { const r = store.delete(name); r.onsuccess = () => res(true); r.onerror = () => res(false); })).catch(() => false);
+    }
+    async function initHelperCopies() {
+      // starsze kopie z małej pamięci przenosimy do dużej
+      try {
+        const u = localStorage.getItem(UNDO_OP_KEY);
+        if (u) { const o = JSON.parse(u); if (o && o.state && await helperPut("undo", { label: o.label, ts: o.ts, state: o.state })) localStorage.removeItem(UNDO_OP_KEY); }
+        const b = localStorage.getItem(CSV_BACKUP_KEY);
+        if (b && await helperPut("preImport", { ts: Date.now(), state: b })) localStorage.removeItem(CSV_BACKUP_KEY);
+      } catch (e) {}
+      const u = await helperGet("undo"); if (u && u.state) undoOpCache = { label: u.label, ts: u.ts, state: u.state };
+      const p = await helperGet("preImport"); if (p && p.state) preImportCache = { ts: p.ts, state: p.state };
+      try { updateUndoOpButton(); updateUndoCsvButton(); } catch (e) {}
+    }
+    function setUndoOp(op) {
+      undoOpCache = op;
       updateUndoOpButton();
+      return helperPut("undo", op);
     }
-    function readUndoOp() {
-      try { const r = localStorage.getItem(UNDO_OP_KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; }
+    function pushUndoOp(label) {
+      return setUndoOp({ label, ts: Date.now(), state: JSON.stringify(st) });
     }
+    function readUndoOp() { return undoOpCache; }
     function updateUndoOpButton() {
       const wrap = document.getElementById("undoOpWrap");
       if (!wrap) return;
@@ -2261,17 +2301,16 @@
       if (!parsed || typeof parsed !== "object") { msg("Kopia sprzed operacji jest uszkodzona"); return; }
       editingRecordId = null;
       st = parsed;
-      try { localStorage.removeItem(UNDO_OP_KEY); } catch (e) {}
+      undoOpCache = null; helperDel("undo");
       rebuildLastKnownFromRecords();
       prepareMachineForm(st.activeMachine);
       saveState("Cofnięto: " + u.label);
       updateUndoOpButton();
       uiPaint();
     }
-    function resetAllData() {
-      pushUndoOp("Zacznij od zera");
-      const u = readUndoOp();
-      if (!u || u.label !== "Zacznij od zera" || Date.now() - u.ts > 10000) { msg("NIE skasowano danych: nie udało się zrobić kopii do cofnięcia (brak miejsca?). Najpierw zapisz CSV."); return; }
+    async function resetAllData() {
+      const ok = await pushUndoOp("Zacznij od zera");
+      if (!ok) { msg("NIE skasowano danych: nie udało się zrobić kopii do cofnięcia. Najpierw naciśnij „Zapisz kopię”."); return; }
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       location.reload();
     }
@@ -2287,23 +2326,30 @@
     function updateUndoCsvButton() {
       const wrap = document.getElementById("undoCsvWrap");
       if (!wrap) return;
-      let hasBak = false;
-      try { hasBak = Boolean(localStorage.getItem(CSV_BACKUP_KEY)); } catch (e) {}
-      wrap.classList.toggle("hidden", !hasBak);
+      wrap.classList.toggle("hidden", !preImportCache);
     }
 
+    // K3: przed wczytaniem kopii zapisujemy obecny stan; bez tego wczytanie się przerywa
+    async function savePreImportCopy() {
+      const copy = { ts: Date.now(), state: JSON.stringify(st) };
+      const ok = await helperPut("preImport", copy);
+      if (ok) { preImportCache = copy; updateUndoCsvButton(); }
+      return ok;
+    }
+    const PRE_IMPORT_FAIL = "Nie wczytano: nie udało się zapisać obecnego stanu przed wczytaniem. Najpierw naciśnij „Zapisz kopię”, potem spróbuj jeszcze raz.";
+
     function undoCsvImport() {
-      let rawBak = null;
-      try { rawBak = localStorage.getItem(CSV_BACKUP_KEY); } catch (e) {}
-      if (!rawBak) { msg("Brak zapisanej kopii sprzed wczytania CSV"); return; }
-      const parsed = JSON.parse(rawBak);
-      if (!parsed || typeof parsed !== "object") { msg("Kopia zapasowa CSV jest uszkodzona"); return; }
+      if (!preImportCache) { msg("Brak zapisanego stanu sprzed wczytania kopii"); return; }
+      let parsed = null;
+      try { parsed = JSON.parse(preImportCache.state); } catch (e) {}
+      if (!parsed || typeof parsed !== "object") { msg("Zapisany stan sprzed wczytania jest uszkodzony"); return; }
       editingRecordId = null;
       st = Object.assign({}, st, parsed);
-      try { localStorage.removeItem(CSV_BACKUP_KEY); } catch (e) {}
+      preImportCache = null; helperDel("preImport");
       rebuildLastKnownFromRecords();
       prepareMachineForm(st.activeMachine);
-      saveState("Cofnięto ostatnie wczytanie CSV i przywrócono poprzedni stan");
+      saveState("Cofnięto ostatnie wczytanie kopii i przywrócono poprzedni stan");
+      updateUndoCsvButton();
       uiPaint();
     }
 
@@ -2427,6 +2473,7 @@
     }
 
     function addMoneyEvent(kind) {
+      if (st.seasonClosed && st.seasonClosed[st.pointName + "::" + (Number(st.year) || new Date().getFullYear())]) { msg("Sezon tego punktu jest zakończony — nie można dopisać " + (kind === "service" ? "serwisu" : "zwrotu") + "."); return; }
       if (st.phase === "end" && isEndSettlementLocked()) {
         msg("Najpierw ustal numer seryjny (SN) i liczniki początkowe (START).");
         return;
@@ -2591,11 +2638,51 @@
       showTopupFeedback("Dodano +" + cleanNum(qty) + unitTxt + " (" + tierLabel + ") · stan pocz. teraz: " + newStartTotal + unitTxt);
     }
 
+    // 21.1: zapisany odczyt, który obejmuje dane dołożenie / serwis / zwrot (null = wpis z bieżącego okresu)
+    function eventIncludedIn(pointName, ev) {
+      if (!ev) return null;
+      if (ev.type === "topup") {
+        return (st.records[pointName] || []).find(r => Array.isArray(r.topupIds) && r.topupIds.indexOf(ev.id) >= 0) || null;
+      }
+      const ends = getSettlementRecordsForInstanceYear(pointName, ev.machine, ev.year, ev.serial);
+      const t = parseEventTs(ev);
+      return ends.find(r => parseEventTs(r) >= t) || null;
+    }
+
     function deleteEventById(id) {
-      st.eventsByPoint[st.pointName] = (st.eventsByPoint[st.pointName] || []).filter(ev => ev.id !== id);
+      const pt = st.pointName;
+      const ev = (st.eventsByPoint[pt] || []).find(e => e.id === id);
+      if (!ev) return;
+      const inRec = eventIncludedIn(pt, ev);
+      if (inRec) { msg("Ten wpis jest już w zapisanym " + (inRec.phase === "start" ? "początku sezonu" : "odczycie") + " z " + shortDayMonth(inRec.date) + ". Popraw go w tym wpisie."); return; }
+      pushUndoOp("usunięcie wpisu z historii automatu");
+      st.eventsByPoint[pt] = (st.eventsByPoint[pt] || []).filter(e => e.id !== id);
+      let what = ev.type === "service" ? "serwis " + ev.amount + " zł" : (ev.type === "refund" ? "zwrot " + ev.amount + " zł" : "dołożenie " + ev.qty + " (" + (ev.tierLabel || "nagroda") + ")");
+      if (ev.type === "topup") {
+        rebuildLastKnownFromRecords();
+        const key = ev.tierKey || "sp";
+        const sameInst = normalizeLegacyMachineName(ev.machine) === normalizeLegacyMachineName(st.activeMachine) &&
+          String(ev.serial || "").toUpperCase() === String(getCurrentTypedOrSavedSerial(pt, st.activeMachine) || "").toUpperCase();
+        if (sameInst) {
+          const inpId = key === "bn" ? "bnStartInput" : key + "StartInput";
+          const inp = document.getElementById(inpId);
+          const nv = cleanNum(Math.max(0, numVal(st[key + "Start"]) - numVal(ev.qty)));
+          st[key + "Start"] = blankIfZero(nv);
+          if (inp) inp.value = blankIfZero(nv);
+          if (key === "bn") onBanknoteStockInput(); else onPrizeStockInput(key);
+        }
+      }
       recalc();
-      saveState("Usunięto wpis z historii automatu");
+      saveState("Usunięto " + what);
       uiPaint();
+    }
+
+    function bindEventDeleteButtons(root) {
+      (root || document).querySelectorAll(".ev-del-btn").forEach(btn => {
+        const bar = btn.querySelector(".hold-bar");
+        bindHoldAction(btn, bar, 1500, () => deleteEventById(btn.dataset.ev), () => msg("Przytrzymaj „Usuń” przez 1,5 sekundy, aby usunąć wpis"));
+      });
+      (root || document).querySelectorAll(".ev-lock-btn").forEach(btn => { btn.onclick = () => safeRun(() => deleteEventById(btn.dataset.ev)); });
     }
 
     function hasPositiveStartInState(data, machineName) {
@@ -2840,7 +2927,6 @@
       const lockEndFields = lockByMissing || !isEndMode;
 
       if (lockByMissing) {
-        clearEndPhaseValuesInState();
         toggleMoneyEventBox("service", false);
         toggleMoneyEventBox("refund", false);
       }
@@ -3083,7 +3169,7 @@
     function onTemplateMachinePick(pickedName) {
       if (!pickedName) return;
       const normName = normalizeLegacyMachineName(pickedName);
-      const spec = getMachineSpec(normName);
+      const spec = getMachineSpecBase(normName);
       document.getElementById("newMachineInput").value = normName;
       fillNewMachineSerial(normName);
       document.getElementById("newMachineTiersSelect").value = String(spec.prizeTiers ?? 1);
@@ -3223,6 +3309,7 @@
         refreshToggleVisual();
         cbCard.addEventListener("change", refreshToggleVisual);
 
+        cbCard.dataset.init = cbCard.checked ? "1" : "0";
         toggleLbl.appendChild(cbCard);
         toggleLbl.appendChild(badge);
         toggleLbl.appendChild(descSpan);
@@ -3239,8 +3326,7 @@
             box.innerHTML = "<div class='sub'>Progi nagród, banknoty i udział %: najpierw nadaj numer seryjny.</div>";
           } else {
             const effSp = getMachineSpec(mName, curSn);
-            const ovNow = (st.serialSpec && st.serialSpec[String(curSn).toUpperCase()]) || {};
-            const shareNow = ovNow.sharePct !== undefined ? ovNow.sharePct : defaultSharePct(st.pointName);
+            const shareNow = resolveSharePct({ pointName: st.pointName, machine: mName, serial: curSn });
             let h = "";
             if (baseSp.prizeTiers > 1) {
               h += "<span class='label'>Progi nagród tego automatu</span><select class='js-pm-tiers'>";
@@ -3252,6 +3338,7 @@
             }
             h += "<span class='label' style='margin-top:8px;display:block;'>Mnożnik impulsów (1 impuls = ile zł) — standard modelu: " + baseSp.mult + "</span><input type='number' class='js-pm-mult' min='0.01' step='0.01' value='" + effSp.mult + "'>";
             h += "<div class='sub' style='margin:2px 0 0;'>Dotyczy nowych wpisów. Stare wpisy zachowują swój mnożnik.</div>";
+            h += "<span class='label' style='margin-top:8px;display:block;'>Numer terminala płatniczego (zmień przy wymianie terminala)</span><input type='text' class='js-pm-term' maxlength='40' placeholder='np. 12345678' value='" + escapeHtml(getTerminalForSn(st.pointName, curSn)) + "'>";
             h += "<span class='label' style='margin-top:8px;display:block;'>Etykieta / opis automatu (widoczna obok nazwy)</span><input type='text' class='js-pm-label' maxlength='30' placeholder='Np. C25' value='" + escapeHtml(regLabelOf(String(curSn).toUpperCase()) || "") + "'>";
             h += "<span class='label' style='margin-top:8px;display:block;'>Twój udział w zysku tego automatu (%) — standard dla punktu: " + defaultSharePct(st.pointName) + "</span><input type='number' class='js-pm-share' min='0' max='100' step='1' value='" + shareNow + "'>";
             const meterState = getLastStateForSn(st.pointName, mName, curSn);
@@ -3265,6 +3352,8 @@
             }
             box.innerHTML = h;
             box.querySelectorAll(".js-pm-meter").forEach(el => el.addEventListener("change", () => { if (!el.checked) el.dataset.wasOff = "1"; }));
+            box.querySelectorAll(".js-pm-tiers, .js-pm-mult, .js-pm-share, .js-pm-label, .js-pm-term").forEach(el => { el.dataset.init = el.value; });
+            box.querySelectorAll(".js-pm-bn").forEach(el => { el.dataset.init = el.checked ? "1" : "0"; });
           }
           card.appendChild(box);
         }
@@ -3291,6 +3380,7 @@
       // Zabezpieczenie: nie wolno usunąć krzyżykiem automatu, który ma wpisy (do zdjęcia służy suwak/przytrzymanie „Zdejmij automat”, które pilnuje rozliczenia końcowego)
       {
         const keptOrig = new Set(Array.from(document.querySelectorAll("#editMachinesList .edit-machine-card")).map(c => c.dataset.origSlot || ""));
+        if (keptOrig.size === 0) { msg("To ostatni automat w punkcie. Jeśli punkt jest już niepotrzebny, usuń cały punkt"); return; }
         const blocked = [];
         getMachinesForPoint(st.pointName).forEach(slot => {
           if (keptOrig.has(slot)) return;
@@ -3324,23 +3414,30 @@
           const snKey = String(newSn || "").toUpperCase();
           if (snKey && newName === origName) {
             const bs = getMachineSpecBase(origName);
-            const ov = {};
-            if (tSel && Number(tSel.value) !== bs.prizeTiers) ov.prizeTiers = Number(tSel.value);
-            if (bCb && bCb.checked !== Boolean(bs.hasBanknotes)) ov.hasBanknotes = bCb.checked;
-            if (cardInCounter !== Boolean(bs.cardInCounter)) ov.cardInCounter = cardInCounter;
+            if (!st.serialSpec) st.serialSpec = {};
+            const ov = Object.assign({}, st.serialSpec[snKey] || {});
+            const changed = el => el && (el.type === "checkbox" ? (el.checked ? "1" : "0") : el.value) !== el.dataset.init;
+            const setOv = (k, v, std) => { if (v === std) delete ov[k]; else ov[k] = v; };
+            if (changed(tSel)) setOv("prizeTiers", Number(tSel.value), bs.prizeTiers);
+            if (changed(bCb)) setOv("hasBanknotes", bCb.checked, Boolean(bs.hasBanknotes));
+            if (changed(card.querySelector(".js-pm-card-counter"))) setOv("cardInCounter", cardInCounter, Boolean(bs.cardInCounter));
             const mEl = card.querySelector(".js-pm-mult");
-            if (mEl && mEl.value !== "") {
+            if (changed(mEl) && mEl.value !== "") {
               const mV = Number(String(mEl.value).replace(",", "."));
-              if (Number.isFinite(mV) && mV > 0 && mV !== Number(bs.mult)) ov.mult = mV;
+              if (Number.isFinite(mV) && mV > 0) setOv("mult", mV, Number(bs.mult));
             }
             const lEl = card.querySelector(".js-pm-label");
-            if (lEl && st.registry && st.registry.units && st.registry.units[snKey]) st.registry.units[snKey].label = lEl.value.trim();
+            if (changed(lEl) && st.registry && st.registry.units && st.registry.units[snKey]) st.registry.units[snKey].label = lEl.value.trim();
+            const tmEl = card.querySelector(".js-pm-term");
+            if (changed(tmEl)) { const tv = String(tmEl.value || "").trim().slice(0, 40); if (tv) ov.terminal = tv; else delete ov.terminal; }
             const shEl = card.querySelector(".js-pm-share");
-            if (shEl && shEl.value !== "") {
+            if (changed(shEl) && shEl.value !== "") {
               const shV = Math.max(0, Math.min(100, Number(shEl.value)));
-              if (Number.isFinite(shV) && shV !== defaultSharePct(st.pointName)) ov.sharePct = shV;
+              if (Number.isFinite(shV)) {
+                if (shV === defaultSharePct(st.pointName)) { delete ov.sharePct; delete ov.sharePt; }
+                else { ov.sharePct = shV; ov.sharePt = st.pointName; }
+              }
             }
-            if (!st.serialSpec) st.serialSpec = {};
             if (Object.keys(ov).length === 0) delete st.serialSpec[snKey];
             else st.serialSpec[snKey] = ov;
             card.querySelectorAll(".js-pm-meter").forEach(el => {
@@ -3358,10 +3455,9 @@
           }
         }
 
-        const baseSpec = newName !== origName
-          ? ((st.customSpecs && st.customSpecs[newName]) || MACHINE_SPECS[newName] || getMachineSpecBase(newName))
-          : getMachineSpecBase(origName);
-        setCustomSpec(newName, Object.assign({}, baseSpec, { prefix: getSerialPrefixForMachine(newName) }));
+        if (newName !== origName && !(st.customSpecs && st.customSpecs[newName]) && !MACHINE_SPECS[newName]) {
+          setCustomSpec(newName, Object.assign({}, getMachineSpecBase(newName), { prefix: getSerialPrefixForMachine(newName) }));
+        }
         ensureCatalogHasMachine(newName);
 
         const effectiveSn = newSn || getSlotSerial(st.pointName, origSlot, origName);
@@ -3389,7 +3485,7 @@
         }
       });
 
-      st.pointMachines[st.pointName] = keptSlots.length > 0 ? keptSlots : CATALOG_MACHINES.slice();
+      st.pointMachines[st.pointName] = keptSlots;
       st.activeSlotId = st.pointMachines[st.pointName].includes(nextActiveSlot) ? nextActiveSlot : st.pointMachines[st.pointName][0];
       st.activeMachine = normalizeLegacyMachineName(st.activeSlotId.split("::")[0] || st.activeSlotId);
 
@@ -3546,7 +3642,7 @@
       }
       const recCount = (st.records[target] || []).length;
       const nSet = ((st.settlements && st.settlements[target]) || []).length;
-      const warnExtra = (recCount > 0 ? "\nUwaga: ten punkt ma " + recCount + " zapisanych wpisów — zostaną usunięte." : "") + (nSet > 0 ? "\nUwaga: usunięta zostanie też historia rozliczeń (" + nSet + ") z numerami dokumentów. Zrób najpierw kopię CSV." : "");
+      const warnExtra = (recCount > 0 ? "\nUwaga: ten punkt ma " + recCount + " zapisanych wpisów — zostaną usunięte." : "") + (nSet > 0 ? "\nUwaga: usunięta zostanie też historia rozliczeń (" + nSet + ") z numerami dokumentów. Zrób najpierw kopię („Zapisz kopię”)." : "");
       if (!confirm("Czy na pewno usunąć cały punkt „" + target + "”?" + warnExtra)) return;
       pushUndoOp("usunięcie punktu " + target);
 
@@ -3556,6 +3652,9 @@
       delete st.records[target];
       delete st.eventsByPoint[target];
       if (st.settlements) delete st.settlements[target];
+      if (st.taxByPoint) delete st.taxByPoint[target];
+      if (st.terminalByPoint) delete st.terminalByPoint[target];
+      Object.keys(st.seasonClosed || {}).forEach(k => { if (k.startsWith(target + "::")) delete st.seasonClosed[k]; });
 
       [st.pointAdjustments, st.lastKnownEnd, st.lastPrizeStock, st.machineSerials, st.pointSlotSerials].forEach(map => {
         Object.keys(map || {}).forEach(k => { if (k.startsWith(target + "::")) delete map[k]; });
@@ -3593,7 +3692,8 @@
       const tiers = isNoPrize ? 0 : Number(document.getElementById("newMachineTiersSelect").value);
 
       const isKnownModel = Boolean(MACHINE_SPECS[name] || (st.customSpecs && st.customSpecs[name]));
-      if (isKnownModel) {
+      if (!isKnownModel) setCustomSpec(name, { mult: baseSpec.mult || 1, prizeTiers: isNoPrize ? 0 : baseSpec.prizeTiers, hasBanknotes: !isNoPrize && Boolean(baseSpec.hasBanknotes), hasPrizeCounter: !isNoPrize && baseSpec.prizeTiers > 0, cardInCounter: Boolean(baseSpec.cardInCounter), prefix: getSerialPrefixForMachine(name), prizeDefs: isNoPrize ? [] : baseSpec.prizeDefs });
+      {
         const bs = getMachineSpecBase(name), ov = {};
         const wantTiers = isNoPrize ? 0 : tiers, wantMult = numVal(document.getElementById("newMachineMultInput").value) || bs.mult;
         const wantBn = !isNoPrize && document.getElementById("newMachineBanknotesCheck").checked, wantCard = document.getElementById("newMachineCardInCounterCheck").checked;
@@ -3602,16 +3702,11 @@
         if (wantCard !== Boolean(bs.cardInCounter)) ov.cardInCounter = wantCard;
         if (wantMult > 0 && wantMult !== Number(bs.mult)) ov.mult = wantMult;
         const k = String(serialVal).toUpperCase();
-        if (Object.keys(ov).length) st.serialSpec[k] = Object.assign({}, st.serialSpec[k] || {}, ov);
-      } else setCustomSpec(name, {
-        mult: numVal(document.getElementById("newMachineMultInput").value) || baseSpec.mult || 1,
-        prizeTiers: Number.isFinite(tiers) ? tiers : baseSpec.prizeTiers,
-        hasBanknotes: isNoPrize ? false : document.getElementById("newMachineBanknotesCheck").checked,
-        hasPrizeCounter: !isNoPrize && (Number.isFinite(tiers) ? tiers > 0 : baseSpec.hasPrizeCounter),
-        cardInCounter: document.getElementById("newMachineCardInCounterCheck").checked,
-        prefix: getSerialPrefixForMachine(name),
-        prizeDefs: isNoPrize ? [] : baseSpec.prizeDefs
-      });
+        const keep = Object.assign({}, st.serialSpec[k] || {});
+        ["prizeTiers", "hasBanknotes", "cardInCounter", "mult"].forEach(f => delete keep[f]);
+        const merged = Object.assign(keep, ov);
+        if (Object.keys(merged).length) st.serialSpec[k] = merged; else delete st.serialSpec[k];
+      }
 
       ensureCatalogHasMachine(name);
       const list = getMachinesForPoint(st.pointName);
@@ -3635,7 +3730,8 @@
 
     function removeSlotFromPoint(slotId) {
       const filtered = getMachinesForPoint(st.pointName).filter(s => s !== slotId);
-      st.pointMachines[st.pointName] = filtered.length > 0 ? filtered : CATALOG_MACHINES.slice();
+      if (filtered.length === 0) { msg("To ostatni automat w punkcie. Jeśli punkt jest już niepotrzebny, usuń cały punkt"); return; }
+      st.pointMachines[st.pointName] = filtered;
       if (st.pointSlotSerials) delete st.pointSlotSerials[getSlotKey(st.pointName, slotId)];
       if (!st.pointMachines[st.pointName].includes(st.activeSlotId)) {
         st.activeSlotId = st.pointMachines[st.pointName][0] || "";
@@ -3722,24 +3818,27 @@
     function onPrizeStockInput(prefix) {
       const sRaw = document.getElementById(prefix + "StartInput").value.trim();
       const lRaw = document.getElementById(prefix + "LeftInput").value.trim();
+      const issEl = document.getElementById(prefix + "IssuedInput");
       if (sRaw !== "" && lRaw !== "") {
-        document.getElementById(prefix + "IssuedInput").value = String(cleanNum(Math.max(0, numVal(sRaw) - numVal(lRaw))));
-      }
+        // 14.3: „Zostało” większe od „Stanu pocz.” daje minus (czerwone pole), bez blokady zapisu
+        const iss = cleanNum(numVal(sRaw) - numVal(lRaw));
+        issEl.value = String(iss);
+        issEl.classList.toggle("neg-issued", iss < 0);
+      } else if (issEl) issEl.classList.remove("neg-issued");
       recalc();
     }
-
-    function onPrizeIssuedManual() { recalc(); }
 
     function onBanknoteStockInput() {
       const sRaw = document.getElementById("bnStartInput").value.trim();
       const lRaw = document.getElementById("bnLeftInput").value.trim();
+      const spEl = document.getElementById("bnSpentInput");
       if (sRaw !== "" && lRaw !== "") {
-        document.getElementById("bnSpentInput").value = String(cleanNum(Math.max(0, numVal(sRaw) - numVal(lRaw))));
-      }
+        const sp = cleanNum(numVal(sRaw) - numVal(lRaw));
+        spEl.value = String(sp);
+        spEl.classList.toggle("neg-issued", sp < 0);
+      } else if (spEl) spEl.classList.remove("neg-issued");
       recalc();
     }
-
-    function onBanknoteSpentManual() { recalc(); }
 
     function computePrizeSummary(data) {
       const spec = getSpecFor(data, data.machine || data.activeMachine);
@@ -3899,8 +3998,14 @@
         : "Ten wpis jest już rozliczony" + no + " — nie można go zmienić. Najpierw trzeba cofnąć późniejsze rozliczenia punktu (od ostatniego), aż do tego.";
     }
 
+    // U29: raport PDF liczy się z odczytów zapisanych w rozliczeniu (pierwszy wydruk i każdy następny są takie same)
+    let reportSettlementView = null;   // { pt, en, ids:Set }
+    function reportViewFor(pt) { return reportSettlementView && reportSettlementView.pt === pt ? reportSettlementView : null; }
+
     function getLatestSettlementsPerInstance(pointName, yearVal) {
       const yr = Number(yearVal) || st.year;
+      const view = reportViewFor(pointName);
+      if (view) return getRecordsForPointAndYear(pointName, Number(view.en.year) || yr).filter(r => view.ids.has(r.id)).slice().sort(compareChronological);
       const settledIds = getSettledRecordIds(pointName);
       const arr = getRecordsForPointAndYear(pointName, yr).filter(r => isEndSettlementRecord(r) && !settledIds.has(r.id)).slice().sort(compareChronological);
       return arr;
@@ -3951,6 +4056,8 @@
       const fmtPct = v => (Number.isInteger(v) ? String(v) : v.toFixed(1)) + "%";
       const shareText = uniform ? fmtPct(uShare) : "wg ustalonych udziałów";
       const restText = uniform ? fmtPct(100 - uShare) : "reszta";
+      const contractorRatio = uniform ? Math.max(0, Math.min(1, (100 - uShare) / 100))
+        : (shareList.length ? Math.max(0, Math.min(1, shareList.reduce((a, x) => a + (100 - x), 0) / shareList.length / 100)) : 0.5);
 
       return {
         count: settlementCount,
@@ -3958,7 +4065,7 @@
         machineCardSum, pointCard: 0, card: totalCard,
         serviceTotal: serviceSum, machineRefunds: machineRefundsSum, pointAdjRefunds: 0, refunds: totalRefunds,
         cashExtracted, turnover, prizesCount, prizesCost, banknotesCost: cleanNum(banknotesCostSum),
-        netProfit, halfProfit, myBaseShare: halfProfit, contractorShare: cleanNum(netProfit - halfProfit), shareText, restText,
+        netProfit, halfProfit, myBaseShare: halfProfit, contractorShare: cleanNum(netProfit - halfProfit), shareText, restText, contractorRatio,
         eldoradoTotalDue: own100 ? netProfit : cleanNum(halfProfit + prizesCost - totalCard),
         eldoradoPaysPoint: own100 ? 0 : cleanNum(halfProfit - cashExtracted),
         own100, hasBanknotes: hasAnyBanknotesInPointYear(pointName, yr), hasCardIn, hasCardOut
@@ -3978,14 +4085,14 @@
     }
 
 
-    function getTerminalFor(pt) { return String((st.terminalByPoint && st.terminalByPoint[pt]) || "").trim(); }
-    function setTerminalFor(value) {
-      if (!st.terminalByPoint) st.terminalByPoint = {};
-      const v = String(value || "").trim().slice(0, 40);
-      if (v) st.terminalByPoint[st.pointName] = v; else delete st.terminalByPoint[st.pointName];
-      saveState();
+    function getTerminalForSn(pt, sn) {
+      const key = String(sn || "").trim().toUpperCase();
+      const view = reportViewFor(pt);
+      if (view && view.en.terminals) return String(view.en.terminals[key] || "").trim();
+      const ov = key && st.serialSpec && st.serialSpec[key];
+      return ov && ov.terminal ? String(ov.terminal).trim() : "";
     }
-
+    function getTerminalFor(pt) { const view = reportViewFor(pt); if (view && view.en.terminal !== undefined) return String(view.en.terminal || "").trim(); return String((st.terminalByPoint && st.terminalByPoint[pt]) || "").trim(); }
     function ptCodeBase(pt, nWords) {
       const w = String(pt || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l").replace(/Ł/g, "L").toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
       return (w.slice(0, nWords).map(x => x.slice(0, 3)).join("-")) || "PKT";
@@ -4087,7 +4194,7 @@
           <div class="grid4" style="margin-bottom:0;">
             <div><span class="label">Stan pocz.</span><input id="${p}StartInput" type="number" min="0" placeholder="0" oninput="safeRun(() => { clearFieldError('${p}StartInput'); onPrizeStockInput('${p}'); })" onchange="safeRun(recalcAndSave)"></div>
             <div><span class="label">Zostało</span><input id="${p}LeftInput" data-end-field="1" type="number" min="0" placeholder="0" oninput="safeRun(() => { clearFieldError('${p}LeftInput'); clearFieldError('${p}IssuedInput'); onPrizeStockInput('${p}'); })" onchange="safeRun(recalcAndSave)"></div>
-            <div><span class="label">Wydane</span><input id="${p}IssuedInput" data-end-field="1" type="number" min="0" placeholder="0" oninput="safeRun(() => { clearFieldError('${p}LeftInput'); clearFieldError('${p}IssuedInput'); onPrizeIssuedManual('${p}'); })" onchange="safeRun(recalcAndSave)"></div>
+            <div><span class="label">Wydane</span><input id="${p}IssuedInput" data-end-field="1" class="calc-field" type="number" placeholder="0" readonly tabindex="-1"></div>
             <div><span class="label">Wartość</span><input id="${p}ValInput" type="number" step="0.01" min="0" placeholder="0" oninput="safeRun(recalc)" onchange="safeRun(recalcAndSave)"></div>
           </div>
         </div>`;
@@ -4317,7 +4424,10 @@
       const normName = normalizeLegacyMachineName(machineName);
       st.activeMachine = normName;
       const spec = getMachineSpec(normName);
-      const sn = getCurrentTypedOrSavedSerial(st.pointName, normName);
+      // numer seryjny bierzemy z wybranego automatu (slotu); pole w formularzu może jeszcze trzymać numer poprzedniego automatu tego samego modelu
+      const slotSn = getSlotSerial(st.pointName, getActiveSlotIdForPoint(st.pointName), normName);
+      const sn = isValidSerialNumber(slotSn) ? slotSn : getCurrentTypedOrSavedSerial(st.pointName, normName);
+      { const snInp = document.getElementById("machineSerialInput"); if (snInp && isValidSerialNumber(slotSn)) snInp.value = slotSn; }
       const instKey = sn ? getInstanceKey(st.pointName, normName, sn) : "";
       const lastEnd = getLastStateForSn(st.pointName, normName, sn);
       const lastStock = (instKey && st.lastPrizeStock[instKey]) || null;
@@ -4494,6 +4604,56 @@
       st.entryDate = preEditForm.entryDate || todayDateStr(); st.year = preEditForm.year || Number(st.entryDate.slice(0, 4)); st.phase = preEditForm.phase || st.phase;
       preEditForm = null;
     }
+    // 4.1: każde wyjście z edycji (zapis, anulowanie, inny automat lub punkt) wraca do daty, roku i etapu sprzed edycji
+    function leaveEditMode() {
+      if (!editingRecordId) { preEditForm = null; return; }
+      editingRecordId = null;
+      restorePreEditForm();
+      const di = document.getElementById("dateInput"), yi = document.getElementById("yearInput");
+      if (di) di.value = st.entryDate;
+      if (yi) yi.value = st.year;
+    }
+    // 17.1: nowa data edytowanego wpisu → nowa ukryta godzina; serwis i zwroty zostają przy tych samych odczytach
+    function planRecordDateMove(pt, oldRec, newDate) {
+      const oldDate = String(oldRec.date || "").slice(0, 10), nd = String(newDate || "").slice(0, 10);
+      if (!nd || nd === oldDate) return null;
+      if (Number(nd.slice(0, 4)) !== Number(oldRec.year)) return { error: "Nie zapisano: nowa data musi być w tym samym roku (" + oldRec.year + ")." };
+      const machine = normalizeLegacyMachineName(oldRec.machine), sn = String(oldRec.serial || "");
+      const recs = getRecordsForInstanceYear(pt, machine, oldRec.year, sn).filter(r => r.id !== oldRec.id).slice().sort(compareChronological);
+      const oldTs = parseEventTs(oldRec);
+      const prev = recs.filter(r => parseEventTs(r) < oldTs).pop() || null;
+      const next = recs.find(r => parseEventTs(r) > oldTs) || null;
+      const pDate = prev ? String(prev.date).slice(0, 10) : "", nDate = next ? String(next.date).slice(0, 10) : "";
+      if ((prev && nd < pDate) || (next && nd > nDate)) {
+        return { error: "Nie zapisano: data tego wpisu musi zostać między sąsiednimi wpisami tego automatu" +
+          (prev ? " (od " + shortDayMonth(pDate) : " (") + (prev && next ? " " : "") + (next ? "do " + shortDayMonth(nDate) : "") + ")." };
+      }
+      const pTs = prev ? parseEventTs(prev) : -Infinity, nTs = next ? parseEventTs(next) : Infinity;
+      let ts = parseDateStrToTs(nd) + (oldTs - parseDateStrToTs(oldDate));
+      if (!(ts > pTs)) ts = Number.isFinite(nTs) ? (pTs + nTs) / 2 : pTs + 1;
+      if (!(ts < nTs)) ts = Number.isFinite(pTs) ? (pTs + nTs) / 2 : nTs - 1;
+      // wydarzenia tego odczytu zostają przed nim, wydarzenia następnego okresu — po nim
+      const ends = getSettlementRecordsForInstanceYear(pt, machine, oldRec.year, sn).filter(r => r.id !== oldRec.id);
+      const prevEndTs = (ends.filter(r => parseEventTs(r) < oldTs).pop() || null);
+      const peTs = prevEndTs ? parseEventTs(prevEndTs) : -Infinity;
+      const isEnd = isEndSettlementRecord(oldRec);
+      const evs = getEventsForInstanceYear(pt, machine, oldRec.year, sn).filter(ev => ev.type === "service" || ev.type === "refund");
+      const mine = isEnd ? evs.filter(ev => { const t = parseEventTs(ev); return t > peTs && t <= oldTs; }) : [];
+      const later = evs.filter(ev => parseEventTs(ev) > oldTs);
+      const moves = [];
+      const mineBad = mine.filter(ev => parseEventTs(ev) > ts).sort((a, b) => parseEventTs(a) - parseEventTs(b));
+      if (mineBad.length) {
+        const lo = Math.max(pTs, peTs), span = Number.isFinite(lo) ? Math.min(1, (ts - lo) / (mineBad.length + 1)) : 1;
+        mineBad.forEach((ev, k) => moves.push({ ev, ts: ts - span * (mineBad.length - k) }));
+      }
+      const laterBad = later.filter(ev => parseEventTs(ev) <= ts).sort((a, b) => parseEventTs(a) - parseEventTs(b));
+      if (laterBad.length) {
+        const span = Number.isFinite(nTs) ? Math.min(1, (nTs - ts) / (laterBad.length + 1)) : 1;
+        laterBad.forEach((ev, k) => moves.push({ ev, ts: ts + span * (k + 1) }));
+      }
+      return { ts, moves };
+    }
+
     function cancelEditEntry() {
       editingRecordId = null;
       restorePreEditForm();
@@ -4743,7 +4903,7 @@
       uiPaintSummary();
     }
 
-    const REGISTRY_COUNTS = { "Teddy2Go": 12, "Lucky Star": 14, "Pink Date": 15, "Cymbergaj": 80, "Cymbergaj mały": 20, "Zbijak": 35, "Spin Win": 8, "Gift Wheel": 20, "Super Shop": 15, "Sky Carnival": 4, "Cute Party": 4, "Fancy Toyland": 5, "Happy Moment": 2, "Winner Time": 3, "Hello Kitty łapka": 6, "Treasure Alliance": 2, "Łapa duża": 8, "Lucky 7": 4, "Bokser": 6, "Bujak": 20, "Buldożer": 1, "Młot": 2 };
+    const REGISTRY_COUNTS = { "Teddy2Go": 12, "Lucky Star": 12, "Pink Date": 15, "Cymbergaj": 80, "Cymbergaj mały": 20, "Zbijak": 35, "Spin Win": 8, "Gift Wheel": 20, "Super Shop": 11, "Sky Carnival": 4, "Cute Party": 4, "Fancy Toyland": 6, "Happy Moment": 2, "Winner Time": 3, "Hello Kitty łapka": 6, "Treasure Alliance": 2, "Łapa duża": 8, "Lucky 7": 4, "Bokser": 6, "Bujak": 16, "Buldożer": 1, "Młot": 1 };
 
 
     // ===== Startowa lista punktów i automatów (V20.66) =====
@@ -4850,7 +5010,7 @@
             setSlotSerial(pName, slotId, model, sn);
             if (sn) setMachineSerial(pName, model, sn);
             const sh = SEED_SHARES[pName] && SEED_SHARES[pName][model];
-            if (sh !== undefined && sn) st.serialSpec[sn.toUpperCase()] = { sharePct: sh };
+            if (sh !== undefined && sn) st.serialSpec[sn.toUpperCase()] = { sharePct: sh, sharePt: pName };
           }
         });
         st.pointMachines[pName] = slots;
@@ -4947,6 +5107,7 @@
       if (st.registry.models[name]) { msg("Taki model już jest w rejestrze"); return; }
       let prefix = (document.getElementById("regNewPrefix").value || getSerialPrefixForMachine(name)).trim().toUpperCase();
       if (!prefix.endsWith("-")) prefix += "-";
+      if (!/^[0-9A-ZĄĆĘŁŃÓŚŹŻ]+-$/.test(prefix)) { msg("Prefiks numeru może mieć tylko litery i cyfry, np. ABC-"); return; }
       const taken = Object.keys(st.registry.models).some(m => st.registry.models[m].prefix === prefix);
       if (taken) { msg("Prefiks " + prefix + " jest już użyty przez inny model"); return; }
       const tiers = Number(document.getElementById("regNewTiers").value) || 0;
@@ -5018,14 +5179,6 @@
         }
       }
       return "";
-    }
-
-    function hasAnyEndMeter() {
-      const spec = getMachineSpec(st.activeMachine);
-      if (Array.isArray(spec.counters) && spec.counters.length > 0) {
-        return (st.subCounters || []).some(sc => hasEndReading(sc.mechEnd) || hasEndReading(sc.elecEnd));
-      }
-      return hasEndReading(st.mechEnd) || hasEndReading(st.elecEnd);
     }
 
     let saveLocked = false;
@@ -5115,7 +5268,7 @@
 
     function selectPoint(point) {
       ensurePointStructure(point);
-      editingRecordId = null;
+      leaveEditMode();
       st.pointName = point;
       { const sc = document.getElementById("settlementCard"); if (sc) sc.classList.add("hidden"); }
       toggleEditMachinesBox(false);
@@ -5131,7 +5284,7 @@
 
     function selectSlot(slotId) {
       const norm = normalizeLegacyMachineName(String(slotId || "").split("::")[0] || slotId);
-      editingRecordId = null;
+      leaveEditMode();
       st.activeSlotId = slotId;
       st.activeMachine = norm;
       prepareMachineForm(norm);
@@ -5145,13 +5298,6 @@
         setPhase("end");
         msg("Ten automat ma już stan początkowy — przełączono na „Odczyt liczników”.");
       }
-    }
-
-    function selectMachine(machine) {
-      const norm = normalizeLegacyMachineName(machine);
-      const slots = getMachinesForPoint(st.pointName);
-      const match = slots.find(s => normalizeLegacyMachineName(s.split("::")[0] || s) === norm) || norm;
-      selectSlot(match);
     }
 
     function setPhase(phase) {
@@ -5462,7 +5608,11 @@
           : (ev.type === "service"
             ? `<span style="color:#fbbf24; font-weight:700;">Serwis −${ev.amount} zł</span>`
             : `<span style="color:#f87171; font-weight:700;">Zwrot −${ev.amount} zł</span>`);
-        return `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:3px 0; border-top:1px dashed #1e293b;"><span>${escapeHtml(ev.date || "")} · ${badge}</span><button type="button" class="del-btn" style="padding:3px 8px; font-size:11px; min-width:auto;" onclick="safeRun(() => deleteEventById('${escapeHtml(ev.id)}'))">Usuń</button></div>`;
+        const inRec = eventIncludedIn(pointName, ev);
+        const btn = inRec
+          ? `<button type="button" class="ev-lock-btn" data-ev="${escapeHtml(ev.id)}" title="W zapisanym wpisie z ${escapeHtml(shortDayMonth(inRec.date))}" style="padding:3px 8px; font-size:11px; min-width:auto; opacity:.55;">🔒</button>`
+          : `<button type="button" class="del-btn ev-del-btn" data-ev="${escapeHtml(ev.id)}" title="Przytrzymaj 1,5 s, aby usunąć" style="padding:3px 8px; font-size:11px; min-width:auto; position:relative; overflow:hidden;">Usuń<span class="hold-bar"></span></button>`;
+        return `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:3px 0; border-top:1px dashed #1e293b;"><span>${escapeHtml(ev.date || "")} · ${badge}</span>${btn}</div>`;
       }).join("");
       return `<div style="margin-top:6px;"><strong style="font-size:11px; color:#93c5fd;">Dołożenia / serwis / zwroty w roku ${yearVal}:</strong>${itemsHtml}</div>`;
     }
@@ -5470,13 +5620,16 @@
     function uiConfirm(advanceToNext) {
       const yr = Number(document.getElementById("yearInput").value) || st.year || new Date().getFullYear();
       const dt = document.getElementById("dateInput").value || todayDateStr();
-      const normM = normalizeLegacyMachineName(document.getElementById("machineNameInput").value || st.activeMachine) || "Automat";
+      // model i numer seryjny bierzemy z wybranego automatu (zapisane dane), a pola formularza tylko awaryjnie
+      const normM = normalizeLegacyMachineName(st.activeMachine || document.getElementById("machineNameInput").value) || "Automat";
       st.year = yr;
       st.entryDate = dt;
       st.activeMachine = normM;
 
       const snInp = document.getElementById("machineSerialInput");
       applySerialPrefixToInput(snInp, normM);
+      const slotSnNow = getSlotSerial(st.pointName, getActiveSlotIdForPoint(st.pointName), normM);
+      if (snInp && isValidSerialNumber(slotSnNow) && snInp.value.trim().toUpperCase() !== String(slotSnNow).toUpperCase()) snInp.value = slotSnNow;
       const rawSerial = snInp ? snInp.value.trim() : "";
       if (!isValidSerialNumber(rawSerial)) {
         highlightAndFocusField(document.getElementById("regSerialSelect"), "Brak numeru seryjnego! Wybierz numer z rejestru (lista pod polem SN).");
@@ -5649,6 +5802,13 @@
         if (Array.isArray(entry.subCounters)) entry.subCounters.forEach(sc => { sc.mechEnd = ""; sc.elecEnd = ""; sc.prizeMechEnd = ""; sc.prizeElecEnd = ""; });
       }
 
+      let dateMove = null;
+      if (existingRec) {
+        dateMove = planRecordDateMove(st.pointName, existingRec, dt);
+        if (dateMove && dateMove.error) { saveLocked = false; msg(dateMove.error); return; }
+        if (dateMove) entry.ts = dateMove.ts;
+      }
+
       applyEstimatesToRecord(entry, spec);
       let propagation = null;
       if (existingRec) {
@@ -5662,6 +5822,7 @@
           const j = st.records[st.pointName].findIndex(r => r.id === ch.id);
           if (j >= 0) st.records[st.pointName][j] = ch;
         });
+        if (dateMove) dateMove.moves.forEach(mv => { mv.ev.ts = mv.ts; });
         editingRecordId = null;
         restorePreEditForm();
       } else {
@@ -5801,6 +5962,7 @@
 
     function removeSlotRule(slot, viaSlider) {
       const pt = st.pointName;
+      if (getMachinesForPoint(pt).length <= 1) { const r = { ok: false, text: "To ostatni automat w punkcie. Jeśli punkt jest już niepotrzebny, usuń cały punkt" }; msg(r.text); return r; }
       const model = normalizeLegacyMachineName(String(slot).split("::")[0] || slot);
       const yr = Number(st.year) || new Date().getFullYear();
       const sn = getSlotSerial(pt, slot, model);
@@ -5819,8 +5981,7 @@
       const undoSnap = JSON.stringify(st);
       const res = performRemoval(pt, slot, model, sn);
       if (!res.ok) { msg("Najpierw rozlicz automat " + model + " [" + sn + "] (rozliczenie końcowe), potem go usuń. Jeśli nic nie grało, wpisz końcowe liczniki takie same jak początkowe."); return res; }
-      try { localStorage.setItem(UNDO_OP_KEY, JSON.stringify({ label: "zdjęcie automatu " + model, ts: Date.now(), state: undoSnap })); } catch (e) {}
-      try { updateUndoOpButton(); } catch (e) {}
+      setUndoOp({ label: "zdjęcie automatu " + model, ts: Date.now(), state: undoSnap });
       editingRecordId = null;
       st.activeMachine = normalizeLegacyMachineName(String(st.activeSlotId).split("::")[0] || model);
       rebuildLastKnownFromRecords();
@@ -5862,7 +6023,7 @@
       editingRecordId = null;
       rebuildLastKnownFromRecords();
       prepareMachineForm(st.activeMachine);
-      const text = "Zakończono sezon " + yr + " w punkcie " + pt + ". Zdjęto automatów: " + items.length + ". Zapisz teraz CSV!";
+      const text = "Zakończono sezon " + yr + " w punkcie " + pt + ". Zdjęto automatów: " + items.length + ". Zapisz teraz kopię!";
       saveState(text);
       uiPaint();
       return { ok: true, text };
@@ -5981,7 +6142,7 @@
     function deleteRecordById(id) {
       if (settlementOfRecord(st.pointName, id)) { msg(lockedRecordMsg(st.pointName, id)); return; }
       pushUndoOp("usunięcie wpisu");
-      if (editingRecordId === id) editingRecordId = null;
+      if (editingRecordId === id) leaveEditMode();
       st.records[st.pointName] = (st.records[st.pointName] || []).filter(item => item.id !== id);
       rebuildLastKnownFromRecords();
       prepareMachineForm(st.activeMachine);
@@ -6446,13 +6607,14 @@
 
     // ===== Podatki w rozliczeniu (V20.66) =====
     function taxRates() {
-      const c = st.taxCfg || {};
+      const c = (reportSettlementView && reportSettlementView.en.ratesRaw) ? reportSettlementView.en.ratesRaw : (st.taxCfg || {});
       const n = (v, d) => (Number.isFinite(Number(v)) && Number(v) >= 0 ? Number(v) : d);
       return { vat: n(c.vat, 23) / 100, pit: n(c.pit, 19) / 100, zdr: n(c.zdr, 4.9) / 100 };
     }
 
     function getTaxCfgForPoint(pt) {
-      const t = (st.taxByPoint && st.taxByPoint[pt]) || {};
+      const view = reportViewFor(pt);
+      const t = (view && view.en.taxRaw) ? view.en.taxRaw : ((st.taxByPoint && st.taxByPoint[pt]) || {});
       return { on: Boolean(t.on), mode: t.mode === "full" ? "full" : "card", doc: ["rachunek", "fv"].includes(t.doc) ? t.doc : "none", docAmt: Number(t.docAmt) > 0 ? Number(t.docAmt) : 0, prizesVatPct: (t.prizesVatPct !== undefined && t.prizesVatPct !== "" && Number(t.prizesVatPct) >= 0 && Number(t.prizesVatPct) <= 100) ? Number(t.prizesVatPct) : 50, extraCash: Number(t.extraCash) > 0 ? Number(t.extraCash) : 0, simOn: Boolean(t.simOn), simRate: (Number(t.simRate) > 0 && Number(t.simRate) < 100) ? Number(t.simRate) : 8.5 };
     }
 
@@ -6580,7 +6742,8 @@
 
     function taxContractorShare(totals) {
       if (totals.own100) return 0;
-      return totals.netProfit > 0 ? Math.max(0, Math.min(1, totals.contractorShare / totals.netProfit)) : 0.5;
+      if (totals.netProfit > 0) return Math.max(0, Math.min(1, totals.contractorShare / totals.netProfit));
+      return Number.isFinite(totals.contractorRatio) ? totals.contractorRatio : 0.5;
     }
 
     function computeTaxForTotals(totals, cfg, ignoreExtra) {
@@ -6808,7 +6971,6 @@
       if (simWrap) simWrap.classList.toggle("hidden", !(cfg.on && cfg.simOn && !totals.own100));
       let h = '<label class="check-item-box" style="margin:0 0 6px;"><input type="checkbox" ' + (cfg.on ? "checked " : "") + 'onchange="safeRun(() => setTaxField(\'on\', this.checked))"><span>Licz podatki</span></label>';
       if (cfg.on) {
-        h += '<span class="label" style="display:block;margin-bottom:2px;">Numer terminala płatniczego (opcjonalnie, do wydruku)</span><input type="text" maxlength="40" value="' + escapeHtml(getTerminalFor(st.pointName)) + '" placeholder="np. 12345678" onchange="safeRun(() => setTerminalFor(this.value))" style="margin-bottom:6px;">';
         h += '<div class="grid2"><div><span class="label">Tryb</span><select onchange="safeRun(() => setTaxField(\'mode\', this.value))"><option value="card"' + (cfg.mode === "card" ? " selected" : "") + '>Tylko karta</option><option value="full"' + (cfg.mode === "full" ? " selected" : "") + '>100% (cały wpływ)</option></select></div>' +
           '<div><span class="label">Dokument od punktu</span><select onchange="safeRun(() => setTaxField(\'doc\', this.value))"><option value="none"' + (cfg.doc === "none" ? " selected" : "") + '>Brak dokumentu</option><option value="rachunek"' + (cfg.doc === "rachunek" ? " selected" : "") + '>Rachunek (bez VAT)</option><option value="fv"' + (cfg.doc === "fv" ? " selected" : "") + '>Faktura VAT (23%)</option></select></div></div>';
         if (cfg.doc !== "none") h += '<span class="label" style="margin-top:6px;display:block;">Kwota dokumentu (0 = wylicz automatycznie)</span><input type="number" min="0" step="0.01" value="' + (cfg.docAmt || "") + '" placeholder="0" onchange="safeRun(() => setTaxField(\'docAmt\', this.value))">';
@@ -6882,9 +7044,12 @@
         id: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), date: todayDate0(), year: yr, recordIds,
         no: settlementNoFor(pt, yr, ((st.settlements && st.settlements[pt]) || []).filter(e => Number(e.year) === Number(yr)).length + 1), terminal: getTerminalFor(pt),
         machines: included, notIncluded: missing,
+        terminals: included.reduce((acc, m) => { const t = getTerminalForSn(pt, m.serial); if (t) acc[String(m.serial).toUpperCase()] = t; return acc; }, {}),
         totals: { machineTurnover: totals.machineTurnover, card: totals.card, service: totals.serviceTotal, refunds: totals.refunds, prizes: totals.prizesCost, toSplit: totals.turnover, edShare: totals.halfProfit, pointShare: totals.contractorShare, shareText: totals.shareText, own100: totals.own100, edPaysPoint: totals.eldoradoPaysPoint, edDue: (function () { const f = getTaxFlow(totals, pt, true); return f ? f.due : totals.eldoradoTotalDue; })(), clientPayout: (function () { const f = getTaxFlow(totals, pt, true); return f ? f.client : cleanNum(totals.contractorShare); })() },
         tax,
-        manual: manual
+        manual: manual,
+        taxRaw: JSON.parse(JSON.stringify((st.taxByPoint && st.taxByPoint[pt]) || {})),
+        ratesRaw: JSON.parse(JSON.stringify(st.taxCfg || {}))
       };
     }
 
@@ -6896,7 +7061,7 @@
       if (!snap) { reportNote("Brak nowych (nierozliczonych) wpisów końcowych w tym punkcie — nie ma czego rozliczać."); return; }
       const names = snap.machines.map(m => m.machine + (m.serial ? " [" + m.serial + "]" : "") + (m.readings > 1 ? " (" + plOdczyt(m.readings) + ")" : "")).join(", ");
       const miss = snap.notIncluded.length ? "\nBez odczytu (przyjęto 0): " + snap.notIncluded.map(m => m.machine + " [" + m.serial + "]").join(", ") : "";
-      if (!confirm("Rozliczyć punkt „" + pt + "” (" + yr + ")?\nRazem do podziału: " + fmtPln(snap.totals.toSplit) + "\nAutomaty: " + names + miss + "\n\nWpisy zostaną oznaczone jako rozliczone (nie zmieniają się liczniki ani historia).")) return;
+      if (!confirm("Rozliczyć punkt „" + pt + "” (" + yr + ")?\nRazem do podziału: " + fmtPln(snap.totals.toSplit) + "\nAutomaty: " + names + miss + "\n\nWpisy zostaną oznaczone jako rozliczone (nie zmieniają się liczniki ani historia). Potem otworzy się raport PDF dla właściciela punktu.")) return;
       pushUndoOp("rozliczenie punktu " + pt);
       if (!st.settlements) st.settlements = {};
       if (!st.settlements[pt]) st.settlements[pt] = [];
@@ -6906,6 +7071,9 @@
       uiPaint();
       uiPaintSettlement(true);
       reportNote("Punkt rozliczony: " + snap.date + ". Następne „Podlicz” pokaże tylko nowe wpisy.");
+      // rozliczenie jest już zapisane — problem z raportem go nie cofa
+      try { printSettlementReport(pt, snap, false); }
+      catch (e) { reportNote("Punkt rozliczony: " + snap.date + ". Raportu nie udało się otworzyć — użyj „PDF ostatniego rozliczenia”."); }
     }
 
     function undoLastSettlement() {
@@ -6936,6 +7104,8 @@
       const pending = groupRowsByInstance(pendingRows).length + " · nierozliczone odczyty: " + pendingRows.length;
       const actList = list.filter(en => !en.voided);
       const voidedN = list.length - actList.length;
+      const rpBtn = document.getElementById("reprintReportBtn");
+      if (rpBtn) rpBtn.classList.toggle("hidden", actList.length === 0);
       if (stat) stat.textContent = (actList.length ? "Ostatnie rozliczenie: " + actList[actList.length - 1].date : "Punkt jeszcze nie był rozliczony w tym roku") + (voidedN ? " (anulowane: " + voidedN + ")" : "") + " · nierozliczone automaty: " + pending;
       if (!box) return;
       if (list.length === 0) { box.innerHTML = ""; return; }
@@ -7032,7 +7202,14 @@
       const myTotalIncome = cleanNum(ownPointsSum + sharedPointsHalf);
       const anyBnYear = hasAnyBanknotesInYear(yr);
 
-      document.getElementById("yearStatsMeta").textContent = totalEntries + " wpisów · " + activePoints + " / " + allPoints.length + " punktów";
+      document.getElementById("yearStatsMeta").textContent = plForm(totalEntries, "wpis", "wpisy", "wpisów") + " · " + activePoints + " / " + allPoints.length + " punktów";
+      {
+        const grossAll = cleanNum(meterGrossAll + cardOutAll);
+        document.getElementById("yrCardAll").textContent = fmtPln(cardAll);
+        document.getElementById("yrCardIn").textContent = fmtPln(cleanNum(cardAll - cardOutAll));
+        document.getElementById("yrCardOutInfo").textContent = fmtPln(cardOutAll);
+        document.getElementById("yrCardShare").textContent = grossAll > 0 ? (Math.round(cardAll / grossAll * 1000) / 10).toString().replace(".", ",") + "%" : "—";
+      }
       document.getElementById("yrMachineTurnover").textContent = fmtPln(meterGrossAll);
       document.getElementById("yrCard").textContent = fmtPln(cardOutAll);
       document.getElementById("yrService").textContent = fmtPln(serviceAll);
@@ -7071,17 +7248,12 @@
       if (ownListEl) {
         ownListEl.innerHTML = ownBreakdown.length === 0
           ? '<div class="sub" style="margin:2px 0;">Brak punktów własnych 100% z wpisami w roku ' + yr + '.</div>'
-          : ownBreakdown.map(o => `<div class="stat-line"><span>${escapeHtml(o.name)} (${o.rows} wpisów):</span><strong>${fmtPln(o.amount)}</strong></div>`).join("");
+          : ownBreakdown.map(o => `<div class="stat-line"><span>${escapeHtml(o.name)} (${plForm(o.rows, "wpis", "wpisy", "wpisów")}):</span><strong>${fmtPln(o.amount)}</strong></div>`).join("");
       }
       document.getElementById("yrOwnPointsSum").textContent = fmtPln(ownPointsSum);
       document.getElementById("yrSharedPointsGross").textContent = fmtPln(sharedPointsGross);
       document.getElementById("yrSharedPointsHalf").textContent = fmtPln(sharedPointsHalf);
       document.getElementById("yrMyTotalIncome").textContent = fmtPln(myTotalIncome);
-    }
-
-    function getCsvCell(row, idx, headerMap) {
-      if (headerMap && Object.prototype.hasOwnProperty.call(headerMap, idx)) return String(row[headerMap[idx]] ?? "").trim();
-      return String(row[idx] ?? "").trim();
     }
 
     function parseCsvLine(line) {
@@ -7128,12 +7300,10 @@
       metaRow[0] = "__meta__";
       metaRow[headers.indexOf("typ_wpisu")] = "meta";
       metaRow[headers.indexOf("stanowiska_json")] = JSON.stringify({
-        v: "V20.83", savedAt: new Date().toISOString(), registry: st.registry, points: st.points, ownPoints: st.ownPoints,
+        v: APP_VERSION, savedAt: new Date().toISOString(), registry: st.registry, points: st.points, ownPoints: st.ownPoints,
         catalogMachines: st.catalogMachines, customSpecs: st.customSpecs, serialSpec: st.serialSpec, taxByPoint: st.taxByPoint, taxCfg: st.taxCfg, settlements: st.settlements, terminalByPoint: st.terminalByPoint, machineSerials: st.machineSerials,
         pointSlotSerials: st.pointSlotSerials, pointMachines: st.pointMachines, seasonClosed: st.seasonClosed, meterToggles: st.meterToggles
       });
-      lines.push(metaRow.map(csvEscape).join(";"));
-      const metaIdx = lines.length - 1;
       const allPoints = Array.from(new Set([].concat(st.points || [], Object.keys(st.records || {}), Object.keys(st.eventsByPoint || {}))));
 
       allPoints.forEach(pName => {
@@ -7178,13 +7348,25 @@
           ].map(csvEscape).join(";"));
         });
       });
-      const dataLines = lines.slice(metaIdx + 1);
+      // 8.2/8.3: wiersz techniczny z sumą kontrolną na końcu pliku, żeby nie przeszkadzał w Excelu
+      const dataLines = lines.slice(1);
       const mObj = JSON.parse(metaRow[headers.indexOf("stanowiska_json")]);
       mObj.nLines = dataLines.length; mObj.hash = lineHash(dataLines.join("\n"));
       const cnt = dataCounts(); mObj.nRec = cnt.r; mObj.nEv = cnt.e;
       metaRow[headers.indexOf("stanowiska_json")] = JSON.stringify(mObj);
-      lines[metaIdx] = metaRow.map(csvEscape).join(";");
+      lines.push(metaRow.map(csvEscape).join(";"));
       return "\uFEFF" + lines.join("\r\n");
+    }
+
+    // 8.1: kopia zapasowa = cały stan aplikacji w pliku JSON (z sumą kontrolną)
+    function buildBackupJson() {
+      const stateStr = JSON.stringify(st);
+      const cnt = dataCounts();
+      return JSON.stringify({ app: "LuckyCash", kind: "kopia", format: 1, v: APP_VERSION, savedAt: new Date().toISOString(), nRec: cnt.r, nEv: cnt.e, hash: lineHash(stateStr), state: stateStr });
+    }
+    function backupFileNames() {
+      const t = timestampFileStr();
+      return { json: "LuckyCash_TEST_kopia_" + t + ".json", csv: "LuckyCash_TEST_tabela_" + t + ".csv" };
     }
 
     function lineHash(str) {
@@ -7220,13 +7402,13 @@
       const c = dataCounts();
       let text, bg, bd;
       if (!st.lastCsvAt) {
-        if (c.r + c.e === 0) { text = "Kopia CSV: jeszcze nie ma czego zapisywać."; bg = "#1e293b"; bd = "#475569"; }
-        else { text = "⚠ Nie zapisano jeszcze ani razu pliku CSV! Zapisz teraz."; bg = "#332205"; bd = "#f59e0b"; }
+        if (c.r + c.e === 0) { text = "Kopia: jeszcze nie ma czego zapisywać."; bg = "#1e293b"; bd = "#475569"; }
+        else { text = "⚠ Nie zapisano jeszcze ani razu kopii! Naciśnij „Zapisz kopię”."; bg = "#332205"; bd = "#f59e0b"; }
       } else {
         const min = Math.max(0, Math.round((Date.now() - st.lastCsvAt) / 60000));
         const age = min < 1 ? "przed chwilą" : (min < 60 ? min + " min temu" : (min < 1440 ? Math.floor(min / 60) + " godz. temu" : Math.floor(min / 1440) + " dni temu"));
-        if (dataSig() !== st.csvSig) { text = "⚠ Są niezapisane zmiany. Ostatni CSV: " + age + ". Zapisz CSV!"; bg = "#332205"; bd = "#f59e0b"; }
-        else { text = "✓ Wszystko zapisane w CSV (" + age + ")."; bg = "#052e16"; bd = "#22c55e"; }
+        if (dataSig() !== st.csvSig) { text = "⚠ Są niezapisane zmiany. Ostatnia kopia: " + age + ". Zapisz kopię!"; bg = "#332205"; bd = "#f59e0b"; }
+        else { text = "✓ Wszystko zapisane w kopii (" + age + ")."; bg = "#052e16"; bd = "#22c55e"; }
       }
       el.textContent = text;
       el.style.background = bg;
@@ -7236,30 +7418,36 @@
     safeRun(initSliders);
     ["green", "grey", "blue", "bluepink"].forEach(n => { const im = new Image(); im.onload = () => document.documentElement.classList.add("tile-img-" + n); im.src = "./tile-" + n + ".png"; });
 
-    function uiSaveCsv() {
-      const csvStr = buildCsvString();
-      const fileName = "LuckyCash_TEST_" + timestampFileStr() + ".csv";
+    function uiSaveBackup() {
+      const names = backupFileNames();
+      const jsonStr = buildBackupJson(), csvStr = buildCsvString();
       try {
-        const file = new File([csvStr], fileName, { type: "text/csv" });
-        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-          navigator.share({ files: [file], title: fileName })
-            .then(() => { markCsvSaved(); msg("Zapisano CSV: " + fileName); })
-            .catch(err => { if (err && err.name === "AbortError") msg("Anulowano zapis CSV"); else uiDownloadCsv(); });
+        const files = [new File([jsonStr], names.json, { type: "application/json" }), new File([csvStr], names.csv, { type: "text/csv" })];
+        if (navigator.share && navigator.canShare && navigator.canShare({ files })) {
+          navigator.share({ files, title: "Kopia Lucky Cash " + timestampFileStr() })
+            .then(() => { markCsvSaved(); msg("Zapisano kopię: " + names.json + " i " + names.csv); })
+            .catch(err => { if (err && err.name === "AbortError") msg("Anulowano zapis kopii"); else uiDownloadBackup(jsonStr, csvStr, names); });
           return;
         }
       } catch (e) {}
-      uiDownloadCsv();
+      uiDownloadBackup(jsonStr, csvStr, names);
     }
 
-    function uiSendCsvMail() {
-      const csvStr = buildCsvString();
-      const fileName = "LuckyCash_TEST_" + timestampFileStr() + ".csv";
-      const file = new File([csvStr], fileName, { type: "text/csv" });
-      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-        navigator.share({ files: [file], title: "Kopia Lucky Cash " + timestampFileStr(), text: "Kopia zapasowa Lucky Cash (CSV)." })
-          .then(() => { markCsvSaved(); msg("Wysłano / zapisano kopię CSV: " + fileName); })
-          .catch(err => { msg(err && err.name === "AbortError" ? "Anulowano wysyłanie CSV" : "Nie udało się udostępnić — użyj „Zapisz CSV”"); });
-      } else { uiDownloadCsv(); msg("Ta przeglądarka nie wysyła plików — pobrano CSV; dołącz go do maila ręcznie."); }
+    function downloadText(text, fileName, type) {
+      const blob = new Blob([text], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = fileName;
+      document.body.appendChild(a); a.click();
+      setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 400);
+    }
+
+    function uiDownloadBackup(jsonStr, csvStr, names) {
+      const n = names || backupFileNames();
+      downloadText(jsonStr || buildBackupJson(), n.json, "application/json");
+      setTimeout(() => downloadText(csvStr || buildCsvString(), n.csv, "text/csv;charset=utf-8;"), 700);
+      markCsvSaved();
+      msg("Pobrano kopię: " + n.json + " i " + n.csv);
     }
 
     function compactRowsHtml(html) {
@@ -7293,7 +7481,8 @@
 
     function buildPointReportHtml() {
       const pt = st.pointName;
-      const yr = Number((document.getElementById("yearInput") || {}).value) || Number(st.year);
+      const view = reportViewFor(pt);
+      const yr = view ? Number(view.en.year) : (Number((document.getElementById("yearInput") || {}).value) || Number(st.year));
       const items = getLatestSettlementsPerInstance(pt, yr);
       if (items.length === 0) return null;
       const totals = computePointCurrentPeriodTotals(pt, yr);
@@ -7302,7 +7491,8 @@
         if (group.length > 1) {
           const g = summarizeGroup(pt, group);
           const snG = g.serial ? " [" + escapeHtml(g.serial) + "]" : "";
-          machinesHtml += '<div class="machine-block"><h3>' + escapeHtml(g.mName) + snG + " · " + escapeHtml(plOdczyt(group.length)) + '</h3><table><tbody>' + compactRowsHtml(buildGroupRowsHtml(g)) + '</tbody></table></div>';
+          const tG = getTerminalForSn(pt, g.serial);
+          machinesHtml += '<div class="machine-block"><h3>' + escapeHtml(g.mName) + snG + " · " + escapeHtml(plOdczyt(group.length)) + (tG ? " · terminal " + escapeHtml(tG) : "") + '</h3><table><tbody>' + compactRowsHtml(buildGroupRowsHtml(g)) + '</tbody></table></div>';
           sumRows += "<tr><td>" + escapeHtml(g.mName) + snG + "</td><td>" + fmtPln(g.sum.afterPrizes) + "</td></tr>";
           return;
         }
@@ -7311,7 +7501,8 @@
         const ps = getServiceForRecord(pt, mName, item.year, item), pr = getRefundForRecord(pt, mName, item.year, item);
         const calc = computeRowNumbers(Object.assign({}, item, { serviceDeduct: ps, refundsDeduct: pr }));
         const sn = item.serial ? " [" + escapeHtml(String(item.serial)) + "]" : "";
-        machinesHtml += '<div class="machine-block"><h3>' + escapeHtml(mName) + sn + " · " + escapeHtml(item.date || "") + '</h3><table><tbody>' + compactRowsHtml(buildRecordRowsHtml(item)) +
+        const tI = getTerminalForSn(pt, item.serial);
+        machinesHtml += '<div class="machine-block"><h3>' + escapeHtml(mName) + sn + " · " + escapeHtml(item.date || "") + (tI ? " · terminal " + escapeHtml(tI) : "") + '</h3><table><tbody>' + compactRowsHtml(buildRecordRowsHtml(item)) +
           '</tbody></table></div>';
         sumRows += "<tr><td>" + escapeHtml(mName) + sn + "</td><td>" + fmtPln(calc.machineTurnoverAfterPrizes) + "</td></tr>";
       });
@@ -7319,15 +7510,17 @@
       const cfg = getTaxCfgForPoint(pt);
       const rt = taxRates();
       const flow = getTaxFlow(totals, pt);
-      const done = ((st.settlements && st.settlements[pt]) || []).filter(e => Number(e.year) === Number(yr));
-      const no = settlementNoFor(pt, yr, done.length + 1);
-      const term = getTerminalFor(pt);
+      const allPt = (st.settlements && st.settlements[pt]) || [];
+      const done = view ? allPt.slice(0, allPt.indexOf(view.en)).filter(e => Number(e.year) === Number(yr))
+        : allPt.filter(e => Number(e.year) === Number(yr));
+      const no = view ? (view.en.no || "") : settlementNoFor(pt, yr, done.length + 1);
       const meta = '<table class="pr-meta"><tbody>' +
         '<tr><td>Punkt</td><td>' + escapeHtml(pt) + '</td></tr>' +
         '<tr><td>Rok / sezon</td><td>' + yr + '</td></tr>' +
         '<tr><td>Numer rozliczenia</td><td>' + escapeHtml(no) + '</td></tr>' +
+        (view ? '<tr><td>Data rozliczenia</td><td>' + escapeHtml(view.en.date || "") + '</td></tr>' : '') +
         '<tr><td>Data wygenerowania</td><td>' + escapeHtml(nowDateTimeStr()) + '</td></tr>' +
-        (cfg.on && term ? '<tr><td>Terminal płatniczy</td><td>' + escapeHtml(term) + '</td></tr>' : '') + '</tbody></table>';
+        '</tbody></table>';
       const sum =
         '<div class="summary-block"><h2>2. Rozliczenie z punktem — kto komu płaci</h2><table><tbody>' + sumRows +
         '<tr class="client-tot-row"><td>Obrót łączny automatów</td><td>' + fmtPln(totals.machineTurnover) + '</td></tr>' +
@@ -7349,7 +7542,7 @@
         done.filter(en => !en.voided).forEach(en => { n++; const t = en.totals || {}, tx = en.tax; sumSplit += t.toSplit || 0; const dd = en.manual ? en.manual.deduct : (tx && tx.clientDeduct ? tx.clientDeduct : 0); sumDeduct += dd;
           rows += '<tr><td>' + n + '. ' + escapeHtml(en.date) + (en.no ? ' (' + escapeHtml(en.no) + ')' : '') + '</td><td>do podziału ' + fmtPln(t.toSplit) + (dd ? ' · podatek potrącony ' + fmtPln(dd) : '') + '</td></tr>'; });
         n++; sumSplit += totals.turnover; sumDeduct += flow ? flow.deduct : 0;
-        rows += '<tr><td>' + n + '. bieżące (' + escapeHtml(no) + ')</td><td>do podziału ' + fmtPln(totals.turnover) + (flow && flow.deduct ? ' · podatek potrącony ' + fmtPln(flow.deduct) : '') + '</td></tr>';
+        rows += '<tr><td>' + n + '. ' + (view ? escapeHtml(view.en.date || "") : 'bieżące') + ' (' + escapeHtml(no) + ')</td><td>do podziału ' + fmtPln(totals.turnover) + (flow && flow.deduct ? ' · podatek potrącony ' + fmtPln(flow.deduct) : '') + '</td></tr>';
         cumHtml = '<div class="summary-block"><h2>4. Narastająco w sezonie ' + yr + '</h2><table><tbody>' + rows +
           '<tr class="client-tot-row"><td>Razem w sezonie</td><td>do podziału ' + fmtPln(sumSplit) + (cfg.on ? ' · podatek potrącony z części punktu ' + fmtPln(sumDeduct) : '') + '</td></tr></tbody></table></div>';
       }
@@ -7370,25 +7563,67 @@
       if (el) el.textContent = text;
     }
 
-    function printPointReport() {
-      recalc();
-      const html = buildPointReportHtml();
-      if (!html) { reportNote("Brak rozliczeń końcowych w tym punkcie — nie ma czego drukować. Najpierw zapisz rozliczenie końcowe automatu."); return; }
-      document.getElementById("printReport").innerHTML = html;
-      reportNote("Otwieram okno druku — wybierz „Zapisz jako PDF” / udostępnij.");
-      setTimeout(() => window.print(), 150);
+    function buildSettlementReportHtml(pt, en) {
+      if (!en) return null;
+      reportSettlementView = { pt, en, ids: new Set(en.recordIds || []) };
+      try {
+        const html = buildPointReportHtml();
+        const tot = computePointCurrentPeriodTotals(pt, en.year);
+        const diff = en.totals && Math.abs((Number(en.totals.toSplit) || 0) - tot.turnover) > 0.005;
+        return html ? { html, diff, recount: tot.turnover } : null;
+      } finally { reportSettlementView = null; }
     }
 
-    const IDB_NAME = "LuckyCashTestKopie", IDB_STORE = "snaps";
+    function printSettlementReport(pt, en, again) {
+      const r = buildSettlementReportHtml(pt, en);
+      if (!r) { reportNote("Nie da się zbudować raportu tego rozliczenia (brak jego odczytów)."); return false; }
+      const box = document.getElementById("printReport");
+      if (!box) return false;
+      box.innerHTML = r.html;
+      reportNote((again ? "Raport rozliczenia " : "Rozliczono punkt — raport ") + (en.no || en.date) + ": wybierz „Zapisz jako PDF” / udostępnij." +
+        (r.diff ? " Uwaga: przeliczone kwoty różnią się od zapisanych (" + fmtPln(r.recount) + " zamiast " + fmtPln(en.totals.toSplit) + ")." : ""));
+      setTimeout(() => window.print(), 150);
+      return true;
+    }
+
+    function printPointReport() {
+      recalc();
+      const pt = st.pointName;
+      const yr = Number((document.getElementById("yearInput") || {}).value) || Number(st.year);
+      const act = getActiveSettlements(pt).filter(en => Number(en.year) === Number(yr));
+      if (!act.length) { reportNote("Ten punkt nie ma jeszcze rozliczenia — raport PDF powstaje przy „Rozlicz punkt”."); return; }
+      printSettlementReport(pt, act[act.length - 1], true);
+    }
+
+    const IDB_NAME = "LuckyCashTestKopie", IDB_STORE = "snaps", IDB_HELPERS = "helpers";
     let snapTimer = null, lastSnapSig = "";
 
     function idbOpen() {
       return new Promise((res, rej) => {
-        const r = indexedDB.open(IDB_NAME, 1);
-        r.onupgradeneeded = () => r.result.createObjectStore(IDB_STORE, { keyPath: "ts" });
+        const r = indexedDB.open(IDB_NAME, 2);
+        r.onupgradeneeded = () => {
+          const db = r.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE, { keyPath: "ts" });
+          if (!db.objectStoreNames.contains(IDB_HELPERS)) db.createObjectStore(IDB_HELPERS, { keyPath: "name" });
+        };
         r.onsuccess = () => res(r.result);
         r.onerror = () => rej(r.error);
       });
+    }
+
+    // K2: zostaje 10 ostatnich zmian i ostatnia kopia z każdego z ostatnich 30 dni
+    function snapshotsToDelete(keys, nowTs) {
+      const now = nowTs || Date.now();
+      const sorted = keys.slice().sort((a, b) => a - b);
+      const keep = new Set(sorted.slice(-10));
+      const perDay = {};
+      sorted.forEach(ts => {
+        if (now - ts > 30 * 86400000) return;
+        const d = new Date(ts); const day = d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate();
+        perDay[day] = ts;
+      });
+      Object.values(perDay).forEach(ts => keep.add(ts));
+      return sorted.filter(ts => !keep.has(ts));
     }
 
     function scheduleAutoSnapshot() {
@@ -7405,10 +7640,7 @@
         const store = db.transaction(IDB_STORE, "readwrite").objectStore(IDB_STORE);
         store.put({ ts: Date.now(), json: JSON.stringify(st), rows: dataCounts().r });
         const kr = store.getAllKeys();
-        kr.onsuccess = () => {
-          const keys = kr.result.sort((a, b) => a - b);
-          keys.slice(0, Math.max(0, keys.length - 8)).forEach(k => store.delete(k));
-        };
+        kr.onsuccess = () => snapshotsToDelete(kr.result).forEach(k => store.delete(k));
       } catch (e) {}
     }
 
@@ -7436,10 +7668,10 @@
       if (!ts) return;
       const item = (await idbList()).find(x => x.ts === ts);
       if (!item) return;
-      if (!confirm("Przywrócić kopię z " + new Date(ts).toLocaleString("pl-PL") + " (wpisów: " + item.rows + ")?\nObecny stan zostanie zastąpiony (można cofnąć przyciskiem „Cofnij ostatnie wczytanie CSV”).")) return;
+      if (!confirm("Przywrócić kopię z " + new Date(ts).toLocaleString("pl-PL") + " (wpisów: " + item.rows + ")?\nObecny stan zostanie zastąpiony (można cofnąć przyciskiem „Cofnij ostatnie wczytanie kopii”).")) return;
       try {
         const parsed = JSON.parse(item.json);
-        try { localStorage.setItem(CSV_BACKUP_KEY, JSON.stringify(st)); } catch (e) {}
+        if (!(await savePreImportCopy())) { msg(PRE_IMPORT_FAIL); return; }
         editingRecordId = null;
         st = Object.assign({}, st, parsed);
         st.entryDate = todayDateStr();
@@ -7449,21 +7681,6 @@
         saveState("Przywrócono kopię automatyczną z " + new Date(ts).toLocaleString("pl-PL"));
         uiPaint();
       } catch (e) { msg("Nie udało się przywrócić kopii: " + e.message); }
-    }
-
-    function uiDownloadCsv() {
-      const csvStr = buildCsvString();
-      const blob = new Blob([csvStr], { type: "text/csv;charset=utf-8;" });
-      const fileName = "LuckyCash_TEST_" + timestampFileStr() + ".csv";
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = fileName;
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 400);
-      markCsvSaved();
-      msg("Wyeksportowano CSV: " + fileName);
     }
 
     function triggerCsvImport() {
@@ -7477,11 +7694,51 @@
       const file = event && event.target && event.target.files && event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (e) => safeRun(() => importCsvText(String((e.target && e.target.result) || "")));
+      reader.onload = (e) => safeRun(() => importBackupFile(file.name, String((e.target && e.target.result) || "")));
       reader.readAsText(file, "UTF-8");
     }
 
-    function importCsvText(rawText) {
+    // 8.1/8.3: „Wczytaj kopię” przyjmuje plik JSON, a awaryjnie niezmieniony CSV
+    function importBackupFile(fileName, text) {
+      const t = String(text || "").replace(/^\uFEFF/, "").trim();
+      if (/\.json$/i.test(String(fileName || "")) || t.startsWith("{")) return importBackupJson(t);
+      return importCsvText(t);
+    }
+
+    async function importBackupJson(text) {
+      let obj = null;
+      try { obj = JSON.parse(text); } catch (e) {}
+      if (!obj || obj.app !== "LuckyCash" || typeof obj.state !== "string") { msg("To nie jest plik kopii Lucky Cash. Nic nie wczytano."); return; }
+      if (lineHash(obj.state) !== obj.hash) { msg("Plik kopii jest uszkodzony albo był zmieniany (suma kontrolna się nie zgadza). Nic nie wczytano."); return; }
+      let parsed = null;
+      try { parsed = JSON.parse(obj.state); } catch (e) {}
+      if (!parsed || typeof parsed !== "object") { msg("Plik kopii jest uszkodzony. Nic nie wczytano."); return; }
+      const cur = dataCounts(), warns = [];
+      if (cur.r + cur.e > 0) {
+        if (obj.nRec < cur.r) warns.push("⚠ Kopia ma MNIEJ wpisów (" + obj.nRec + ") niż jest teraz w aplikacji (" + cur.r + "). To może być starsza kopia!");
+        else if (obj.nEv < cur.e) warns.push("⚠ Kopia ma mniej zdarzeń (serwis/zwroty/nagrody): " + obj.nEv + " zamiast " + cur.e + ".");
+        if (obj.savedAt && st.lastCsvAt && new Date(obj.savedAt).getTime() < st.lastCsvAt - 60000) warns.push("⚠ Kopia jest STARSZA niż Twoja ostatnia kopia na tym urządzeniu (" + new Date(st.lastCsvAt).toLocaleString("pl-PL") + ").");
+      }
+      if (!confirm("Wczytać kopię?\nZapisana: " + (obj.savedAt ? new Date(obj.savedAt).toLocaleString("pl-PL") : "?") + "\nPunkty: " + ((parsed.points || []).length) + "\nWpisy: " + obj.nRec + (cur.r + cur.e > 0 ? " (teraz: " + cur.r + ")" : "") + "\nZdarzenia: " + obj.nEv +
+        (warns.length ? "\n\n" + warns.join("\n") : "\n\n✓ Suma kontrolna się zgadza — plik jest cały.") + "\n\nObecne dane zostaną ZASTĄPIONE (można cofnąć).")) { msg("Anulowano wczytywanie kopii"); return; }
+      if (!(await savePreImportCopy())) { msg(PRE_IMPORT_FAIL); return; }
+      editingRecordId = null;
+      st = Object.assign({}, st, parsed);
+      st.entryDate = todayDateStr();
+      st.year = Number(st.entryDate.slice(0, 4)) || st.year;
+      regInit();
+      migrateSharePoints();
+      if (!getMachinesForPoint(st.pointName).includes(st.activeSlotId)) st.activeSlotId = getMachinesForPoint(st.pointName)[0] || "";
+      st.activeMachine = normalizeLegacyMachineName((st.activeSlotId || "").split("::")[0] || st.activeSlotId || "");
+      st.csvSig = dataSig();
+      st.lastCsvAt = (obj.savedAt && Date.parse(obj.savedAt)) || Date.now();
+      rebuildLastKnownFromRecords();
+      prepareMachineForm(st.activeMachine);
+      saveState("Wczytano kopię z " + (obj.savedAt ? new Date(obj.savedAt).toLocaleString("pl-PL") : "pliku") + " (wpisów: " + obj.nRec + ")");
+      uiPaint();
+    }
+
+    async function importCsvText(rawText) {
       const text = String(rawText || "").replace(/^\uFEFF/, "");
       const rawLines = text.split(/\r?\n/).filter(l => l.trim() !== "");
       if (rawLines.length < 2) { msg("Plik CSV jest pusty lub niepoprawny"); return; }
@@ -7632,12 +7889,10 @@
       const nPts = metaObj && Array.isArray(metaObj.points) ? metaObj.points.length : importedPoints.size;
       const warns = [];
       const dataLinesImp = rawLines.slice(1).filter(l => !l.startsWith("__meta__"));
-      if (metaObj && metaObj.hash) {
-        if (lineHash(dataLinesImp.join("\n")) !== metaObj.hash || dataLinesImp.length !== metaObj.nLines) {
-          warns.push("⚠ SUMA KONTROLNA SIĘ NIE ZGADZA — plik jest uszkodzony, ucięty albo ręcznie zmieniony. Lepiej go NIE wczytywać.");
-        }
-      } else {
-        warns.push("(Stary plik — bez sumy kontrolnej, nie da się sprawdzić, czy jest cały.)");
+      // 8.3: CSV awaryjnie tylko wtedy, gdy suma kontrolna potwierdza, że nikt go nie zmieniał
+      if (!metaObj || !metaObj.hash || lineHash(dataLinesImp.join("\n")) !== metaObj.hash || dataLinesImp.length !== metaObj.nLines) {
+        msg("Nie wczytano: ten plik CSV był zmieniony (np. w Excelu), jest ucięty albo bez sumy kontrolnej. Dane przywracasz z pliku kopii .json.");
+        return;
       }
       const cur = dataCounts();
       if (cur.r + cur.e > 0) {
@@ -7652,8 +7907,7 @@
         (metaObj && metaObj.savedAt ? "\nZapisany: " + new Date(metaObj.savedAt).toLocaleString("pl-PL") : "") +
         (warns.length ? "\n\n" + warns.join("\n") : "\n\n✓ Suma kontrolna się zgadza — plik jest cały.") +
         "\n\nObecne dane zostaną ZASTĄPIONE (można cofnąć).")) { msg("Anulowano wczytywanie CSV"); return; }
-      try { localStorage.setItem(CSV_BACKUP_KEY, JSON.stringify(st)); } catch (e) {}
-      updateUndoCsvButton();
+      if (!(await savePreImportCopy())) { msg(PRE_IMPORT_FAIL); return; }
       editingRecordId = null;
       st.points = metaObj && Array.isArray(metaObj.points) ? metaObj.points.slice() : Array.from(importedPoints);
       st.ownPoints = metaObj && Array.isArray(metaObj.ownPoints) ? metaObj.ownPoints.slice() : Array.from(importedOwnPoints);
@@ -7693,7 +7947,7 @@
       st.lastCsvAt = (metaObj && metaObj.savedAt && Date.parse(metaObj.savedAt)) || Date.now();
       rebuildLastKnownFromRecords();
       prepareMachineForm(st.activeMachine);
-      saveState("Wczytano CSV (" + importedCount + " wierszy) — kopia sprzed importu gotowa do cofnięcia");
+      saveState("Wczytano kopię z CSV (" + importedCount + " wierszy) — kopia sprzed importu gotowa do cofnięcia");
       updateUndoCsvButton();
       uiPaint();
     }
@@ -7884,6 +8138,7 @@
         histBox.innerHTML =
           `<strong>Historia liczników i zdarzeń — ${escapeHtml(getActiveMachineDisplayLabel())} (${yr})</strong>` +
           (histText ? `<div>${escapeHtml(histText)}</div>` : "") + eventsHtml;
+        bindEventDeleteButtons(histBox);
       } else {
         histBox.classList.add("hidden");
         histBox.innerHTML = "";
@@ -8043,6 +8298,7 @@
       st.catalogMachines = Array.from(new Set([].concat(CATALOG_MACHINES, st.catalogMachines.map(normalizeLegacyMachineName).filter(Boolean))));
       if (!st.customSpecs || typeof st.customSpecs !== "object") st.customSpecs = {};
       if (!st.serialSpec || typeof st.serialSpec !== "object") st.serialSpec = {};
+      migrateSharePoints();
       if (!st.taxByPoint || typeof st.taxByPoint !== "object") st.taxByPoint = {};
       if (!st.settlements || typeof st.settlements !== "object" || Array.isArray(st.settlements)) st.settlements = {};
       if (!st.terminalByPoint || typeof st.terminalByPoint !== "object") st.terminalByPoint = {};
@@ -8078,6 +8334,47 @@
 
       rebuildLastKnownFromRecords();
     }
+
+    // K4: dane zmienione w innej karcie / oknie
+    (function setupOtherWindowCheck() {
+      try {
+        window.addEventListener("storage", ev => {
+          if (ev.key !== STORAGE_KEY) return;
+          const bar = document.getElementById("otherWindowBar");
+          if (bar) bar.classList.remove("hidden");
+          msg("Dane zmieniono w innym oknie — odśwież");
+        });
+      } catch (e) {}
+    })();
+
+    // 16.1: gdy aplikacja wraca na ekran następnego dnia, sama ustawia dzisiejszą datę (poza edycją starego wpisu)
+    let lastSeenDay = null;
+    function checkNewDay() {
+      const today = todayDateStr();
+      if (lastSeenDay === null) { lastSeenDay = today; return false; }
+      if (today === lastSeenDay) return false;
+      const prevDay = lastSeenDay;
+      lastSeenDay = today;
+      if (preEditForm && preEditForm.entryDate === prevDay) { preEditForm.entryDate = today; preEditForm.year = Number(today.slice(0, 4)); }
+      if (editingRecordId) return false;
+      if (st.entryDate === today) return false;
+      st.entryDate = today;
+      st.year = Number(today.slice(0, 4)) || st.year;
+      const di = document.getElementById("dateInput"), yi = document.getElementById("yearInput");
+      if (di) di.value = st.entryDate;
+      if (yi) yi.value = st.year;
+      saveState("Nowy dzień — ustawiono dzisiejszą datę: " + shortDayMonth(today) + "." + today.slice(0, 4));
+      uiPaint();
+      return true;
+    }
+    (function setupNewDayCheck() {
+      try {
+        lastSeenDay = todayDateStr();
+        document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") safeRun(checkNewDay); });
+        window.addEventListener("pageshow", () => safeRun(checkNewDay));
+        window.addEventListener("focus", () => safeRun(checkNewDay));
+      } catch (e) {}
+    })();
 
     // ===== PWA: praca bez internetu + ochrona danych =====
     (function setupPwa() {
@@ -8172,7 +8469,7 @@
         ensureMultiPrizeTierBoxesRendered();
         loadState();
         const draftBeforePrepare = captureEndDraft();
-        if (window.__corruptState) setTimeout(() => safeRun(() => msg("UWAGA: zapis danych w przeglądarce był uszkodzony — uruchomiono bez niego (kopia uszkodzonego zapisu została zachowana). Wczytaj ostatni plik CSV albo kopię automatyczną.")), 600);
+        if (window.__corruptState) setTimeout(() => safeRun(() => msg("UWAGA: zapis danych w przeglądarce był uszkodzony — uruchomiono bez niego (kopia uszkodzonego zapisu została zachowana). Wczytaj ostatnią kopię („Wczytaj kopię”) albo kopię automatyczną.")), 600);
         setupPointHoldToDelete();
         setupEditMachinesHold();
         setupAddMachineHold();
@@ -8184,6 +8481,7 @@
         updateUndoCsvButton();
         bindUndoOpButton();
         updateUndoOpButton();
+        initHelperCopies();
         if (st.phase === "end") {
           const missing = getMissingStartChecklist(st.pointName, st.activeMachine, st.year, st);
           if (missing.length > 0) {
