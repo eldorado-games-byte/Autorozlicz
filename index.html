@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#111111">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="LC TEST">
-  <title>Lucky Cash TEST C3</title>
+  <title>Lucky Cash TEST C4</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -196,22 +196,48 @@
     }
     html.tile-img-green #machineButtons button.active .serial-tag { color: #0b4a17 !important; }
 
-    /* U33: kolory trybów — Początek sezonu zielony, Odczyt liczników bursztynowy */
-    .mode-start { --m: #22c55e; --m-strong: #16a34a; --m-text: #86efac; --m-label: #bbf7d0; --m-soft: rgba(34,197,94,.10); --m-bg: #0b2a1a; --m-input: #061a10; --m-border: rgba(34,197,94,.55); }
-    .mode-end { --m: #f59e0b; --m-strong: #d97706; --m-text: #fcd34d; --m-label: #fde68a; --m-soft: rgba(245,158,11,.10); --m-bg: #2b1d07; --m-input: #1a1204; --m-border: rgba(245,158,11,.55); }
-    .phase-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; margin-bottom: 10px; background: #0f172a; border: 1px solid #334155; border-radius: 14px; }
-    .phase-toggle button { background: transparent; color: #94a3b8; box-shadow: none; display: flex; align-items: center; justify-content: center; gap: 7px; font-weight: 700; border-radius: 10px; }
+    /* U33: kolory trybów wg specyfikacji — Początek sezonu: szmaragdowa zieleń, Odczyt liczników: ciepły bursztyn.
+       Tło aplikacji bez zmian; zmieniają się akcenty, przyciski i cienkie ramki. Czerwony błąd zawsze wygrywa. */
+    .mode-start {
+      --m-primary: #24B47E; --m-grad: linear-gradient(180deg, #2DC48B 0%, #1C986A 100%); --m-hover: #19875E;
+      --m-text: #52CCA0; --m-border: rgba(36, 180, 126, 0.42); --m-input-border: rgba(45, 196, 139, 0.50);
+      --m-badge: rgba(36, 180, 126, 0.14); --m-tint: rgba(36, 180, 126, 0.06); --m-glow: rgba(36, 180, 126, 0.28); --m-on: #FFFFFF;
+    }
+    .mode-end {
+      --m-primary: #D4841C; --m-grad: linear-gradient(180deg, #DF9628 0%, #B46510 100%); --m-hover: #9C560D;
+      --m-text: #E8B05C; --m-border: rgba(212, 132, 28, 0.42); --m-input-border: rgba(223, 150, 40, 0.52);
+      --m-badge: rgba(212, 132, 28, 0.14); --m-tint: rgba(212, 132, 28, 0.06); --m-glow: rgba(212, 132, 28, 0.24); --m-on: #FFFFFF;
+    }
+    body.mode-start::before, body.mode-end::before {
+      content: ""; position: fixed; top: 0; left: 0; right: 0; height: 160px; z-index: -1; pointer-events: none;
+      background: radial-gradient(ellipse 80% 100% at 50% 0%, var(--m-glow) 0%, transparent 70%);
+    }
+    .phase-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; margin-bottom: 8px; background: #0f172a; border: 1px solid #334155; border-radius: 14px; }
+    .phase-toggle button { background: #1f2937; color: #9ca3af; box-shadow: none; display: flex; align-items: center; justify-content: center; gap: 7px; font-weight: 700; border-radius: 10px; }
     .phase-toggle button svg { width: 18px; height: 18px; flex: 0 0 auto; }
-    .mode-start .phase-toggle button.phase-active, .mode-end .phase-toggle button.phase-active { background: var(--m-strong); color: #fff; box-shadow: 0 0 0 2px var(--m), 0 4px 14px var(--m-soft); }
+    .mode-start .phase-toggle button.phase-active, .mode-end .phase-toggle button.phase-active { background: var(--m-grad); color: var(--m-on); box-shadow: 0 0 0 1px var(--m-border), 0 4px 14px var(--m-glow); }
+    .mode-start .phase-toggle button.phase-active:active, .mode-end .phase-toggle button.phase-active:active { background: var(--m-hover); }
+    .mode-pill { display: none; }
+    .mode-start .mode-pill, .mode-end .mode-pill {
+      display: flex; align-items: center; justify-content: center; gap: 8px; width: fit-content; max-width: 100%; margin: 0 auto 10px;
+      padding: 5px 14px; border-radius: 999px; background: var(--m-badge); border: 1px solid var(--m-border);
+      color: var(--m-text); font-size: 12px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; text-align: center;
+    }
+    .mode-pill .mode-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--m-primary); flex: 0 0 auto; }
     .mode-start .machine-tag, .mode-end .machine-tag, .mode-start .action-machine-line, .mode-end .action-machine-line { color: var(--m-text); }
-    .mode-start #standardMetersWrap, .mode-end #standardMetersWrap, .mode-start #multiMetersWrap, .mode-end #multiMetersWrap { border-color: var(--m-border); background: linear-gradient(var(--m-soft), var(--m-soft)), #162032; }
-    .mode-start .cash-counter-block, .mode-end .cash-counter-block { background: var(--m-bg); border-color: var(--m); box-shadow: inset 0 0 0 1px var(--m-soft); }
+    .mode-start #standardMetersWrap, .mode-end #standardMetersWrap, .mode-start #multiMetersWrap, .mode-end #multiMetersWrap { border: 1px solid var(--m-border); background: linear-gradient(var(--m-tint), var(--m-tint)), #162032; }
+    .mode-start .cash-counter-block, .mode-end .cash-counter-block { background: linear-gradient(var(--m-tint), var(--m-tint)), #111a2e; border: 1px solid var(--m-border); box-shadow: none; }
+    .mode-start .cash-counter-block .block-top-title, .mode-end .cash-counter-block .block-top-title { color: #e2e8f0; }
     .mode-start .cash-counter-block .block-top-meta, .mode-end .cash-counter-block .block-top-meta { color: var(--m-text); }
-    .mode-start .cash-counter-block .label, .mode-end .cash-counter-block .label { color: var(--m-label); }
-    .mode-start .cash-counter-block input, .mode-end .cash-counter-block input { background: var(--m-input); border-color: var(--m-strong); }
-    .mode-start #machineCardBox, .mode-end #machineCardBox { border-color: var(--m); background: linear-gradient(var(--m-soft), var(--m-soft)), #0f172a; }
-    .mode-start #machineCardBox .label-compact, .mode-end #machineCardBox .label-compact { color: var(--m-text) !important; }
-    .mode-start #confirmSaveBtn, .mode-end #confirmSaveBtn { background: var(--m-strong); color: #fff; }
+    .mode-start .cash-counter-block .label, .mode-end .cash-counter-block .label { color: #cbd5e1; }
+    .mode-start .cash-counter-block input, .mode-end .cash-counter-block input, .mode-start #machineCardInput, .mode-end #machineCardInput { background: #0b1220; border-color: #334155; }
+    .mode-start .cash-counter-block input[id$="StartInput"], .mode-start .cash-counter-block input[id$="Start"],
+    .mode-end .cash-counter-block input[id$="EndInput"], .mode-end .cash-counter-block input[id$="End"], .mode-end #machineCardInput { border-color: var(--m-input-border); }
+    .mode-start input:focus, .mode-end input:focus { border-color: var(--m-primary); box-shadow: 0 0 0 2px var(--m-badge); outline: none; }
+    .mode-start #machineCardBox, .mode-end #machineCardBox { border: 1px solid var(--m-border); background: linear-gradient(var(--m-tint), var(--m-tint)), #0f172a; }
+    .mode-start #machineCardBox .label-compact, .mode-end #machineCardBox .label-compact { color: #e2e8f0 !important; }
+    .mode-start #confirmSaveBtn, .mode-end #confirmSaveBtn { background: var(--m-grad); color: var(--m-on); }
+    .mode-start #confirmSaveBtn:active:not(:disabled), .mode-end #confirmSaveBtn:active:not(:disabled) { background: var(--m-hover); }
     #confirmSaveBtn { position: sticky; bottom: 10px; z-index: 15; box-shadow: 0 8px 22px rgba(0,0,0,.55); }
     #confirmSaveBtn:disabled { opacity: 1 !important; background: #334155 !important; color: #94a3b8 !important; filter: none !important; }
     .meter-reversal-row .block-top-meta { color: #fecaca !important; }
@@ -845,7 +871,7 @@
   </style>
 </head>
 <body>
-  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C3 · osobne dane, nie rusza prawdziwej aplikacji</div><h1>Lucky Cash <span class="sub" style="font-weight:600;">TEST C3</span></h1>
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C4 · osobne dane, nie rusza prawdziwej aplikacji</div><h1>Lucky Cash <span class="sub" style="font-weight:600;">TEST C4</span></h1>
   <div id="statusSub" class="sub">Gotowe</div>
   <div id="otherWindowBar" class="warn-card-banner hidden" style="position:sticky; top:0; z-index:21; margin:0 0 10px 0; background:#450a0a; border-color:#ef4444;">Dane zmieniono w innym oknie — odśwież. <button class="b-red" style="padding:6px 12px; margin-left:8px;" type="button" onclick="location.reload()">Odśwież</button></div>
   <div id="csvAgeBar" class="warn-card-banner" style="position:sticky; top:0; z-index:20; margin:0 0 10px 0;"></div>
@@ -1073,6 +1099,7 @@
       <button id="phaseStartBtn" type="button" onclick="safeRun(() => setPhase('start'))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Początek sezonu</span></button>
       <button id="phaseEndBtn" type="button" onclick="safeRun(() => setPhase('end'))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4.5 17a9 9 0 1 1 15 0"/><path d="M12 13l4-4"/><circle cx="12" cy="13" r="1.4" fill="currentColor"/></svg><span>Odczyt liczników</span></button>
     </div>
+    <div id="modePill" class="mode-pill"><span class="mode-dot"></span><span id="modePillText">Tryb</span></div>
     <div id="modeBanner" class="hidden"><strong id="modeTitle"></strong><span id="modeDesc"></span></div>
 
     <div id="missingStartBanner" class="start-alert-banner hidden">
@@ -8044,8 +8071,10 @@
       { const pb = document.getElementById("podliczBtn"); if (pb) pb.classList.toggle("hidden", isStart); }
       startBtn.classList.toggle("phase-active", isStart);
       endBtn.classList.toggle("phase-active", !isStart);
-      const mCard = document.getElementById("machineCard");
-      if (mCard) { mCard.classList.toggle("mode-start", isStart); mCard.classList.toggle("mode-end", !isStart); }
+      document.body.classList.toggle("mode-start", isStart);
+      document.body.classList.toggle("mode-end", !isStart);
+      const pill = document.getElementById("modePillText");
+      if (pill) pill.textContent = isStart ? "Tryb: Początek sezonu (stany startowe)" : "Tryb: Odczyt liczników (bieżący odczyt)";
       if (isStart) {
         titleEl.textContent = "Tryb: początek sezonu";
         descEl.textContent = "Wpisz stany początkowe liczników (także 0, jeśli licznik jest wyzerowany/nowy) oraz fizyczne nagrody początkowe.";
