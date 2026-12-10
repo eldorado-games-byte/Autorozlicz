@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#111111">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="LC TEST">
-  <title>Lucky Cash TEST C18</title>
+  <title>Lucky Cash TEST C20</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -433,16 +433,34 @@
     .action-row-header { align-items: center; }
     /* U65: w blokach liczników podpisy i pola zawsze równo od góry (podpowiedź „START = 0” pod polem nie przesuwa kolumny obok) */
     .cash-counter-block .grid2 > div, .prize-sub-slot .grid2 > div, #multiMetersList .grid2 > div { justify-content: flex-start; }
-    /* U66: podpis pola do wpisania w tym trybie — trzy warianty do wyboru (a: kolor trybu, b: jasny biały, c: kolor trybu z płynnym pulsowaniem) */
-    .label.lc-edit-lbl { transition: color 0.3s ease, text-shadow 0.3s ease; }
-    body.lbl-hl-a .label.lc-edit-lbl { color: var(--m-text) !important; font-weight: 800; }
-    body.lbl-hl-b .label.lc-edit-lbl { color: #ffffff !important; font-weight: 800; text-shadow: 0 0 8px rgba(255, 255, 255, 0.38); }
-    body.lbl-hl-c .label.lc-edit-lbl { color: var(--m-text) !important; font-weight: 800; animation: lcLblBreath 2.6s ease-in-out infinite; }
-    @keyframes lcLblBreath {
-      0%, 100% { filter: brightness(1); text-shadow: 0 0 0 rgba(0, 0, 0, 0); }
-      50% { filter: brightness(1.45); text-shadow: 0 0 10px var(--m-primary, #f59e0b); }
+    /* U66/U67: podpis pola do wpisania w tym trybie — kolor trybu (wybrany wariant A); w licznikach nagród jasny fiolet */
+    .label.lc-edit-lbl { color: var(--m-text) !important; font-weight: 800; transition: color 0.3s ease; }
+    .prize-sub-slot .label.lc-edit-lbl { color: #e9d5ff !important; }
+    /* U67: pole do wpisania — grubsza ramka w kolorze trybu (zielona / bursztynowa), w licznikach nagród fioletowa */
+    input.lc-edit-inp { border-color: var(--m-primary) !important; border-width: 1.5px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--m-primary) 45%, transparent) !important; }
+    .prize-sub-slot input.lc-edit-inp { border-color: #c084fc !important; box-shadow: 0 0 0 2px rgba(192, 132, 252, 0.45) !important; }
+    input.lc-edit-inp:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--m-primary) 60%, transparent) !important; }
+    .prize-sub-slot input.lc-edit-inp:focus { box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.6) !important; }
+    /* U67: puste pole przy zapisie — miękka czerwonawa ramka, płynnie pulsuje do czasu wpisania */
+    input.missing-start-field, input.lc-edit-inp.missing-start-field, .prize-sub-slot input.lc-edit-inp.missing-start-field {
+      border-color: #f87171 !important; background: #2a1016 !important;
+      box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.5) !important;
+      animation: lcMissingPulse 1.6s ease-in-out infinite;
     }
-    @media (prefers-reduced-motion: reduce) { body.lbl-hl-c .label.lc-edit-lbl { animation: none; } }
+    @keyframes lcMissingPulse {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.5); }
+      50% { box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.22), 0 0 14px rgba(248, 113, 113, 0.45); }
+    }
+    @media (prefers-reduced-motion: reduce) { input.missing-start-field { animation: none; } }
+    /* U67: tytuł bloku licznika w jednej linii („Licznik mechaniczny gotówki”), różnica pod polami na środku */
+    .cash-counter-block .block-top-bar .station-title-stack, .prize-sub-slot .block-top-bar .station-title-stack {
+      flex-direction: row; flex-wrap: nowrap; gap: 0.28em; min-width: 0; overflow: hidden; font-size: 16px; white-space: nowrap;
+    }
+    .cash-counter-block .block-top-bar .station-title-stack > span, .prize-sub-slot .block-top-bar .station-title-stack > span { font-size: 1em; line-height: 1.25; }
+    .cash-counter-block .block-top-title, .prize-sub-slot .block-top-title { min-width: 0; flex: 1 1 auto; }
+    .lc-diff-row { display: flex; justify-content: center; margin: 9px 0 1px; }
+    .meter-reversal-row .lc-diff-row .block-top-meta { flex-basis: auto; text-align: center; }
+    .lc-diff-row .block-top-meta { text-align: center; font-size: 14px; font-weight: 800; padding: 3px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); white-space: normal; }
     /* U61: dolny „Podlicz” — kolor i wygląd górnego „Podlicz” (turkus: połysk, ciemna przerwa, obwódka); rozmiar bez zmian */
     #podliczBtn {
       border: none; color: #ffffff; letter-spacing: -0.01em;
@@ -1466,6 +1484,13 @@
     .mode-start #confirmSaveBtn, .mode-end #confirmSaveBtn { background: var(--m-grad); color: var(--m-on); }
     .mode-start #confirmSaveBtn:active:not(:disabled), .mode-end #confirmSaveBtn:active:not(:disabled) { background: var(--m-hover); }
     #confirmSaveBtn { position: sticky; bottom: 10px; z-index: 15; box-shadow: 0 8px 22px rgba(0,0,0,.55); }
+    /* U68: „Zapisz” gotowy do zapisu — jasna, płynnie pulsująca obwódka w kolorze trybu */
+    #confirmSaveBtn.lc-save-ready { animation: lcSaveReadyPulse 1.4s ease-in-out infinite; }
+    @keyframes lcSaveReadyPulse {
+      0%, 100% { box-shadow: 0 8px 22px rgba(0,0,0,.55), 0 0 0 2px rgba(255,255,255,.85), 0 0 0 5px var(--m-primary, #f59e0b); }
+      50% { box-shadow: 0 8px 22px rgba(0,0,0,.55), 0 0 0 3px #ffffff, 0 0 0 8px var(--m-primary, #f59e0b), 0 0 28px var(--m-primary, #f59e0b); }
+    }
+    @media (prefers-reduced-motion: reduce) { #confirmSaveBtn.lc-save-ready { animation: none; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--m-primary, #f59e0b); } }
     #confirmSaveBtn:disabled { opacity: 1 !important; background: #334155 !important; color: #94a3b8 !important; filter: none !important; }
     .meter-reversal-row .block-top-meta { color: #fecaca !important; }
     .meter-reversal-row .block-top-bar { flex-wrap: wrap; }
@@ -1623,11 +1648,6 @@
     }
     input::placeholder { color: #64748b; }
     input.highlight { border-color: #38bdf8; box-shadow: 0 0 0 1px #38bdf8; }
-    input.missing-start-field {
-      border-color: #f59e0b !important;
-      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.55) !important;
-      background: #2b1d07 !important;
-    }
     input.meter-reversal-input {
       border-color: #ef4444 !important;
       box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.65) !important;
@@ -2190,11 +2210,11 @@
   <div class="lc-toast" id="lc-toast" aria-live="polite"></div>
   <div id="saveBadge" class="save-badge" aria-live="polite"></div>
   <!-- U56: górna część wg kodu „Crystal Unified” od użytkownika (nagłówek, karty, przyciski 3D); id i funkcje bez zmian -->
-  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C18 · osobne dane, nie rusza prawdziwej aplikacji</div>
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C20 · osobne dane, nie rusza prawdziwej aplikacji</div>
   <header class="lc-header lc-ui" id="lcHeader">
     <div class="lc-header-top">
       <div class="lc-title-cluster">
-        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C18</span>
+        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C20</span>
       </div>
       <button type="button" class="lc-sound-toggle" id="lcSoundBtn" aria-pressed="true"><span class="lc-sound-led"></span><span id="lcSoundText">Dźwięk: WŁ</span></button>
     </div>
@@ -2458,7 +2478,6 @@
         <span class="lbl">Nagrody i<br>serwis</span>
       </button>
     </div>
-    <div id="lcHlSwitch" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;border:1px dashed #b91c1c;border-radius:12px;font-size:12px;color:#fecaca;"><span style="font-weight:800;">TEST · podświetlenie pól:</span><button type="button" class="lc-hl-opt" data-v="a" onclick="lcSetLabelVariant('a')">A kolor</button><button type="button" class="lc-hl-opt" data-v="b" onclick="lcSetLabelVariant('b')">B biały</button><button type="button" class="lc-hl-opt" data-v="c" onclick="lcSetLabelVariant('c')">C puls</button><style>#lcHlSwitch .lc-hl-opt{padding:7px 12px;font-size:12px;font-weight:800;border-radius:9px;background:#1e293b;color:#e2e8f0;border:1px solid #475569;min-height:34px}#lcHlSwitch .lc-hl-opt.is-on{background:#b91c1c;border-color:#fca5a5;color:#fff}</style></div>
     <div id="modePill" class="mode-pill"><span class="mode-dot"></span><span id="modePillText">Tryb</span></div>
     <div id="svcInfoLine" class="svc-info hidden"></div>
     <div id="modeBanner" class="hidden"><strong id="modeTitle"></strong><span id="modeDesc"></span></div>
@@ -2530,7 +2549,6 @@
               <img src="./gotowka.JPG" alt="Gotówka" class="hdr-icon" onerror="this.style.display='none'">
               <span class="station-title-stack"><span>Licznik mechaniczny</span><span class="mech-cash-sub-same">gotówki</span></span>
             </span>
-            <span id="mechDiffLabel" class="block-top-meta">różnica: 0</span>
           </div>
           <div class="grid2" style="margin-bottom:0;">
             <div>
@@ -2543,6 +2561,7 @@
               <input id="mechEndInput" data-end-field="1" type="number" min="0" placeholder="0" oninput="safeRun(() => { clearFieldError('mechEndInput'); recalc(); })" onchange="safeRun(recalcAndSave)">
             </div>
           </div>
+          <div class="lc-diff-row"><span id="mechDiffLabel" class="block-top-meta">różnica: 0</span></div>
           <div id="mechReversalMsg" class="meter-reversal-msg hidden"></div>
         </div>
         <div id="stdPrizeMechSlot" class="prize-sub-slot">
@@ -2551,7 +2570,6 @@
               <img src="./prezent.JPG" alt="Nagrody" class="hdr-icon" onerror="this.style.display='none'">
               <span class="station-title-stack"><span>Licznik mechaniczny</span><span class="prize-sub-same">nagród</span></span>
             </span>
-            <span id="prizeMechDiffLabel" class="block-top-meta">różnica: 0</span>
           </div>
           <div class="grid2" style="margin-bottom:0;">
             <div>
@@ -2564,6 +2582,7 @@
               <input id="prizeMechEndInput" data-end-field="1" type="number" min="0" placeholder="0" oninput="safeRun(() => { clearFieldError('prizeMechEndInput'); recalc(); })" onchange="safeRun(recalcAndSave)">
             </div>
           </div>
+          <div class="lc-diff-row"><span id="prizeMechDiffLabel" class="block-top-meta">różnica: 0</span></div>
           <div id="prizeMechReversalMsg" class="meter-reversal-msg hidden"></div>
         </div>
       </div>
@@ -2575,7 +2594,6 @@
               <img src="./gotowka.JPG" alt="Gotówka" class="hdr-icon" onerror="this.style.display='none'">
               <span class="station-title-stack"><span>Licznik elektroniczny</span><span class="mech-cash-sub-same">gotówki</span></span>
             </span>
-            <span id="elecDiffLabel" class="block-top-meta">różnica: 0</span>
           </div>
           <div class="grid2" style="margin-bottom:0;">
             <div>
@@ -2588,6 +2606,7 @@
               <input id="elecEndInput" data-end-field="1" type="number" min="0" placeholder="0" oninput="safeRun(() => { clearFieldError('elecEndInput'); recalc(); })" onchange="safeRun(recalcAndSave)">
             </div>
           </div>
+          <div class="lc-diff-row"><span id="elecDiffLabel" class="block-top-meta">różnica: 0</span></div>
           <div id="elecReversalMsg" class="meter-reversal-msg hidden"></div>
         </div>
         <div id="stdPrizeElecSlot" class="prize-sub-slot">
@@ -2596,7 +2615,6 @@
               <img src="./prezent.JPG" alt="Nagrody" class="hdr-icon" onerror="this.style.display='none'">
               <span class="station-title-stack"><span>Licznik elektroniczny</span><span class="prize-sub-same">nagród</span></span>
             </span>
-            <span id="prizeElecDiffLabel" class="block-top-meta">różnica: 0</span>
           </div>
           <div class="grid2" style="margin-bottom:0;">
             <div>
@@ -2609,6 +2627,7 @@
               <input id="prizeElecEndInput" data-end-field="1" type="number" min="0" placeholder="0" oninput="safeRun(recalc)" onchange="safeRun(recalcAndSave)">
             </div>
           </div>
+          <div class="lc-diff-row"><span id="prizeElecDiffLabel" class="block-top-meta">różnica: 0</span></div>
           <div id="prizeElecReversalMsg" class="meter-reversal-msg hidden"></div>
         </div>
       </div>
@@ -3469,7 +3488,7 @@
     function lcFitNames() {
       lcFitRaf = 0;
       try { lcMarkEditLabels(); } catch (e) {}
-      document.querySelectorAll(".js-active-machine-name, .lc-fit-1l").forEach(el => {
+      document.querySelectorAll(".js-active-machine-name, .lc-fit-1l, .label-single-line, .cash-counter-block .block-top-bar .station-title-stack, .prize-sub-slot .block-top-bar .station-title-stack").forEach(el => {
         if (!el.offsetParent) return;
         el.style.fontSize = "";
         const cw = el.clientWidth, sw = el.scrollWidth;
@@ -3479,13 +3498,6 @@
       });
     }
     // U66: podpis pola, które w tym trybie się wpisuje (np. „Elektroniczny końcowy” w odczycie), jest wyróżniony
-    const LC_HL_KEY = "LUCKYCASH_PODSWIETLENIE";
-    function lcLabelVariant() { try { const v = localStorage.getItem(LC_HL_KEY); return v === "b" || v === "c" ? v : "a"; } catch (e) { return "a"; } }
-    function lcApplyLabelVariant(v) {
-      ["a", "b", "c"].forEach(x => document.body.classList.toggle("lbl-hl-" + x, x === v));
-      document.querySelectorAll(".lc-hl-opt").forEach(b => b.classList.toggle("is-on", b.dataset.v === v));
-    }
-    function lcSetLabelVariant(v) { try { localStorage.setItem(LC_HL_KEY, v); } catch (e) {} lcApplyLabelVariant(v); if (typeof lcNavClick === "function") lcNavClick(); }
     function lcMarkEditLabels() {
       const isStart = st.phase === "start";
       document.querySelectorAll("#standardMetersWrap input, #multiMetersWrap input, #prizesSectionBox input, #machineCardBox input").forEach(inp => {
@@ -3495,6 +3507,7 @@
         const field = !/ValInput$/.test(id) && !inp.classList.contains("calc-field") && (isStart ? !inp.dataset.endField : !!inp.dataset.endField);
         const on = field && !serviceMode && !inp.readOnly && !inp.disabled && !!inp.offsetParent;
         lbl.classList.toggle("lc-edit-lbl", on);
+        inp.classList.toggle("lc-edit-inp", on);   // U67: grubsza ramka pola do wpisania
       });
     }
     function lcScheduleFitNames() {
@@ -6256,11 +6269,12 @@
             const cashBlock = document.createElement("div");
             cashBlock.id = cashRowId;
             cashBlock.className = "cash-counter-block";
-            cashBlock.innerHTML = `<div class="block-top-bar"><span class="block-top-title ${titleClass}">${iconHtml}<span>${slotTitleHtml}</span></span><span id="${diffId}" class="block-top-meta">${diffText}</span></div>`;
+            cashBlock.innerHTML = `<div class="block-top-bar"><span class="block-top-title ${titleClass}">${iconHtml}${slotTitleHtml}</span></div>`;
             cashBlock.appendChild(buildGrid2Inputs([
               [sColLbl, startKey, zeroBadgeId, isZeroStart],
               [eColLbl, endKey, null, false]
             ]));
+            { const dr = document.createElement("div"); dr.className = "lc-diff-row"; dr.innerHTML = `<span id="${diffId}" class="block-top-meta">${diffText}</span>`; cashBlock.appendChild(dr); }   // U67
             const cRevMsg = document.createElement("div");
             cRevMsg.id = cashMsgId;
             cRevMsg.className = "meter-reversal-msg hidden";
@@ -6275,11 +6289,12 @@
               const pSub = document.createElement("div");
               pSub.id = prizeRowId;
               pSub.className = "prize-sub-slot";
-              pSub.innerHTML = `<div class="block-top-bar"><span class="block-top-title meter-big-title"><img src="./prezent.JPG" alt="Nagrody" class="hdr-icon" onerror="this.style.display='none'"><span>${prizeTitleHtml}</span></span><span id="${prizeDiffId}" class="block-top-meta">różnica: ${prizeDiffVal}</span></div>`;
+              pSub.innerHTML = `<div class="block-top-bar"><span class="block-top-title meter-big-title"><img src="./prezent.JPG" alt="Nagrody" class="hdr-icon" onerror="this.style.display='none'">${prizeTitleHtml}</span></div>`;
               pSub.appendChild(buildGrid2Inputs([
                 [pSColLbl, pStartKey, pZeroBadgeId, isPZeroStart],
                 [pEColLbl, pEndKey, null, false]
               ]));
+              { const dr = document.createElement("div"); dr.className = "lc-diff-row"; dr.innerHTML = `<span id="${prizeDiffId}" class="block-top-meta">różnica: ${prizeDiffVal}</span>`; pSub.appendChild(dr); }   // U67
               const pRevMsg = document.createElement("div");
               pRevMsg.id = prizeMsgId;
               pRevMsg.className = "meter-reversal-msg hidden";
@@ -10684,17 +10699,28 @@
         if (id === "bnLeftInput" || id === "bnSpentInput") return valOf("bnStartInput") === 0;
         return false;
       };
-      const fields = () => Array.from(document.querySelectorAll("input, select")).filter(el =>
+      // U68: pola wpisu (karta automatu do przycisku zapisu) to osobna kolejka — po ostatnim polu idziemy do „Zapisz”, a nie do rejestru na dole
+      const formEl = document.getElementById("machineCard"), saveEl = document.getElementById("confirmSaveBtn");
+      const inForm = el => !!(el && formEl && saveEl && formEl.contains(el) && (el.compareDocumentPosition(saveEl) & Node.DOCUMENT_POSITION_FOLLOWING));
+      const allFields = () => Array.from(document.querySelectorAll("input, select")).filter(el =>
         !el.disabled && el.type !== "hidden" && el.type !== "checkbox" && el.type !== "file" && el.type !== "button" && !el.readOnly && el.offsetParent !== null &&
         !(st.phase === "end" && isStartField(el) && el !== document.activeElement) &&
         !skipForNext(el));
+      const fields = () => {
+        const a = document.activeElement, list = allFields();
+        if (inForm(a)) return list.filter(inForm);
+        const card = a && a.closest ? a.closest(".card") : null;
+        return list.filter(el => !inForm(el) && (!card || el.closest(".card") === card));
+      };
+      const isLastInForm = () => { const a = document.activeElement; if (!inForm(a)) return false; const l = fields(); return l.indexOf(a) === l.length - 1; };
+      const syncLabel = () => { btn.textContent = isLastInForm() ? "Do zapisu ▼" : "Następne pole ▶"; };
       const place = () => {
         const vv = window.visualViewport;
         const bottomGap = vv ? Math.max(0, window.innerHeight - (vv.height + vv.offsetTop)) : 0;
         btn.style.bottom = (bottomGap + 10) + "px";
       };
       document.addEventListener("focusin", (ev) => {
-        if (isField(ev.target) && ev.target.type === "number") { btn.style.display = "block"; place(); }
+        if (isField(ev.target) && ev.target.type === "number") { btn.style.display = "block"; place(); syncLabel(); lcSaveReady(false); }
         else btn.style.display = "none";
       });
       document.addEventListener("focusout", () => setTimeout(() => {
@@ -10706,10 +10732,31 @@
         const list = fields();
         const i = list.indexOf(document.activeElement);
         const nxt = list[i + 1];
-        if (nxt) { nxt.focus(); try { nxt.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {} }
-        else { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); btn.style.display = "none"; }
+        if (nxt) { nxt.focus(); try { nxt.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {} syncLabel(); }
+        else {
+          const wasForm = inForm(document.activeElement);
+          if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+          btn.style.display = "none";
+          // U68: koniec pól wpisu — przewiń do „Zapisz” i podświetl go, że wszystko gotowe do zapisu
+          if (wasForm && saveEl && !saveEl.disabled) {
+            setTimeout(() => { try { saveEl.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {} lcSaveReady(true); }, 120);
+          }
+        }
       });
     })();
+
+    // U68: „Zapisz” podświetlony po przejściu wszystkich pól; gaśnie po dotknięciu, po wejściu w pole albo po 10 s
+    let lcSaveReadyTimer = 0;
+    function lcSaveReady(on) {
+      const b = document.getElementById("confirmSaveBtn");
+      if (!b) return;
+      if (lcSaveReadyTimer) { clearTimeout(lcSaveReadyTimer); lcSaveReadyTimer = 0; }
+      b.classList.remove("lc-save-ready");
+      if (!on) return;
+      void b.offsetWidth; b.classList.add("lc-save-ready");
+      lcSaveReadyTimer = setTimeout(() => { b.classList.remove("lc-save-ready"); lcSaveReadyTimer = 0; }, 10000);
+    }
+    try { document.addEventListener("pointerdown", (ev) => { if (ev.target && ev.target.closest && ev.target.closest("#confirmSaveBtn")) lcSaveReady(false); }, true); } catch (e) {}
 
     // U50: przyciski wyraźnie się „wciskają” także przy krótkim dotknięciu (iPhone pokazuje :active tylko z obsługą dotyku)
     (function setupPressFx() {
@@ -10764,7 +10811,6 @@
     (function initApp() {
       safeRun(() => {
         lcSyncSoundUi();                                   // U56: przełącznik dźwięku w nagłówku
-        lcApplyLabelVariant(lcLabelVariant());             // U66: wyróżnienie podpisów pól do wpisania
         ensureMultiPrizeTierBoxesRendered();
         loadState();
         const draftBeforePrepare = captureEndDraft();
