@@ -13,7 +13,7 @@ if (!appCode) throw new Error("Nie znaleziono skryptu w index.html");
 // Atrapa DOM + pamięć przeglądarki + minimalny IndexedDB
 const makeEl = () => new Proxy({
   value: "", textContent: "", innerHTML: "", checked: false, disabled: false, readOnly: false,
-  dataset: {}, style: {}, clientWidth: 200, scrollWidth: 100, offsetWidth: 44, offsetParent: {},
+   dataset: {}, style: { setProperty() {}, removeProperty() {} }, clientWidth: 200, scrollWidth: 100, offsetWidth: 44, offsetParent: {},
   parentElement: null, parentNode: null, nextSibling: null, children: [], options: [],
   classList: { add() {}, remove() {}, toggle() {}, contains: cls => cls === "hidden" },
   addEventListener() {}, removeEventListener() {},
