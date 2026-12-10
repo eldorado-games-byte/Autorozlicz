@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#111111">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="LC TEST">
-  <title>Lucky Cash TEST C12</title>
+  <title>Lucky Cash TEST C14</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -289,6 +289,598 @@
       transform: translateY(3px) scale(.97); box-shadow: 0 1px 0 rgba(0,0,0,.45) !important; filter: brightness(.9);
     }
     .action-row-header { align-items: center; }
+    /* U56: górna część aplikacji — CSS 1:1 z kodu „Crystal Unified” od użytkownika, zawężony do .lc-ui (nagłówek, karty, baner punktu).
+       Pominięte: *, html/body, .lc-shell, podgląd raportu, „Kopiuj kod” i jego dymek (aplikacja ma własne). */
+    :root {
+      /* Paleta Wariantu 3: Rubin & Mgławica (Crystal Unified) */
+      --bg-page: #090e1a;
+      --bg-card: #111827;
+      --bg-field: #0b1120;
+      --border-card: rgba(255, 255, 255, 0.08);
+      --border-field: rgba(255, 255, 255, 0.11);
+      --text-main: #f8fafc;
+      --text-muted: #8e9cb2;
+      --text-label: #64748b;
+
+      /* + Punkt: Crystal Sky */
+      --sky-top: #63bfff;
+      --sky-mid: #2695db;
+      --sky-bot: #1574b5;
+      --sky-ring: rgba(96, 194, 255, 0.78);
+      --sky-glow: rgba(21, 116, 181, 0.3);
+
+      /* Usuń punkt: Rubin */
+      --rubin-top: #f472b6;
+      --rubin-mid: #c02658;
+      --rubin-bot: #881337;
+      --rubin-ring: rgba(244, 114, 182, 0.72);
+      --rubin-glow: rgba(192, 38, 88, 0.28);
+
+      /* Zapisz kopię: Szmaragd */
+      --emerald-top: #34d399;
+      --emerald-mid: #10b981;
+      --emerald-bot: #047857;
+      --emerald-ring: rgba(52, 211, 153, 0.75);
+      --emerald-glow: rgba(5, 150, 105, 0.28);
+
+      /* Wczytaj kopię: Błękit Mgławicowy */
+      --nebula-top: #67e8f9;
+      --nebula-mid: #0284c7;
+      --nebula-bot: #0369a1;
+      --nebula-ring: rgba(103, 232, 249, 0.75);
+      --nebula-glow: rgba(2, 132, 199, 0.28);
+
+      /* Podlicz: Turkus */
+      --teal-top: #22d3ee;
+      --teal-mid: #0891b2;
+      --teal-bot: #0e7490;
+      --teal-ring: rgba(34, 211, 238, 0.68);
+      --teal-glow: rgba(8, 145, 178, 0.24);
+
+      /* Rok: Indygo */
+      --indigo-top: #818cf8;
+      --indigo-mid: #4f46e5;
+      --indigo-bot: #4338ca;
+      --indigo-ring: rgba(129, 140, 248, 0.68);
+      --indigo-glow: rgba(79, 70, 229, 0.24);
+    }
+    @keyframes lcSoftPressBounce {
+      0% { transform: scale(0.97); }
+      50% { transform: scale(1.018); }
+      100% { transform: scale(1); }
+    }
+    .lc-ui, .lc-ui * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    .lc-ui { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.4; color: var(--text-main); }
+    /* === NAGŁÓWEK APLIKACJI === */
+    .lc-header.lc-ui {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 2px 2px 0 2px;
+    }
+    .lc-ui .lc-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .lc-ui .lc-title-cluster {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lc-ui .lc-app-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #f8fafc;
+    }
+    .lc-ui .lc-version-pill {
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #7dd3fc;
+      background: rgba(38, 149, 219, 0.14);
+      border: 1px solid rgba(96, 194, 255, 0.28);
+    }
+    .lc-ui .lc-sound-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #bae6fd;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.18s ease, color 0.2s ease;
+    }
+    .lc-ui .lc-sound-toggle:active {
+      transform: scale(0.96);
+    }
+    .lc-ui .lc-sound-led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.85);
+    }
+    .lc-ui .lc-sound-toggle.is-muted {
+      color: #64748b;
+    }
+    .lc-ui .lc-sound-toggle.is-muted .lc-sound-led {
+      background: #475569;
+      box-shadow: none;
+    }
+    .lc-ui .lc-subtitle {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+    /* === ŻÓŁTY PASEK OSTRZEGAWCZY O KOPII === */
+    .lc-notice.lc-ui {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: rgba(245, 158, 11, 0.11);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      color: #fcd34d;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+    .lc-notice.lc-ui.is-saved {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(52, 211, 153, 0.38);
+      color: #6ee7b7;
+    }
+    .lc-ui .lc-notice-icon {
+      font-size: 13px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    /* === KARTY APPLE HIG === */
+    .lc-card.lc-ui {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 20px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+    }
+    .lc-ui .lc-card-heading {
+      margin: 0 0 12px 2px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: #f8fafc;
+    }
+    .lc-ui .lc-micro-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-label);
+      margin: 0 0 11px 2px;
+    }
+    .lc-ui .lc-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.07);
+      margin: 20px 0;
+      border: none;
+    }
+    /* === POLA FORMULARZA (16px = BRAK ZOOMU NA IPHONE) === */
+    .lc-ui .lc-select-box {
+      position: relative;
+      width: 100%;
+    }
+    .lc-ui .lc-select {
+      width: 100%;
+      height: 48px;
+      padding: 0 40px 0 14px;
+      border-radius: 13px;
+      background: var(--bg-field);
+      border: 1.5px solid var(--border-field);
+      color: #f8fafc;
+      font-size: 16px !important;
+      font-weight: 700;
+      appearance: none;
+      -webkit-appearance: none;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .lc-ui .lc-select:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(38, 149, 219, 0.22);
+    }
+    .lc-ui .lc-select-chevron {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748b;
+      font-size: 11px;
+      pointer-events: none;
+    }
+    .lc-ui .lc-grid-equal {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .lc-ui .lc-point-actions {
+      margin-top: 15px;
+    }
+    .lc-ui .lc-dates-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .lc-ui .lc-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .lc-ui .lc-field-caption {
+      font-size: 12px;
+      font-weight: 600;
+      color: #94a3b8;
+      padding-left: 2px;
+    }
+    .lc-ui .lc-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 13px;
+      border-radius: 12px;
+      background: var(--bg-field);
+      border: 1.5px solid rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      font-size: 16px !important;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .lc-ui .lc-input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(38, 149, 219, 0.22);
+    }
+    /* =====================================================================
+       SATYNOWE PRZYCISKI 3D Z PODWÓJNĄ OBWÓDKĄ (RUBIN & MGŁAWICA)
+       ===================================================================== */
+    .lc-ui .lc-btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      height: 48px;
+      padding: 0 12px;
+      border: none;
+      border-radius: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+      transform: scale(1);
+      transition:
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.18s ease;
+    }
+    .lc-ui .lc-btn > span,
+    .lc-ui .lc-btn > svg {
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .lc-ui .lc-btn:active,
+    .lc-ui .lc-btn.is-pressed {
+      transform: scale(0.974);
+    }
+    .lc-ui .lc-btn.is-bouncing {
+      animation: lcSoftPressBounce 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    /* + Punkt: Crystal Sky (#2695db -> #1574b5) */
+    .lc-ui .lc-btn--crystal {
+      color: #ffffff;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 48%, var(--sky-bot) 100%);
+      text-shadow: 0 1px 2px rgba(6, 28, 48, 0.5);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
+        inset 0 -2px 4px rgba(8, 47, 73, 0.42),
+        0 0 0 2px #111827,
+        0 0 0 3.5px var(--sky-ring),
+        0 6px 16px var(--sky-glow);
+    }
+    .lc-ui .lc-btn--crystal:active,
+    .lc-ui .lc-btn--crystal.is-pressed {
+      filter: brightness(0.96);
+      box-shadow:
+        inset 0 3px 7px rgba(5, 26, 46, 0.62),
+        0 0 0 2px #111827,
+        0 0 0 3.5px rgba(125, 211, 252, 0.95);
+    }
+    /* Usuń punkt: Rubin (#c02658 -> #881337) */
+    .lc-ui .lc-btn--rubin {
+      color: #ffffff;
+      background: linear-gradient(180deg, var(--rubin-top) 0%, var(--rubin-mid) 48%, var(--rubin-bot) 100%);
+      text-shadow: 0 1px 2px rgba(56, 8, 16, 0.55);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+        inset 0 -2px 4px rgba(69, 10, 10, 0.48),
+        0 0 0 2px #111827,
+        0 0 0 3.5px var(--rubin-ring),
+        0 6px 16px var(--rubin-glow);
+    }
+    .lc-ui .lc-btn--rubin:active,
+    .lc-ui .lc-btn--rubin.is-pressed {
+      filter: brightness(0.95);
+      box-shadow:
+        inset 0 3px 7px rgba(56, 8, 16, 0.68),
+        0 0 0 2px #111827,
+        0 0 0 3.5px rgba(251, 207, 232, 0.92);
+    }
+    /* Zapisz kopię: Szmaragd */
+    .lc-ui .lc-btn--emerald {
+      color: #ffffff;
+      background: linear-gradient(180deg, var(--emerald-top) 0%, var(--emerald-mid) 48%, var(--emerald-bot) 100%);
+      text-shadow: 0 1px 2px rgba(4, 38, 28, 0.52);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.5),
+        inset 0 -2px 4px rgba(6, 78, 59, 0.45),
+        0 0 0 2px #111827,
+        0 0 0 3.5px var(--emerald-ring),
+        0 6px 16px var(--emerald-glow);
+    }
+    .lc-ui .lc-btn--emerald:active,
+    .lc-ui .lc-btn--emerald.is-pressed {
+      filter: brightness(0.96);
+      box-shadow:
+        inset 0 3px 7px rgba(4, 38, 28, 0.62),
+        0 0 0 2px #111827,
+        0 0 0 3.5px rgba(110, 231, 183, 0.92);
+    }
+    /* Wczytaj kopię: Błękit Mgławicowy (#0284c7 -> #0369a1) */
+    .lc-ui .lc-btn--nebula {
+      color: #ffffff;
+      background: linear-gradient(180deg, var(--nebula-top) 0%, var(--nebula-mid) 48%, var(--nebula-bot) 100%);
+      text-shadow: 0 1px 2px rgba(8, 28, 56, 0.55);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.48),
+        inset 0 -2px 4px rgba(12, 42, 78, 0.48),
+        0 0 0 2px #111827,
+        0 0 0 3.5px var(--nebula-ring),
+        0 6px 16px var(--nebula-glow);
+    }
+    .lc-ui .lc-btn--nebula:active,
+    .lc-ui .lc-btn--nebula.is-pressed {
+      filter: brightness(0.95);
+      box-shadow:
+        inset 0 3px 7px rgba(8, 28, 56, 0.68),
+        0 0 0 2px #111827,
+        0 0 0 3.5px rgba(165, 243, 252, 0.92);
+    }
+    /* Podlicz (Turkus) & Rok (Indygo) */
+    .lc-ui .lc-btn--sm {
+      height: 46px;
+      font-size: 13.5px;
+    }
+    .lc-ui .lc-btn--teal {
+      color: #ffffff;
+      background: linear-gradient(180deg, var(--teal-top) 0%, var(--teal-mid) 50%, var(--teal-bot) 100%);
+      text-shadow: 0 1px 2px rgba(8, 47, 73, 0.55);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.48),
+        inset 0 -2px 3px rgba(14, 116, 144, 0.48),
+        0 0 0 2px #111827,
+        0 0 0 3.2px var(--teal-ring),
+        0 4px 12px var(--teal-glow);
+    }
+    .lc-ui .lc-btn--indigo {
+      color: #ffffff;
+      background: linear-gradient(180deg, var(--indigo-top) 0%, var(--indigo-mid) 50%, var(--indigo-bot) 100%);
+      text-shadow: 0 1px 2px rgba(30, 27, 75, 0.55);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+        inset 0 -2px 3px rgba(49, 46, 129, 0.5),
+        0 0 0 2px #111827,
+        0 0 0 3.2px var(--indigo-ring),
+        0 4px 12px var(--indigo-glow);
+    }
+    .lc-ui .lc-btn--amber-hold {
+      height: 50px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fde68a;
+      background: linear-gradient(180deg, rgba(217, 119, 6, 0.28) 0%, rgba(146, 64, 14, 0.3) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .lc-ui .lc-btn--amber-hold .lc-hold-bar {
+      background: rgba(245, 158, 11, 0.48);
+    }
+    .lc-ui .lc-btn--amber-hold.is-pressed {
+      border-color: rgba(251, 191, 36, 0.85);
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.22);
+    }
+    .lc-ui .lc-btn--alarm-hold {
+      height: 50px;
+      margin-top: 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fecaca;
+      background: linear-gradient(180deg, rgba(185, 28, 28, 0.3) 0%, rgba(127, 29, 29, 0.34) 100%);
+      border: 1px solid rgba(248, 113, 113, 0.42);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .lc-ui .lc-btn--alarm-hold .lc-hold-bar {
+      background: rgba(220, 38, 38, 0.5);
+    }
+    .lc-ui .lc-btn--alarm-hold.is-pressed {
+      border-color: rgba(248, 113, 113, 0.88);
+      box-shadow: 0 0 14px rgba(220, 38, 38, 0.24);
+    }
+    /* Kopie automatyczne w przeglądarce */
+    .lc-ui .lc-link-btn {
+      width: 100%;
+      height: 44px;
+      margin-top: 16px;
+      padding: 0 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #93c5fd;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .lc-ui .lc-link-btn:active {
+      background: rgba(56, 189, 248, 0.09);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .lc-ui .lc-link-chevron {
+      font-size: 11px;
+      color: #64748b;
+      transition: transform 0.22s ease;
+    }
+    .lc-ui .lc-link-btn.is-open .lc-link-chevron {
+      transform: rotate(180deg);
+    }
+    .lc-ui .lc-backups-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #0b1120;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .lc-ui .lc-backups-drawer.is-open {
+      display: flex;
+    }
+    .lc-ui .lc-backup-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .lc-ui .lc-backup-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .lc-ui .lc-backup-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+    .lc-ui .lc-backup-time {
+      font-size: 11px;
+      color: #64748b;
+    }
+    .lc-ui .lc-restore-pill {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(2, 132, 199, 0.18);
+      border: 1px solid rgba(103, 232, 249, 0.4);
+      color: #67e8f9;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    /* Dolny kafel aktywnego punktu */
+    .lc-active-banner.lc-ui {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(38, 149, 219, 0.16) 0%, rgba(17, 24, 39, 0.96) 100%);
+      border: 1px solid rgba(96, 194, 255, 0.36);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .lc-ui .lc-active-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .lc-ui .lc-active-kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+    }
+    .lc-ui .lc-active-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+    }
+    .lc-ui .lc-active-share {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(38, 149, 219, 0.18);
+      border: 1px solid rgba(96, 194, 255, 0.35);
+      color: #bae6fd;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    /* dostosowanie do aplikacji */
+    .lc-header.lc-ui { margin: 0 0 14px; }
+    .lc-card.lc-ui { margin: 16px 0 0; }
+    .lc-active-banner.lc-ui { margin: 16px 0 16px; }
+    .lc-ui .lc-select-box select.lc-select { margin: 0; }
+    .lc-ui .lc-btn:hover:not(:disabled) { filter: none; }
+    /* pasek ostrzeżenia o kopii przykleja się u góry — tło pełne (te same barwy co w kodzie, położone na tle strony) */
+    .lc-notice.lc-ui { margin: 0 0 0; background: linear-gradient(rgba(245, 158, 11, 0.11), rgba(245, 158, 11, 0.11)), #0b1120; }
+    .lc-notice.lc-ui.is-saved { background: linear-gradient(rgba(16, 185, 129, 0.12), rgba(16, 185, 129, 0.12)), #0b1120; }
+    .lc-notice.lc-ui.is-neutral { background: linear-gradient(rgba(148, 163, 184, 0.10), rgba(148, 163, 184, 0.10)), #0b1120; border-color: rgba(148, 163, 184, 0.32); color: #cbd5e1; }
+    /* paski przytrzymania (czas leci jak dotąd) w stylu kodu: pełna wysokość, od lewej */
+    .lc-ui .lc-btn .hold-bar { position: absolute; top: 0; left: 0; bottom: 0; height: auto; width: 0%; z-index: 1; pointer-events: none; transition: width 50ms linear; background: rgba(255, 255, 255, 0.26); }
+    .lc-ui .lc-btn--amber-hold .hold-bar { background: rgba(245, 158, 11, 0.48); }
+    .lc-ui .lc-btn--alarm-hold .hold-bar { background: rgba(220, 38, 38, 0.5); }
+    .lc-ui .lc-btn--amber-hold, .lc-ui .lc-btn--alarm-hold { height: auto; min-height: 50px; }
+    .lc-ui #yearInput.lc-input, .lc-ui #dateInput.lc-input { height: 46px; line-height: normal; }
+    .lc-ui .lc-btn > span.lc-hold-txt, .lc-ui .lc-btn--amber-hold > span { white-space: normal; text-align: center; line-height: 1.25; }
+    .lc-ui #undoOpWrap.hidden + .lc-btn--alarm-hold { margin-top: 0; }
+    .lc-ui .lc-backups-drawer.hidden { display: none !important; }
+    .lc-ui .lc-backups-drawer:not(.hidden) { display: flex; }
+    .lc-ui #autoBackupRows { display: flex; flex-direction: column; gap: 8px; }
+    .lc-ui .lc-backup-empty { font-size: 12px; color: #94a3b8; padding: 4px 2px; }
     /* U53: „Fizyczne nagrody” — CSS 1:1 z kodu od użytkownika (kolory, wymiary, cienie, animacje), zawężony do #topupActionBox,
        żeby style aplikacji (button, input, tryby) go nie zmieniały. Pominięte: *, html/body, .lc-wrapper i część „Kopiuj kod”. */
     #topupActionBox .lc-rewards-box, #topupActionBox .lc-rewards-box * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -1332,17 +1924,29 @@
 <body>
   <div class="lc-toast" id="lc-toast" aria-live="polite"></div>
   <div id="saveBadge" class="save-badge" aria-live="polite"></div>
-  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C12 · osobne dane, nie rusza prawdziwej aplikacji</div><h1>Lucky Cash <span class="sub" style="font-weight:600;">TEST C12</span></h1>
-  <div id="statusSub" class="sub">Gotowe</div>
+  <!-- U56: górna część wg kodu „Crystal Unified” od użytkownika (nagłówek, karty, przyciski 3D); id i funkcje bez zmian -->
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C14 · osobne dane, nie rusza prawdziwej aplikacji</div>
+  <header class="lc-header lc-ui" id="lcHeader">
+    <div class="lc-header-top">
+      <div class="lc-title-cluster">
+        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C14</span>
+      </div>
+      <button type="button" class="lc-sound-toggle" id="lcSoundBtn" aria-pressed="true"><span class="lc-sound-led"></span><span id="lcSoundText">Dźwięk: WŁ</span></button>
+    </div>
+    <div id="statusSub" class="lc-subtitle">Gotowe</div>
+  </header>
   <div id="otherWindowBar" class="warn-card-banner hidden" style="position:sticky; top:0; z-index:21; margin:0 0 10px 0; background:#450a0a; border-color:#ef4444;">Dane zmieniono w innym oknie — odśwież. <button class="b-red" style="padding:6px 12px; margin-left:8px;" type="button" onclick="location.reload()">Odśwież</button></div>
-  <div id="csvAgeBar" class="warn-card-banner" style="position:sticky; top:0; z-index:20; margin:0 0 10px 0;"></div>
+  <div id="csvAgeBar" class="lc-notice lc-ui" style="position:sticky; top:0; z-index:20;"></div>
 
-  <div class="card">
-    <span class="point-pick-title">Wybierz punkt</span>
-    <select id="pointSelect" class="point-pick-select" onchange="safeRun(() => selectPoint(this.value))"></select>
-    <div class="tool-tiles" style="margin:14px 0 8px;">
-      <button id="addPointHoldBtn" class="tt-blue" type="button" title="Przytrzymaj 1,5 s, aby dodać punkt">+ Punkt<span id="addPointHoldBar" class="hold-bar"></span></button>
-      <button id="deletePointBtn" class="tt-red" type="button" title="Przytrzymaj 3 s, aby usunąć punkt">Usuń punkt<span id="deletePointHoldBar" class="hold-bar"></span></button>
+  <section class="card lc-card lc-ui" id="pointCard">
+    <h2 class="lc-card-heading point-pick-title">Wybierz punkt</h2>
+    <div class="lc-select-box">
+      <select id="pointSelect" class="lc-select" aria-label="Wybierz punkt" onchange="safeRun(() => selectPoint(this.value))"></select>
+      <span class="lc-select-chevron">▲▼</span>
+    </div>
+    <div class="lc-grid-equal lc-point-actions">
+      <button id="addPointHoldBtn" class="lc-btn lc-btn--crystal is-bouncing" data-hold="1" type="button" title="Przytrzymaj 1,5 s, aby dodać punkt"><span>+ Punkt</span><div id="addPointHoldBar" class="hold-bar"></div></button>
+      <button id="deletePointBtn" class="lc-btn lc-btn--rubin is-bouncing" data-hold="1" type="button" title="Przytrzymaj 3 s, aby usunąć punkt"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg><span>Usuń punkt</span><div id="deletePointHoldBar" class="hold-bar"></div></button>
     </div>
 
     <div id="addPointBox" class="add-box hidden">
@@ -1375,32 +1979,37 @@
       </div>
     </div>
 
-    <div class="grid2">
-      <div><span class="label">Rok rozliczenia</span><input id="yearInput" type="number" placeholder="2026" onchange="safeRun(onYearChange)"></div>
-      <div><span class="label">Data wpisu</span><input id="dateInput" type="date" onchange="safeRun(onDateChange)"></div>
+    <div class="lc-dates-grid">
+      <div class="lc-field"><label class="lc-field-caption" for="yearInput">Rok rozliczenia</label><input id="yearInput" class="lc-input" type="number" inputmode="numeric" placeholder="2026" onchange="safeRun(onYearChange)"></div>
+      <div class="lc-field"><label class="lc-field-caption" for="dateInput">Data wpisu</label><input id="dateInput" class="lc-input" type="date" onchange="safeRun(onDateChange)"></div>
     </div>
+  </section>
 
-  </div>
-
-
-  <div class="card">
-    <div class="csv-grid">
-      <button class="b-green" type="button" onclick="safeRun(uiSaveBackup)">Zapisz kopię</button>
-      <button class="b-slate" type="button" onclick="safeRun(triggerCsvImport)">Wczytaj kopię</button>
-      <button class="b-cyan" type="button" onclick="safeRun(runSettlementSummary)">Podlicz</button>
-      <button class="b-indigo" type="button" onclick="safeRun(() => toggleYearSummary())">Rok</button>
+  <section class="card lc-card lc-ui" id="backupCard">
+    <p class="lc-micro-label">Kopia zapasowa</p>
+    <div class="lc-grid-equal">
+      <button id="saveBackupBtn" class="lc-btn lc-btn--emerald is-bouncing" type="button" onclick="safeRun(uiSaveBackup)"><span>Zapisz kopię</span></button>
+      <button id="loadBackupBtn" class="lc-btn lc-btn--nebula is-bouncing" type="button" onclick="safeRun(triggerCsvImport)"><span>Wczytaj kopię</span></button>
     </div>
-    <div id="undoCsvWrap" class="hidden" style="margin-top:6px;">
-      <button class="b-amber" style="width:100%; padding:8px; font-size:12px;" type="button" onclick="safeRun(undoCsvImport)">Cofnij ostatnie wczytanie kopii</button>
+    <hr class="lc-divider">
+    <p class="lc-micro-label">Podsumowania i bilans</p>
+    <div class="lc-grid-equal">
+      <button id="calcTopBtn" class="lc-btn lc-btn--sm lc-btn--teal is-bouncing" type="button" onclick="safeRun(runSettlementSummary)"><span>Podlicz</span></button>
+      <button id="yearTopBtn" class="lc-btn lc-btn--sm lc-btn--indigo is-bouncing" type="button" onclick="safeRun(() => toggleYearSummary())"><span>Rok</span></button>
     </div>
-    <div id="undoOpWrap" class="hidden" style="margin-top:6px;">
-      <button id="undoOpBtn" class="b-amber" style="width:100%; padding:10px; font-size:12px;" type="button"><span id="undoOpLabel">Cofnij</span><span id="undoOpHoldBar" class="hold-bar hold-bar-amber"></span></button>
+    <hr class="lc-divider">
+    <p class="lc-micro-label">Strefa bezpieczeństwa</p>
+    <div id="undoCsvWrap" class="hidden" style="margin-bottom:14px;">
+      <button class="lc-btn lc-btn--amber-hold" type="button" onclick="safeRun(undoCsvImport)"><span>Cofnij ostatnie wczytanie kopii</span></button>
     </div>
-    <button id="resetAllBtn" class="b-red csv-wide" type="button">🗑 Zacznij od zera — kasuje wszystkie dane (przytrzymaj 10 s)<span id="resetAllBar" class="hold-bar"></span></button>
+    <div id="undoOpWrap" class="hidden">
+      <button id="undoOpBtn" class="lc-btn lc-btn--amber-hold" data-hold="1" data-hold-text="pct" type="button"><div id="undoOpHoldBar" class="hold-bar"></div><span id="undoOpLabel" class="lc-hold-txt">Cofnij</span></button>
+    </div>
+    <button id="resetAllBtn" class="lc-btn lc-btn--alarm-hold" data-hold="1" data-hold-text="sec" type="button"><div id="resetAllBar" class="hold-bar"></div><span class="lc-hold-txt">🗑️ Zacznij od zera — kasuje wszystkie dane (przytrzymaj 10 s)</span></button>
     <input id="csvFileInput" type="file" accept=".json,.csv,application/json,text/csv" class="hidden" onchange="safeRun(() => handleCsvFile(event))">
-    <button class="b-slate csv-wide" type="button" onclick="safeRun(toggleAutoBackups)">Kopie automatyczne (w przeglądarce)</button>
-    <div id="autoBackupBox" class="hidden" style="margin-top:6px;"><select id="autoBackupSelect" style="margin-bottom:6px;"></select><button class="b-amber" style="width:100%;" type="button" onclick="safeRun(restoreAutoBackup)">Przywróć wybraną kopię</button></div>
-  </div>
+    <button id="autoBackupsBtn" class="lc-link-btn" type="button" aria-expanded="false" onclick="safeRun(toggleAutoBackups)"><span>Kopie automatyczne (w przeglądarce)</span><span class="lc-link-chevron">▼</span></button>
+    <div id="autoBackupBox" class="lc-backups-drawer hidden"><div id="autoBackupRows"></div><select id="autoBackupSelect" class="hidden"></select><button class="hidden" type="button" onclick="safeRun(restoreAutoBackup)">Przywróć wybraną kopię</button></div>
+  </section>
 
   <div id="yearSummaryCard" class="year-card hidden">
     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
@@ -1466,13 +2075,13 @@
     </div>
   </div>
 
-  <div id="activePointBanner" class="active-point-banner">
-    <div class="active-point-main">
-      <span class="active-point-kicker">Aktualnie rozliczany punkt</span>
-      <span id="activePointBannerName" class="active-point-name">Kino Kołobrzeg</span>
+  <section id="activePointBanner" class="lc-active-banner lc-ui">
+    <div class="lc-active-info">
+      <span class="lc-active-kicker">Aktualnie rozliczany punkt</span>
+      <div id="activePointBannerName" class="lc-active-title">Kino Kołobrzeg</div>
     </div>
-    <div id="activePointBannerMeta" class="active-point-meta">Rok 2026 · Podział 50/50 (kontrahent: punkt)</div>
-  </div>
+    <span id="activePointBannerMeta" class="lc-active-share">50/50</span>
+  </section>
 
   <div id="machineCard" class="card">
     <div id="editingEntryBanner" class="edit-mode-banner hidden">
@@ -2345,19 +2954,28 @@
       if (!el || !bar || el.dataset.holdBound === "1") return;
       el.dataset.holdBound = "1";
       let timer = null, interval = null, triggered = false, startTs = 0;
+      // U56: przyciski w stylu kodu od użytkownika (.lc-btn): dźwięk na starcie i po zatwierdzeniu, wciśnięcie, odbicie, odliczanie
+      const lcStyle = el.classList.contains("lc-btn"), txt = el.querySelector(".lc-hold-txt"), tmode = el.dataset.holdText || "";
+      let idleTxt = "";
       const clearHold = () => {
         if (timer) { clearTimeout(timer); timer = null; }
         if (interval) { clearInterval(interval); interval = null; }
         bar.style.width = "0%";
+        if (lcStyle) el.classList.remove("is-pressed");
+        if (txt && idleTxt) { txt.textContent = idleTxt; idleTxt = ""; }
       };
       const startHold = () => {
         clearHold();
         triggered = false;
         startTs = Date.now();
+        if (lcStyle) { el.classList.add("is-pressed"); lcNavClick(); }
+        if (txt && tmode) idleTxt = txt.textContent;
         interval = setInterval(() => {
-          bar.style.width = Math.min(100, ((Date.now() - startTs) / holdMs) * 100) + "%";
+          const el2 = Date.now() - startTs, pct = Math.min(100, (el2 / holdMs) * 100);
+          bar.style.width = pct + "%";
+          if (txt && tmode) txt.textContent = tmode === "sec" ? "Trzymaj jeszcze " + Math.max(0, (holdMs - el2) / 1000).toFixed(1).replace(".", ",") + " s…" : "Przytrzymaj… " + Math.round(pct) + "%";
         }, 50);
-        timer = setTimeout(() => { clearHold(); triggered = true; safeRun(onComplete); }, holdMs);
+        timer = setTimeout(() => { clearHold(); triggered = true; if (lcStyle) { lcNavClick(); lcBounce(el); } safeRun(onComplete); }, holdMs);
       };
       el.addEventListener("pointerdown", startHold, { passive: true });
       el.addEventListener("pointerup", clearHold, { passive: true });
@@ -2559,9 +3177,19 @@
       const bannerMeta = document.getElementById("activePointBannerMeta");
       if (bannerName) bannerName.textContent = st.pointName || "Punkt";
       if (bannerMeta) {
-        const modeTxt = isOwn100Point(st.pointName) ? "Punkt własny 100% (Eldorado)" : "Podział 50/50 · Kontrahent: punkt";
-        const phaseTxt = st.phase === "start" ? "Start" : "Rozliczenie";
-        bannerMeta.textContent = "Rok " + (st.year || new Date().getFullYear()) + " · " + phaseTxt + " · " + modeTxt;
+        // U56: pigułka z podziałem jak w kodzie od użytkownika (100% / 50/50; przy różnych udziałach — „różne udziały”)
+        let shareTxt = "50/50";
+        if (isOwn100Point(st.pointName)) shareTxt = "100%";
+        else {
+          const pcts = Array.from(new Set(getMachinesForPoint(st.pointName).map(slot => {
+            const m = normalizeLegacyMachineName(String(slot).split("::")[0] || slot);
+            try { return resolveSharePct({ pointName: st.pointName, machine: m, serial: getSlotSerial(st.pointName, slot, m) }); } catch (e) { return 50; }
+          })));
+          if (pcts.length > 1) shareTxt = "różne udziały";
+          else if (pcts.length === 1 && Number(pcts[0]) !== 50) shareTxt = pcts[0] + "/" + (100 - Number(pcts[0]));
+        }
+        bannerMeta.textContent = shareTxt;
+        bannerMeta.title = "Rok " + (st.year || new Date().getFullYear()) + " · " + (st.phase === "start" ? "Start" : "Rozliczenie");
       }
     }
 
@@ -3102,7 +3730,7 @@
     }
 
     function addPrizeTopup(btnEl, explicitQty, tierOverride, opts) {
-      const quiet = !!(opts && opts.quiet);
+      const quiet = !!(opts && opts.quiet), light = !!(opts && opts.light);
       const spec = getMachineSpec(st.activeMachine);
       if (spec.prizeTiers === 0) return;
       if (editingRecordId) { msg("Nagrody dokładasz poza edycją: zakończ edycję („Zapisz” albo „Anuluj edycję”), potem naciśnij „Dołóż”."); return; }
@@ -3137,8 +3765,7 @@
       stock[tierKey] = newStartTotal;
       st.lastPrizeStock[instKey] = stock;
 
-      if (isBn) onBanknoteStockInput();
-      else onPrizeStockInput(tierKey);
+      if (!light) { if (isBn) onBanknoteStockInput(); else onPrizeStockInput(tierKey); }
 
       const seq = nextSeq();
       st.eventsByPoint[st.pointName].push({
@@ -3156,9 +3783,9 @@
       });
 
       document.getElementById("topupQtyInput").value = "";
-      recalc();
+      if (!light) recalc();
       saveState("Dołożono +" + cleanNum(qty) + " (" + tierLabel + ") — " + dtLabel);
-      uiPaint();
+      if (!light) uiPaint();
 
       const unitTxt = isBn ? " zł" : " szt.";
       if (!quiet) flashButtonFeedback(btnEl || document.getElementById("topupBtnConfirm"), "Dodano +" + cleanNum(qty) + " ✓");
@@ -3191,7 +3818,7 @@
     /* Dźwięk #1: „Miękki silikon” (160Hz -> 95Hz, 55ms) + delikatna wibracja */
     function lcPlaySoftSilicone() {
       if (!lcSoundEnabled) return;
-      try { if (navigator.vibrate) navigator.vibrate(12); else lcHapticTick(); } catch (e) {}
+      try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
       try {
         const AudioContextRef = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextRef) return;
@@ -3217,20 +3844,71 @@
       } catch (e) {}
     }
 
-    // U54: iPhone — Safari nie daje stronom wibracji, ale przełączenie systemowego przełącznika (<input type="checkbox" switch>,
-    // iOS 18 i nowsze) daje lekkie „tyknięcie”. Element jest niewidoczny i od razu usuwany; nie zmienia żadnych ustawień telefonu.
-    function lcHapticTick() {
-      const label = document.createElement("label");
-      label.setAttribute("aria-hidden", "true");
-      label.style.display = "none";
-      const inp = document.createElement("input");
-      inp.type = "checkbox";
-      inp.setAttribute("switch", "");
-      label.appendChild(inp);
-      document.head.appendChild(label);
-      label.click();
-      document.head.removeChild(label);
+    // U55: „tyknięcie” przez systemowy przełącznik usunięte — na iPhonie (Chrome) nie dawało wibracji i najpewniej wyciszało dźwięk.
+    /* U56: Jeden, identyczny dźwięk „Miękki silikon” na przyciskach nawigacji (głośność 60% = peak gain 0.084 zamiast 0.14) */
+    function lcNavClick() {
+      if (!lcSoundEnabled) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!lcAudioCtx) lcAudioCtx = new Ctx();
+        if (lcAudioCtx.state === "suspended") lcAudioCtx.resume();
+        const now = lcAudioCtx.currentTime;
+        const osc = lcAudioCtx.createOscillator();
+        const filter = lcAudioCtx.createBiquadFilter();
+        const gain = lcAudioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(162, now);
+        osc.frequency.exponentialRampToValueAtTime(96, now + 0.055);
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(360, now);
+        /* 60% dotychczasowej głośności (0.14 * 0.60 = 0.084) */
+        gain.gain.setValueAtTime(0.0008, now);
+        gain.gain.linearRampToValueAtTime(0.084, now + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.055);
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(lcAudioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.06);
+      } catch (err) {}
     }
+
+    function lcBounce(el) {
+      if (!el) return;
+      el.classList.remove("is-bouncing");
+      void el.offsetWidth;
+      el.classList.add("is-bouncing");
+    }
+
+    function lcSyncSoundUi() {
+      const pairs = [["lcSoundBtn", "lcSoundText"], ["lc-sound-toggle", "lc-sound-label"]];
+      pairs.forEach(([b, l]) => {
+        const btn = document.getElementById(b), lbl = document.getElementById(l);
+        if (btn) { btn.setAttribute("aria-pressed", lcSoundEnabled ? "true" : "false"); btn.classList.toggle("is-muted", !lcSoundEnabled); }
+        if (lbl) lbl.textContent = lcSoundEnabled ? "Dźwięk: WŁ" : "Dźwięk: WYŁ";
+      });
+    }
+
+    (function setupLcNav() {
+      // dźwięk i odbicie przy dotknięciu przycisków górnej części (przed ich akcją — faza przechwytywania)
+      document.addEventListener("click", ev => {
+        const t = ev.target && ev.target.closest ? ev.target : null;
+        if (!t) return;
+        if (t.closest("#lcSoundBtn")) {
+          lcSoundEnabled = !lcSoundEnabled;
+          try { localStorage.setItem(LC_SOUND_KEY, lcSoundEnabled ? "1" : "0"); } catch (e) {}
+          lcSyncSoundUi();
+          if (lcSoundEnabled) lcNavClick();
+          return;
+        }
+        const btn = t.closest(".lc-ui .lc-btn:not([data-hold]), .lc-ui .lc-link-btn, .lc-ui .lc-restore-pill");
+        if (!btn || btn.disabled) return;
+        lcNavClick();
+        if (btn.classList.contains("lc-btn")) lcBounce(btn);
+      }, true);
+      document.addEventListener("change", ev => { if (ev.target && ev.target.id === "pointSelect") lcNavClick(); }, true);
+    })();
 
     function lcShowToast(text) {
       const toastEl = document.getElementById("lc-toast");
@@ -3244,9 +3922,7 @@
     function lcToggleSound() {
       lcSoundEnabled = !lcSoundEnabled;
       try { localStorage.setItem(LC_SOUND_KEY, lcSoundEnabled ? "1" : "0"); } catch (e) {}
-      const btn = document.getElementById("lc-sound-toggle"), lbl = document.getElementById("lc-sound-label");
-      if (btn) { btn.setAttribute("aria-pressed", lcSoundEnabled ? "true" : "false"); btn.classList.toggle("is-muted", !lcSoundEnabled); }
-      if (lbl) lbl.textContent = lcSoundEnabled ? "Dźwięk: WŁ" : "Dźwięk: WYŁ";
+      lcSyncSoundUi();
       if (lcSoundEnabled) lcPlaySoftSilicone();
     }
 
@@ -3268,6 +3944,26 @@
       const ups = isValidSerialNumber(sn) ? getUnconsumedTopups(st.pointName, st.activeMachine, sn) : [];
       const added = k => cleanNum(ups.filter(ev => (ev.tierKey || "sp") === k).reduce((a, ev) => a + numVal(ev.qty), 0));
       const locked = isEndSettlementLocked();
+      // U55: ta sama sekcja (ten sam automat, te same nagrody) — tylko podmiana liczb w istniejących elementach,
+      // żeby przyciski i pigułki nie „skakały” (wciśnięcie i animacje idą płynnie jak w kodzie od użytkownika)
+      const sig = [st.pointName, st.activeSlotId || st.activeMachine, sn, rows.map(r => r.key).join(",")].join("|");
+      const lcSec = box.querySelector(".lc-rewards-box");
+      if (lcSec && lcSec.dataset.sig === sig) {
+        rows.forEach(r => {
+          const card = lcSec.querySelector('.lc-card[data-tier="' + r.key + '"]');
+          if (!card) return;
+          const a = added(r.key), addedUnit = r.bn ? "zł" : "szt.";
+          const addEl = card.querySelector(".lc-added-text"), pill = card.querySelector(".lc-stock-pill"), btn = card.querySelector(".lc-neon-btn");
+          const addTxt = "Dołożono: +" + lcFmtNum(a) + " " + addedUnit, pillTxt = "Stan: " + lcFmtNum(r.stock) + (r.bn ? " PLN" : " szt.");
+          if (addEl.textContent !== addTxt) addEl.textContent = addTxt;
+          addEl.classList.toggle("is-active", a > 0);
+          if (pill.textContent !== pillTxt) pill.textContent = pillTxt;
+          if (btn.disabled !== locked) btn.disabled = locked;
+        });
+        const nm = lcSec.querySelector(".lc-machine-name"), nmTxt = normalizeLegacyMachineName(st.activeMachine);
+        if (nm && nm.textContent !== nmTxt) nm.textContent = nmTxt;
+        return;
+      }
       const cards = rows.map((r, i) => {
         const step = r.bn ? 50 : (i === 0 ? 10 : 1);
         const defLabel = r.bn ? "+ Dołóż 50 zł" : "+ Dołóż " + step;
@@ -3288,7 +3984,7 @@
           "</div>" +
         "</article>";
       }).join("");
-      box.innerHTML = '<section class="lc-rewards-box">' +
+      box.innerHTML = '<section class="lc-rewards-box" data-sig="' + escapeHtml(sig) + '">' +
         '<div class="lc-header-row"><div class="lc-title-col"><h2 class="lc-section-title">Fizyczne nagrody</h2>' +
           '<span class="lc-machine-name">' + escapeHtml(normalizeLegacyMachineName(st.activeMachine)) + "</span></div>" +
           '<button type="button" class="lc-sound-toggle' + (lcSoundEnabled ? "" : " is-muted") + '" id="lc-sound-toggle" aria-pressed="' + (lcSoundEnabled ? "true" : "false") + '">' +
@@ -3353,19 +4049,27 @@
       if (isFocused && raw === "") { input.focus(); lcShowToast("Wpisz ilość lub dotknij poza polem"); return; }
       const amount = raw === "" ? defaultStep : parseInt(raw, 10);
       if (isNaN(amount) || amount <= 0) { input.value = ""; btn.textContent = isFocused ? "Dołóż" : defaultBtnLabel; return; }
-      input.value = "";                                   // żeby odświeżenie ramek nie przywróciło wpisanej liczby
-      if (!addPrizeTopup(btn, amount, tier, { quiet: true })) { input.value = raw; return; }
-      lcPlaySoftSilicone();
-      const card2 = document.querySelector('#topupCards .lc-card[data-tier="' + tier + '"]') || card;
-      const btn2 = card2.querySelector(".lc-neon-btn"), input2 = card2.querySelector(".lc-qty-input"), stanEl = card2.querySelector(".lc-stock-pill");
-      btn2.classList.add("is-pressed");
-      setTimeout(() => btn2.classList.remove("is-pressed"), 180);
+      lcPlaySoftSilicone();                                 // jak w kodzie: dźwięk od razu, w chwili dotknięcia
+      btn.classList.add("is-pressed");
+      setTimeout(() => btn.classList.remove("is-pressed"), 180);
+      if (!addPrizeTopup(btn, amount, tier, { quiet: true, light: true })) return;
+      renderTopupCards();                                   // tylko liczby w tych samych elementach
+      const stanEl = card.querySelector(".lc-stock-pill");
       stanEl.classList.add("is-updated");
       setTimeout(() => stanEl.classList.remove("is-updated"), 260);
-      input2.value = "";
-      if (isFocused || document.activeElement === input2) input2.blur();
-      btn2.textContent = defaultBtnLabel;
+      input.value = "";
+      if (isFocused) input.blur();
+      btn.textContent = defaultBtnLabel;
       lcShowToast("Dołożono +" + amount + " " + addedUnit + " (" + rewardName + ")");
+      lcScheduleRefresh();
+    }
+
+    // U55: po animacji przycisku odświeżamy tylko to, co zależy od dołożenia: wyliczenia i historię pod sekcją.
+    // Kafelki automatów i reszta strony zostają (nic nie „podmienia się” pod palcem); pełne odświeżenie i tak robi zmiana trybu/automatu.
+    let lcRefreshTimer = null;
+    function lcScheduleRefresh() {
+      clearTimeout(lcRefreshTimer);
+      lcRefreshTimer = setTimeout(() => { lcRefreshTimer = null; safeRun(() => { recalc(); paintSvcHistory(); }); }, 450);
     }
 
     // zgodność wstecz (testy/robot): dołożenie z ramki o podanej nagrodzie i wpisanej ilości
@@ -6227,13 +6931,17 @@
       }
       if (stock) { stock.innerHTML = ""; stock.classList.add("hidden"); }   // U52: stan nagród jest w ramkach dokładania
       renderTopupCards();
-      if (hist) {
-        const yr = Number(st.year) || new Date().getFullYear();
-        const ev = buildMachineEventsHtml(st.pointName, st.activeMachine, yr);
-        hist.innerHTML = ev || '<div class="sub" style="margin:0;">Brak dołożeń, serwisu i zwrotów w tym roku.</div>';
-        hist.classList.remove("hidden");
-        if (ev) bindEventDeleteButtons(hist);
-      }
+      paintSvcHistory();
+    }
+
+    function paintSvcHistory() {
+      const hist = document.getElementById("svcHistoryBox");
+      if (!hist || !(serviceMode && st.phase === "end")) return;
+      const yr = Number(st.year) || new Date().getFullYear();
+      const ev = buildMachineEventsHtml(st.pointName, st.activeMachine, yr);
+      hist.innerHTML = ev || '<div class="sub" style="margin:0;">Brak dołożeń, serwisu i zwrotów w tym roku.</div>';
+      hist.classList.remove("hidden");
+      if (ev) bindEventDeleteButtons(hist);
     }
 
     // U50: duży, wyraźny komunikat (zapis odczytu, dołożenie, serwis)
@@ -8519,19 +9227,19 @@
       const el = document.getElementById("csvAgeBar");
       if (!el) return;
       const c = dataCounts();
-      let text, bg, bd;
+      // U56: wygląd paska wg kodu od użytkownika (.lc-notice: żółty — ostrzeżenie, zielony — zapisane); treść jak dotąd
+      let text, icon, kind;
       if (!st.lastCsvAt) {
-        if (c.r + c.e === 0) { text = "Kopia: jeszcze nie ma czego zapisywać."; bg = "#1e293b"; bd = "#475569"; }
-        else { text = "⚠ Nie zapisano jeszcze ani razu kopii! Naciśnij „Zapisz kopię”."; bg = "#332205"; bd = "#f59e0b"; }
+        if (c.r + c.e === 0) { text = "Kopia: jeszcze nie ma czego zapisywać."; icon = "ℹ️"; kind = "neutral"; }
+        else { text = "Nie zapisano jeszcze ani razu kopii! Naciśnij „Zapisz kopię”."; icon = "⚠️"; kind = "warn"; }
       } else {
         const min = Math.max(0, Math.round((Date.now() - st.lastCsvAt) / 60000));
         const age = min < 1 ? "przed chwilą" : (min < 60 ? min + " min temu" : (min < 1440 ? Math.floor(min / 60) + " godz. temu" : Math.floor(min / 1440) + " dni temu"));
-        if (dataSig() !== st.csvSig) { text = "⚠ Są niezapisane zmiany. Ostatnia kopia: " + age + ". Zapisz kopię!"; bg = "#332205"; bd = "#f59e0b"; }
-        else { text = "✓ Wszystko zapisane w kopii (" + age + ")."; bg = "#052e16"; bd = "#22c55e"; }
+        if (dataSig() !== st.csvSig) { text = "Są niezapisane zmiany. Ostatnia kopia: " + age + ". Zapisz kopię!"; icon = "⚠️"; kind = "warn"; }
+        else { text = "Wszystko zapisane w kopii (" + age + ")."; icon = "✓"; kind = "saved"; }
       }
-      el.textContent = text;
-      el.style.background = bg;
-      el.style.borderColor = bd;
+      el.className = "lc-notice lc-ui" + (kind === "saved" ? " is-saved" : (kind === "neutral" ? " is-neutral" : ""));
+      el.innerHTML = '<span class="lc-notice-icon">' + icon + '</span><span class="lc-notice-text">' + escapeHtml(text) + "</span>";
     }
     setInterval(() => safeRun(updateCsvBar), 30000);
     safeRun(initSliders);
@@ -8774,11 +9482,27 @@
     function toggleAutoBackups() {
       const box = document.getElementById("autoBackupBox");
       box.classList.toggle("hidden");
-      if (box.classList.contains("hidden")) return;
+      const open = !box.classList.contains("hidden");
+      const btn = document.getElementById("autoBackupsBtn");
+      if (btn) { btn.classList.toggle("is-open", open); btn.setAttribute("aria-expanded", open ? "true" : "false"); }
+      if (!open) return;
       idbList().then(list => {
         document.getElementById("autoBackupSelect").innerHTML = list.length
           ? list.map(x => `<option value="${x.ts}">${new Date(x.ts).toLocaleString("pl-PL")} · wpisów: ${x.rows}</option>`).join("")
           : '<option value="">brak kopii</option>';
+        // U56: lista kopii jak w kodzie od użytkownika — wiersz z nazwą, czasem i przyciskiem „Przywróć”
+        const rows = document.getElementById("autoBackupRows");
+        if (rows) {
+          const sorted = list.slice().sort((a, b) => b.ts - a.ts);
+          rows.innerHTML = sorted.length ? sorted.map((x, i) =>
+            '<div class="lc-backup-row"><div class="lc-backup-meta"><span class="lc-backup-name">Auto-zapis #' + (sorted.length - i) + "</span>" +
+            '<span class="lc-backup-time">' + escapeHtml(new Date(x.ts).toLocaleString("pl-PL")) + " · wpisów: " + escapeHtml(String(x.rows)) + "</span></div>" +
+            '<button type="button" class="lc-restore-pill" data-ts="' + x.ts + '">Przywróć</button></div>').join("")
+            : '<div class="lc-backup-empty">Brak kopii automatycznych w tej przeglądarce.</div>';
+          rows.querySelectorAll(".lc-restore-pill").forEach(b => {
+            b.onclick = () => safeRun(() => { document.getElementById("autoBackupSelect").value = b.dataset.ts; restoreAutoBackup(); });
+          });
+        }
       });
     }
 
@@ -9621,6 +10345,7 @@
 
     (function initApp() {
       safeRun(() => {
+        lcSyncSoundUi();                                   // U56: przełącznik dźwięku w nagłówku
         ensureMultiPrizeTierBoxesRendered();
         loadState();
         const draftBeforePrepare = captureEndDraft();
