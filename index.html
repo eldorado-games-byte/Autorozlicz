@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#111111">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="LC TEST">
-  <title>Lucky Cash TEST C41</title>
+  <title>Lucky Cash TEST C43</title>
   <script>
     // U77: ikony PNG z przezroczystym tłem. Jeśli plik się nie wczyta, próbujemy kolejnych nazw (wielkość liter, JPG),
     // a na końcu starej ikony — nigdy puste miejsce. JPG z czarnym tłem jest powiększany i przycinany do ramki, PNG pokazujemy w całości.
@@ -1806,7 +1806,12 @@
     /* U75: obrazek ikony powiększony w środku ramki i przycięty do kwadratu 32 px — zostaje metaliczna ramka, znika czarne tło dookoła.
        --lc-ico-zoom: o ile powiększyć (1 = bez zmian). Rogi przycięcia zaokrąglone jak ramka. */
     /* U78: powiększenie 1,55 wybrane przez użytkownika — przy nim widać całą metaliczną ramkę (dla PNG i zapasowego JPG) */
-    :root { --lc-ico-zoom: 1.55; --lc-ico-radius: 8px; }
+    /* U91: wielkość ikon z metaliczną ramką (dolar, prezent) — rośnie cały obrazek razem z ramką; przycięcie 1,55 zostaje stałe,
+       a zaokrąglenie przycięcia rośnie razem z ikoną (1/4 boku), więc ramka nigdy się nie gubi */
+    :root { --lc-ico-zoom: 1.55; --lc-ico-size: 32px; --lc-ico-radius: calc(var(--lc-ico-size) / 4); }
+    .hdr-icon.lc-ico-png:not([data-lc-ico="karta"]), .hdr-icon.lc-ico-jpg:not([data-lc-ico="karta"]) { width: var(--lc-ico-size); height: var(--lc-ico-size); }
+    /* U91: bez „przyjęto: …” obok tytułu liczników — różnica jest pod licznikami */
+    #singleMetersSummaryLabel, .block-top-meta[id^="subPairDiff_"] { display: none !important; }
     .hdr-icon.lc-ico-png { border-radius: 0 !important; object-fit: contain; }
     .hdr-icon.lc-ico-png, .hdr-icon.lc-ico-jpg {
       transform: scale(var(--lc-ico-zoom));
@@ -2380,11 +2385,11 @@
   <div class="lc-toast" id="lc-toast" aria-live="polite"></div>
   <div id="saveBadge" class="save-badge" aria-live="polite"></div>
   <!-- U56: górna część wg kodu „Crystal Unified” od użytkownika (nagłówek, karty, przyciski 3D); id i funkcje bez zmian -->
-  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C41 · osobne dane, nie rusza prawdziwej aplikacji</div>
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C43 · osobne dane, nie rusza prawdziwej aplikacji</div>
   <header class="lc-header lc-ui" id="lcHeader">
     <div class="lc-header-top">
       <div class="lc-title-cluster">
-        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C41</span>
+        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C43</span>
       </div>
       <button type="button" class="lc-sound-toggle" id="lcSoundBtn" aria-pressed="true"><span class="lc-sound-led"></span><span id="lcSoundText">Dźwięk: WŁ</span></button>
     </div>
@@ -2649,7 +2654,7 @@
         <span class="lbl">Nagrody i<br>serwis</span>
       </button>
     </div>
-    <div id="lcIcoTune" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;border:1px dashed #b91c1c;border-radius:12px;font-size:13px;color:#fecaca;"><span style="font-weight:800;">TEST · powiększenie ikon:</span><button type="button" onclick="lcIcoZoom(-0.05)" style="min-width:44px;min-height:36px;padding:0 12px;font-size:18px;font-weight:800;border-radius:9px;background:#1e293b;color:#fff;border:1px solid #475569;">−</button><b id="lcIcoVal" style="min-width:44px;text-align:center;color:#fff;font-size:15px;">1,55</b><button type="button" onclick="lcIcoZoom(0.05)" style="min-width:44px;min-height:36px;padding:0 12px;font-size:18px;font-weight:800;border-radius:9px;background:#1e293b;color:#fff;border:1px solid #475569;">+</button><img src="./dolar.png" data-lc-ico="dolar" class="hdr-icon lc-ico-png" alt="" onerror="lcIconFallback(this)"><img src="./gift.png" data-lc-ico="gift" class="hdr-icon lc-ico-png" alt="" onerror="lcIconFallback(this)"><img src="./karta.png" data-lc-ico="karta" class="hdr-icon lc-ico-png" alt="" onerror="lcIconFallback(this)"><script>(function(){function show(z){document.documentElement.style.setProperty("--lc-ico-zoom",z.toFixed(2));var e=document.getElementById("lcIcoVal");if(e)e.textContent=z.toFixed(2).replace(".",",");}var z=1.55;try{var v=parseFloat(localStorage.getItem("LUCKYCASH_TEST_IKONY_ZOOM_PNG"));if(v>=1&&v<=2.5)z=v;}catch(e){}show(z);window.lcIcoZoom=function(d){z=Math.min(2.5,Math.max(1,Math.round((z+d)*100)/100));try{localStorage.setItem("LUCKYCASH_TEST_IKONY_ZOOM_PNG",String(z));}catch(e){}show(z);};})();</script></div>
+    <div id="lcIcoTune" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;border:1px dashed #b91c1c;border-radius:12px;font-size:13px;color:#fecaca;"><span style="font-weight:800;flex-basis:100%;">TEST · wielkość ikon razem z ramką:</span><button type="button" onclick="lcIcoSize(-2)" style="min-width:44px;min-height:36px;padding:0 12px;font-size:18px;font-weight:800;border-radius:9px;background:#1e293b;color:#fff;border:1px solid #475569;">−</button><b id="lcIcoVal" style="min-width:86px;text-align:center;color:#fff;font-size:15px;">32 px</b><button type="button" onclick="lcIcoSize(2)" style="min-width:44px;min-height:36px;padding:0 12px;font-size:18px;font-weight:800;border-radius:9px;background:#1e293b;color:#fff;border:1px solid #475569;">+</button><img src="./dolar.png" data-lc-ico="dolar" class="hdr-icon lc-ico-png" alt="" onerror="lcIconFallback(this)"><img src="./gift.png" data-lc-ico="gift" class="hdr-icon lc-ico-png" alt="" onerror="lcIconFallback(this)"><script>(function(){function show(z){document.documentElement.style.setProperty("--lc-ico-size",z+"px");var e=document.getElementById("lcIcoVal");if(e)e.textContent=z+" px · "+(z*0.166).toFixed(1).replace(".",",")+" mm";}var z=32;try{var v=parseInt(localStorage.getItem("LUCKYCASH_TEST_IKONY_ROZMIAR"),10);if(v>=24&&v<=60)z=v;}catch(e){}show(z);window.lcIcoSize=function(d){z=Math.min(60,Math.max(24,z+d));try{localStorage.setItem("LUCKYCASH_TEST_IKONY_ROZMIAR",String(z));}catch(e){}show(z);};})();</script></div>
     <div id="modePill" class="mode-pill"><span class="mode-dot"></span><span id="modePillText">Tryb</span></div>
     <div id="svcInfoLine" class="svc-info hidden"></div>
     <div id="modeBanner" class="hidden"><strong id="modeTitle"></strong><span id="modeDesc"></span></div>
@@ -10952,7 +10957,7 @@
       const place = () => {
         const vv = window.visualViewport;
         const bottomGap = vv ? Math.max(0, window.innerHeight - (vv.height + vv.offsetTop)) : 0;
-        btn.style.bottom = (bottomGap + 128) + "px";   // U79: ok. 2 cm wyżej nad klawiaturą
+        btn.style.bottom = (bottomGap + 72) + "px";   // U79/U90: ok. 1 cm niżej niż w U79, tuż nad przyciskiem zapisu
       };
       document.addEventListener("focusin", (ev) => {
         if (isField(ev.target) && ev.target.type === "number") {
@@ -10978,6 +10983,7 @@
           try { nxt.focus({ preventScroll: true }); } catch (e) { nxt.focus(); }
           lcSkipFocusScroll = false;
           lcScrollFieldTop(nxt, "next"); syncLabel();
+          lcSettleFieldTop(nxt);   // U90: iPhone potrafi przerwać przesunięcie własnym „pokaż pole” — dokończ, gdy ekran stanie
         }
         else {
           const wasForm = inForm(document.activeElement);
@@ -11021,6 +11027,32 @@
       // U81: jedno płynne przesunięcie wykonane przez przeglądarkę (działa też z otwartą klawiaturą na iPhonie)
       try { target.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) { try { target.scrollIntoView(true); } catch (e2) {} }
     }
+
+    // U90: po „Następne pole” — gdy iPhone przerwie płynne przesunięcie (np. przy przejściu z liczników do nagród),
+    // poczekaj, aż ekran stanie, i jeśli pole dalej jest nisko (pod paskiem iOS), przesuń je jeszcze raz. Dotknięcie ekranu przerywa.
+    let lcSettleTimer = 0;
+    function lcSettleFieldTop(el) {
+      if (lcSettleTimer) { clearTimeout(lcSettleTimer); lcSettleTimer = 0; }
+      if (!el) return;
+      const pos = () => (window.visualViewport ? window.visualViewport.pageTop : window.scrollY);
+      const t0 = Date.now();
+      let last = pos(), fixes = 0;
+      const tick = () => {
+        lcSettleTimer = 0;
+        if (document.activeElement !== el) return;
+        const now = pos();
+        if (Math.abs(now - last) >= 1) { last = now; }          // ekran jeszcze jedzie — czekaj
+        else if (fixes < 2) {
+          const r = el.getBoundingClientRect(), vv = window.visualViewport;
+          const vTop = vv ? vv.offsetTop : 0, vH = vv ? vv.height : window.innerHeight;
+          if (r.top - vTop < 12 || r.bottom - vTop > vH * 0.58) { fixes++; lcScrollFieldTop(el, "next"); last = pos(); }
+          else if (Date.now() - t0 > 700) return;                // pole na miejscu i ekran stoi — koniec
+        }
+        if (Date.now() - t0 < 1600) lcSettleTimer = setTimeout(tick, 140);
+      };
+      lcSettleTimer = setTimeout(tick, 240);
+    }
+    try { document.addEventListener("touchstart", () => { if (lcSettleTimer) { clearTimeout(lcSettleTimer); lcSettleTimer = 0; } }, { passive: true, capture: true }); } catch (e) {}
 
     // U80: „+ Serwis” / „+ Zwrot” — dźwięk kliknięcia (jak w nawigacji) i miękkie odbicie, zanim otworzy się pole kwoty
     try {
