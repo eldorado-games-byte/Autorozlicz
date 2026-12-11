@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#111111">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="LC TEST">
-  <title>Lucky Cash TEST C45</title>
+  <title>Lucky Cash TEST C46</title>
   <script>
     // U77: ikony PNG z przezroczystym tłem. Jeśli plik się nie wczyta, próbujemy kolejnych nazw (wielkość liter, JPG),
     // a na końcu starej ikony — nigdy puste miejsce. JPG z czarnym tłem jest powiększany i przycinany do ramki, PNG pokazujemy w całości.
@@ -1812,6 +1812,27 @@
     /* U78: powiększenie 1,55 wybrane przez użytkownika — przy nim widać całą metaliczną ramkę (dla PNG i zapasowego JPG) */
     /* U91: wielkość ikon z metaliczną ramką (dolar, prezent) — rośnie cały obrazek razem z ramką; przycięcie 1,55 zostaje stałe,
        a zaokrąglenie przycięcia rośnie razem z ikoną (1/4 boku), więc ramka nigdy się nie gubi */
+    /* ===== U97: historia wpisów — „Edytuj” i „Usuń” bez zmiany wielkości, rozsunięte i z miejscem nad/pod ===== */
+    .entry-head.ec-grid { row-gap: 10px; }
+    .entry-head .ec-actions { gap: 12px !important; padding: 6px 0; }
+    .entry-head .ec-actions .del-btn { margin: 0 !important; }
+
+    /* ===== U99: zdjęcia automatów PNG — całe (bez przycinania), na ładnym tle ===== */
+    .pt-media.is-png {
+      background:
+        radial-gradient(120% 70% at 50% 108%, rgba(124, 58, 237, 0.55), transparent 62%),
+        radial-gradient(90% 55% at 50% 0%, rgba(56, 189, 248, 0.28), transparent 70%),
+        radial-gradient(1.2px 1.2px at 18% 22%, rgba(255,255,255,.75), transparent 60%),
+        radial-gradient(1px 1px at 72% 14%, rgba(255,255,255,.6), transparent 60%),
+        radial-gradient(1.4px 1.4px at 84% 38%, rgba(255,255,255,.55), transparent 60%),
+        radial-gradient(1px 1px at 30% 56%, rgba(255,255,255,.45), transparent 60%),
+        linear-gradient(180deg, #0b1230 0%, #151a3d 55%, #23124a 100%);
+    }
+    .pt-media.is-png img { object-fit: contain; padding: 6% 5% 3%; box-sizing: border-box; filter: drop-shadow(0 6px 10px rgba(0,0,0,.55)); }
+    .pt-media.is-png.dead img { filter: grayscale(1) brightness(.42) contrast(.9); }
+    #selMedia .pt-media.is-png img { padding: 4% 4% 2%; }
+    .pt-media.is-png.alive.still img { animation: ptBreathPng 2.4s ease-in-out infinite; }
+    @keyframes ptBreathPng { 0%, 100% { filter: drop-shadow(0 6px 10px rgba(0,0,0,.55)) brightness(1) saturate(1); } 50% { filter: drop-shadow(0 6px 10px rgba(0,0,0,.55)) brightness(1.15) saturate(1.2); } }
     /* U93: wielkość wybrana przez użytkownika na stałe: 42 px (ok. 7 mm) */
     :root { --lc-ico-zoom: 1.55; --lc-ico-size: 42px; --lc-ico-radius: calc(var(--lc-ico-size) / 4); }
     /* U93: karty „Dołóż” — ikona po lewej od nazwy, nazwa z ceną w jednej linii obok */
@@ -2391,17 +2412,37 @@
     .lc-cardhdr-top > span:first-child { min-width: 0; }
     #machineCardModeBadgeText { flex: 0 0 auto; white-space: nowrap; display: inline-flex; align-items: center; }
     #machineCardModeBadgeText .lc-card-mini { width: 22px; height: 14px; vertical-align: middle; margin: 0 3px; }
+      /* ===== U94: pole, w którym jesteś — jak w fioletowych tabelkach, we wszystkich kolorach (na końcu arkusza, silniejsze selektory) =====
+       Pozostałe pola do wpisania: spokojna cienka ramka w kolorze trybu. Pole z kursorem: ramka 2 px i delikatnie pulsująca poświata
+       (jak różowa obwódka „Do zapisu”), w kolorze trybu: zielony / bursztynowy / niebieski; w nagrodach fioletowy. */
+    html body input.lc-edit-inp:not(:focus):not(.missing-start-field) { border-width: 1px !important; border-color: color-mix(in srgb, var(--m-primary) 62%, transparent) !important; box-shadow: none !important; }
+    html body .prize-sub-slot input.lc-edit-inp:not(:focus):not(.missing-start-field) { border-color: rgba(139, 92, 246, 0.55) !important; }
+    html body input.lc-edit-inp:focus:not(.missing-start-field) { border-width: 2px !important; border-style: solid !important; border-color: var(--m-primary) !important;
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--m-primary) 30%, transparent), 0 0 16px color-mix(in srgb, var(--m-primary) 45%, transparent) !important; }
+    html body .tier-box:not(.tier-banknotes) input.lc-edit-inp:focus, html body .prize-sub-slot input.lc-edit-inp:focus { border-color: #8B5CF6 !important; }
+    html body input:not([type="checkbox"]):not([type="radio"]):not([type="date"]):not([readonly]):not(:disabled):not(.missing-start-field):focus {
+      --lc-fc: var(--m-primary, #38BDF8); animation: lcFieldPulse 1.5s ease-in-out infinite;
+    }
+    html body .tier-box:not(.tier-banknotes) input:focus, html body .prize-sub-slot input:focus { --lc-fc: #8B5CF6 !important; }
+    @keyframes lcFieldPulse {
+      0%, 100% { filter: drop-shadow(0 0 1px color-mix(in srgb, var(--lc-fc) 40%, transparent)); }
+      50% { filter: drop-shadow(0 0 7px color-mix(in srgb, var(--lc-fc) 90%, transparent)) drop-shadow(0 0 2px color-mix(in srgb, var(--lc-fc) 70%, transparent)); }
+    }
+    @media (prefers-reduced-motion: reduce) { html body input:focus { animation: none !important; } }
+    /* podpis pola, w którym jesteś — jaśniejszy (jak w fioletowych) */
+    html body div:has(> input.lc-edit-inp:focus) > .label.lc-edit-lbl { color: color-mix(in srgb, var(--m-text) 65%, #ffffff) !important; font-weight: 800 !important; }
+    html body .prize-sub-slot div:has(> input.lc-edit-inp:focus) > .label.lc-edit-lbl { color: #C4B5FD !important; }
   </style>
 </head>
 <body>
   <div class="lc-toast" id="lc-toast" aria-live="polite"></div>
   <div id="saveBadge" class="save-badge" aria-live="polite"></div>
   <!-- U56: górna część wg kodu „Crystal Unified” od użytkownika (nagłówek, karty, przyciski 3D); id i funkcje bez zmian -->
-  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C45 · osobne dane, nie rusza prawdziwej aplikacji</div>
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C46 · osobne dane, nie rusza prawdziwej aplikacji</div>
   <header class="lc-header lc-ui" id="lcHeader">
     <div class="lc-header-top">
       <div class="lc-title-cluster">
-        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C45</span>
+        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C46</span>
       </div>
       <button type="button" class="lc-sound-toggle" id="lcSoundBtn" aria-pressed="true"><span class="lc-sound-led"></span><span id="lcSoundText">Dźwięk: WŁ</span></button>
     </div>
@@ -3129,6 +3170,7 @@
       "Zbijak": { mult: 1, prizeTiers: 0, hasBanknotes: false, hasPrizeCounter: false, hasElec: true, counters: null, cardInCounter: true, prefix: "ZB-", prizeDefs: [] },
       "Spin Win": { mult: 1, prizeTiers: 5, hasBanknotes: true, hasPrizeCounter: true, hasElec: true, counters: null, cardInCounter: true, prefix: "SPW-", prizeDefs: [{ name: "gadżet", val: 10 }, { name: "gadżet", val: 20 }, { name: "gadżet", val: 100 }, { name: "perfum/gadżet", val: 200 }, { name: "telefon gadżet", val: 3000 }] },
       "Gift Wheel": { mult: 1, prizeTiers: 5, hasBanknotes: true, hasPrizeCounter: true, hasElec: true, counters: null, cardInCounter: true, prefix: "GW-", prizeDefs: [{ name: "brelok gumowy", val: 4 }, { name: "pluszak wisiorek", val: 10 }, { name: "gadżet", val: 20 }, { name: "gadżet", val: 100 }, { name: "perfum/gadżet", val: 200 }] },
+      "Starry Destiny": { mult: 1, prizeTiers: 5, hasBanknotes: true, hasPrizeCounter: true, hasElec: true, counters: null, cardInCounter: true, prefix: "SD-", prizeDefs: [{ name: "brelok gumowy", val: 4 }, { name: "pluszak wisiorek", val: 10 }, { name: "gadżet", val: 20 }, { name: "gadżet", val: 100 }, { name: "perfum/gadżet", val: 200 }] },   // U98: nowy automat — ustawienia jak Gift Wheel
       "Super Shop": { mult: 5, prizeTiers: 2, hasBanknotes: false, hasPrizeCounter: true, hasElec: true, counters: null, cardInCounter: false, prefix: "SS-", prizeDefs: [{ name: "pluszak", val: 10 }, { name: "pluszak/gadżet", val: 20 }] },
       "Sky Carnival": { mult: 1, prizeTiers: 5, hasBanknotes: true, hasPrizeCounter: true, hasElec: true, counters: null, cardInCounter: true, prefix: "SC-", prizeDefs: [{ name: "gadżet", val: 10 }, { name: "gadżet", val: 20 }, { name: "gadżet", val: 100 }, { name: "perfum/gadżet", val: 200 }, { name: "telefon gadżet", val: 3000 }] },
       "Cute Party": { mult: 1, prizeTiers: 5, hasBanknotes: true, hasPrizeCounter: true, hasElec: true, counters: null, cardInCounter: true, prefix: "CP-", prizeDefs: [{ name: "gadżet", val: 10 }, { name: "gadżet", val: 20 }, { name: "gadżet", val: 100 }, { name: "perfum/gadżet", val: 200 }, { name: "telefon gadżet", val: 3000 }] },
@@ -4517,6 +4559,7 @@
           if (lcSoundEnabled) lcNavClick();
           return;
         }
+        { const sv = t.closest("#confirmSaveBtn"); if (sv) { if (!sv.disabled) lcNavClick(); return; } }   // U95: kliknięcie przy zapisie (wg „Dźwięk” na górze)
         const btn = t.closest(".lc-ui .lc-btn:not([data-hold]), .lc-ui .lc-link-btn, .lc-ui .lc-restore-pill");
         if (!btn || btn.disabled) return;
         lcNavClick();
@@ -5489,7 +5532,7 @@
           toggleLbl.classList.toggle("is-on", isCardInCounter);
           toggleLbl.classList.toggle("is-off", !isCardInCounter);
           badge.className = "card-icon-badge " + (isCardInCounter ? "on" : "off");
-          badge.textContent = isCardInCounter ? "✓ 💳" : "💳✕";
+          badge.innerHTML = isCardInCounter ? "✓ " + LC_CARD_MINI : "✕ " + LC_CARD_MINI;   // U97: karta użytkownika
           descSpan.textContent = isCardInCounter ? CARD_IN_MSG : CARD_OUT_MSG;
         };
         refreshToggleVisual();
@@ -7133,7 +7176,7 @@
       uiPaintSummary();
     }
 
-    const REGISTRY_COUNTS = { "Teddy2Go": 12, "Lucky Star": 12, "Pink Date": 15, "Cymbergaj": 80, "Cymbergaj mały": 20, "Zbijak": 35, "Spin Win": 8, "Gift Wheel": 20, "Super Shop": 11, "Sky Carnival": 4, "Cute Party": 4, "Fancy Toyland": 6, "Happy Moment": 2, "Winner Time": 3, "Hello Kitty łapka": 6, "Treasure Alliance": 2, "Łapa duża": 8, "Lucky 7": 4, "Bokser": 6, "Bujak": 16, "Buldożer": 1, "Młot": 1 };
+    const REGISTRY_COUNTS = { "Teddy2Go": 12, "Lucky Star": 12, "Pink Date": 15, "Cymbergaj": 80, "Cymbergaj mały": 20, "Zbijak": 35, "Spin Win": 8, "Gift Wheel": 20, "Super Shop": 11, "Sky Carnival": 4, "Cute Party": 4, "Fancy Toyland": 6, "Happy Moment": 2, "Winner Time": 3, "Hello Kitty łapka": 6, "Treasure Alliance": 2, "Łapa duża": 8, "Lucky 7": 4, "Bokser": 6, "Bujak": 16, "Buldożer": 1, "Młot": 1, "Starry Destiny": 1 };   // U98
 
 
     // ===== Startowa lista punktów i automatów (V20.66) =====
@@ -8599,7 +8642,7 @@
       const rows = [
         ["Nr seryjny (SN)", item.serial ? String(item.serial) : "brak"],
         ["Etap / tryb", isStartOnly ? "Początek sezonu" : "Odczyt liczników"],
-        ["Karta w liczniku", calc.cardInCounter ? "✓ 💳 Tak (pomniejsza gotówkę)" : "💳✕ Nie (dopisywana do obrotu)"]
+        ["Karta w liczniku", calc.cardInCounter ? "✓ 💳 Tak (pomniejsza gotówkę)" : "✕ 💳 Nie (dopisywana do obrotu)"]
       ].concat(isStartOnly ? [] : [
         ["Wpłata kartą", fmtPln(calc.cardAmount)],
         ["Serwis (okres)", fmtPln(periodService)],
@@ -8666,7 +8709,7 @@
 
       return rows.map(([k, v], idx) => {
         const isHi = !isStartOnly && idx === rows.length - 1;
-        return `<tr class="${isHi ? "tbl-hi" : ""}"><th>${escapeHtml(k)}</th><td>${escapeHtml(v)}</td></tr>`;
+        return `<tr class="${isHi ? "tbl-hi" : ""}"><th>${escapeHtml(k)}</th><td>${escapeHtml(v).replace("💳 ", LC_CARD_MINI)}</td></tr>`;   // U97: karta użytkownika zamiast emotki
       }).join("");
     }
 
@@ -10531,14 +10574,23 @@
       "Spin Win": "spinwin", "Gift Wheel": "giftwheel", "Super Shop": "supershop", "Sky Carnival": "skycarnival",
       "Cute Party": "cutepary", "Fancy Toyland": "fancytoyland", "Happy Moment": "happymoment", "Winner Time": "winnertime",
       "Hello Kitty łapka": "hellokitty", "Treasure Alliance": "treasure", "Łapa duża": "lapaduza", "Lucky 7": "lucky7",
-      "Bokser": "bokser", "Bujak": "bujak", "Buldożer": "buldozer", "Młot": "mlot"
+      "Bokser": "bokser", "Bujak": "bujak", "Buldożer": "buldozer", "Młot": "mlot", "Starry Destiny": "starry"
+    };
+    // U99: nowe zdjęcia automatów (PNG wgrane na GitHub 11.12.2026). Bez filmów. Gdy PNG się nie wczyta — stare zdjęcie JPG.
+    const MACHINE_PNG = {
+      "Teddy2Go": "tedy1", "Lucky Star": "luckystar1", "Pink Date": "pink1", "Cymbergaj mały": "malycymber1", "Zbijak": "zbijak1",
+      "Spin Win": "spinw1", "Gift Wheel": "gift1", "Super Shop": "supershop", "Sky Carnival": "skycarnival1", "Cute Party": "cuteparty1",
+      "Fancy Toyland": "fancy1", "Happy Moment": "moment1", "Winner Time": "winnertime1", "Hello Kitty łapka": "minilapka1",
+      "Treasure Alliance": "tresure1", "Łapa duża": "duzalapka1", "Lucky 7": "luckyseven1", "Buldożer": "buldozer1", "Młot": "mlot1",
+      "Starry Destiny": "starry1"
     };
     const MEDIA_AR = {"supershop": 1.0, "cymbergaj": 1.3333, "teddy2go": 0.6486, "treasure": 1.1043, "cutepary": 0.6377, "zbijak": 0.5625, "buldozer": 0.5625, "giftwheel": 0.5625, "lapaduza": 0.5625, "skycarnival": 0.5625, "lucky7": 0.5625, "bokser": 0.7385, "fancytoyland": 0.5625, "winnertime": 0.5625, "hellokitty": 0.5625, "bujak": 0.5625, "pinkdate": 0.5625, "spinwin": 0.6234, "happymoment": 0.5625, "luckystar": 1.7778};
     const tileMediaCache = {};
     let tileMediaObserver = null;
     function getTileMedia(slotId, model, alive, idx) {
-      const key = MACHINE_MEDIA[model];
-      const def = key ? { img: "./m-" + key + ".jpg", video: "./m-" + key + ".mp4" } : null;
+      const key = MACHINE_MEDIA[model], png = MACHINE_PNG[model];
+      // U99: najpierw nowe zdjęcie PNG, potem stare JPG; filmów już nie ma
+      const def = png ? { img: "./" + png + ".png", fallback: key ? "./m-" + key + ".jpg" : "", isPng: true } : (key ? { img: "./m-" + key + ".jpg" } : null);
       if (!def) return null;
       let w = tileMediaCache[slotId];
       if (!w) {
@@ -10546,7 +10598,12 @@
         w.className = "pt-media";
         const im = document.createElement("img");
         im.alt = ""; im.draggable = false;
-        im.onerror = () => { w.style.display = "none"; };   // brak pliku grafiki — kafelek bez obrazka, bez ikony „zepsutego obrazka”
+        if (def.isPng) w.classList.add("is-png");
+        im.onerror = () => {                                  // U99: PNG nie wczytał się → stare JPG; brak obu → kafelek bez obrazka
+          if (def.fallback && !im.dataset.fb) { im.dataset.fb = "1"; w.classList.remove("is-png"); im.src = def.fallback; return; }
+          w.style.display = "none";
+        };
+        im.onload = () => { if (im.naturalWidth && im.naturalHeight) { w.dataset.ar = String(im.naturalWidth / im.naturalHeight); const sb = w.closest("#selMedia"); if (sb) sb.style.setProperty("--ar", w.dataset.ar); } };
         im.src = def.img;
         w.appendChild(im);
         if (def.video) {
@@ -10574,7 +10631,7 @@
       if (!sel) { box.style.display = "none"; return; }
       const m = getTileMedia("sel::" + sel.mName, sel.mName, sel.alive, 0);
       if (!m) { box.style.display = "none"; return; }
-      box.style.setProperty("--ar", MEDIA_AR[MACHINE_MEDIA[sel.mName]] || 0.5625);
+      box.style.setProperty("--ar", (m.dataset && m.dataset.ar) || (m.classList.contains("is-png") ? 0.5625 : MEDIA_AR[MACHINE_MEDIA[sel.mName]]) || 0.5625);   // U99: proporcje z wczytanego zdjęcia
       box.appendChild(m); box.style.display = "block";
       box.style.borderColor = sel.alive ? "#39ff14" : "#475569";
     }
@@ -10730,6 +10787,7 @@
           titleWrap.onclick = () => safeRun(() => startEditRecordById(item.id));
 
           const actionsWrap = document.createElement("div");
+          actionsWrap.className = "ec-actions";   // U97: luźniej — odstęp między przyciskami i nad/pod nimi (CSS)
           actionsWrap.style.display = "flex";
           actionsWrap.style.gap = "6px";
 
@@ -10989,10 +11047,14 @@
         const nxt = list[i + 1];
         if (nxt) {
           // U79: fokus bez przewijania przeglądarki — potem jedno płynne przesunięcie (zamiast dwóch: skoku iOS i naszego)
+          // U96: pole schowane pod klawiaturą/paskiem iOS (np. z liczników do nagród) — najpierw przesuń je na górę od razu,
+          // dopiero potem wejdź w pole; inaczej iPhone sam podciąga je tuż nad klawiaturę i przerywa przewijanie
+          const hidden = lcFieldLow(nxt);
+          if (hidden) lcScrollFieldTop(nxt, "next", true);
           lcSkipFocusScroll = true;
           try { nxt.focus({ preventScroll: true }); } catch (e) { nxt.focus(); }
           lcSkipFocusScroll = false;
-          lcScrollFieldTop(nxt, "next"); syncLabel();
+          if (!hidden) lcScrollFieldTop(nxt, "next"); syncLabel();
           lcSettleFieldTop(nxt);   // U90: iPhone potrafi przerwać przesunięcie własnym „pokaż pole” — dokończ, gdy ekran stanie
         }
         else {
@@ -11017,7 +11079,14 @@
     // U69/U76/U79: pole na górę widocznej części ekranu — tylko gdy trzeba.
     // „tap” (dotknięcie pola): rusza tylko, gdy pole jest schowane pod paskiem iOS albo pod paskiem kopii.
     // „next” („Następne pole”): rusza, gdy pole jest w dolnej części ekranu; blok licznika ląduje zawsze w tym samym miejscu u góry.
-    function lcScrollFieldTop(el, mode) {
+    // U96: czy pole jest w dolnym pasie ekranu, który zasłania klawiatura z paskiem iOS i przycisk zapisu
+    function lcFieldLow(el) {
+      if (!el) return false;
+      const vv = window.visualViewport;
+      const vTop = vv ? vv.offsetTop : 0, vH = vv ? vv.height : window.innerHeight;
+      return el.getBoundingClientRect().bottom - vTop > vH - 90;
+    }
+    function lcScrollFieldTop(el, mode, instant) {
       if (!el) return;
       const margin = 12;
       const vv = window.visualViewport;
@@ -11035,6 +11104,7 @@
       }
       target.style.scrollMarginTop = margin + "px";
       // U81: jedno płynne przesunięcie wykonane przez przeglądarkę (działa też z otwartą klawiaturą na iPhonie)
+      if (instant) { try { target.scrollIntoView({ block: "start", behavior: "instant" }); } catch (e) { try { target.scrollIntoView(true); } catch (e2) {} } return; }   // U96
       try { target.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) { try { target.scrollIntoView(true); } catch (e2) {} }
     }
 
