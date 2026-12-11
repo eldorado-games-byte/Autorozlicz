@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#111111">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="LC TEST">
-  <title>Lucky Cash TEST C47</title>
+  <title>Lucky Cash TEST C48</title>
   <script>
     // U77: ikony PNG z przezroczystym tłem. Jeśli plik się nie wczyta, próbujemy kolejnych nazw (wielkość liter, JPG),
     // a na końcu starej ikony — nigdy puste miejsce. JPG z czarnym tłem jest powiększany i przycinany do ramki, PNG pokazujemy w całości.
@@ -2432,7 +2432,12 @@
     /* podpis pola, w którym jesteś — jaśniejszy (jak w fioletowych) */
     html body div:has(> input.lc-edit-inp:focus) > .label.lc-edit-lbl { color: color-mix(in srgb, var(--m-text) 65%, #ffffff) !important; font-weight: 800 !important; }
     html body .prize-sub-slot div:has(> input.lc-edit-inp:focus) > .label.lc-edit-lbl { color: #C4B5FD !important; }
-      /* ===== U100: zdjęcie wybranego automatu — na pełną szerokość ekranu, bez zielonej ramki, bez tła (zdjęcia mają własne tło) ===== */
+      /* ===== U101: „Następne pole” o 50 % wyższy (36 → 54 px), szerokość bez zmian ===== */
+    html body #nextFieldBtn { min-height: 54px !important; padding-top: 17px !important; padding-bottom: 17px !important; line-height: 18px; }
+    /* ===== U101: tytanowa ramka (ramka.png) na wszystkich zdjęciach automatów — na środku, przykrywa ramkę ze zdjęcia ===== */
+    html body #selMedia .pt-media.is-png::after { content: ""; position: absolute; inset: 0; background: url("./ramka.png?v=1") center / contain no-repeat; pointer-events: none; z-index: 2; }
+    html body #selMedia .pt-media.is-png.dead::after { filter: brightness(.55); }
+    /* ===== U100: zdjęcie wybranego automatu — na pełną szerokość ekranu, bez zielonej ramki, bez tła (zdjęcia mają własne tło) ===== */
     html body #selMedia { width: 100vw !important; max-width: none !important; margin: 10px calc(50% - 50vw) 14px !important; aspect-ratio: auto !important;
       border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; overflow: visible !important; }
     html body #selMedia .pt-media, html body #selMedia .pt-media.is-png { position: relative; aspect-ratio: auto !important; width: 100%; height: auto; background: transparent !important; overflow: visible; }
@@ -2446,11 +2451,11 @@
   <div class="lc-toast" id="lc-toast" aria-live="polite"></div>
   <div id="saveBadge" class="save-badge" aria-live="polite"></div>
   <!-- U56: górna część wg kodu „Crystal Unified” od użytkownika (nagłówek, karty, przyciski 3D); id i funkcje bez zmian -->
-  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C47 · osobne dane, nie rusza prawdziwej aplikacji</div>
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C48 · osobne dane, nie rusza prawdziwej aplikacji</div>
   <header class="lc-header lc-ui" id="lcHeader">
     <div class="lc-header-top">
       <div class="lc-title-cluster">
-        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C47</span>
+        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C48</span>
       </div>
       <button type="button" class="lc-sound-toggle" id="lcSoundBtn" aria-pressed="true"><span class="lc-sound-led"></span><span id="lcSoundText">Dźwięk: WŁ</span></button>
     </div>
@@ -2714,6 +2719,7 @@
         <span class="lbl">Nagrody i<br>serwis</span>
       </button>
     </div>
+    <div id="lcNextTune" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;border:1px dashed #b91c1c;border-radius:12px;font-size:13px;color:#fecaca;"><span style="font-weight:800;flex-basis:100%;">TEST · wysokość przycisku „Następne pole” nad klawiaturą:</span><button type="button" onclick="lcNextTune(-6)" style="min-width:44px;min-height:36px;padding:0 12px;font-size:18px;font-weight:800;border-radius:9px;background:#1e293b;color:#fff;border:1px solid #475569;">−</button><b id="lcNextVal" style="min-width:110px;text-align:center;color:#fff;font-size:15px;">108 px</b><button type="button" onclick="lcNextTune(6)" style="min-width:44px;min-height:36px;padding:0 12px;font-size:18px;font-weight:800;border-radius:9px;background:#1e293b;color:#fff;border:1px solid #475569;">+</button><script>(function(){function show(z){window.lcNextLift=z;var e=document.getElementById("lcNextVal");if(e)e.textContent=z+" px · "+(z*0.166).toFixed(1).replace(".",",")+" mm";}var z=108;try{var v=parseInt(localStorage.getItem("LUCKYCASH_TEST_NASTEPNE_WYS"),10);if(v>=30&&v<=300)z=v;}catch(e){}show(z);window.lcNextTune=function(d){z=Math.min(300,Math.max(30,z+d));try{localStorage.setItem("LUCKYCASH_TEST_NASTEPNE_WYS",String(z));}catch(e){}show(z);};})();</script></div>
     <div id="modePill" class="mode-pill"><span class="mode-dot"></span><span id="modePillText">Tryb</span></div>
     <div id="svcInfoLine" class="svc-info hidden"></div>
     <div id="modeBanner" class="hidden"><strong id="modeTitle"></strong><span id="modeDesc"></span></div>
@@ -8277,6 +8283,7 @@
       const sheetSnap = captureFormSheet();               // U50: obraz formularza sprzed zapisu (przed przejściem do następnego automatu)
       const savedLabel = normM + " [" + rawSerial + "]" + (st.phase === "start" ? " · początek sezonu" : " · odczyt");
       let nextLabel = existingRec ? "" : null;
+      let lcAdvanced = false;
       if (advanceToNext && !existingRec) {
         // U51: „i następny” idzie do najbliższego automatu, który w tym trybie nie jest jeszcze zrobiony (zrobione pomija,
         // po końcu listy wraca na początek); komunikat „wszystkie” dopiero wtedy, gdy naprawdę nic nie zostało
@@ -8288,6 +8295,7 @@
           if (prog.left.indexOf(s) >= 0) { nextS = s; break; }
         }
         if (nextS) {
+          lcAdvanced = true;
           const wrapped = list.indexOf(nextS) < curIdx;
           st.activeSlotId = nextS;
           st.activeMachine = normalizeLegacyMachineName(nextS.split("::")[0] || nextS);
@@ -8310,6 +8318,10 @@
       uiPaint();
       playSaveTransition(sheetSnap, Boolean(advanceToNext && !existingRec));
       showSaveBadge(existingRec ? "Zaktualizowano" : "Zapisano", savedLabel, nextLabel || "");
+      // U101: początek sezonu — po przejściu wszystkich pól i zapisie od razu kursor w pierwszym liczniku mechanicznym następnego automatu
+      const goFirst = lcFocusAfterSave && lcAdvanced && st.phase === "start";
+      lcFocusAfterSave = false; lcFlowDone = false;
+      if (goFirst) lcFocusFirstStartField();
     }
 
     // U51: postęp w punkcie dla trybu. Początek sezonu: zrobiony = ma początek sezonu. Odczyt liczników: liczą się automaty
@@ -11040,10 +11052,10 @@
       const place = () => {
         const vv = window.visualViewport;
         const bottomGap = vv ? Math.max(0, window.innerHeight - (vv.height + vv.offsetTop)) : 0;
-        btn.style.bottom = (bottomGap + 72) + "px";   // U79/U90: ok. 1 cm niżej niż w U79, tuż nad przyciskiem zapisu
+        btn.style.bottom = (bottomGap + (window.lcNextLift || 108)) + "px";   // U79/U90/U101: na wysokości ramki z nagrodami (ok. 6 mm wyżej niż w U90)
       };
       document.addEventListener("focusin", (ev) => {
-        if (isField(ev.target)) lastField = ev.target;
+        if (isField(ev.target)) { lastField = ev.target; lcFlowDone = false; }
         if (isField(ev.target) && ev.target.type === "number") {
           btn.style.display = "block"; place(); syncLabel(); lcSaveReady(false);
           // U69: po wejściu w pole wpisu przesuń je (z podpisem i blokiem) na górę widocznej części — nad pasek autouzupełniania iOS
@@ -11069,8 +11081,10 @@
           // U96: pole schowane pod klawiaturą/paskiem iOS (np. z liczników do nagród) — najpierw przesuń je na górę od razu,
           // dopiero potem wejdź w pole; inaczej iPhone sam podciąga je tuż nad klawiaturę i przerywa przewijanie
           const hidden = lcFieldLow(nxt);
-          if (hidden) lcScrollFieldTop(nxt, "next", true);
           lcSkipFocusScroll = true;
+          // U101: iPhone trzyma na ekranie pole z kursorem i cofa przesunięcie — najpierw zdejmij kursor, przesuń od razu,
+          // potem wejdź w następne pole (wszystko w tym samym dotknięciu, klawiatura zostaje)
+          if (hidden) { try { if (cur && cur.blur) cur.blur(); } catch (e) {} lcScrollFieldTop(nxt, "next", true); }
           try { nxt.focus({ preventScroll: true }); } catch (e) { nxt.focus(); }
           lcSkipFocusScroll = false;
           if (!hidden) lcScrollFieldTop(nxt, "next"); syncLabel();
@@ -11082,6 +11096,7 @@
           btn.style.display = "none";
           // U68: koniec pól wpisu — przewiń do „Zapisz” i podświetl go, że wszystko gotowe do zapisu
           if (wasForm && saveVisible()) {
+            lcFlowDone = true;   // U101: przeszedł wszystkie pola — po zapisie wejdź w pierwszy licznik następnego automatu
             setTimeout(() => {
               try { saveEl.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
               lcSaveReady(true);
@@ -11183,7 +11198,29 @@
       void b.offsetWidth; b.classList.add("lc-save-ready");
       lcSaveReadyTimer = setTimeout(() => { b.classList.remove("lc-save-ready"); lcSaveReadyTimer = 0; }, 10000);
     }
-    try { document.addEventListener("pointerdown", (ev) => { if (ev.target && ev.target.closest && ev.target.closest("#confirmSaveBtn")) lcSaveReady(false); }, true); } catch (e) {}
+    // U101: zapis po przejściu pól („Do zapisu”) albo z otwartą klawiaturą → po zapisie kursor w pierwszym liczniku następnego automatu
+    let lcFlowDone = false, lcFocusAfterSave = false;
+    try { document.addEventListener("pointerdown", (ev) => {
+      if (!(ev.target && ev.target.closest && ev.target.closest("#confirmSaveBtn"))) return;
+      const b = document.getElementById("confirmSaveBtn"), a = document.activeElement, card = document.getElementById("machineCard");
+      lcFocusAfterSave = !!(lcFlowDone || (b && b.classList.contains("lc-save-ready")) || (a && a.tagName === "INPUT" && a.type === "number" && card && card.contains(a)));
+      lcSaveReady(false);
+    }, true); } catch (e) {}
+    function lcFocusFirstStartField() {
+      const card = document.getElementById("machineCard"); if (!card) return false;
+      const ok = e => e.type === "number" && !e.disabled && !e.readOnly && e.offsetParent !== null;
+      const all = Array.from(card.querySelectorAll("input"));
+      const el = all.find(e => ok(e) && /^(mechStartInput|subInp_0_mechStart)$/.test(e.id)) || all.find(e => ok(e) && /Start(Input)?$/.test(e.id));
+      if (!el) return false;
+      const a = document.activeElement;
+      try { if (a && a !== el && a.tagName === "INPUT" && a.blur) a.blur(); } catch (e) {}
+      lcScrollFieldTop(el, "next", true);
+      lcSkipFocusScroll = true;
+      try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+      lcSkipFocusScroll = false;
+      lcSettleFieldTop(el);
+      return true;
+    }
 
     // U50: przyciski wyraźnie się „wciskają” także przy krótkim dotknięciu (iPhone pokazuje :active tylko z obsługą dotyku)
     (function setupPressFx() {
