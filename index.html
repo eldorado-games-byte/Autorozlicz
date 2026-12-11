@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#111111">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="LC TEST">
-  <title>Lucky Cash TEST C29</title>
+  <title>Lucky Cash TEST C32</title>
   <script>
     // U77: ikony PNG z przezroczystym tłem. Jeśli plik się nie wczyta, próbujemy kolejnych nazw (wielkość liter, JPG),
     // a na końcu starej ikony — nigdy puste miejsce. JPG z czarnym tłem jest powiększany i przycinany do ramki, PNG pokazujemy w całości.
@@ -428,6 +428,10 @@
     /* U50: przycisk zapisu i przyciski serwisu / zwrotu / dołożenia — większe i „klikające” */
     #confirmSaveBtn { transition: transform .09s ease, filter .09s ease, box-shadow .09s ease; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     #confirmSaveBtn:active:not(:disabled), #confirmSaveBtn.is-pressed:not(:disabled) { transform: translateY(3px) scale(.97); filter: brightness(.9); box-shadow: 0 3px 10px rgba(0,0,0,.5); }
+    /* U80: przypomnienie o kopii w karcie kopii zapasowej — spokojniejsze, nad przyciskami „Zapisz kopię” / „Wczytaj kopię” */
+    .lc-notice.lc-ui.lc-notice-in-card { margin: 0 0 15px !important; padding: 9px 12px; font-size: 12.5px; border-radius: 12px; }
+    /* U80: „+ Serwis” i „+ Zwrot” — miękkie odbicie po kliknięciu (jak w górnych przyciskach) */
+    #addServiceBtn.is-bouncing, #addRefundBtn.is-bouncing { animation: lcSoftPressBounce 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
     /* U74: „+ Serwis” i „+ Zwrot” w kształcie i stylu „Edytuj automaty” (gradient, połysk u góry, ciemna przerwa, obwódka) — w obecnych kolorach:
        pomarańcz #F5A623 → #E67E22 (ciemny napis) i niebieski #3A6EA5 → #2C5282 (jasny napis); font 16 / 600 */
     #addServiceBtn, #addRefundBtn {
@@ -1790,10 +1794,10 @@
     .action-machine-line { font-size: 12px; font-weight: 800; color: #38bdf8; line-height: 1.2; white-space: nowrap; }
     /* U75: obrazek ikony powiększony w środku ramki i przycięty do kwadratu 32 px — zostaje metaliczna ramka, znika czarne tło dookoła.
        --lc-ico-zoom: o ile powiększyć (1 = bez zmian). Rogi przycięcia zaokrąglone jak ramka. */
-    :root { --lc-ico-zoom: 1.3; --lc-ico-radius: 8px; }
-    /* U77: PNG z przezroczystym tłem — w całości, bez zaokrąglania; zapasowy JPG z czarnym tłem — powiększony i przycięty do ramki */
+    /* U78: powiększenie 1,55 wybrane przez użytkownika — przy nim widać całą metaliczną ramkę (dla PNG i zapasowego JPG) */
+    :root { --lc-ico-zoom: 1.55; --lc-ico-radius: 8px; }
     .hdr-icon.lc-ico-png { border-radius: 0 !important; object-fit: contain; }
-    .hdr-icon.lc-ico-jpg {
+    .hdr-icon.lc-ico-png, .hdr-icon.lc-ico-jpg {
       transform: scale(var(--lc-ico-zoom));
       -webkit-clip-path: inset(calc((1 - 1 / var(--lc-ico-zoom)) * 50%) round calc(var(--lc-ico-radius) / var(--lc-ico-zoom)));
       clip-path: inset(calc((1 - 1 / var(--lc-ico-zoom)) * 50%) round calc(var(--lc-ico-radius) / var(--lc-ico-zoom)));
@@ -2320,18 +2324,17 @@
   <div class="lc-toast" id="lc-toast" aria-live="polite"></div>
   <div id="saveBadge" class="save-badge" aria-live="polite"></div>
   <!-- U56: górna część wg kodu „Crystal Unified” od użytkownika (nagłówek, karty, przyciski 3D); id i funkcje bez zmian -->
-  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C29 · osobne dane, nie rusza prawdziwej aplikacji</div>
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C32 · osobne dane, nie rusza prawdziwej aplikacji</div>
   <header class="lc-header lc-ui" id="lcHeader">
     <div class="lc-header-top">
       <div class="lc-title-cluster">
-        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C29</span>
+        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C32</span>
       </div>
       <button type="button" class="lc-sound-toggle" id="lcSoundBtn" aria-pressed="true"><span class="lc-sound-led"></span><span id="lcSoundText">Dźwięk: WŁ</span></button>
     </div>
     <div id="statusSub" class="lc-subtitle">Gotowe</div>
   </header>
   <div id="otherWindowBar" class="warn-card-banner hidden" style="position:sticky; top:0; z-index:21; margin:0 0 10px 0; background:#450a0a; border-color:#ef4444;">Dane zmieniono w innym oknie — odśwież. <button class="b-red" style="padding:6px 12px; margin-left:8px;" type="button" onclick="location.reload()">Odśwież</button></div>
-  <div id="csvAgeBar" class="lc-notice lc-ui" style="position:sticky; top:0; z-index:20;"></div>
 
   <section class="card lc-card lc-ui" id="pointCard">
     <h2 class="lc-card-heading point-pick-title">Wybierz punkt</h2>
@@ -2382,6 +2385,8 @@
 
   <section class="card lc-card lc-ui" id="backupCard">
     <p class="lc-micro-label">Kopia zapasowa</p>
+    <!-- U80: przypomnienie o kopii przeniesione z góry ekranu (nie wisi już przyklejone) do karty kopii zapasowej -->
+    <div id="csvAgeBar" class="lc-notice lc-ui lc-notice-in-card"></div>
     <div class="lc-grid-equal">
       <button id="saveBackupBtn" class="lc-btn lc-btn--emerald is-bouncing" type="button" onclick="safeRun(uiSaveBackup)"><span>Zapisz kopię</span></button>
       <button id="loadBackupBtn" class="lc-btn lc-btn--nebula is-bouncing" type="button" onclick="safeRun(triggerCsvImport)"><span>Wczytaj kopię</span></button>
@@ -2588,6 +2593,7 @@
         <span class="lbl">Nagrody i<br>serwis</span>
       </button>
     </div>
+    <div id="lcIcoTune" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;border:1px dashed #b91c1c;border-radius:12px;font-size:13px;color:#fecaca;"><span style="font-weight:800;">TEST · powiększenie ikon:</span><button type="button" onclick="lcIcoZoom(-0.05)" style="min-width:44px;min-height:36px;padding:0 12px;font-size:18px;font-weight:800;border-radius:9px;background:#1e293b;color:#fff;border:1px solid #475569;">−</button><b id="lcIcoVal" style="min-width:44px;text-align:center;color:#fff;font-size:15px;">1,55</b><button type="button" onclick="lcIcoZoom(0.05)" style="min-width:44px;min-height:36px;padding:0 12px;font-size:18px;font-weight:800;border-radius:9px;background:#1e293b;color:#fff;border:1px solid #475569;">+</button><img src="./dolar.png" data-lc-ico="dolar" class="hdr-icon lc-ico-png" alt="" onerror="lcIconFallback(this)"><img src="./gift.png" data-lc-ico="gift" class="hdr-icon lc-ico-png" alt="" onerror="lcIconFallback(this)"><img src="./karta.png" data-lc-ico="karta" class="hdr-icon lc-ico-png" alt="" onerror="lcIconFallback(this)"><script>(function(){function show(z){document.documentElement.style.setProperty("--lc-ico-zoom",z.toFixed(2));var e=document.getElementById("lcIcoVal");if(e)e.textContent=z.toFixed(2).replace(".",",");}var z=1.55;try{var v=parseFloat(localStorage.getItem("LUCKYCASH_TEST_IKONY_ZOOM_PNG"));if(v>=1&&v<=2.5)z=v;}catch(e){}show(z);window.lcIcoZoom=function(d){z=Math.min(2.5,Math.max(1,Math.round((z+d)*100)/100));try{localStorage.setItem("LUCKYCASH_TEST_IKONY_ZOOM_PNG",String(z));}catch(e){}show(z);};})();</script></div>
     <div id="modePill" class="mode-pill"><span class="mode-dot"></span><span id="modePillText">Tryb</span></div>
     <div id="svcInfoLine" class="svc-info hidden"></div>
     <div id="modeBanner" class="hidden"><strong id="modeTitle"></strong><span id="modeDesc"></span></div>
@@ -6704,8 +6710,7 @@
     function lcScrollToEditZone() {
       const banner = document.getElementById("editingEntryBanner");
       if (!banner || banner.classList.contains("hidden")) { try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) {} return; }
-      const bar = document.getElementById("csvAgeBar");
-      const barH = bar && bar.offsetHeight ? bar.offsetHeight : 0;
+      const barH = 0;   // U80: pasek kopii nie jest już przyklejony u góry
       const y = banner.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - barH - 14;
       try { window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
       ["standardMetersWrap", "multiMetersWrap"].forEach(id => {
@@ -10850,14 +10855,14 @@
       const place = () => {
         const vv = window.visualViewport;
         const bottomGap = vv ? Math.max(0, window.innerHeight - (vv.height + vv.offsetTop)) : 0;
-        btn.style.bottom = (bottomGap + 8) + "px";
+        btn.style.bottom = (bottomGap + 128) + "px";   // U79: ok. 2 cm wyżej nad klawiaturą
       };
       document.addEventListener("focusin", (ev) => {
         if (isField(ev.target) && ev.target.type === "number") {
           btn.style.display = "block"; place(); syncLabel(); lcSaveReady(false);
           // U69: po wejściu w pole wpisu przesuń je (z podpisem i blokiem) na górę widocznej części — nad pasek autouzupełniania iOS
           const el = ev.target;
-          if (!lcSkipFocusScroll && inForm(el) && el.closest && el.closest(LC_SCROLL_ZONES)) setTimeout(() => { if (document.activeElement === el) lcScrollFieldTop(el); }, 360);
+          if (!lcSkipFocusScroll && inForm(el) && el.closest && el.closest(LC_SCROLL_ZONES)) setTimeout(() => { if (document.activeElement === el) lcScrollFieldTop(el, "tap"); }, 380);
         }
         else btn.style.display = "none";
       });
@@ -10870,14 +10875,24 @@
         const list = fields();
         const i = list.indexOf(document.activeElement);
         const nxt = list[i + 1];
-        if (nxt) { lcSkipFocusScroll = true; nxt.focus(); lcSkipFocusScroll = false; lcScrollFieldTop(nxt); syncLabel(); }
+        if (nxt) {
+          // U79: fokus bez przewijania przeglądarki — potem jedno płynne przesunięcie (zamiast dwóch: skoku iOS i naszego)
+          lcSkipFocusScroll = true;
+          try { nxt.focus({ preventScroll: true }); } catch (e) { nxt.focus(); }
+          lcSkipFocusScroll = false;
+          lcScrollFieldTop(nxt, "next"); syncLabel();
+        }
         else {
           const wasForm = inForm(document.activeElement);
           if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
           btn.style.display = "none";
           // U68: koniec pól wpisu — przewiń do „Zapisz” i podświetl go, że wszystko gotowe do zapisu
           if (wasForm && saveEl && !saveEl.disabled) {
-            setTimeout(() => { try { saveEl.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {} lcSaveReady(true); }, 120);
+            setTimeout(() => {
+              const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight, r = saveEl.getBoundingClientRect();
+              lcSmoothScrollTo((window.pageYOffset || 0) + r.top - (vh - r.height) / 2);
+              lcSaveReady(true);
+            }, 160);
           }
         }
       });
@@ -10887,22 +10902,58 @@
     let lcSkipFocusScroll = false;
     // U76: stabilnie — przesuwa tylko wtedy, gdy pole jest za nisko (w dolnej części ekranu, pod paskiem iOS) albo schowane pod paskiem kopii
     const LC_SCROLL_ZONES = ".cash-counter-block, .prize-sub-slot, .tier-box, .card-entry-box, #multiMetersList";
-    function lcScrollFieldTop(el) {
+    // U79: jedno płynne przesunięcie (ok. 0,35 s, łagodny start i koniec) zamiast skoku; dotyk ekranu przerywa ruch
+    let lcScrollAnim = 0;
+    function lcSmoothScrollTo(y) {
+      const startY = window.pageYOffset || document.documentElement.scrollTop || 0;
+      const maxY = Math.max(0, (document.documentElement.scrollHeight || 0) - (window.innerHeight || 0));
+      const endY = Math.max(0, Math.min(maxY, Math.round(y)));
+      const dist = endY - startY;
+      if (Math.abs(dist) < 3) return;
+      if (lcScrollAnim) cancelAnimationFrame(lcScrollAnim);
+      const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) { window.scrollTo(0, endY); return; }
+      const dur = Math.min(420, 240 + Math.abs(dist) * 0.25), t0 = performance.now();
+      const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const stop = () => { if (lcScrollAnim) cancelAnimationFrame(lcScrollAnim); lcScrollAnim = 0; window.removeEventListener("touchstart", stop, true); };
+      window.addEventListener("touchstart", stop, true);
+      const step = now => {
+        const k = Math.min(1, (now - t0) / dur);
+        window.scrollTo(0, startY + dist * ease(k));
+        if (k < 1) lcScrollAnim = requestAnimationFrame(step); else stop();
+      };
+      lcScrollAnim = requestAnimationFrame(step);
+    }
+    // U69/U76/U79: pole na górę widocznej części ekranu — tylko gdy trzeba.
+    // „tap” (dotknięcie pola): rusza tylko, gdy pole jest schowane pod paskiem iOS albo pod paskiem kopii.
+    // „next” („Następne pole”): rusza, gdy pole jest w dolnej części ekranu; blok licznika ląduje zawsze w tym samym miejscu u góry.
+    function lcScrollFieldTop(el, mode) {
       if (!el) return;
-      const bar = document.getElementById("csvAgeBar");
-      const margin = (bar && bar.offsetHeight ? bar.offsetHeight : 0) + 12;
+      const margin = 12;   // U80: pasek kopii nie jest już przyklejony u góry — pole ląduje tuż przy górnej krawędzi
       const vvH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-      { const r = el.getBoundingClientRect(); if (r.top >= margin && r.bottom <= vvH * 0.58) return; }
+      const r = el.getBoundingClientRect();
+      const limit = mode === "tap" ? vvH - 80 : vvH * 0.58;
+      if (r.top >= margin && r.bottom <= limit) return;
       const lbl = el.parentElement ? el.parentElement.querySelector(":scope > .label") : null;
       const box = el.closest ? el.closest(".cash-counter-block, .prize-sub-slot, .tier-box, .card-entry-box") : null;
       let target = lbl || el;
       if (box) {
-        const br = box.getBoundingClientRect(), er = el.getBoundingClientRect();
-        if (er.bottom - br.top < (vvH - margin) * 0.82) target = box;
+        const br = box.getBoundingClientRect();
+        if (r.bottom - br.top < (vvH - margin) * 0.82) target = box;
       }
-      target.style.scrollMarginTop = margin + "px";
-      try { target.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) { try { target.scrollIntoView(true); } catch (e2) {} }
+      const y = (window.pageYOffset || document.documentElement.scrollTop || 0) + target.getBoundingClientRect().top - margin;
+      lcSmoothScrollTo(y);
     }
+
+    // U80: „+ Serwis” / „+ Zwrot” — dźwięk kliknięcia (jak w nawigacji) i miękkie odbicie, zanim otworzy się pole kwoty
+    try {
+      document.addEventListener("click", (ev) => {
+        const b = ev.target && ev.target.closest ? ev.target.closest("#addServiceBtn, #addRefundBtn") : null;
+        if (!b || b.disabled) return;
+        if (typeof lcNavClick === "function") lcNavClick();
+        if (typeof lcBounce === "function") lcBounce(b);
+      }, true);
+    } catch (e) {}
 
     // U76: dotknięcie „+ Serwis” / „+ Zwrot”, gdy klawiatura jest otwarta, nie zamyka jej po drodze (bez skakania ekranu góra-dół)
     try {
