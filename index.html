@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#111111">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="LC TEST">
-  <title>Lucky Cash TEST C46</title>
+  <title>Lucky Cash TEST C47</title>
   <script>
     // U77: ikony PNG z przezroczystym tłem. Jeśli plik się nie wczyta, próbujemy kolejnych nazw (wielkość liter, JPG),
     // a na końcu starej ikony — nigdy puste miejsce. JPG z czarnym tłem jest powiększany i przycinany do ramki, PNG pokazujemy w całości.
@@ -2432,17 +2432,25 @@
     /* podpis pola, w którym jesteś — jaśniejszy (jak w fioletowych) */
     html body div:has(> input.lc-edit-inp:focus) > .label.lc-edit-lbl { color: color-mix(in srgb, var(--m-text) 65%, #ffffff) !important; font-weight: 800 !important; }
     html body .prize-sub-slot div:has(> input.lc-edit-inp:focus) > .label.lc-edit-lbl { color: #C4B5FD !important; }
+      /* ===== U100: zdjęcie wybranego automatu — na pełną szerokość ekranu, bez zielonej ramki, bez tła (zdjęcia mają własne tło) ===== */
+    html body #selMedia { width: 100vw !important; max-width: none !important; margin: 10px calc(50% - 50vw) 14px !important; aspect-ratio: auto !important;
+      border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; overflow: visible !important; }
+    html body #selMedia .pt-media, html body #selMedia .pt-media.is-png { position: relative; aspect-ratio: auto !important; width: 100%; height: auto; background: transparent !important; overflow: visible; }
+    html body #selMedia .pt-media img, html body #selMedia .pt-media.is-png img { position: static !important; display: block; width: 100% !important; height: auto !important;
+      max-height: 68vh; object-fit: contain; padding: 0 !important; margin: 0 auto; filter: none; }
+    html body #selMedia .pt-media.alive.still img { animation: ptBreath 2.4s ease-in-out infinite; }
+    html body #selMedia .pt-media.dead img { filter: grayscale(1) brightness(.42) contrast(.9); animation: none; }
   </style>
 </head>
 <body>
   <div class="lc-toast" id="lc-toast" aria-live="polite"></div>
   <div id="saveBadge" class="save-badge" aria-live="polite"></div>
   <!-- U56: górna część wg kodu „Crystal Unified” od użytkownika (nagłówek, karty, przyciski 3D); id i funkcje bez zmian -->
-  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C46 · osobne dane, nie rusza prawdziwej aplikacji</div>
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C47 · osobne dane, nie rusza prawdziwej aplikacji</div>
   <header class="lc-header lc-ui" id="lcHeader">
     <div class="lc-header-top">
       <div class="lc-title-cluster">
-        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C46</span>
+        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C47</span>
       </div>
       <button type="button" class="lc-sound-toggle" id="lcSoundBtn" aria-pressed="true"><span class="lc-sound-led"></span><span id="lcSoundText">Dźwięk: WŁ</span></button>
     </div>
@@ -10577,20 +10585,22 @@
       "Bokser": "bokser", "Bujak": "bujak", "Buldożer": "buldozer", "Młot": "mlot", "Starry Destiny": "starry"
     };
     // U99: nowe zdjęcia automatów (PNG wgrane na GitHub 11.12.2026). Bez filmów. Gdy PNG się nie wczyta — stare zdjęcie JPG.
+    // U100: dodane brakujące (11.12, 19:55): Cymbergaj duży, Bokser, Bujak, Cute Party (cute1, a gdyby go nie było — cuteparty1)
     const MACHINE_PNG = {
-      "Teddy2Go": "tedy1", "Lucky Star": "luckystar1", "Pink Date": "pink1", "Cymbergaj mały": "malycymber1", "Zbijak": "zbijak1",
-      "Spin Win": "spinw1", "Gift Wheel": "gift1", "Super Shop": "supershop", "Sky Carnival": "skycarnival1", "Cute Party": "cuteparty1",
+      "Teddy2Go": "tedy1", "Lucky Star": "luckystar1", "Pink Date": "pink1", "Cymbergaj": "cymberduzy3", "Cymbergaj mały": "malycymber1", "Zbijak": "zbijak1",
+      "Spin Win": "spinw1", "Gift Wheel": "gift1", "Super Shop": "supershop", "Sky Carnival": "skycarnival1", "Cute Party": ["cute1", "cuteparty1"],
       "Fancy Toyland": "fancy1", "Happy Moment": "moment1", "Winner Time": "winnertime1", "Hello Kitty łapka": "minilapka1",
-      "Treasure Alliance": "tresure1", "Łapa duża": "duzalapka1", "Lucky 7": "luckyseven1", "Buldożer": "buldozer1", "Młot": "mlot1",
-      "Starry Destiny": "starry1"
+      "Treasure Alliance": "tresure1", "Łapa duża": "duzalapka1", "Lucky 7": "luckyseven1", "Bokser": "boxer3", "Bujak": "bujak5",
+      "Buldożer": "buldozer1", "Młot": "mlot1", "Starry Destiny": "starry1"
     };
     const MEDIA_AR = {"supershop": 1.0, "cymbergaj": 1.3333, "teddy2go": 0.6486, "treasure": 1.1043, "cutepary": 0.6377, "zbijak": 0.5625, "buldozer": 0.5625, "giftwheel": 0.5625, "lapaduza": 0.5625, "skycarnival": 0.5625, "lucky7": 0.5625, "bokser": 0.7385, "fancytoyland": 0.5625, "winnertime": 0.5625, "hellokitty": 0.5625, "bujak": 0.5625, "pinkdate": 0.5625, "spinwin": 0.6234, "happymoment": 0.5625, "luckystar": 1.7778};
     const tileMediaCache = {};
     let tileMediaObserver = null;
     function getTileMedia(slotId, model, alive, idx) {
       const key = MACHINE_MEDIA[model], png = MACHINE_PNG[model];
-      // U99: najpierw nowe zdjęcie PNG, potem stare JPG; filmów już nie ma
-      const def = png ? { img: "./" + png + ".png", fallback: key ? "./m-" + key + ".jpg" : "", isPng: true } : (key ? { img: "./m-" + key + ".jpg" } : null);
+      // U99/U100: najpierw nowe zdjęcia PNG (po kolei), na końcu stare JPG; filmów już nie ma
+      const srcs = [].concat(png || []).map(n => "./" + n + ".png").concat(key ? ["./m-" + key + ".jpg"] : []);
+      const def = srcs.length ? { img: srcs[0], rest: srcs.slice(1), isPng: !!png } : null;
       if (!def) return null;
       let w = tileMediaCache[slotId];
       if (!w) {
@@ -10599,8 +10609,9 @@
         const im = document.createElement("img");
         im.alt = ""; im.draggable = false;
         if (def.isPng) w.classList.add("is-png");
-        im.onerror = () => {                                  // U99: PNG nie wczytał się → stare JPG; brak obu → kafelek bez obrazka
-          if (def.fallback && !im.dataset.fb) { im.dataset.fb = "1"; w.classList.remove("is-png"); im.src = def.fallback; return; }
+        let tryIdx = 0;
+        im.onerror = () => {                                  // U99/U100: plik nie wczytał się → następny z listy; brak wszystkich → bez obrazka
+          if (tryIdx < def.rest.length) { const nx = def.rest[tryIdx++]; if (!/\.png$/.test(nx)) w.classList.remove("is-png"); im.src = nx; return; }
           w.style.display = "none";
         };
         im.onload = () => { if (im.naturalWidth && im.naturalHeight) { w.dataset.ar = String(im.naturalWidth / im.naturalHeight); const sb = w.closest("#selMedia"); if (sb) sb.style.setProperty("--ar", w.dataset.ar); } };
@@ -11009,12 +11020,16 @@
       // U68: pola wpisu (karta automatu do przycisku zapisu) to osobna kolejka — po ostatnim polu idziemy do „Zapisz”, a nie do rejestru na dole
       const formEl = document.getElementById("machineCard"), saveEl = document.getElementById("confirmSaveBtn");
       const inForm = el => !!(el && formEl && saveEl && formEl.contains(el) && (el.compareDocumentPosition(saveEl) & Node.DOCUMENT_POSITION_FOLLOWING));
-      const allFields = () => Array.from(document.querySelectorAll("input, select")).filter(el =>
-        !el.disabled && el.type !== "hidden" && el.type !== "checkbox" && el.type !== "file" && el.type !== "button" && !el.readOnly && el.offsetParent !== null &&
-        !(st.phase === "end" && isStartField(el) && el !== document.activeElement) &&
-        !skipForNext(el));
-      const fields = () => {
-        const a = document.activeElement, list = allFields();
+      // U100: tylko pola wpisu (bez list wyboru — lista punktów u góry nigdy nie jest „następnym polem”)
+      const allFields = (cur) => Array.from(document.querySelectorAll("input")).filter(el =>
+        !el.disabled && el.type !== "hidden" && el.type !== "checkbox" && el.type !== "radio" && el.type !== "file" && el.type !== "button" && el.type !== "date" && !el.readOnly && el.offsetParent !== null &&
+        !(st.phase === "end" && isStartField(el) && el !== (cur || document.activeElement)) &&
+        (el === (cur || document.activeElement) || !skipForNext(el)));
+      // U100: ostatnie pole, w którym był kursor — gdy iPhone zdejmie kursor tuż przed dotknięciem przycisku, liczymy od niego
+      let lastField = null;
+      const curField = () => { const a = document.activeElement; if (isField(a)) return a; return (lastField && lastField.isConnected && lastField.offsetParent !== null) ? lastField : null; };
+      const fields = (cur) => {
+        const a = cur || document.activeElement, list = allFields(a);
         if (inForm(a)) return list.filter(inForm);
         const card = a && a.closest ? a.closest(".card") : null;
         return list.filter(el => !inForm(el) && (!card || el.closest(".card") === card));
@@ -11028,6 +11043,7 @@
         btn.style.bottom = (bottomGap + 72) + "px";   // U79/U90: ok. 1 cm niżej niż w U79, tuż nad przyciskiem zapisu
       };
       document.addEventListener("focusin", (ev) => {
+        if (isField(ev.target)) lastField = ev.target;
         if (isField(ev.target) && ev.target.type === "number") {
           btn.style.display = "block"; place(); syncLabel(); lcSaveReady(false);
           // U69: po wejściu w pole wpisu przesuń je (z podpisem i blokiem) na górę widocznej części — nad pasek autouzupełniania iOS
@@ -11042,8 +11058,11 @@
       if (window.visualViewport) { visualViewport.addEventListener("resize", place); visualViewport.addEventListener("scroll", place); }
       btn.addEventListener("pointerdown", (ev) => ev.preventDefault());
       btn.addEventListener("click", () => {
-        const list = fields();
-        const i = list.indexOf(document.activeElement);
+        const cur = curField();
+        if (!cur) { btn.style.display = "none"; return; }   // U100: nie wiadomo, gdzie jesteś — nic nie rób (zamiast skoku na górę strony)
+        const list = fields(cur);
+        const i = list.indexOf(cur);
+        if (i < 0) { btn.style.display = "none"; return; }
         const nxt = list[i + 1];
         if (nxt) {
           // U79: fokus bez przewijania przeglądarki — potem jedno płynne przesunięcie (zamiast dwóch: skoku iOS i naszego)
@@ -11058,7 +11077,7 @@
           lcSettleFieldTop(nxt);   // U90: iPhone potrafi przerwać przesunięcie własnym „pokaż pole” — dokończ, gdy ekran stanie
         }
         else {
-          const wasForm = inForm(document.activeElement);
+          const wasForm = inForm(cur);
           if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
           btn.style.display = "none";
           // U68: koniec pól wpisu — przewiń do „Zapisz” i podświetl go, że wszystko gotowe do zapisu
