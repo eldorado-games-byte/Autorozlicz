@@ -9,14 +9,14 @@
   <meta name="theme-color" content="#111111">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="LC TEST">
-  <title>Lucky Cash TEST C33</title>
+  <title>Lucky Cash TEST C36</title>
   <script>
     // U77: ikony PNG z przezroczystym tłem. Jeśli plik się nie wczyta, próbujemy kolejnych nazw (wielkość liter, JPG),
     // a na końcu starej ikony — nigdy puste miejsce. JPG z czarnym tłem jest powiększany i przycinany do ramki, PNG pokazujemy w całości.
     var LC_ICO_CHAIN = {
       dolar: ["./dolar.png", "./dolar.PNG", "./Dolar.png", "./dolar.jpg", "./gotowka.JPG"],
       gift:  ["./gift.png", "./gift.PNG", "./Gift.png", "./gift.jpg", "./prezent.JPG"],
-      karta: ["./karta.png", "./karta.PNG", "./Karta.png", "./Karta.PNG", "./karta.jpg", "./gotowka.JPG"]
+      karta: ["./karta.png?v=2", "./karta.PNG", "./Karta.png", "./Karta.PNG", "./karta.jpg", "./gotowka.JPG"]
     };
     function lcIconFallback(img) {
       try {
@@ -2088,6 +2088,13 @@
     .stat-line > span:first-child { flex: 1 1 auto; min-width: 0; }
     .stat-line > strong { flex: 0 0 auto; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
     .stat-line:last-of-type { border-bottom: none; }
+    /* U82: bilans nagród w sezonie — wiersze jeden pod drugim, tekst się zawija zamiast wychodzić poza ramkę */
+    .pf-row { padding: 7px 0; font-size: 13px; line-height: 1.35; }
+    .pf-row + .pf-row { border-top: 1px solid #263b59; }
+    .pf-row.pf-total { border-top: 1px solid #475569; margin-top: 4px; padding-top: 8px; }
+    .pf-row .pf-name { color: #e2e8f0; font-weight: 600; }
+    .pf-row .pf-nums { font-weight: 800; font-size: 12.5px; color: #f8fafc; font-variant-numeric: tabular-nums; margin-top: 2px; overflow-wrap: anywhere; }
+    .pf-row .pf-nums.pf-bn { color: #86efac; }
     .net-box {
       background: #052e16;
       border: 1px solid #22c55e;
@@ -2318,17 +2325,35 @@
     /* przycisk zapisu odczytu — pomarańcz */
     .mode-end #confirmSaveBtn:not(:disabled) { background: var(--lc-save-bg); border: 1px solid var(--lc-save-border); box-shadow: var(--lc-save-shadow), 0 8px 22px rgba(0, 0, 0, 0.45); color: #FFFFFF; }
     .mode-end #confirmSaveBtn:active:not(:disabled) { background: var(--lc-save-bg); filter: brightness(0.92); }
+
+    /* U83 (podgląd do decyzji): „Początek sezonu” — tylko pola początkowe. Na razie wyłącznie w automacie Gift Wheel,
+       włączane przełącznikiem w wersji testowej. Liczniki: tylko „…początkowy” na całą szerokość, bez „różnicy”;
+       nagrody: „Stan pocz.” i „Wartość”; banknoty: „Kwota pocz.”; bez „koszt” / „wydane” / „odlicza kwotę”. */
+    body.lc-start-compact .cash-counter-block .grid2, body.lc-start-compact .prize-sub-slot .grid2 { grid-template-columns: 1fr !important; }
+    body.lc-start-compact .cash-counter-block .grid2 > div:has(> input[data-end-field]),
+    body.lc-start-compact .prize-sub-slot .grid2 > div:has(> input[data-end-field]) { display: none !important; }
+    body.lc-start-compact .cash-counter-block .lc-diff-row, body.lc-start-compact .prize-sub-slot .lc-diff-row { display: none !important; }
+    body.lc-start-compact .tier-box .grid4 { grid-template-columns: 1fr 1fr !important; }
+    body.lc-start-compact .tier-box .grid3 { grid-template-columns: 1fr !important; }
+    body.lc-start-compact .tier-box .grid4 > div:has(> input[data-end-field]),
+    body.lc-start-compact .tier-box .grid3 > div:has(> input[data-end-field]) { display: none !important; }
+    body.lc-start-compact .tier-box .block-top-meta, body.lc-start-compact #prizesCostLabel { display: none !important; }
+
+    /* U84: nowa karta (przezroczyste PNG) — prostokąt jak karta płatnicza, bez powiększania i przycinania do kwadratu */
+    .hdr-icon[data-lc-ico="karta"] { width: 46px; height: 29px; border-radius: 0 !important; object-fit: cover; transform: none !important; -webkit-clip-path: none !important; clip-path: none !important; }
+    /* U84: mała karta w opisie „Karta w liczniku / poza licznikiem” zamiast emotki */
+    .lc-card-mini { display: inline-block; width: 27px; height: 17px; object-fit: cover; vertical-align: -4px; margin: 0 4px 0 0; }
   </style>
 </head>
 <body>
   <div class="lc-toast" id="lc-toast" aria-live="polite"></div>
   <div id="saveBadge" class="save-badge" aria-live="polite"></div>
   <!-- U56: górna część wg kodu „Crystal Unified” od użytkownika (nagłówek, karty, przyciski 3D); id i funkcje bez zmian -->
-  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C33 · osobne dane, nie rusza prawdziwej aplikacji</div>
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C36 · osobne dane, nie rusza prawdziwej aplikacji</div>
   <header class="lc-header lc-ui" id="lcHeader">
     <div class="lc-header-top">
       <div class="lc-title-cluster">
-        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C33</span>
+        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C36</span>
       </div>
       <button type="button" class="lc-sound-toggle" id="lcSoundBtn" aria-pressed="true"><span class="lc-sound-led"></span><span id="lcSoundText">Dźwięk: WŁ</span></button>
     </div>
@@ -2594,6 +2619,7 @@
       </button>
     </div>
     <div id="lcIcoTune" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;border:1px dashed #b91c1c;border-radius:12px;font-size:13px;color:#fecaca;"><span style="font-weight:800;">TEST · powiększenie ikon:</span><button type="button" onclick="lcIcoZoom(-0.05)" style="min-width:44px;min-height:36px;padding:0 12px;font-size:18px;font-weight:800;border-radius:9px;background:#1e293b;color:#fff;border:1px solid #475569;">−</button><b id="lcIcoVal" style="min-width:44px;text-align:center;color:#fff;font-size:15px;">1,55</b><button type="button" onclick="lcIcoZoom(0.05)" style="min-width:44px;min-height:36px;padding:0 12px;font-size:18px;font-weight:800;border-radius:9px;background:#1e293b;color:#fff;border:1px solid #475569;">+</button><img src="./dolar.png" data-lc-ico="dolar" class="hdr-icon lc-ico-png" alt="" onerror="lcIconFallback(this)"><img src="./gift.png" data-lc-ico="gift" class="hdr-icon lc-ico-png" alt="" onerror="lcIconFallback(this)"><img src="./karta.png" data-lc-ico="karta" class="hdr-icon lc-ico-png" alt="" onerror="lcIconFallback(this)"><script>(function(){function show(z){document.documentElement.style.setProperty("--lc-ico-zoom",z.toFixed(2));var e=document.getElementById("lcIcoVal");if(e)e.textContent=z.toFixed(2).replace(".",",");}var z=1.55;try{var v=parseFloat(localStorage.getItem("LUCKYCASH_TEST_IKONY_ZOOM_PNG"));if(v>=1&&v<=2.5)z=v;}catch(e){}show(z);window.lcIcoZoom=function(d){z=Math.min(2.5,Math.max(1,Math.round((z+d)*100)/100));try{localStorage.setItem("LUCKYCASH_TEST_IKONY_ZOOM_PNG",String(z));}catch(e){}show(z);};})();</script></div>
+    <div id="lcStartPreview" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;border:1px dashed #b91c1c;border-radius:12px;font-size:12px;color:#fecaca;"><span style="font-weight:800;">TEST · początek sezonu (tylko Gift Wheel):</span><button type="button" class="lc-start-opt" data-v="1" onclick="lcSetStartCompact(true)">Nowy (same początkowe)</button><button type="button" class="lc-start-opt" data-v="0" onclick="lcSetStartCompact(false)">Stary</button><style>#lcStartPreview .lc-start-opt{padding:7px 12px;font-size:12px;font-weight:800;border-radius:9px;background:#1e293b;color:#e2e8f0;border:1px solid #475569;min-height:34px}#lcStartPreview .lc-start-opt.is-on{background:#b91c1c;border-color:#fca5a5;color:#fff}</style></div>
     <div id="modePill" class="mode-pill"><span class="mode-dot"></span><span id="modePillText">Tryb</span></div>
     <div id="svcInfoLine" class="svc-info hidden"></div>
     <div id="modeBanner" class="hidden"><strong id="modeTitle"></strong><span id="modeDesc"></span></div>
@@ -2626,7 +2652,7 @@
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
         <span class="label label-compact" style="margin:0; color:#7dd3fc;">
           <span class="hdr-with-icon">
-            <img src="./karta.png" data-lc-ico="karta" alt="Karta" class="hdr-icon lc-ico-png" onerror="lcIconFallback(this)">
+            <img src="./karta.png?v=2" data-lc-ico="karta" alt="Karta" class="hdr-icon lc-ico-png" onerror="lcIconFallback(this)">
             <span class="action-title-stack">
               <span>Płatność kartą na automacie</span>
               <span class="action-machine-line js-active-machine-name"></span>
@@ -3601,8 +3627,29 @@
 
     // U65: nazwa automatu z [SN] w jednej linii — jeśli się nie mieści, czcionka maleje najwyżej o 18%
     let lcFitRaf = 0;
+    // U83 (podgląd): w „Początek sezonu” automatu Gift Wheel tylko pola początkowe — przełącznik „Nowy / Stary” jest tylko w wersji testowej
+    const LC_START_COMPACT_KEY = "LUCKYCASH_TEST_START_KOMPAKT";
+    // U84: mała karta (PNG) w opisach „w liczniku / poza licznikiem”; gdy się nie wczyta — wraca emotka 💳
+    const LC_CARD_MINI = '<img src="./karta.png?v=2" class="lc-card-mini" alt="" onerror="this.replaceWith(document.createTextNode(\'💳 \'))">';
+    function lcStartCompactPref() {
+      if (!document.getElementById("lcStartPreview")) return false;   // wersja ostateczna: bez podglądu
+      try { return localStorage.getItem(LC_START_COMPACT_KEY) !== "0"; } catch (e) { return true; }
+    }
+    function lcApplyStartCompact() {
+      const m = normalizeLegacyMachineName(st.activeMachine) || "";
+      const on = st.phase === "start" && !serviceMode && m === "Gift Wheel" && lcStartCompactPref();
+      document.body.classList.toggle("lc-start-compact", on);
+      const pref = lcStartCompactPref();
+      document.querySelectorAll(".lc-start-opt").forEach(b => b.classList.toggle("is-on", (b.dataset.v === "1") === pref));
+    }
+    function lcSetStartCompact(on) {
+      try { localStorage.setItem(LC_START_COMPACT_KEY, on ? "1" : "0"); } catch (e) {}
+      lcApplyStartCompact(); lcScheduleFitNames();
+      if (typeof lcNavClick === "function") lcNavClick();
+    }
     function lcFitNames() {
       lcFitRaf = 0;
+      try { lcApplyStartCompact(); } catch (e) {}
       try { lcMarkEditLabels(); } catch (e) {}
       document.querySelectorAll(".js-active-machine-name, .lc-fit-1l, .label-single-line, .cash-counter-block .block-top-bar .station-title-stack, .prize-sub-slot .block-top-bar .station-title-stack").forEach(el => {
         if (!el.offsetParent) return;
@@ -6321,7 +6368,8 @@
       const hintEl = document.getElementById("machineCardHintText");
 
       if (modeBadgeEl) {
-        modeBadgeEl.textContent = spec.cardInCounter ? "✓ 💳 Karta w liczniku" : "💳✕ Karta poza licznikiem";
+        // U84: obrazek karty zamiast emotki (gdyby się nie wczytał — wraca emotka)
+        modeBadgeEl.innerHTML = spec.cardInCounter ? "✓ " + LC_CARD_MINI + "Karta w liczniku" : LC_CARD_MINI + "✕ Karta poza licznikiem";
         modeBadgeEl.style.color = spec.cardInCounter ? "#4ade80" : "#e2e8f0";
         if (hintEl) hintEl.textContent = spec.cardInCounter ? CARD_IN_MSG : CARD_OUT_MSG;
       }
@@ -6833,7 +6881,7 @@
         ? "Szacowana fizyczna gotówka wyjęta z automatu (licznik − karta − serwis − zwroty):"
         : "Szacowana fizyczna gotówka wyjęta z automatu (licznik − serwis − zwroty):";
       el.innerHTML =
-        `<div class="machine-summary-header"><span>Wynik odczytu: ${escapeHtml(getActiveMachineDisplayLabel())}</span><span class="sub" style="margin:0;">${calc.cardInCounter ? "✓ 💳 w liczniku" : "💳✕ poza licznikiem"}</span></div>` +
+        `<div class="machine-summary-header"><span>Wynik odczytu: ${escapeHtml(getActiveMachineDisplayLabel())}</span><span class="sub" style="margin:0;">${calc.cardInCounter ? "✓ " + LC_CARD_MINI + "w liczniku" : LC_CARD_MINI + "✕ poza licznikiem"}</span></div>` +
         `<div class="machine-summary-row"><span>Obrót wg liczników:</span><strong>${fmtPln(calc.meterTurnoverAmount)}</strong></div>` +
         `<div class="machine-summary-row"><span>Wpłaty kartą na konto Eldorado:</span><strong>${fmtPln(calc.cardAmount)}</strong></div>` +
         `<div class="machine-summary-row"><span>Serwisowe wrzuty monet (okres):</span><strong>${fmtPln(calc.serviceDeduct)}</strong></div>` +
@@ -8383,6 +8431,12 @@
       return t;
     }
 
+    // U82: bilans nagród — nazwa automatu w jednej linii, pod nią liczby (nagrody, a banknoty w osobnej linii), bez wychodzenia poza ramkę
+    function lcPrizeFlowNums(x) {
+      let h = '<div class="pf-nums">dołożono ' + x.addPcs + " · wydano " + x.issPcs + " · na magazyn " + x.retPcs + " szt.</div>";
+      if (x.addBn || x.issBn || x.retBn) h += '<div class="pf-nums pf-bn">banknoty: dołożono ' + x.addBn + " · wydano " + x.issBn + " · na magazyn " + x.retBn + " zł</div>";
+      return h;
+    }
     function renderPrizeFlow() {
       const box = document.getElementById("prizeFlowRows");
       if (!box) return;
@@ -8391,8 +8445,8 @@
       const flow = computePrizeFlow(pt, yr);
       box.innerHTML = flow.rows.length === 0
         ? '<div class="sub" style="margin:2px 0;">Brak ruchu nagród w roku ' + yr + '.</div>'
-        : flow.rows.map(x => `<div class="stat-line"><span>${escapeHtml(x.machine)} <span style="color:#93c5fd;">[${escapeHtml(x.serial)}]</span></span><strong style="text-align:right; font-size:12px;">${escapeHtml(fmtPrizeFlow(x))}</strong></div>`).join("") +
-          `<div class="stat-line" style="border-top:1px solid #334155; margin-top:4px; padding-top:6px;"><span>Razem w punkcie (${yr}):</span><strong style="text-align:right; font-size:12px;">${escapeHtml(fmtPrizeFlow(flow.tot))}</strong></div>`;
+        : flow.rows.map(x => `<div class="pf-row"><div class="pf-name"><span class="lc-nw">${escapeHtml(x.machine)}</span> <span class="lc-nw" style="color:#93c5fd;">[${escapeHtml(x.serial)}]</span></div>${lcPrizeFlowNums(x)}</div>`).join("") +
+          `<div class="pf-row pf-total"><div class="pf-name">Razem w punkcie (${yr}):</div>${lcPrizeFlowNums(flow.tot)}</div>`;
       const closed = st.seasonClosed && st.seasonClosed[pt + "::" + yr];
       const line = document.getElementById("seasonStatusLine");
       if (line) {
