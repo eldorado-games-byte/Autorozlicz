@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#111111">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="LC TEST">
-  <title>Lucky Cash TEST C48</title>
+  <title>Lucky Cash TEST C51</title>
   <script>
     // U77: ikony PNG z przezroczystym tłem. Jeśli plik się nie wczyta, próbujemy kolejnych nazw (wielkość liter, JPG),
     // a na końcu starej ikony — nigdy puste miejsce. JPG z czarnym tłem jest powiększany i przycinany do ramki, PNG pokazujemy w całości.
@@ -2445,17 +2445,21 @@
       max-height: 68vh; object-fit: contain; padding: 0 !important; margin: 0 auto; filter: none; }
     html body #selMedia .pt-media.alive.still img { animation: ptBreath 2.4s ease-in-out infinite; }
     html body #selMedia .pt-media.dead img { filter: grayscale(1) brightness(.42) contrast(.9); animation: none; }
+      /* ===== U102: zdjęcia dopasowane do tytanowej ramki — kwadratowe pole (jak Bujak i ramka), zdjęcie wypełnia je,
+       przesunięcie/skala z MACHINE_PNG_FIT; wszystko poza zewnętrzną krawędzią tytanowej ramki przycięte (zaokrąglone rogi jak ramka) ===== */
+    html body #selMedia .pt-media.is-png { aspect-ratio: 1 / 1 !important; width: min(100%, 68vh) !important; margin: 0 auto !important; clip-path: inset(6.69% round 9.33%); overflow: hidden !important; }   /* overflow: powiększone zdjęcie nie poszerza strony */
+    html body #selMedia .pt-media.is-png img { width: 100% !important; height: 100% !important; max-height: none !important; object-fit: fill !important; transform-origin: 0 0; }
   </style>
 </head>
 <body>
   <div class="lc-toast" id="lc-toast" aria-live="polite"></div>
   <div id="saveBadge" class="save-badge" aria-live="polite"></div>
   <!-- U56: górna część wg kodu „Crystal Unified” od użytkownika (nagłówek, karty, przyciski 3D); id i funkcje bez zmian -->
-  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C48 · osobne dane, nie rusza prawdziwej aplikacji</div>
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C51 · osobne dane, nie rusza prawdziwej aplikacji</div>
   <header class="lc-header lc-ui" id="lcHeader">
     <div class="lc-header-top">
       <div class="lc-title-cluster">
-        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C48</span>
+        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C51</span>
       </div>
       <button type="button" class="lc-sound-toggle" id="lcSoundBtn" aria-pressed="true"><span class="lc-sound-led"></span><span id="lcSoundText">Dźwięk: WŁ</span></button>
     </div>
@@ -10597,6 +10601,11 @@
       "Bokser": "bokser", "Bujak": "bujak", "Buldożer": "buldozer", "Młot": "mlot", "Starry Destiny": "starry"
     };
     // U99: nowe zdjęcia automatów (PNG wgrane na GitHub 11.12.2026). Bez filmów. Gdy PNG się nie wczyta — stare zdjęcie JPG.
+    // U102: dopasowanie zdjęć do tytanowej ramki — zmierzone na plikach (wewnętrzna krawędź ramki na zdjęciu → jak u Bujaka):
+    // [skala, przesunięcie x %, przesunięcie y %]; jednakowa skala w poziomie i pionie (bez rozciągania). Bujak = wzór (bez zmian).
+    // Skala = większa z: boki (wewnętrzna krawędź) i rogi (po przekątnej) — żeby ani bok, ani zaokrąglony róg ramki zdjęcia nie wychodził spod tytanowej.
+    // Brak wpisu = bez poprawki: bujak5, supershop, malycymber1, cymberduzy3 — ta sama ramka co Bujak (zmierzone 12.12, różnica 1 px).
+    const MACHINE_PNG_FIT = { "gift1": [1.0454, -2.19, -0.99], "fancy1": [1.0273, -0.64, -0.99], "tresure1": [1.0528, -1.9, -1.4], "spinw1": [1.0272, -0.63, -1.13], "luckystar1": [1.0454, -2.17, -0.99], "mlot1": [1.0528, -1.9, -1.4], "luckyseven1": [1.028, -0.65, -0.97], "minilapka1": [1.0275, -0.87, -0.95], "moment1": [1.028, -0.7, -1.02], "pink1": [1.0528, -1.9, -1.4], "zbijak1": [1.0286, -0.7, -1.61], "cute1": [1.0454, -2.17, -0.99], "boxer3": [1.022, -1.37, -1.27], "tedy1": [1.0528, -1.9, -1.4], "buldozer1": [1.0525, -1.86, -1.39], "winnertime1": [1.0454, -2.17, -0.99], "skycarnival1": [1.0454, -2.19, -0.99], "starry1": [1.0528, -1.9, -1.4], "duzalapka1": [0.9661, 1.62, 1.67] };
     // U100: dodane brakujące (11.12, 19:55): Cymbergaj duży, Bokser, Bujak, Cute Party (cute1, a gdyby go nie było — cuteparty1)
     const MACHINE_PNG = {
       "Teddy2Go": "tedy1", "Lucky Star": "luckystar1", "Pink Date": "pink1", "Cymbergaj": "cymberduzy3", "Cymbergaj mały": "malycymber1", "Zbijak": "zbijak1",
@@ -10626,7 +10635,13 @@
           if (tryIdx < def.rest.length) { const nx = def.rest[tryIdx++]; if (!/\.png$/.test(nx)) w.classList.remove("is-png"); im.src = nx; return; }
           w.style.display = "none";
         };
-        im.onload = () => { if (im.naturalWidth && im.naturalHeight) { w.dataset.ar = String(im.naturalWidth / im.naturalHeight); const sb = w.closest("#selMedia"); if (sb) sb.style.setProperty("--ar", w.dataset.ar); } };
+        im.onload = () => {
+          if (im.naturalWidth && im.naturalHeight) { w.dataset.ar = String(im.naturalWidth / im.naturalHeight); const sb = w.closest("#selMedia"); if (sb) sb.style.setProperty("--ar", w.dataset.ar); }
+          // U102: zdjęcie dopasowane do tytanowej ramki (skala + przesunięcie zmierzone dla danego pliku)
+          const base = String(im.getAttribute("src") || "").split("/").pop().replace(/\.png.*$/i, "");
+          const f = w.classList.contains("is-png") ? MACHINE_PNG_FIT[base] : null;
+          im.style.transform = f ? "translate(" + f[1] + "%, " + f[2] + "%) scale(" + f[0] + ")" : "";
+        };
         im.src = def.img;
         w.appendChild(im);
         if (def.video) {
