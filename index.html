@@ -9,15 +9,26 @@
   <meta name="theme-color" content="#111111">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="LC TEST">
-  <title>Lucky Cash TEST C27</title>
+  <title>Lucky Cash TEST C29</title>
   <script>
-    // U74: jeśli nowa ikona (dolar.jpg / gift.jpg / Karta.jpg) się nie wczyta, pokaż starą zamiast pustego miejsca
+    // U77: ikony PNG z przezroczystym tłem. Jeśli plik się nie wczyta, próbujemy kolejnych nazw (wielkość liter, JPG),
+    // a na końcu starej ikony — nigdy puste miejsce. JPG z czarnym tłem jest powiększany i przycinany do ramki, PNG pokazujemy w całości.
+    var LC_ICO_CHAIN = {
+      dolar: ["./dolar.png", "./dolar.PNG", "./Dolar.png", "./dolar.jpg", "./gotowka.JPG"],
+      gift:  ["./gift.png", "./gift.PNG", "./Gift.png", "./gift.jpg", "./prezent.JPG"],
+      karta: ["./karta.png", "./karta.PNG", "./Karta.png", "./Karta.PNG", "./karta.jpg", "./gotowka.JPG"]
+    };
     function lcIconFallback(img) {
       try {
-        const src = img.getAttribute("src") || "";
-        const old = /dolar\.jpg$|karta\.jpg$/i.test(src) ? "./gotowka.JPG" : (/gift\.jpg$/.test(src) ? "./prezent.JPG" : "");
-        if (old && !img.dataset.lcFb) { img.dataset.lcFb = "1"; img.src = old; return; }
-        img.style.display = "none";
+        var key = img.getAttribute("data-lc-ico"), chain = LC_ICO_CHAIN[key];
+        if (!chain) { img.style.display = "none"; return; }
+        var i = Number(img.getAttribute("data-lc-ico-i") || "0") + 1;
+        if (i >= chain.length) { img.style.display = "none"; return; }
+        var src = chain[i];
+        img.setAttribute("data-lc-ico-i", String(i));
+        img.classList.remove("lc-ico-png", "lc-ico-jpg", "lc-ico-old");
+        img.classList.add(/\.png$/i.test(src) ? "lc-ico-png" : (/gotowka|prezent/.test(src) ? "lc-ico-old" : "lc-ico-jpg"));
+        img.src = src;
       } catch (e) { img.style.display = "none"; }
     }
   </script>
@@ -420,8 +431,8 @@
     /* U74: „+ Serwis” i „+ Zwrot” w kształcie i stylu „Edytuj automaty” (gradient, połysk u góry, ciemna przerwa, obwódka) — w obecnych kolorach:
        pomarańcz #F5A623 → #E67E22 (ciemny napis) i niebieski #3A6EA5 → #2C5282 (jasny napis); font 16 / 600 */
     #addServiceBtn, #addRefundBtn {
-      height: 46px; min-height: 46px; min-width: 112px; padding: 0 22px !important; font-size: 16px !important; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em;
-      border: none; border-radius: 13px; filter: none; transform: scale(1);
+      height: 38px; min-height: 38px; min-width: 104px; padding: 0 18px !important; font-size: 16px !important; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em;   /* U76: o ok. 1 mm mniejsze */
+      border: none; border-radius: 11px; filter: none; transform: scale(1);
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.18s ease;
       -webkit-tap-highlight-color: transparent; touch-action: manipulation;
     }
@@ -1780,13 +1791,18 @@
     /* U75: obrazek ikony powiększony w środku ramki i przycięty do kwadratu 32 px — zostaje metaliczna ramka, znika czarne tło dookoła.
        --lc-ico-zoom: o ile powiększyć (1 = bez zmian). Rogi przycięcia zaokrąglone jak ramka. */
     :root { --lc-ico-zoom: 1.3; --lc-ico-radius: 8px; }
+    /* U77: PNG z przezroczystym tłem — w całości, bez zaokrąglania; zapasowy JPG z czarnym tłem — powiększony i przycięty do ramki */
+    .hdr-icon.lc-ico-png { border-radius: 0 !important; object-fit: contain; }
+    .hdr-icon.lc-ico-jpg {
+      transform: scale(var(--lc-ico-zoom));
+      -webkit-clip-path: inset(calc((1 - 1 / var(--lc-ico-zoom)) * 50%) round calc(var(--lc-ico-radius) / var(--lc-ico-zoom)));
+      clip-path: inset(calc((1 - 1 / var(--lc-ico-zoom)) * 50%) round calc(var(--lc-ico-radius) / var(--lc-ico-zoom)));
+    }
     .hdr-icon {   /* U73: ikony mniejsze o 6 px z każdej strony (44 → 32 px) */
       width: 32px;
       height: 32px;
       border-radius: 8px;
-      transform: scale(var(--lc-ico-zoom));
-      -webkit-clip-path: inset(calc((1 - 1 / var(--lc-ico-zoom)) * 50%) round calc(var(--lc-ico-radius) / var(--lc-ico-zoom)));
-      clip-path: inset(calc((1 - 1 / var(--lc-ico-zoom)) * 50%) round calc(var(--lc-ico-radius) / var(--lc-ico-zoom)));
+
       object-fit: cover;
       flex-shrink: 0;
       border: none !important;
@@ -2304,11 +2320,11 @@
   <div class="lc-toast" id="lc-toast" aria-live="polite"></div>
   <div id="saveBadge" class="save-badge" aria-live="polite"></div>
   <!-- U56: górna część wg kodu „Crystal Unified” od użytkownika (nagłówek, karty, przyciski 3D); id i funkcje bez zmian -->
-  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C27 · osobne dane, nie rusza prawdziwej aplikacji</div>
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C29 · osobne dane, nie rusza prawdziwej aplikacji</div>
   <header class="lc-header lc-ui" id="lcHeader">
     <div class="lc-header-top">
       <div class="lc-title-cluster">
-        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C27</span>
+        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C29</span>
       </div>
       <button type="button" class="lc-sound-toggle" id="lcSoundBtn" aria-pressed="true"><span class="lc-sound-led"></span><span id="lcSoundText">Dźwięk: WŁ</span></button>
     </div>
@@ -2572,7 +2588,6 @@
         <span class="lbl">Nagrody i<br>serwis</span>
       </button>
     </div>
-    <div id="lcIcoTune" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;border:1px dashed #b91c1c;border-radius:12px;font-size:13px;color:#fecaca;"><span style="font-weight:800;">TEST · powiększenie ikon:</span><button type="button" onclick="lcIcoZoom(-0.05)" style="min-width:44px;min-height:36px;padding:0 12px;font-size:18px;font-weight:800;border-radius:9px;background:#1e293b;color:#fff;border:1px solid #475569;">−</button><b id="lcIcoVal" style="min-width:44px;text-align:center;color:#fff;font-size:15px;">1,30</b><button type="button" onclick="lcIcoZoom(0.05)" style="min-width:44px;min-height:36px;padding:0 12px;font-size:18px;font-weight:800;border-radius:9px;background:#1e293b;color:#fff;border:1px solid #475569;">+</button><img src="./dolar.jpg" class="hdr-icon" alt="" onerror="lcIconFallback(this)"><img src="./gift.jpg" class="hdr-icon" alt="" onerror="lcIconFallback(this)"><img src="./karta.jpg" class="hdr-icon" alt="" onerror="lcIconFallback(this)"><script>(function(){function show(z){document.documentElement.style.setProperty("--lc-ico-zoom",z.toFixed(2));var e=document.getElementById("lcIcoVal");if(e)e.textContent=z.toFixed(2).replace(".",",");}var z=1.3;try{var v=parseFloat(localStorage.getItem("LUCKYCASH_TEST_IKONY_ZOOM"));if(v>=1&&v<=2.5)z=v;}catch(e){}show(z);window.lcIcoZoom=function(d){z=Math.min(2.5,Math.max(1,Math.round((z+d)*100)/100));try{localStorage.setItem("LUCKYCASH_TEST_IKONY_ZOOM",String(z));}catch(e){}show(z);};})();</script></div>
     <div id="modePill" class="mode-pill"><span class="mode-dot"></span><span id="modePillText">Tryb</span></div>
     <div id="svcInfoLine" class="svc-info hidden"></div>
     <div id="modeBanner" class="hidden"><strong id="modeTitle"></strong><span id="modeDesc"></span></div>
@@ -2605,7 +2620,7 @@
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
         <span class="label label-compact" style="margin:0; color:#7dd3fc;">
           <span class="hdr-with-icon">
-            <img src="./karta.jpg" alt="Karta" class="hdr-icon" onerror="lcIconFallback(this)">
+            <img src="./karta.png" data-lc-ico="karta" alt="Karta" class="hdr-icon lc-ico-png" onerror="lcIconFallback(this)">
             <span class="action-title-stack">
               <span>Płatność kartą na automacie</span>
               <span class="action-machine-line js-active-machine-name"></span>
@@ -2641,7 +2656,7 @@
         <div id="stdMechCashBlock" class="cash-counter-block">
           <div class="block-top-bar">
             <span class="block-top-title meter-big-title">
-              <img src="./dolar.jpg" alt="Gotówka" class="hdr-icon" onerror="lcIconFallback(this)">
+              <img src="./dolar.png" data-lc-ico="dolar" alt="Gotówka" class="hdr-icon lc-ico-png" onerror="lcIconFallback(this)">
               <span class="station-title-stack"><span>Licznik mechaniczny</span><span class="mech-cash-sub-same">gotówki</span></span>
             </span>
           </div>
@@ -2662,7 +2677,7 @@
         <div id="stdPrizeMechSlot" class="prize-sub-slot">
           <div class="block-top-bar">
             <span class="block-top-title meter-big-title">
-              <img src="./gift.jpg" alt="Nagrody" class="hdr-icon" onerror="lcIconFallback(this)">
+              <img src="./gift.png" data-lc-ico="gift" alt="Nagrody" class="hdr-icon lc-ico-png" onerror="lcIconFallback(this)">
               <span class="station-title-stack"><span>Licznik mechaniczny</span><span class="prize-sub-same">nagród</span></span>
             </span>
           </div>
@@ -2686,7 +2701,7 @@
         <div id="stdElecCashBlock" class="cash-counter-block">
           <div class="block-top-bar">
             <span class="block-top-title meter-large-plain">
-              <img src="./dolar.jpg" alt="Gotówka" class="hdr-icon" onerror="lcIconFallback(this)">
+              <img src="./dolar.png" data-lc-ico="dolar" alt="Gotówka" class="hdr-icon lc-ico-png" onerror="lcIconFallback(this)">
               <span class="station-title-stack"><span>Licznik elektroniczny</span><span class="mech-cash-sub-same">gotówki</span></span>
             </span>
           </div>
@@ -2707,7 +2722,7 @@
         <div id="stdPrizeElecSlot" class="prize-sub-slot">
           <div class="block-top-bar">
             <span class="block-top-title meter-big-title">
-              <img src="./gift.jpg" alt="Nagrody" class="hdr-icon" onerror="lcIconFallback(this)">
+              <img src="./gift.png" data-lc-ico="gift" alt="Nagrody" class="hdr-icon lc-ico-png" onerror="lcIconFallback(this)">
               <span class="station-title-stack"><span>Licznik elektroniczny</span><span class="prize-sub-same">nagród</span></span>
             </span>
           </div>
@@ -2753,7 +2768,7 @@
       <div id="singlePrizeBox" class="tier-box">
         <div class="block-top-bar">
           <span class="block-top-title meter-big-title">
-            <img src="./gift.jpg" alt="Nagrody" class="hdr-icon" onerror="lcIconFallback(this)">
+            <img src="./gift.png" data-lc-ico="gift" alt="Nagrody" class="hdr-icon lc-ico-png" onerror="lcIconFallback(this)">
             <span class="prize-tile-stack"><span>Nagroda 1</span><span id="spPrizeNameDesc" class="prize-tile-desc hidden"></span></span>
           </span>
         </div>
@@ -2774,7 +2789,7 @@
         <div id="tierBoxBanknotes" class="tier-box tier-banknotes">
           <div class="block-top-bar">
             <span class="block-top-title meter-big-title">
-              <img src="./dolar.jpg" alt="Gotówka" class="hdr-icon" onerror="lcIconFallback(this)">
+              <img src="./dolar.png" data-lc-ico="dolar" alt="Gotówka" class="hdr-icon lc-ico-png" onerror="lcIconFallback(this)">
               <span class="station-title-stack"><span>Banknoty</span><span class="banknote-tile-sub">(łączna kwota zł)</span></span>
             </span>
             <span id="bnCostSub" class="block-top-meta">odlicza kwotę: 0 zł</span>
@@ -2817,7 +2832,7 @@
     <div id="serviceMeterBox" class="meter-box">
       <div class="action-row-header">
         <span class="action-row-title hdr-with-icon">
-          <img src="./dolar.jpg" alt="Gotówka" class="hdr-icon" onerror="lcIconFallback(this)">
+          <img src="./dolar.png" data-lc-ico="dolar" alt="Gotówka" class="hdr-icon lc-ico-png" onerror="lcIconFallback(this)">
           <span class="action-title-stack"><span>Serwisowe wrzuty monet (bieżący okres)</span><span class="action-machine-line js-active-machine-name"></span></span>
         </span>
         <span class="action-row-right">
@@ -2837,7 +2852,7 @@
     <div id="refundsMeterBox" class="meter-box">
       <div class="action-row-header">
         <span class="action-row-title hdr-with-icon">
-          <img src="./dolar.jpg" alt="Gotówka" class="hdr-icon" onerror="lcIconFallback(this)">
+          <img src="./dolar.png" data-lc-ico="dolar" alt="Gotówka" class="hdr-icon lc-ico-png" onerror="lcIconFallback(this)">
           <span class="action-title-stack"><span>Zwroty (bieżący okres)</span><span class="action-machine-line js-active-machine-name"></span></span>
         </span>
         <span class="action-row-right">
@@ -4045,7 +4060,7 @@
       box.classList.toggle("hidden", !open);
       if (open) {
         const inp = document.getElementById(kind + "AmountInput");
-        if (inp) { inp.disabled = false; inp.classList.remove("locked-end-field"); inp.value = ""; try { inp.focus(); } catch (e) {} }
+        if (inp) { inp.disabled = false; inp.classList.remove("locked-end-field"); inp.value = ""; try { inp.focus({ preventScroll: true }); } catch (e) { try { inp.focus(); } catch (e2) {} } }   // U76: bez skoku ekranu
       }
     }
 
@@ -6268,7 +6283,7 @@
         html += `<div id="tierBox${n}" class="tier-box">
           <div class="block-top-bar">
             <span class="block-top-title meter-big-title">
-              <img src="./gift.jpg" alt="Nagrody" class="hdr-icon" onerror="lcIconFallback(this)">
+              <img src="./gift.png" data-lc-ico="gift" alt="Nagrody" class="hdr-icon lc-ico-png" onerror="lcIconFallback(this)">
               <span class="prize-tile-stack"><span>Nagroda ${n}</span><span id="${p}PrizeNameDesc" class="prize-tile-desc hidden"></span></span>
             </span>
             <span id="${p}CostSub" class="block-top-meta">koszt: 0</span>
@@ -6407,7 +6422,7 @@
               const pSub = document.createElement("div");
               pSub.id = prizeRowId;
               pSub.className = "prize-sub-slot";
-              pSub.innerHTML = `<div class="block-top-bar"><span class="block-top-title meter-big-title"><img src="./gift.jpg" alt="Nagrody" class="hdr-icon" onerror="lcIconFallback(this)">${prizeTitleHtml}</span></div>`;
+              pSub.innerHTML = `<div class="block-top-bar"><span class="block-top-title meter-big-title"><img src="./gift.png" data-lc-ico="gift" alt="Nagrody" class="hdr-icon lc-ico-png" onerror="lcIconFallback(this)">${prizeTitleHtml}</span></div>`;
               pSub.appendChild(buildGrid2Inputs([
                 [pSColLbl, pStartKey, pZeroBadgeId, isPZeroStart],
                 [pEColLbl, pEndKey, null, false]
@@ -6426,7 +6441,7 @@
             `subCashMechRow_${idx}`, `subMechRevMsg_${idx}`,
             `<span class="station-title-stack"><span>Licznik mechaniczny</span><span class="mech-cash-sub-same">gotówki</span></span>`,
             "meter-big-title",
-            `<img src="./dolar.jpg" alt="Gotówka" class="hdr-icon" onerror="lcIconFallback(this)">`,
+            `<img src="./dolar.png" data-lc-ico="dolar" alt="Gotówka" class="hdr-icon lc-ico-png" onerror="lcIconFallback(this)">`,
             "różnica: " + res.mechDiff + (res.mechReversal && !isStartMode ? " · BŁĄD: koniec < start" : ""), "subMechLbl_" + idx,
             "mechStart", "mechEnd", "Mechaniczny początkowy", "Mechaniczny końcowy",
             `subMechZeroBadge_${idx}`, isExactZeroFilled(cur.mechStart),
@@ -6441,7 +6456,7 @@
             `subCashElecRow_${idx}`, `subElecRevMsg_${idx}`,
             `<span class="station-title-stack"><span>Licznik elektroniczny</span><span class="mech-cash-sub-same">gotówki</span></span>`,
             "meter-large-plain",
-            `<img src="./dolar.jpg" alt="Gotówka" class="hdr-icon" onerror="lcIconFallback(this)">`,
+            `<img src="./dolar.png" data-lc-ico="dolar" alt="Gotówka" class="hdr-icon lc-ico-png" onerror="lcIconFallback(this)">`,
             "różnica: " + res.elecDiff + (res.elecReversal && !isStartMode ? " · BŁĄD: koniec < start" : ""), "subElecLbl_" + idx,
             "elecStart", "elecEnd", "Elektroniczny początkowy", "Elektroniczny końcowy",
             `subElecZeroBadge_${idx}`, isExactZeroFilled(cur.elecStart),
@@ -10842,7 +10857,7 @@
           btn.style.display = "block"; place(); syncLabel(); lcSaveReady(false);
           // U69: po wejściu w pole wpisu przesuń je (z podpisem i blokiem) na górę widocznej części — nad pasek autouzupełniania iOS
           const el = ev.target;
-          if (!lcSkipFocusScroll && inForm(el)) setTimeout(() => { if (document.activeElement === el) lcScrollFieldTop(el); }, 360);
+          if (!lcSkipFocusScroll && inForm(el) && el.closest && el.closest(LC_SCROLL_ZONES)) setTimeout(() => { if (document.activeElement === el) lcScrollFieldTop(el); }, 360);
         }
         else btn.style.display = "none";
       });
@@ -10870,11 +10885,14 @@
 
     // U69: aktywne pole na górę widocznej części ekranu (pod przyklejonym paskiem kopii) — razem z blokiem licznika, jeśli się mieści
     let lcSkipFocusScroll = false;
+    // U76: stabilnie — przesuwa tylko wtedy, gdy pole jest za nisko (w dolnej części ekranu, pod paskiem iOS) albo schowane pod paskiem kopii
+    const LC_SCROLL_ZONES = ".cash-counter-block, .prize-sub-slot, .tier-box, .card-entry-box, #multiMetersList";
     function lcScrollFieldTop(el) {
       if (!el) return;
       const bar = document.getElementById("csvAgeBar");
       const margin = (bar && bar.offsetHeight ? bar.offsetHeight : 0) + 12;
       const vvH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      { const r = el.getBoundingClientRect(); if (r.top >= margin && r.bottom <= vvH * 0.58) return; }
       const lbl = el.parentElement ? el.parentElement.querySelector(":scope > .label") : null;
       const box = el.closest ? el.closest(".cash-counter-block, .prize-sub-slot, .tier-box, .card-entry-box") : null;
       let target = lbl || el;
@@ -10885,6 +10903,15 @@
       target.style.scrollMarginTop = margin + "px";
       try { target.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) { try { target.scrollIntoView(true); } catch (e2) {} }
     }
+
+    // U76: dotknięcie „+ Serwis” / „+ Zwrot”, gdy klawiatura jest otwarta, nie zamyka jej po drodze (bez skakania ekranu góra-dół)
+    try {
+      document.addEventListener("pointerdown", (ev) => {
+        const b = ev.target && ev.target.closest ? ev.target.closest("#addServiceBtn, #addRefundBtn") : null;
+        const a = document.activeElement;
+        if (b && !b.disabled && a && a.tagName === "INPUT") ev.preventDefault();
+      }, true);
+    } catch (e) {}
 
     // U68: „Zapisz” podświetlony po przejściu wszystkich pól; gaśnie po dotknięciu, po wejściu w pole albo po 10 s
     let lcSaveReadyTimer = 0;
