@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#111111">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="LC TEST">
-  <title>Lucky Cash TEST C32</title>
+  <title>Lucky Cash TEST C33</title>
   <script>
     // U77: ikony PNG z przezroczystym tłem. Jeśli plik się nie wczyta, próbujemy kolejnych nazw (wielkość liter, JPG),
     // a na końcu starej ikony — nigdy puste miejsce. JPG z czarnym tłem jest powiększany i przycinany do ramki, PNG pokazujemy w całości.
@@ -2324,11 +2324,11 @@
   <div class="lc-toast" id="lc-toast" aria-live="polite"></div>
   <div id="saveBadge" class="save-badge" aria-live="polite"></div>
   <!-- U56: górna część wg kodu „Crystal Unified” od użytkownika (nagłówek, karty, przyciski 3D); id i funkcje bez zmian -->
-  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C32 · osobne dane, nie rusza prawdziwej aplikacji</div>
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C33 · osobne dane, nie rusza prawdziwej aplikacji</div>
   <header class="lc-header lc-ui" id="lcHeader">
     <div class="lc-header-top">
       <div class="lc-title-cluster">
-        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C32</span>
+        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C33</span>
       </div>
       <button type="button" class="lc-sound-toggle" id="lcSoundBtn" aria-pressed="true"><span class="lc-sound-led"></span><span id="lcSoundText">Dźwięk: WŁ</span></button>
     </div>
@@ -4066,7 +4066,7 @@
       box.classList.toggle("hidden", !open);
       if (open) {
         const inp = document.getElementById(kind + "AmountInput");
-        if (inp) { inp.disabled = false; inp.classList.remove("locked-end-field"); inp.value = ""; try { inp.focus({ preventScroll: true }); } catch (e) { try { inp.focus(); } catch (e2) {} } }   // U76: bez skoku ekranu
+        if (inp) { inp.disabled = false; inp.classList.remove("locked-end-field"); inp.value = ""; try { inp.focus(); } catch (e) {} setTimeout(() => { if (document.activeElement === inp && typeof lcScrollFieldTop === "function") lcScrollFieldTop(inp, "tap"); }, 420); }   // U81: pole kwoty zawsze widoczne nad klawiaturą
       }
     }
 
@@ -10850,7 +10850,8 @@
         const card = a && a.closest ? a.closest(".card") : null;
         return list.filter(el => !inForm(el) && (!card || el.closest(".card") === card));
       };
-      const isLastInForm = () => { const a = document.activeElement; if (!inForm(a)) return false; const l = fields(); return l.indexOf(a) === l.length - 1; };
+      const saveVisible = () => !!(saveEl && !saveEl.disabled && saveEl.offsetParent !== null);   // U81: w „Nagrody i serwis” zapisu nie ma
+      const isLastInForm = () => { const a = document.activeElement; if (!inForm(a) || !saveVisible()) return false; const l = fields(); return l.indexOf(a) === l.length - 1; };
       const syncLabel = () => { btn.textContent = isLastInForm() ? "Do zapisu ▼" : "Następne pole ▶"; };
       const place = () => {
         const vv = window.visualViewport;
@@ -10887,10 +10888,9 @@
           if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
           btn.style.display = "none";
           // U68: koniec pól wpisu — przewiń do „Zapisz” i podświetl go, że wszystko gotowe do zapisu
-          if (wasForm && saveEl && !saveEl.disabled) {
+          if (wasForm && saveVisible()) {
             setTimeout(() => {
-              const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight, r = saveEl.getBoundingClientRect();
-              lcSmoothScrollTo((window.pageYOffset || 0) + r.top - (vh - r.height) / 2);
+              try { saveEl.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
               lcSaveReady(true);
             }, 160);
           }
@@ -10901,48 +10901,29 @@
     // U69: aktywne pole na górę widocznej części ekranu (pod przyklejonym paskiem kopii) — razem z blokiem licznika, jeśli się mieści
     let lcSkipFocusScroll = false;
     // U76: stabilnie — przesuwa tylko wtedy, gdy pole jest za nisko (w dolnej części ekranu, pod paskiem iOS) albo schowane pod paskiem kopii
-    const LC_SCROLL_ZONES = ".cash-counter-block, .prize-sub-slot, .tier-box, .card-entry-box, #multiMetersList";
-    // U79: jedno płynne przesunięcie (ok. 0,35 s, łagodny start i koniec) zamiast skoku; dotyk ekranu przerywa ruch
-    let lcScrollAnim = 0;
-    function lcSmoothScrollTo(y) {
-      const startY = window.pageYOffset || document.documentElement.scrollTop || 0;
-      const maxY = Math.max(0, (document.documentElement.scrollHeight || 0) - (window.innerHeight || 0));
-      const endY = Math.max(0, Math.min(maxY, Math.round(y)));
-      const dist = endY - startY;
-      if (Math.abs(dist) < 3) return;
-      if (lcScrollAnim) cancelAnimationFrame(lcScrollAnim);
-      const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduce) { window.scrollTo(0, endY); return; }
-      const dur = Math.min(420, 240 + Math.abs(dist) * 0.25), t0 = performance.now();
-      const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      const stop = () => { if (lcScrollAnim) cancelAnimationFrame(lcScrollAnim); lcScrollAnim = 0; window.removeEventListener("touchstart", stop, true); };
-      window.addEventListener("touchstart", stop, true);
-      const step = now => {
-        const k = Math.min(1, (now - t0) / dur);
-        window.scrollTo(0, startY + dist * ease(k));
-        if (k < 1) lcScrollAnim = requestAnimationFrame(step); else stop();
-      };
-      lcScrollAnim = requestAnimationFrame(step);
-    }
+    const LC_SCROLL_ZONES = ".cash-counter-block, .prize-sub-slot, .tier-box, .card-entry-box, #multiMetersList, .quick-action-box, #topupActionBox";
     // U69/U76/U79: pole na górę widocznej części ekranu — tylko gdy trzeba.
     // „tap” (dotknięcie pola): rusza tylko, gdy pole jest schowane pod paskiem iOS albo pod paskiem kopii.
     // „next” („Następne pole”): rusza, gdy pole jest w dolnej części ekranu; blok licznika ląduje zawsze w tym samym miejscu u góry.
     function lcScrollFieldTop(el, mode) {
       if (!el) return;
-      const margin = 12;   // U80: pasek kopii nie jest już przyklejony u góry — pole ląduje tuż przy górnej krawędzi
-      const vvH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      const margin = 12;
+      const vv = window.visualViewport;
+      const vTop = vv ? vv.offsetTop : 0, vH = vv ? vv.height : window.innerHeight;
       const r = el.getBoundingClientRect();
-      const limit = mode === "tap" ? vvH - 80 : vvH * 0.58;
-      if (r.top >= margin && r.bottom <= limit) return;
+      const top = r.top - vTop, bottom = r.bottom - vTop;            // położenie w widocznej części ekranu (nad klawiaturą)
+      const limit = mode === "tap" ? vH - 80 : vH * 0.58;
+      if (top >= margin && bottom <= limit) return;
       const lbl = el.parentElement ? el.parentElement.querySelector(":scope > .label") : null;
-      const box = el.closest ? el.closest(".cash-counter-block, .prize-sub-slot, .tier-box, .card-entry-box") : null;
+      const box = el.closest ? el.closest(".cash-counter-block, .prize-sub-slot, .tier-box, .card-entry-box, .quick-action-box, .lc-card") : null;
       let target = lbl || el;
       if (box) {
         const br = box.getBoundingClientRect();
-        if (r.bottom - br.top < (vvH - margin) * 0.82) target = box;
+        if (r.bottom - br.top < (vH - margin) * 0.82) target = box;
       }
-      const y = (window.pageYOffset || document.documentElement.scrollTop || 0) + target.getBoundingClientRect().top - margin;
-      lcSmoothScrollTo(y);
+      target.style.scrollMarginTop = margin + "px";
+      // U81: jedno płynne przesunięcie wykonane przez przeglądarkę (działa też z otwartą klawiaturą na iPhonie)
+      try { target.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) { try { target.scrollIntoView(true); } catch (e2) {} }
     }
 
     // U80: „+ Serwis” / „+ Zwrot” — dźwięk kliknięcia (jak w nawigacji) i miękkie odbicie, zanim otworzy się pole kwoty
