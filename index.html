@@ -9,7 +9,18 @@
   <meta name="theme-color" content="#111111">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="LC TEST">
-  <title>Lucky Cash TEST C25</title>
+  <title>Lucky Cash TEST C27</title>
+  <script>
+    // U74: jeśli nowa ikona (dolar.jpg / gift.jpg / Karta.jpg) się nie wczyta, pokaż starą zamiast pustego miejsca
+    function lcIconFallback(img) {
+      try {
+        const src = img.getAttribute("src") || "";
+        const old = /dolar\.jpg$|karta\.jpg$/i.test(src) ? "./gotowka.JPG" : (/gift\.jpg$/.test(src) ? "./prezent.JPG" : "");
+        if (old && !img.dataset.lcFb) { img.dataset.lcFb = "1"; img.src = old; return; }
+        img.style.display = "none";
+      } catch (e) { img.style.display = "none"; }
+    }
+  </script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; }
@@ -406,18 +417,33 @@
     /* U50: przycisk zapisu i przyciski serwisu / zwrotu / dołożenia — większe i „klikające” */
     #confirmSaveBtn { transition: transform .09s ease, filter .09s ease, box-shadow .09s ease; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     #confirmSaveBtn:active:not(:disabled), #confirmSaveBtn.is-pressed:not(:disabled) { transform: translateY(3px) scale(.97); filter: brightness(.9); box-shadow: 0 3px 10px rgba(0,0,0,.5); }
-    /* U73: „+ Serwis” i „+ Zwrot” wg specyfikacji od użytkownika — pigułki, padding 14×28, font 16 / 600 */
+    /* U74: „+ Serwis” i „+ Zwrot” w kształcie i stylu „Edytuj automaty” (gradient, połysk u góry, ciemna przerwa, obwódka) — w obecnych kolorach:
+       pomarańcz #F5A623 → #E67E22 (ciemny napis) i niebieski #3A6EA5 → #2C5282 (jasny napis); font 16 / 600 */
     #addServiceBtn, #addRefundBtn {
-      padding: 14px 28px !important; font-size: 16px !important; font-weight: 600; line-height: 1.2; letter-spacing: 0;
-      min-height: 0; min-width: 0; border-radius: 999px; text-shadow: none; filter: none; transform: scale(1);
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.18s ease;
+      height: 46px; min-height: 46px; min-width: 112px; padding: 0 22px !important; font-size: 16px !important; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em;
+      border: none; border-radius: 13px; filter: none; transform: scale(1);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.18s ease;
       -webkit-tap-highlight-color: transparent; touch-action: manipulation;
     }
-    #addServiceBtn { background: linear-gradient(180deg, #F5A623 0%, #E67E22 100%); color: #2B1700; border: none; box-shadow: 0 4px 14px rgba(245, 166, 35, 0.45); }
-    #addRefundBtn { background: linear-gradient(180deg, #3A6EA5 0%, #2C5282 100%); color: #F8FAFC; border: 1px solid #4A7AB5; box-shadow: 0 4px 14px rgba(58, 110, 165, 0.35); }
+    #addServiceBtn {
+      color: #2B1700; text-shadow: 0 1px 0 rgba(255, 236, 200, 0.45);
+      background: linear-gradient(180deg, #F5A623 0%, #EE9222 48%, #E67E22 100%);
+      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.55), inset 0 -2px 4px rgba(120, 53, 15, 0.42), 0 0 0 2px #162032, 0 0 0 3.5px rgba(251, 191, 36, 0.75), 0 6px 16px rgba(245, 166, 35, 0.40);
+    }
+    #addRefundBtn {
+      color: #F8FAFC; text-shadow: 0 1px 2px rgba(10, 25, 50, 0.55);
+      background: linear-gradient(180deg, #3A6EA5 0%, #335F93 48%, #2C5282 100%);
+      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.40), inset 0 -2px 4px rgba(15, 30, 60, 0.45), 0 0 0 2px #162032, 0 0 0 3.5px rgba(74, 122, 181, 0.90), 0 6px 16px rgba(58, 110, 165, 0.35);
+    }
     #addServiceBtn:hover:not(:disabled), #addRefundBtn:hover:not(:disabled) { filter: none; }
-    #addServiceBtn:active:not(:disabled), #addServiceBtn.is-pressed:not(:disabled) { transform: scale(0.97); filter: brightness(0.95); box-shadow: 0 2px 7px rgba(245, 166, 35, 0.45); }
-    #addRefundBtn:active:not(:disabled), #addRefundBtn.is-pressed:not(:disabled) { transform: scale(0.97); filter: brightness(0.95); box-shadow: 0 2px 7px rgba(58, 110, 165, 0.35); }
+    #addServiceBtn:active:not(:disabled), #addServiceBtn.is-pressed:not(:disabled) {
+      transform: scale(0.974); filter: brightness(0.96);
+      box-shadow: inset 0 3px 7px rgba(120, 53, 15, 0.55), 0 0 0 2px #162032, 0 0 0 3.5px rgba(253, 230, 138, 0.95);
+    }
+    #addRefundBtn:active:not(:disabled), #addRefundBtn.is-pressed:not(:disabled) {
+      transform: scale(0.974); filter: brightness(0.96);
+      box-shadow: inset 0 3px 7px rgba(10, 25, 50, 0.6), 0 0 0 2px #162032, 0 0 0 3.5px rgba(147, 197, 253, 0.95);
+    }
     #saveServiceBtn, #saveRefundBtn, #topupBtnConfirm, #topupQuickBtn1, #topupQuickBtn2, #topupQuickBtn3 {
       min-height: 46px; font-size: 15px; font-weight: 800; border-radius: 12px; box-shadow: 0 4px 0 rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18);
       transition: transform .09s ease, box-shadow .09s ease, filter .09s ease; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
@@ -1751,10 +1777,16 @@
     .banknote-tile-sub { font-size: 12px; font-weight: 700; color: #bbf7d0; line-height: 1.2; }
     .action-title-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; line-height: 1.25; }
     .action-machine-line { font-size: 12px; font-weight: 800; color: #38bdf8; line-height: 1.2; white-space: nowrap; }
+    /* U75: obrazek ikony powiększony w środku ramki i przycięty do kwadratu 32 px — zostaje metaliczna ramka, znika czarne tło dookoła.
+       --lc-ico-zoom: o ile powiększyć (1 = bez zmian). Rogi przycięcia zaokrąglone jak ramka. */
+    :root { --lc-ico-zoom: 1.3; --lc-ico-radius: 8px; }
     .hdr-icon {   /* U73: ikony mniejsze o 6 px z każdej strony (44 → 32 px) */
       width: 32px;
       height: 32px;
       border-radius: 8px;
+      transform: scale(var(--lc-ico-zoom));
+      -webkit-clip-path: inset(calc((1 - 1 / var(--lc-ico-zoom)) * 50%) round calc(var(--lc-ico-radius) / var(--lc-ico-zoom)));
+      clip-path: inset(calc((1 - 1 / var(--lc-ico-zoom)) * 50%) round calc(var(--lc-ico-radius) / var(--lc-ico-zoom)));
       object-fit: cover;
       flex-shrink: 0;
       border: none !important;
@@ -2272,11 +2304,11 @@
   <div class="lc-toast" id="lc-toast" aria-live="polite"></div>
   <div id="saveBadge" class="save-badge" aria-live="polite"></div>
   <!-- U56: górna część wg kodu „Crystal Unified” od użytkownika (nagłówek, karty, przyciski 3D); id i funkcje bez zmian -->
-  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C25 · osobne dane, nie rusza prawdziwej aplikacji</div>
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C27 · osobne dane, nie rusza prawdziwej aplikacji</div>
   <header class="lc-header lc-ui" id="lcHeader">
     <div class="lc-header-top">
       <div class="lc-title-cluster">
-        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C25</span>
+        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C27</span>
       </div>
       <button type="button" class="lc-sound-toggle" id="lcSoundBtn" aria-pressed="true"><span class="lc-sound-led"></span><span id="lcSoundText">Dźwięk: WŁ</span></button>
     </div>
@@ -2540,6 +2572,7 @@
         <span class="lbl">Nagrody i<br>serwis</span>
       </button>
     </div>
+    <div id="lcIcoTune" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;border:1px dashed #b91c1c;border-radius:12px;font-size:13px;color:#fecaca;"><span style="font-weight:800;">TEST · powiększenie ikon:</span><button type="button" onclick="lcIcoZoom(-0.05)" style="min-width:44px;min-height:36px;padding:0 12px;font-size:18px;font-weight:800;border-radius:9px;background:#1e293b;color:#fff;border:1px solid #475569;">−</button><b id="lcIcoVal" style="min-width:44px;text-align:center;color:#fff;font-size:15px;">1,30</b><button type="button" onclick="lcIcoZoom(0.05)" style="min-width:44px;min-height:36px;padding:0 12px;font-size:18px;font-weight:800;border-radius:9px;background:#1e293b;color:#fff;border:1px solid #475569;">+</button><img src="./dolar.jpg" class="hdr-icon" alt="" onerror="lcIconFallback(this)"><img src="./gift.jpg" class="hdr-icon" alt="" onerror="lcIconFallback(this)"><img src="./karta.jpg" class="hdr-icon" alt="" onerror="lcIconFallback(this)"><script>(function(){function show(z){document.documentElement.style.setProperty("--lc-ico-zoom",z.toFixed(2));var e=document.getElementById("lcIcoVal");if(e)e.textContent=z.toFixed(2).replace(".",",");}var z=1.3;try{var v=parseFloat(localStorage.getItem("LUCKYCASH_TEST_IKONY_ZOOM"));if(v>=1&&v<=2.5)z=v;}catch(e){}show(z);window.lcIcoZoom=function(d){z=Math.min(2.5,Math.max(1,Math.round((z+d)*100)/100));try{localStorage.setItem("LUCKYCASH_TEST_IKONY_ZOOM",String(z));}catch(e){}show(z);};})();</script></div>
     <div id="modePill" class="mode-pill"><span class="mode-dot"></span><span id="modePillText">Tryb</span></div>
     <div id="svcInfoLine" class="svc-info hidden"></div>
     <div id="modeBanner" class="hidden"><strong id="modeTitle"></strong><span id="modeDesc"></span></div>
@@ -2572,7 +2605,7 @@
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
         <span class="label label-compact" style="margin:0; color:#7dd3fc;">
           <span class="hdr-with-icon">
-            <img src="./Karta.jpg" alt="Karta" class="hdr-icon" onerror="this.style.display='none'">
+            <img src="./karta.jpg" alt="Karta" class="hdr-icon" onerror="lcIconFallback(this)">
             <span class="action-title-stack">
               <span>Płatność kartą na automacie</span>
               <span class="action-machine-line js-active-machine-name"></span>
@@ -2608,7 +2641,7 @@
         <div id="stdMechCashBlock" class="cash-counter-block">
           <div class="block-top-bar">
             <span class="block-top-title meter-big-title">
-              <img src="./dolar.jpg" alt="Gotówka" class="hdr-icon" onerror="this.style.display='none'">
+              <img src="./dolar.jpg" alt="Gotówka" class="hdr-icon" onerror="lcIconFallback(this)">
               <span class="station-title-stack"><span>Licznik mechaniczny</span><span class="mech-cash-sub-same">gotówki</span></span>
             </span>
           </div>
@@ -2629,7 +2662,7 @@
         <div id="stdPrizeMechSlot" class="prize-sub-slot">
           <div class="block-top-bar">
             <span class="block-top-title meter-big-title">
-              <img src="./gift.jpg" alt="Nagrody" class="hdr-icon" onerror="this.style.display='none'">
+              <img src="./gift.jpg" alt="Nagrody" class="hdr-icon" onerror="lcIconFallback(this)">
               <span class="station-title-stack"><span>Licznik mechaniczny</span><span class="prize-sub-same">nagród</span></span>
             </span>
           </div>
@@ -2653,7 +2686,7 @@
         <div id="stdElecCashBlock" class="cash-counter-block">
           <div class="block-top-bar">
             <span class="block-top-title meter-large-plain">
-              <img src="./dolar.jpg" alt="Gotówka" class="hdr-icon" onerror="this.style.display='none'">
+              <img src="./dolar.jpg" alt="Gotówka" class="hdr-icon" onerror="lcIconFallback(this)">
               <span class="station-title-stack"><span>Licznik elektroniczny</span><span class="mech-cash-sub-same">gotówki</span></span>
             </span>
           </div>
@@ -2674,7 +2707,7 @@
         <div id="stdPrizeElecSlot" class="prize-sub-slot">
           <div class="block-top-bar">
             <span class="block-top-title meter-big-title">
-              <img src="./gift.jpg" alt="Nagrody" class="hdr-icon" onerror="this.style.display='none'">
+              <img src="./gift.jpg" alt="Nagrody" class="hdr-icon" onerror="lcIconFallback(this)">
               <span class="station-title-stack"><span>Licznik elektroniczny</span><span class="prize-sub-same">nagród</span></span>
             </span>
           </div>
@@ -2720,7 +2753,7 @@
       <div id="singlePrizeBox" class="tier-box">
         <div class="block-top-bar">
           <span class="block-top-title meter-big-title">
-            <img src="./gift.jpg" alt="Nagrody" class="hdr-icon" onerror="this.style.display='none'">
+            <img src="./gift.jpg" alt="Nagrody" class="hdr-icon" onerror="lcIconFallback(this)">
             <span class="prize-tile-stack"><span>Nagroda 1</span><span id="spPrizeNameDesc" class="prize-tile-desc hidden"></span></span>
           </span>
         </div>
@@ -2741,7 +2774,7 @@
         <div id="tierBoxBanknotes" class="tier-box tier-banknotes">
           <div class="block-top-bar">
             <span class="block-top-title meter-big-title">
-              <img src="./dolar.jpg" alt="Gotówka" class="hdr-icon" onerror="this.style.display='none'">
+              <img src="./dolar.jpg" alt="Gotówka" class="hdr-icon" onerror="lcIconFallback(this)">
               <span class="station-title-stack"><span>Banknoty</span><span class="banknote-tile-sub">(łączna kwota zł)</span></span>
             </span>
             <span id="bnCostSub" class="block-top-meta">odlicza kwotę: 0 zł</span>
@@ -2784,7 +2817,7 @@
     <div id="serviceMeterBox" class="meter-box">
       <div class="action-row-header">
         <span class="action-row-title hdr-with-icon">
-          <img src="./dolar.jpg" alt="Gotówka" class="hdr-icon" onerror="this.style.display='none'">
+          <img src="./dolar.jpg" alt="Gotówka" class="hdr-icon" onerror="lcIconFallback(this)">
           <span class="action-title-stack"><span>Serwisowe wrzuty monet (bieżący okres)</span><span class="action-machine-line js-active-machine-name"></span></span>
         </span>
         <span class="action-row-right">
@@ -2804,7 +2837,7 @@
     <div id="refundsMeterBox" class="meter-box">
       <div class="action-row-header">
         <span class="action-row-title hdr-with-icon">
-          <img src="./dolar.jpg" alt="Gotówka" class="hdr-icon" onerror="this.style.display='none'">
+          <img src="./dolar.jpg" alt="Gotówka" class="hdr-icon" onerror="lcIconFallback(this)">
           <span class="action-title-stack"><span>Zwroty (bieżący okres)</span><span class="action-machine-line js-active-machine-name"></span></span>
         </span>
         <span class="action-row-right">
@@ -4224,19 +4257,50 @@
     let lcSoundEnabled = (() => { try { return localStorage.getItem(LC_SOUND_KEY) !== "0"; } catch (e) { return true; } })();
     let lcAudioCtx = null, lcToastTimer = null;
 
+    /* U74: wspólny start dźwięku. iPhone potrafi „uśpić” dźwięk (pierwsze dotknięcie, powrót z tła, telefon) —
+       wtedy najpierw budzimy go (resume) i dopiero po przebudzeniu gramy, zamiast grać w uśpiony kontekst (stąd brak dźwięku „co któryś raz”). */
+    function lcAudioRun(play) {
+      if (!lcSoundEnabled) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!lcAudioCtx || lcAudioCtx.state === "closed") lcAudioCtx = new Ctx();
+        const c = lcAudioCtx;
+        if (c.state === "running") { play(c); return; }
+        const p = c.resume();
+        if (p && p.then) p.then(() => { if (c.state === "running") { try { play(c); } catch (e) {} } }).catch(() => {});
+      } catch (e) {}
+    }
+    // U74: odblokowanie dźwięku przy pierwszym prawdziwym dotknięciu (iOS wymaga końca dotyku / kliknięcia) i po powrocie do aplikacji
+    (function lcAudioUnlock() {
+      const unlock = () => {
+        if (!lcSoundEnabled) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!lcAudioCtx || lcAudioCtx.state === "closed") lcAudioCtx = new Ctx();
+          const c = lcAudioCtx;
+          if (c.state === "running") return;
+          const r = c.resume(); if (r && r.catch) r.catch(() => {});
+          const buf = c.createBuffer(1, 1, 22050), src = c.createBufferSource();   // cichutki impuls „budzi” dźwięk na iPhonie
+          src.buffer = buf; src.connect(c.destination); src.start(0);
+        } catch (e) {}
+      };
+      try {
+        ["touchend", "click", "keydown"].forEach(t => document.addEventListener(t, unlock, { capture: true, passive: true }));
+        document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && lcAudioCtx && lcAudioCtx.state !== "running") { try { lcAudioCtx.resume().catch(() => {}); } catch (e) {} } });
+      } catch (e) {}
+    })();
+
     /* Dźwięk #1: „Miękki silikon” (160Hz -> 95Hz, 55ms) + delikatna wibracja */
     function lcPlaySoftSilicone() {
       if (!lcSoundEnabled) return;
       try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
-      try {
-        const AudioContextRef = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextRef) return;
-        if (!lcAudioCtx) lcAudioCtx = new AudioContextRef();
-        if (lcAudioCtx.state === "suspended") lcAudioCtx.resume();
-        const now = lcAudioCtx.currentTime;
-        const osc = lcAudioCtx.createOscillator();
-        const filter = lcAudioCtx.createBiquadFilter();
-        const gain = lcAudioCtx.createGain();
+      lcAudioRun(c => {
+        const now = c.currentTime + 0.002;
+        const osc = c.createOscillator();
+        const filter = c.createBiquadFilter();
+        const gain = c.createGain();
         osc.type = "sine";
         osc.frequency.setValueAtTime(160, now);
         osc.frequency.exponentialRampToValueAtTime(95, now + 0.055);
@@ -4247,10 +4311,10 @@
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
         osc.connect(filter);
         filter.connect(gain);
-        gain.connect(lcAudioCtx.destination);
+        gain.connect(c.destination);
         osc.start(now);
         osc.stop(now + 0.06);
-      } catch (e) {}
+      });
     }
 
     // U55: „tyknięcie” przez systemowy przełącznik usunięte — na iPhonie (Chrome) nie dawało wibracji i najpewniej wyciszało dźwięk.
@@ -4258,14 +4322,10 @@
     // U58: dźwięk przycisków trybów — „Miękki silikon” z kodu od użytkownika (210→92 Hz, głośność 0,132); wspólny przełącznik „Dźwięk”
     function lcModeClick() {
       if (!lcSoundEnabled) return;
-      try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        if (!lcAudioCtx) lcAudioCtx = new Ctx();
-        if (lcAudioCtx.state === "suspended") lcAudioCtx.resume();
-        const now = lcAudioCtx.currentTime;
-        const osc = lcAudioCtx.createOscillator();
-        const gain = lcAudioCtx.createGain();
+      lcAudioRun(c => {
+        const now = c.currentTime + 0.002;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
         osc.type = "sine";
         osc.frequency.setValueAtTime(210, now);
         osc.frequency.exponentialRampToValueAtTime(92, now + 0.045);
@@ -4273,10 +4333,10 @@
         gain.gain.linearRampToValueAtTime(0.132, now + 0.006);
         gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.055);
         osc.connect(gain);
-        gain.connect(lcAudioCtx.destination);
+        gain.connect(c.destination);
         osc.start(now);
         osc.stop(now + 0.06);
-      } catch (e) {}
+      });
     }
     // dźwięk przed przełączeniem trybu (nasłuch w fazie przechwytywania — gra, zanim aplikacja przerysuje ekran)
     try {
@@ -4288,15 +4348,11 @@
 
     function lcNavClick() {
       if (!lcSoundEnabled) return;
-      try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        if (!lcAudioCtx) lcAudioCtx = new Ctx();
-        if (lcAudioCtx.state === "suspended") lcAudioCtx.resume();
-        const now = lcAudioCtx.currentTime;
-        const osc = lcAudioCtx.createOscillator();
-        const filter = lcAudioCtx.createBiquadFilter();
-        const gain = lcAudioCtx.createGain();
+      lcAudioRun(c => {
+        const now = c.currentTime + 0.002;
+        const osc = c.createOscillator();
+        const filter = c.createBiquadFilter();
+        const gain = c.createGain();
         osc.type = "sine";
         osc.frequency.setValueAtTime(162, now);
         osc.frequency.exponentialRampToValueAtTime(96, now + 0.055);
@@ -4308,10 +4364,10 @@
         gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.055);
         osc.connect(filter);
         filter.connect(gain);
-        gain.connect(lcAudioCtx.destination);
+        gain.connect(c.destination);
         osc.start(now);
         osc.stop(now + 0.06);
-      } catch (err) {}
+      });
     }
 
     function lcBounce(el) {
@@ -6212,7 +6268,7 @@
         html += `<div id="tierBox${n}" class="tier-box">
           <div class="block-top-bar">
             <span class="block-top-title meter-big-title">
-              <img src="./gift.jpg" alt="Nagrody" class="hdr-icon" onerror="this.style.display='none'">
+              <img src="./gift.jpg" alt="Nagrody" class="hdr-icon" onerror="lcIconFallback(this)">
               <span class="prize-tile-stack"><span>Nagroda ${n}</span><span id="${p}PrizeNameDesc" class="prize-tile-desc hidden"></span></span>
             </span>
             <span id="${p}CostSub" class="block-top-meta">koszt: 0</span>
@@ -6351,7 +6407,7 @@
               const pSub = document.createElement("div");
               pSub.id = prizeRowId;
               pSub.className = "prize-sub-slot";
-              pSub.innerHTML = `<div class="block-top-bar"><span class="block-top-title meter-big-title"><img src="./gift.jpg" alt="Nagrody" class="hdr-icon" onerror="this.style.display='none'">${prizeTitleHtml}</span></div>`;
+              pSub.innerHTML = `<div class="block-top-bar"><span class="block-top-title meter-big-title"><img src="./gift.jpg" alt="Nagrody" class="hdr-icon" onerror="lcIconFallback(this)">${prizeTitleHtml}</span></div>`;
               pSub.appendChild(buildGrid2Inputs([
                 [pSColLbl, pStartKey, pZeroBadgeId, isPZeroStart],
                 [pEColLbl, pEndKey, null, false]
@@ -6370,7 +6426,7 @@
             `subCashMechRow_${idx}`, `subMechRevMsg_${idx}`,
             `<span class="station-title-stack"><span>Licznik mechaniczny</span><span class="mech-cash-sub-same">gotówki</span></span>`,
             "meter-big-title",
-            `<img src="./dolar.jpg" alt="Gotówka" class="hdr-icon" onerror="this.style.display='none'">`,
+            `<img src="./dolar.jpg" alt="Gotówka" class="hdr-icon" onerror="lcIconFallback(this)">`,
             "różnica: " + res.mechDiff + (res.mechReversal && !isStartMode ? " · BŁĄD: koniec < start" : ""), "subMechLbl_" + idx,
             "mechStart", "mechEnd", "Mechaniczny początkowy", "Mechaniczny końcowy",
             `subMechZeroBadge_${idx}`, isExactZeroFilled(cur.mechStart),
@@ -6385,7 +6441,7 @@
             `subCashElecRow_${idx}`, `subElecRevMsg_${idx}`,
             `<span class="station-title-stack"><span>Licznik elektroniczny</span><span class="mech-cash-sub-same">gotówki</span></span>`,
             "meter-large-plain",
-            `<img src="./dolar.jpg" alt="Gotówka" class="hdr-icon" onerror="this.style.display='none'">`,
+            `<img src="./dolar.jpg" alt="Gotówka" class="hdr-icon" onerror="lcIconFallback(this)">`,
             "różnica: " + res.elecDiff + (res.elecReversal && !isStartMode ? " · BŁĄD: koniec < start" : ""), "subElecLbl_" + idx,
             "elecStart", "elecEnd", "Elektroniczny początkowy", "Elektroniczny końcowy",
             `subElecZeroBadge_${idx}`, isExactZeroFilled(cur.elecStart),
