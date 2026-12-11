@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#111111">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="LC TEST">
-  <title>Lucky Cash TEST C43</title>
+  <title>Lucky Cash TEST C45</title>
   <script>
     // U77: ikony PNG z przezroczystym tłem. Jeśli plik się nie wczyta, próbujemy kolejnych nazw (wielkość liter, JPG),
     // a na końcu starej ikony — nigdy puste miejsce. JPG z czarnym tłem jest powiększany i przycinany do ramki, PNG pokazujemy w całości.
@@ -1532,13 +1532,13 @@
     .mode-start #confirmSaveBtn, .mode-end #confirmSaveBtn { background: var(--m-grad); color: var(--m-on); }
     .mode-start #confirmSaveBtn:active:not(:disabled), .mode-end #confirmSaveBtn:active:not(:disabled) { background: var(--m-hover); }
     #confirmSaveBtn { position: sticky; bottom: 10px; z-index: 15; box-shadow: 0 8px 22px rgba(0,0,0,.55); }
-    /* U68/U70: „Zapisz” gotowy do zapisu — bez powiększania, od spodu płynnie zapala się delikatna czerwona poświata */
-    #confirmSaveBtn.lc-save-ready { animation: lcSaveGlow 2.4s ease-in-out infinite; }
-    @keyframes lcSaveGlow {
-      0%, 100% { box-shadow: 0 8px 22px rgba(0,0,0,.5), 0 12px 24px -8px rgba(239, 68, 68, 0.32), inset 0 1px 0 rgba(255,255,255,.2); }
-      50% { box-shadow: 0 8px 22px rgba(0,0,0,.4), 0 16px 34px -4px rgba(239, 68, 68, 0.78), 0 5px 14px rgba(220, 38, 38, 0.5), inset 0 1px 0 rgba(255,255,255,.3); }
+    /* U93: „Zapisz” gotowy do zapisu — pulsująca różowa obwódka jak „Usuń punkt” (ciemna przerwa + różowy pierścień); na co dzień bez obwódki */
+    #confirmSaveBtn.lc-save-ready { animation: lcSavePink 1.5s ease-in-out infinite; }
+    @keyframes lcSavePink {
+      0%, 100% { box-shadow: 0 8px 22px rgba(0,0,0,.5), 0 0 0 2px #0f172a, 0 0 0 3.5px rgba(244, 114, 182, 0.5); }
+      50% { box-shadow: 0 8px 22px rgba(0,0,0,.45), 0 0 0 2px #0f172a, 0 0 0 5px #f472b6, 0 0 18px 5px rgba(236, 72, 153, 0.55); }
     }
-    @media (prefers-reduced-motion: reduce) { #confirmSaveBtn.lc-save-ready { animation: none; box-shadow: 0 8px 22px rgba(0,0,0,.4), 0 16px 34px -4px rgba(239, 68, 68, 0.78); } }
+    @media (prefers-reduced-motion: reduce) { #confirmSaveBtn.lc-save-ready { animation: none; box-shadow: 0 8px 22px rgba(0,0,0,.45), 0 0 0 2px #0f172a, 0 0 0 4px #f472b6; } }
     #confirmSaveBtn:disabled { opacity: 1 !important; background: #334155 !important; color: #94a3b8 !important; filter: none !important; }
     .meter-reversal-row .block-top-meta { color: #fecaca !important; }
     .meter-reversal-row .block-top-bar { flex-wrap: wrap; }
@@ -1574,6 +1574,10 @@
     #yearInput, #dateInput { display: block; width: 100%; min-width: 0; max-width: 100%; height: 44px; font-size: 15px; line-height: 1.2; }
     #dateInput { -webkit-appearance: none; appearance: none; text-align: left; }
     #dateInput::-webkit-date-and-time-value { text-align: left; }
+    /* U92: „Data wpisu” wyśrodkowana w pionie jak „Rok rozliczenia” — iPhone stawia tekst pola daty u góry pola,
+       więc pole ma równy odstęp góra/dół (11 px), a sam tekst wysokość 21 px: 1,5 + 11 + 21 + 11 + 1,5 = 46 px */
+    .lc-ui #dateInput.lc-input { padding: 11px 13px; line-height: 21px; }
+    .lc-ui #dateInput.lc-input::-webkit-date-and-time-value { margin: 0; padding: 0; line-height: 21px; min-height: 21px; text-align: left; }
     /* U15: większe przyciski pod formularzem automatu */
     button.big-action { min-height: 56px; font-size: 16px; font-weight: 800; border-radius: 14px; }
     /* U8: wszystkie kafelki automatów tej samej wielkości */
@@ -1808,7 +1812,15 @@
     /* U78: powiększenie 1,55 wybrane przez użytkownika — przy nim widać całą metaliczną ramkę (dla PNG i zapasowego JPG) */
     /* U91: wielkość ikon z metaliczną ramką (dolar, prezent) — rośnie cały obrazek razem z ramką; przycięcie 1,55 zostaje stałe,
        a zaokrąglenie przycięcia rośnie razem z ikoną (1/4 boku), więc ramka nigdy się nie gubi */
-    :root { --lc-ico-zoom: 1.55; --lc-ico-size: 32px; --lc-ico-radius: calc(var(--lc-ico-size) / 4); }
+    /* U93: wielkość wybrana przez użytkownika na stałe: 42 px (ok. 7 mm) */
+    :root { --lc-ico-zoom: 1.55; --lc-ico-size: 42px; --lc-ico-radius: calc(var(--lc-ico-size) / 4); }
+    /* U93: karty „Dołóż” — ikona po lewej od nazwy, nazwa z ceną w jednej linii obok */
+    #topupActionBox .lc-card-top { display: flex; align-items: center; gap: 10px; }
+    #topupActionBox .lc-card-top .lc-card-ttl { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #topupActionBox .lc-card-ico { flex-shrink: 0; }
+    /* U93: mnożnik impulsów w nagłówku „Liczniki” po prawej (ten sam rozmiar co pod kafelkami); przy wielu stanowiskach nad „sumą różnic” */
+    .meter-title .lc-mult-line { white-space: nowrap; justify-self: end; }
+    .meter-title .lc-right-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
     .hdr-icon.lc-ico-png:not([data-lc-ico="karta"]), .hdr-icon.lc-ico-jpg:not([data-lc-ico="karta"]) { width: var(--lc-ico-size); height: var(--lc-ico-size); }
     /* U91: bez „przyjęto: …” obok tytułu liczników — różnica jest pod licznikami */
     #singleMetersSummaryLabel, .block-top-meta[id^="subPairDiff_"] { display: none !important; }
@@ -2385,11 +2397,11 @@
   <div class="lc-toast" id="lc-toast" aria-live="polite"></div>
   <div id="saveBadge" class="save-badge" aria-live="polite"></div>
   <!-- U56: górna część wg kodu „Crystal Unified” od użytkownika (nagłówek, karty, przyciski 3D); id i funkcje bez zmian -->
-  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C43 · osobne dane, nie rusza prawdziwej aplikacji</div>
+  <div style="background:#b91c1c;color:#fff;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:8px;">WERSJA TESTOWA — paczka C45 · osobne dane, nie rusza prawdziwej aplikacji</div>
   <header class="lc-header lc-ui" id="lcHeader">
     <div class="lc-header-top">
       <div class="lc-title-cluster">
-        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C43</span>
+        <h1 class="lc-app-title">Lucky Cash</h1><span class="lc-version-pill" id="lcVersionPill">TEST C45</span>
       </div>
       <button type="button" class="lc-sound-toggle" id="lcSoundBtn" aria-pressed="true"><span class="lc-sound-led"></span><span id="lcSoundText">Dźwięk: WŁ</span></button>
     </div>
@@ -2607,7 +2619,6 @@
     </div>
 
     <div id="machineButtons" class="grid2"></div>
-    <div id="pulseMultLine" class="sub" style="margin:0 0 8px;">Mnożnik impulsów: 1</div>
     <div class="hidden">
       <input id="machineNameInput" type="text" readonly onchange="safeRun(onMachineNameChange)">
       <input id="pulseMultInput" type="text" readonly placeholder="1">
@@ -2654,7 +2665,6 @@
         <span class="lbl">Nagrody i<br>serwis</span>
       </button>
     </div>
-    <div id="lcIcoTune" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;border:1px dashed #b91c1c;border-radius:12px;font-size:13px;color:#fecaca;"><span style="font-weight:800;flex-basis:100%;">TEST · wielkość ikon razem z ramką:</span><button type="button" onclick="lcIcoSize(-2)" style="min-width:44px;min-height:36px;padding:0 12px;font-size:18px;font-weight:800;border-radius:9px;background:#1e293b;color:#fff;border:1px solid #475569;">−</button><b id="lcIcoVal" style="min-width:86px;text-align:center;color:#fff;font-size:15px;">32 px</b><button type="button" onclick="lcIcoSize(2)" style="min-width:44px;min-height:36px;padding:0 12px;font-size:18px;font-weight:800;border-radius:9px;background:#1e293b;color:#fff;border:1px solid #475569;">+</button><img src="./dolar.png" data-lc-ico="dolar" class="hdr-icon lc-ico-png" alt="" onerror="lcIconFallback(this)"><img src="./gift.png" data-lc-ico="gift" class="hdr-icon lc-ico-png" alt="" onerror="lcIconFallback(this)"><script>(function(){function show(z){document.documentElement.style.setProperty("--lc-ico-size",z+"px");var e=document.getElementById("lcIcoVal");if(e)e.textContent=z+" px · "+(z*0.166).toFixed(1).replace(".",",")+" mm";}var z=32;try{var v=parseInt(localStorage.getItem("LUCKYCASH_TEST_IKONY_ROZMIAR"),10);if(v>=24&&v<=60)z=v;}catch(e){}show(z);window.lcIcoSize=function(d){z=Math.min(60,Math.max(24,z+d));try{localStorage.setItem("LUCKYCASH_TEST_IKONY_ROZMIAR",String(z));}catch(e){}show(z);};})();</script></div>
     <div id="modePill" class="mode-pill"><span class="mode-dot"></span><span id="modePillText">Tryb</span></div>
     <div id="svcInfoLine" class="svc-info hidden"></div>
     <div id="modeBanner" class="hidden"><strong id="modeTitle"></strong><span id="modeDesc"></span></div>
@@ -2716,6 +2726,7 @@
       <div class="meter-title mt-grid">
         <span class="meters-main-title"><span>Liczniki</span><span class="machine-tag js-active-machine-name"></span></span>
         <span id="singleMetersSummaryLabel" class="sub meter-title-right" style="margin:0;">przyjęto: 0</span>
+        <span id="pulseMultLine" class="sub meter-title-right lc-mult-line" style="margin:0;">Mnożnik impulsów: 1</span>
       </div>
 
       <div class="counter-slot-box">
@@ -2820,7 +2831,7 @@
     <div id="multiMetersWrap" class="meter-box hidden">
       <div class="meter-title mt-grid">
         <span id="multiMetersTitle" class="meters-main-title">Liczniki automatu</span>
-        <span id="multiMetersDiffLabel" class="sub meter-title-right" style="margin:0;">suma różnic: 0</span>
+        <span class="meter-title-right lc-right-stack"><span id="pulseMultLineMulti" class="sub lc-mult-line" style="margin:0;">Mnożnik impulsów: 1</span><span id="multiMetersDiffLabel" class="sub meter-title-right" style="margin:0;">suma różnic: 0</span></span>
       </div>
       <div id="multiMetersList"></div>
     </div>
@@ -4575,7 +4586,8 @@
         const a = added(r.key);
         const nr = r.bn ? "" : "Nagroda " + (i + 1);
         return '<article class="lc-card" data-tier="' + r.key + '" data-step="' + step + '" data-default-btn="' + escapeHtml(defLabel) + '" data-added-unit="' + addedUnit + '" data-name="' + escapeHtml(r.title) + '"' + (r.bn ? ' data-banknotes="1"' : "") + ">" +
-          '<div class="lc-card-top"><strong>' + escapeHtml(r.title) + "</strong>" + (r.bn ? "" : ' <span class="lc-card-price">· ' + escapeHtml(fmtPln(r.price)) + "/szt.</span>") + "</div>" +
+          '<div class="lc-card-top">' + (r.bn ? '<img src="./dolar.png" data-lc-ico="dolar" alt="" class="hdr-icon lc-ico-png lc-card-ico" onerror="lcIconFallback(this)">' : '<img src="./gift.png" data-lc-ico="gift" alt="" class="hdr-icon lc-ico-png lc-card-ico" onerror="lcIconFallback(this)">') +   // U93: ikona jak w „Odczycie liczników”
+            '<span class="lc-card-ttl"><strong>' + escapeHtml(r.title) + "</strong>" + (r.bn ? "" : ' <span class="lc-card-price">· ' + escapeHtml(fmtPln(r.price)) + "/szt.</span>") + "</span></div>" +
           '<div class="lc-card-bottom">' +
             '<div class="lc-info-col">' +
               '<div class="lc-added-text dolozono-crystal-sky' + (a > 0 ? " is-active" : "") + '">Dołożono: +' + escapeHtml(lcFmtNum(a)) + " " + addedUnit + "</div>" +
@@ -4590,9 +4602,7 @@
       }).join("");
       box.innerHTML = '<section class="lc-rewards-box" data-sig="' + escapeHtml(sig) + '">' +
         '<div class="lc-header-row"><div class="lc-title-col"><h2 class="lc-section-title">Fizyczne nagrody</h2>' +
-          '<span class="lc-machine-name">' + escapeHtml(normalizeLegacyMachineName(st.activeMachine)) + "</span></div>" +
-          '<button type="button" class="lc-sound-toggle' + (lcSoundEnabled ? "" : " is-muted") + '" id="lc-sound-toggle" aria-pressed="' + (lcSoundEnabled ? "true" : "false") + '">' +
-          '<span class="lc-sound-dot"></span><span id="lc-sound-label">Dźwięk: ' + (lcSoundEnabled ? "WŁ" : "WYŁ") + "</span></button></div>" +
+          '<span class="lc-machine-name">' + escapeHtml(normalizeLegacyMachineName(st.activeMachine)) + "</span></div></div>" +   // U93: dźwięk tylko na samej górze aplikacji
         '<div class="lc-cards-stack">' + cards + "</div></section>";
       Object.keys(keep).forEach(id => { const el = document.getElementById(id); if (el) { el.value = keep[id]; lcSyncBtnLabel(el.closest(".lc-card"), false); } });
       if (focusedId) { const el = document.getElementById(focusedId); if (el) { try { el.focus({ preventScroll: true }); } catch (e) {} lcSyncBtnLabel(el.closest(".lc-card"), true); } }
@@ -6733,7 +6743,7 @@
       // U63: liczniki podświetlone przez cały czas edycji zapisanego wpisu
       ["standardMetersWrap", "multiMetersWrap"].forEach(id => { const el = document.getElementById(id); if (el) { el.classList.toggle("is-edit-focus", !!editingRecordId); if (!editingRecordId) el.classList.remove("is-edit-pulse"); } });
       if (saveBtn) saveBtn.textContent = editingRecordId ? "Zapisz poprawiony wpis" : (st.phase === "start" ? "Zapisz stan początkowy i następny" : "Zapisz odczyt i następny");
-      { const ml = document.getElementById("pulseMultLine"); if (ml) ml.textContent = "Mnożnik impulsów: " + String(st.pulseMult === "" ? spec.mult : st.pulseMult); }
+      { const mt = "Mnożnik impulsów: " + String(st.pulseMult === "" ? spec.mult : st.pulseMult); ["pulseMultLine", "pulseMultLineMulti"].forEach(id => { const ml = document.getElementById(id); if (ml) ml.textContent = mt; }); }   // U93: w nagłówku „Liczniki”
 
       renderDynamicMachineSections();
     }
