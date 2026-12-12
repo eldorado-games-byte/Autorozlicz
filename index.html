@@ -560,6 +560,48 @@
     }
     .pref-drawer.hidden { display: none; }
 
+    /* Tryb podglądu na żywo przy otwartych ustawieniach ⚙: kafelki na górze, suwaki na dole pod kciukiem! */
+    .screen--select.is-prefs-open .select-header {
+      order: 1;
+      padding-bottom: 4px;
+    }
+    .screen--select.is-prefs-open .point-hero-btn,
+    .screen--select.is-prefs-open .top-action-row,
+    .screen--select.is-prefs-open .status-strip {
+      display: none;
+    }
+    .screen--select.is-prefs-open .select-scroll {
+      order: 2;
+      flex: 0 0 33dvh;
+      min-height: 192px;
+      max-height: 245px;
+      padding: 6px 15px 8px;
+      border-bottom: 1.5px solid rgba(56, 189, 248, 0.28);
+      background: #07090D;
+    }
+    .screen--select.is-prefs-open .select-scroll .step-row,
+    .screen--select.is-prefs-open .select-scroll .pwa-hint {
+      display: none;
+    }
+    .screen--select.is-prefs-open .pref-drawer {
+      order: 3;
+      flex: 1 1 auto;
+      max-height: none;
+      margin: 0;
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+      border-bottom: none;
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 18px);
+    }
+    .screen--select.is-prefs-open .select-dock-footer {
+      display: none;
+    }
+    .screen--select.is-prefs-open.is-tab-layout .select-dock-footer {
+      display: block;
+      order: 4;
+    }
+
     .drawer-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -2396,6 +2438,23 @@
 
         <!-- ZAKŁADKA 1: ŚWIATŁO LED, STATUSY, WYMIARY, SOCZEWKA 3D I STRUMIEŃ -->
         <div class="drawer-pane" id="paneLed">
+          <div class="pref-block">
+            <span class="pref-lbl">Źródło kafelków na ekranie</span>
+            <div class="mini-seg" id="tileSourceSeg">
+              <button type="button" data-tsrc="v4" class="is-on">Generator v4</button>
+              <button type="button" data-tsrc="github">Pliki SVG (GitHub)</button>
+            </div>
+          </div>
+
+          <div class="pref-block" id="ghGreenModeBlock">
+            <span class="pref-lbl">Zielony (Odczyt ✓) z GitHuba</span>
+            <div class="mini-seg" id="ghGreenModeSeg">
+              <button type="button" data-ghg="mix" class="is-on">v1 + Puls</button>
+              <button type="button" data-ghg="static">Statyczny v1</button>
+              <button type="button" data-ghg="pulse">Pulsujący</button>
+            </div>
+          </div>
+
           <div class="st-edit-bar">
             <div class="mini-seg" id="lampEditSeg">
               <button type="button" data-lkey="init">Spis.</button>
@@ -2496,8 +2555,34 @@
           </div>
         </div>
 
-        <!-- ZAKŁADKA 2: 3 STREFY POŚWIAT + PULSOWANIE I CZĘSTOTLIWOŚĆ -->
+        <!-- ZAKŁADKA 2: PULSOWANIE I CZĘSTOTLIWOŚĆ + 3 STREFY POŚWIAT -->
         <div class="drawer-pane hidden" id="paneGlow">
+          <span class="studio-sec-tag studio-sec-tag--green">D. Pulsowanie i częstotliwość (SVG)</span>
+          <div class="mini-seg" id="v4PulseModeSeg">
+            <button type="button" data-pm="none">Stałe</button>
+            <button type="button" data-pm="breath" class="is-on">Oddech</button>
+            <button type="button" data-pm="dynamic">Puls</button>
+            <button type="button" data-pm="double">2x Błysk</button>
+            <button type="button" data-pm="wave">Fala</button>
+          </div>
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Częstotliwość pulsowania</span><span class="br-val" id="valV4Hz">0.65 Hz (1.54 s)</span></div>
+            <input type="range" class="br-slider" data-v4="pulseHz" min="0.20" max="3.00" step="0.05" value="0.65">
+          </div>
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Min. jasność w dołku</span><span class="br-val" id="valV4PMin">28%</span></div>
+            <input type="range" class="br-slider" data-v4="pulseMinPct" min="0" max="85" step="1" value="28">
+          </div>
+          <div class="pulse-target-row">
+            <button type="button" class="ptg-btn is-on" data-ptg="pulseTargetCore">Rdzeń</button>
+            <button type="button" class="ptg-btn is-on" data-ptg="pulseTargetBeam">Strumień</button>
+            <button type="button" class="ptg-btn is-on" data-ptg="pulseTargetFrames">Ramki</button>
+          </div>
+          <div class="drawer-actions">
+            <button type="button" class="drawer-act-btn drawer-act-btn--sky" id="v4AnimPlayBtn">Animacja: PLAY</button>
+            <button type="button" class="drawer-act-btn" id="v4PulseOnlySelBtn">Puls: Tylko aktywny</button>
+          </div>
+
           <span class="studio-sec-tag">A. Poświata wokół samego LEDa</span>
           <div class="br-card">
             <div class="br-head"><span class="br-lbl">Intensywność poświaty LED</span><span class="br-val" id="valV4HaloInt">70%</span></div>
@@ -2540,31 +2625,6 @@
             <input type="range" class="br-slider" data-v4="innerGlowReach" min="10" max="100" step="1" value="40">
           </div>
 
-          <span class="studio-sec-tag studio-sec-tag--green">D. Pulsowanie i częstotliwość (SVG)</span>
-          <div class="mini-seg" id="v4PulseModeSeg">
-            <button type="button" data-pm="none">Stałe</button>
-            <button type="button" data-pm="breath" class="is-on">Oddech</button>
-            <button type="button" data-pm="dynamic">Puls</button>
-            <button type="button" data-pm="double">2x Błysk</button>
-            <button type="button" data-pm="wave">Fala</button>
-          </div>
-          <div class="br-card">
-            <div class="br-head"><span class="br-lbl">Częstotliwość pulsowania</span><span class="br-val" id="valV4Hz">0.65 Hz (1.54 s)</span></div>
-            <input type="range" class="br-slider" data-v4="pulseHz" min="0.20" max="3.00" step="0.05" value="0.65">
-          </div>
-          <div class="br-card">
-            <div class="br-head"><span class="br-lbl">Min. jasność w dołku</span><span class="br-val" id="valV4PMin">28%</span></div>
-            <input type="range" class="br-slider" data-v4="pulseMinPct" min="0" max="85" step="1" value="28">
-          </div>
-          <div class="pulse-target-row">
-            <button type="button" class="ptg-btn is-on" data-ptg="pulseTargetCore">Rdzeń</button>
-            <button type="button" class="ptg-btn is-on" data-ptg="pulseTargetBeam">Strumień</button>
-            <button type="button" class="ptg-btn is-on" data-ptg="pulseTargetFrames">Ramki</button>
-          </div>
-          <div class="drawer-actions">
-            <button type="button" class="drawer-act-btn drawer-act-btn--sky" id="v4AnimPlayBtn">Animacja: PLAY</button>
-            <button type="button" class="drawer-act-btn" id="v4PulseOnlySelBtn">Puls: Tylko aktywny</button>
-          </div>
         </div>
 
         <!-- ZAKŁADKA 3: ZEWNĘTRZNA RAMKA 3D + WNĘTRZE KAFELKA -->
@@ -3269,7 +3329,9 @@
 
       function defaultVisualConfig() {
         return {
-          lampPos: "half", // "half" (połowa u góry, połowa z lewej) | "top" | "left"
+          tileSource: "v4",     // "v4" (wbudowany generator) | "github" (Twoje 4 pliki SVG z GitHuba)
+          ghGreenMode: "mix",   // "mix" (zielonystatycyv1 + Zielonypuls) | "static" | "pulse"
+          lampPos: "half",      // "half" (połowa u góry, połowa z lewej) | "top" | "left"
           lamps: {
             init: { on: false, presetId: "standby_off",   ledColor: "#475569", coreColor: "#64748b", glowColor: "#334155", syncGlow: true },
             read: { on: true,  presetId: "spinwin_blue",  ledColor: "#38bdf8", coreColor: "#e0f2fe", glowColor: "#0ea5e9", syncGlow: true },
@@ -3337,7 +3399,7 @@
       function loadVisualConfig() {
         var def = defaultVisualConfig();
         try {
-          var raw = localStorage.getItem("lc_v4_studio_v1");
+          var raw = localStorage.getItem("lc_v4_studio_v3");
           if (!raw) return def;
           var p = JSON.parse(raw);
           if (!p || typeof p !== "object") return def;
@@ -3835,6 +3897,111 @@
         };
       }
 
+      // ===== LOADER PLIKÓW SVG Z GITHUBA (Z IZOLACJĄ ID DLA SAFARI iOS) =====
+      var GITHUB_SVG_FILES = {
+        init:       "Szaryzgaszonyv1.svg",
+        read:       "Pomarańczstatyczny.svg",
+        doneStatic: "zielonystatycyv1.svg",
+        donePulse:  "Zielonypuls.svg"
+      };
+      var GITHUB_SVG_CACHE = {};
+      var GITHUB_SVG_LOADING = false;
+
+      function preloadGithubSvgs() {
+        if (GITHUB_SVG_LOADING) return;
+        GITHUB_SVG_LOADING = true;
+        var names = Object.keys(GITHUB_SVG_FILES).map(function (k) { return GITHUB_SVG_FILES[k]; });
+        var pending = names.length;
+        names.forEach(function (fname) {
+          if (GITHUB_SVG_CACHE[fname]) {
+            pending--;
+            return;
+          }
+          var url = encodeURI("./" + fname) + "?v=1";
+          fetch(url).then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.text();
+          }).then(function (txt) {
+            if (txt && txt.indexOf("<svg") !== -1) {
+              GITHUB_SVG_CACHE[fname] = txt;
+              refreshTileFramesOnly();
+            }
+          }).catch(function () {
+            // Fallback do generatora v4 jeśli plik nie jest jeszcze dostępny
+          }).finally(function () {
+            pending--;
+          });
+        });
+      }
+
+      // Izoluje wszystkie id="...", url(#...), #id oraz @keyframes wewnątrz wczytanego SVG, żeby 19 kafelków nie gryzło się w Safari!
+      function scopeExternalSvg(rawSvg, uid, v, lampCfg) {
+        var s = String(rawSvg || "").trim();
+        var svgIdx = s.indexOf("<svg");
+        if (svgIdx > 0) s = s.slice(svgIdx);
+
+        // Zbierz wszystkie unikalne id w pliku SVG
+        var ids = [];
+        s.replace(/\bid="([^"]+)"/g, function (_, id) {
+          if (ids.indexOf(id) === -1) ids.push(id);
+          return _;
+        });
+        // Zmień nazwy id oraz odwołań url(#id) i href="#id"
+        ids.forEach(function (id) {
+          var escId = id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          var newId = uid + "-" + id;
+          s = s.replace(new RegExp('id="' + escId + '"', "g"), 'id="' + newId + '"');
+          s = s.replace(new RegExp('url\\(#' + escId + '\\)', "g"), 'url(#' + newId + ')');
+          s = s.replace(new RegExp('href="#' + escId + '"', "g"), 'href="#' + newId + '"');
+        });
+
+        // Zaktualizuj kolory i --pulse-dur na żywo z suwaków i próbników!
+        var durStr = v4f2(1.0 / Math.max(0.2, v.pulseHz || 0.65)) + "s";
+        var playStyle = v.animPlaying ? "" : "animation-play-state:paused !important;";
+        s = s.replace(/--pulse-dur\s*:\s*[^;}\n]+/g, "--pulse-dur: " + durStr);
+        if (lampCfg && lampCfg.ledColor) {
+          var gCol = lampCfg.syncGlow ? lampCfg.ledColor : (lampCfg.glowColor || lampCfg.ledColor);
+          s = s.replace(/--led-color\s*:\s*[^;}\n]+/g, "--led-color: " + lampCfg.ledColor);
+          s = s.replace(/--core-color\s*:\s*[^;}\n]+/g, "--core-color: " + (lampCfg.coreColor || lampCfg.ledColor));
+          s = s.replace(/--glow-color\s*:\s*[^;}\n]+/g, "--glow-color: " + gCol);
+        }
+        if (playStyle) {
+          s = s.replace("</style>", " *{" + playStyle + "}</style>");
+        }
+
+        // Dodaj klasę warstwy ramki i zachowaj proporcje 210x100
+        s = s.replace(/<svg\b([^>]*)>/, function (m, attrs) {
+          var clean = attrs.replace(/\sclass="[^"]*"/g, "").replace(/\spreserveAspectRatio="[^"]*"/g, "");
+          return '<svg class="svg-frame-layer" preserveAspectRatio="xMidYMid meet" overflow="visible" aria-hidden="true"' + clean + '>';
+        });
+        return s;
+      }
+
+      function getGithubSvgForTile(idx, stKey, isSelected) {
+        var v = state.vis;
+        if (v.tileSource !== "github") return null;
+        // Zaznaczony kafelek zachowuje złotą ramkę 3D z v4 (żeby było wyraźnie widać, który automat jest wybrany)
+        if (isSelected) return null;
+
+        var fname = GITHUB_SVG_FILES.init;
+        if (stKey === "to_read") {
+          fname = GITHUB_SVG_FILES.read;
+        } else if (stKey === "read_done") {
+          if (v.ghGreenMode === "pulse") {
+            fname = GITHUB_SVG_FILES.donePulse;
+          } else if (v.ghGreenMode === "static") {
+            fname = GITHUB_SVG_FILES.doneStatic;
+          } else {
+            // Tryb "v1 + Puls": parzyste zielone statyczne v1, nieparzyste zielone pulsujące (od razu widać oba!)
+            fname = (idx % 2 === 1) ? GITHUB_SVG_FILES.donePulse : GITHUB_SVG_FILES.doneStatic;
+          }
+        }
+        var raw = GITHUB_SVG_CACHE[fname];
+        if (!raw) return null;
+        var stMap = stKey === "read_done" ? "done" : (stKey === "to_read" ? "read" : "init");
+        return scopeExternalSvg(raw, "gh" + idx, v, v.lamps[stMap]);
+      }
+
       // Kompletny generator kafelka SVG v4 (Ramka 3D + Wnętrze + Światło LED + Strumień + 3 Poświaty + Pulsowanie)
       function buildTileSvgMarkup(uid, mode, isSelected, stKey, isExport) {
         var v = state.vis;
@@ -4067,7 +4234,7 @@
         });
 
         refreshTileFramesOnly();
-        try { localStorage.setItem("lc_v4_studio_v1", JSON.stringify(v)); } catch (e) {}
+        try { localStorage.setItem("lc_v4_studio_v3", JSON.stringify(v)); } catch (e) {}
       }
 
       function refreshTileFramesOnly() {
@@ -4084,8 +4251,13 @@
           btn.classList.toggle("machine-tile--left", mode === "left");
           var oldSvg = btn.querySelector("svg.svg-frame-layer");
           if (oldSvg) {
+            var extSvg = getGithubSvgForTile(idx, st, isSel);
+            if (extSvg) {
+              btn.classList.add("machine-tile--top");
+              btn.classList.remove("machine-tile--left");
+            }
             var tmp = document.createElement("div");
-            tmp.innerHTML = buildTileSvgMarkup("m" + idx, mode, isSel, st, false);
+            tmp.innerHTML = extSvg || buildTileSvgMarkup("m" + idx, mode, isSel, st, false);
             if (tmp.firstChild) oldSvg.replaceWith(tmp.firstChild);
           }
         });
@@ -4472,10 +4644,19 @@
         document.getElementById("paneGlow").classList.toggle("hidden", state.drawerTab !== "glow");
         document.getElementById("paneFrame").classList.toggle("hidden", state.drawerTab !== "frame");
         document.getElementById("paneLayout").classList.toggle("hidden", state.drawerTab !== "layout");
+        document.getElementById("screenSelect").classList.toggle("is-tab-layout", state.drawerTab === "layout");
 
         document.querySelectorAll("#lampEditSeg button").forEach(function (b) {
           b.classList.toggle("is-on", b.getAttribute("data-lkey") === lKey);
         });
+        document.querySelectorAll("#tileSourceSeg button").forEach(function (b) {
+          b.classList.toggle("is-on", b.getAttribute("data-tsrc") === (v.tileSource || "v4"));
+        });
+        document.querySelectorAll("#ghGreenModeSeg button").forEach(function (b) {
+          b.classList.toggle("is-on", b.getAttribute("data-ghg") === (v.ghGreenMode || "mix"));
+        });
+        var ghBlk = document.getElementById("ghGreenModeBlock");
+        if (ghBlk) ghBlk.classList.toggle("hidden", (v.tileSource || "v4") !== "github");
         document.querySelectorAll("#lampPosSeg button").forEach(function (b) {
           b.classList.toggle("is-on", b.getAttribute("data-lpos") === (v.lampPos || "half"));
         });
@@ -4720,8 +4901,10 @@
             var m = item.m, idx = item.idx, st = m.status || "to_init";
             var mode = getTileLampMode(idx);
             var isSel = idx === state.machineIdx;
-            return '<button type="button" class="machine-tile machine-tile--' + mode + ' st-' + st + (isSel ? " is-selected" : "") + '" data-midx="' + idx + '">' +
-              buildTileSvgMarkup("m" + idx, mode, isSel, st, false) +
+            var extSvg = getGithubSvgForTile(idx, st, isSel);
+            var effMode = extSvg ? "top" : mode;
+            return '<button type="button" class="machine-tile machine-tile--' + effMode + ' st-' + st + (isSel ? " is-selected" : "") + '" data-midx="' + idx + '">' +
+              (extSvg || buildTileSvgMarkup("m" + idx, mode, isSel, st, false)) +
               '<span class="mt-name">' + esc(m.name) + '</span>' +
               '<span class="mt-sn">SN: ' + esc(m.sn) + '</span>' +
             '</button>';
@@ -4736,6 +4919,7 @@
           });
         });
 
+        document.getElementById("screenSelect").classList.toggle("is-prefs-open", state.prefsOpen);
         document.getElementById("prefDrawer").classList.toggle("hidden", !state.prefsOpen);
         document.getElementById("togglePrefsBtn").classList.toggle("is-open", state.prefsOpen);
         syncV4DrawerControls();
@@ -5899,6 +6083,25 @@
         });
       });
 
+      document.querySelectorAll("#tileSourceSeg button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          playClick(190);
+          state.vis.tileSource = b.getAttribute("data-tsrc");
+          if (state.vis.tileSource === "github") preloadGithubSvgs();
+          applyVisualStudio();
+          syncV4DrawerControls();
+        });
+      });
+
+      document.querySelectorAll("#ghGreenModeSeg button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          playClick(190);
+          state.vis.ghGreenMode = b.getAttribute("data-ghg");
+          applyVisualStudio();
+          syncV4DrawerControls();
+        });
+      });
+
       document.querySelectorAll("#lampPosSeg button").forEach(function (b) {
         b.addEventListener("click", function () {
           playClick(190);
@@ -6408,6 +6611,7 @@
 
       renderSelectScreen();
       applyVisualStudio();
+      preloadGithubSvgs();
     })();
   </script>
 </body>
