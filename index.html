@@ -402,8 +402,8 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 7px;
-      min-height: 86px;
+      gap: 9px;
+      min-height: 70px;
       overflow: hidden;
       transition: transform 0.09s ease, border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
@@ -454,16 +454,22 @@
 
     .mt-top {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 6px;
       margin-top: 1px;
     }
-    .mt-num {
-      font-size: 11px;
+    .mt-name {
+      font-size: 13.5px;
       font-weight: 800;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+      color: #F8FAFC;
+      min-width: 0;
+      flex: 1 1 auto;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
     .mt-sn {
       font-size: 10.5px;
@@ -471,32 +477,13 @@
       color: #93C5FD;
       letter-spacing: 0.01em;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .mt-name {
-      font-size: 14px;
-      font-weight: 800;
-      line-height: 1.2;
-      color: #F8FAFC;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      flex: 0 0 auto;
+      padding-top: 2px;
     }
     .mt-bottom {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-top: 1px;
-    }
-    .mt-meta {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      justify-content: flex-start;
     }
     .mt-badge {
       display: inline-flex;
@@ -1118,7 +1105,7 @@
       box-shadow: 0 0 14px rgba(239, 68, 68, 0.42);
     }
 
-    /* Banknoty w trybie odczytu (Stan początkowy wyżej w nagłówku + kółko wyd. pośrodku) */
+    /* Banknoty w trybie odczytu — 3 warianty ułożenia (1: Na górze · 2: Środek · 3: Szeroko) */
     .bn-end-wrap {
       position: relative;
       padding: 10px 13px 11px;
@@ -1135,26 +1122,119 @@
       background: var(--bn-accent);
     }
     .bn-end-wrap.is-active-row { background: rgba(255, 255, 255, 0.025); }
-    .bn-start-row {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      margin-bottom: 6px;
+    .bn-end-wrap .val-field {
+      width: 100%;
+      padding: 0 9px;
+      font-size: 16px;
     }
-    .bn-end-grid {
+    /* Wersja 1: Na górze (identyczny nagłówek jak w Nagrodach + idealna oś kolumn poniżej) */
+    .bn-v1-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.15fr);
       gap: 7px;
       align-items: end;
     }
-    .bn-end-grid .row-left {
-      align-self: end;
+    .bn-v1-hint {
       height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--dim);
+      text-align: right;
+      line-height: 1.2;
     }
-    .bn-end-grid .val-field {
+    /* Wersja 2: Wyśrodkowana w pionie (zero pustej góry, kompaktowy blok) */
+    .bn-v2-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.15fr);
+      gap: 7px;
+      align-items: center;
+    }
+    .bn-v2-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .bn-v2-start {
+      font-size: 11px;
+      font-weight: 700;
+      color: #6EE7B7;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bn-v2-grid .prize-mid-pill {
+      align-self: end;
+    }
+    /* Wersja 3: Nagłówek u góry + szeroka pozioma pigułka Wydano po lewej */
+    .bn-v3-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 8px;
+      align-items: end;
+    }
+    .prize-mid-pill--wide {
       width: 100%;
-      padding: 0 9px;
-      font-size: 16px;
+      flex-direction: row;
+      gap: 5px;
+      min-width: 0;
+      padding: 0 12px;
+    }
+    .prize-mid-pill--wide .pmp-cnt {
+      font-size: 11.5px;
+      font-weight: 700;
+      opacity: 0.88;
+    }
+    .prize-mid-pill--wide .pmp-cost {
+      font-size: 13px;
+      font-weight: 800;
+      opacity: 1;
+    }
+
+    /* Dyskretny przełącznik 3 wersji układu banknotów bezpośrednio pod kartą nagród */
+    .bn-ver-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: -3px 2px 11px;
+      padding: 5px 8px;
+      border-radius: 11px;
+      background: rgba(16, 185, 129, 0.06);
+      border: 1px dashed rgba(52, 211, 153, 0.24);
+    }
+    .bn-ver-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #6EE7B7;
+      white-space: nowrap;
+    }
+    .bn-ver-btns {
+      display: inline-flex;
+      gap: 4px;
+    }
+    .bn-ver-btn {
+      height: 25px;
+      padding: 0 8px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(15, 23, 42, 0.72);
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .bn-ver-btn.is-on {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: rgba(52, 211, 153, 0.62);
+      color: #ECFDF5;
     }
 
     .diff-pill {
@@ -1623,30 +1703,14 @@
       align-items: center;
     }
 
-    /* ===== PASEK ZAPISU (NAD KLAWIATURĄ TYLKO NA OSTATNIEJ POZYCJI DO WPISANIA, LUB GDY KLAWIATURA SCHOWANA) ===== */
-    @keyframes saveBarReveal {
-      from { opacity: 0; transform: translateY(8px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .entry-save-bar {
-      flex: 0 0 auto;
-      background: rgba(11, 14, 20, 0.96);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-top: 1px solid var(--hairline);
-      padding: 9px 13px calc(env(safe-area-inset-bottom, 0px) + 10px);
-      z-index: 35;
-    }
-    body.mode-service .entry-save-bar { display: none; }
-    body.kbd-open:not(.on-last-field) .entry-save-bar { display: none; }
-    body.kbd-open.on-last-field .entry-save-bar {
-      display: block;
-      padding: 8px 13px 8px;
-      animation: saveBarReveal 0.16s ease-out;
+    /* ===== PRZYCISK ZAPISU NA DOLE LISTY (ZAWSZE DOSTĘPNY PO PRZEWINIĘCIU, TAKŻE PRZY OTWARTEJ KLAWIATURZE) ===== */
+    .entry-save-wrap {
+      margin-top: 12px;
+      padding: 2px 0 8px;
     }
     .cta-btn {
       width: 100%;
-      height: 50px;
+      height: 52px;
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 14px;
       background: var(--cta-grad);
@@ -1891,11 +1955,6 @@
         <div id="entryRoot"></div>
       </main>
 
-      <!-- Pasek zapisu: chowa się przy wpisywaniu wcześniejszych pól; wyskakuje nad klawiaturą dopiero na ostatniej pozycji -->
-      <footer class="entry-save-bar" id="entrySaveBar">
-        <button type="button" class="cta-btn" id="saveBtn">Zapisz odczyt i następny</button>
-      </footer>
-
       <!-- KLAWIATURA BANKOWA 3x4: CZYSTA GÓRA · LEWO: SCHOWAJ ⌄ · ŚRODEK: 0 · PRAWO: KASUJ ⌫ -->
       <section class="custom-kbd" id="customKbd" aria-label="Klawiatura numeryczna">
         <div class="kbd-grid">
@@ -2081,6 +2140,7 @@
         view: "grouped",   // "grouped" | "list" | "split"
         machineIdx: 0,
         statusFilter: null, // null | "to_init" | "init_done" | "to_read" | "read_done"
+        bnLayout: "top",    // "top" | "center" | "wide"
         prefsOpen: false,
         sound: true,
         activeBind: null
@@ -2279,18 +2339,13 @@
             var idx = item.idx;
             var st = m.status || "to_init";
             var sm = STATUS_META[st] || STATUS_META.to_init;
-            var shortMeta = m.prizes.length > 0
-              ? (m.stations.length > 1 ? m.stations.length + " stan." : m.prizes.length + (m.prizes.length === 1 ? " nagr." : " nagr."))
-              : "bez nagr.";
             return '<button type="button" class="machine-tile st-' + st + (idx === state.machineIdx ? " is-selected" : "") + '" data-midx="' + idx + '">' +
               '<div class="mt-top">' +
-                '<span class="mt-num">#' + (idx + 1) + '</span>' +
+                '<span class="mt-name">' + esc(m.name) + '</span>' +
                 '<span class="mt-sn">' + esc(m.sn) + '</span>' +
               '</div>' +
-              '<span class="mt-name">' + esc(m.name) + '</span>' +
               '<div class="mt-bottom">' +
                 '<span class="mt-badge mt-badge--' + st + '">' + esc(sm.short) + '</span>' +
-                '<span class="mt-meta">' + esc(shortMeta) + '</span>' +
               '</div>' +
             '</button>';
           }).join("");
@@ -2635,37 +2690,99 @@
             '</div>';
           } else {
             var bCls = !bnHasTyped ? "is-idle" : (bnSpent < 0 ? "is-err" : (bnSpent > 0 ? "is-lit-bn" : "is-ok"));
-            html += '<div class="bn-end-wrap" data-row-bind="' + bnBind + '">' +
-              '<div class="bn-start-row">' +
-                '<span class="start-info-pill start-info-pill--bn">Stan początkowy: <strong>' + fmtNum(bnS) + ' zł</strong></span>' +
-              '</div>' +
-              '<div class="bn-end-grid">' +
-                '<div class="row-left">' + iconHtml("banknot") +
-                  '<div class="row-text">' +
-                    '<div class="row-title">Banknoty</div>' +
-                    '<div class="row-sub">gotówka</div>' +
+            var bLayout = state.bnLayout || "top";
+
+            if (bLayout === "center") {
+              // Wersja 2: Wyśrodkowane w pionie (bez pustej góry)
+              html += '<div class="bn-end-wrap" data-row-bind="' + bnBind + '">' +
+                '<div class="bn-v2-grid">' +
+                  '<div class="bn-v2-left">' + iconHtml("banknot") +
+                    '<div class="row-text">' +
+                      '<div class="row-title">Banknoty</div>' +
+                      '<div class="bn-v2-start">Stan pocz.: ' + fmtNum(bnS) + ' zł</div>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="prize-mid-pill ' + bCls + '" data-bndiff="1">' +
+                    '<span class="pmp-cnt">wyd.</span>' +
+                    '<span class="pmp-cost" data-bndiff-val="1">' + fmtNum(bnSpent) + ' zł</span>' +
+                  '</div>' +
+                  '<div class="pf-col" data-col-bind="' + bnBind + '">' +
+                    '<span class="pf-lbl">Zostało</span>' +
+                    buildValField({ cls: "val-field--bn", bind: bnBind, decimal: true, suffix: "zł", value: m.bnLeft }) +
                   '</div>' +
                 '</div>' +
-                '<div class="prize-mid-pill ' + bCls + '" data-bndiff="1">' +
-                  '<span class="pmp-cnt">wyd.</span>' +
-                  '<span class="pmp-cost" data-bndiff-val="1">' + fmtNum(bnSpent) + ' zł</span>' +
+              '</div>';
+            } else if (bLayout === "wide") {
+              // Wersja 3: Nagłówek u góry jak w Nagrodach + szeroka pigułka Wydano po lewej
+              html += '<div class="bn-end-wrap" data-row-bind="' + bnBind + '">' +
+                '<div class="prize-top">' +
+                  '<div class="row-left">' + iconHtml("banknot") +
+                    '<div class="row-text">' +
+                      '<div class="row-title">Banknoty</div>' +
+                      '<div class="row-sub">gotówka</div>' +
+                    '</div>' +
+                  '</div>' +
+                  '<span class="start-info-pill start-info-pill--bn">Stan początkowy: <strong>' + fmtNum(bnS) + ' zł</strong></span>' +
                 '</div>' +
-                '<div class="pf-col" data-col-bind="' + bnBind + '">' +
-                  '<span class="pf-lbl">Zostało</span>' +
-                  buildValField({ cls: "val-field--bn", bind: bnBind, decimal: true, suffix: "zł", value: m.bnLeft }) +
+                '<div class="bn-v3-grid">' +
+                  '<div class="prize-mid-pill prize-mid-pill--wide ' + bCls + '" data-bndiff="1">' +
+                    '<span class="pmp-cnt">Wydano:</span>' +
+                    '<span class="pmp-cost" data-bndiff-val="1">' + fmtNum(bnSpent) + ' zł</span>' +
+                  '</div>' +
+                  '<div class="pf-col" data-col-bind="' + bnBind + '">' +
+                    '<span class="pf-lbl">Zostało</span>' +
+                    buildValField({ cls: "val-field--bn", bind: bnBind, decimal: true, suffix: "zł", value: m.bnLeft }) +
+                  '</div>' +
                 '</div>' +
-              '</div>' +
-            '</div>';
+              '</div>';
+            } else {
+              // Wersja 1 (domyślna): Nagłówek u góry identyczny z Nagrodami + kółko wyd. w osi kolumny środkowej
+              html += '<div class="bn-end-wrap" data-row-bind="' + bnBind + '">' +
+                '<div class="prize-top">' +
+                  '<div class="row-left">' + iconHtml("banknot") +
+                    '<div class="row-text">' +
+                      '<div class="row-title">Banknoty</div>' +
+                      '<div class="row-sub">gotówka</div>' +
+                    '</div>' +
+                  '</div>' +
+                  '<span class="start-info-pill start-info-pill--bn">Stan początkowy: <strong>' + fmtNum(bnS) + ' zł</strong></span>' +
+                '</div>' +
+                '<div class="bn-v1-grid">' +
+                  '<div class="bn-v1-hint">Wydana<br>gotówka</div>' +
+                  '<div class="prize-mid-pill ' + bCls + '" data-bndiff="1">' +
+                    '<span class="pmp-cnt">wyd.</span>' +
+                    '<span class="pmp-cost" data-bndiff-val="1">' + fmtNum(bnSpent) + ' zł</span>' +
+                  '</div>' +
+                  '<div class="pf-col" data-col-bind="' + bnBind + '">' +
+                    '<span class="pf-lbl">Zostało</span>' +
+                    buildValField({ cls: "val-field--bn", bind: bnBind, decimal: true, suffix: "zł", value: m.bnLeft }) +
+                  '</div>' +
+                '</div>' +
+              '</div>';
+            }
           }
         }
 
         html += '</div>';
+
+        // Podgląd 3 wariantów ułożenia sekcji Banknoty — do szybkiego porównania na telefonie
+        if (m.hasBanknotes && !isStart) {
+          var bl = state.bnLayout || "top";
+          html += '<div class="bn-ver-bar">' +
+            '<span class="bn-ver-lbl">Układ banknotów:</span>' +
+            '<div class="bn-ver-btns">' +
+              '<button type="button" class="bn-ver-btn' + (bl === "top" ? " is-on" : "") + '" data-bn-layout="top">1. Na górze</button>' +
+              '<button type="button" class="bn-ver-btn' + (bl === "center" ? " is-on" : "") + '" data-bn-layout="center">2. Środek</button>' +
+              '<button type="button" class="bn-ver-btn' + (bl === "wide" ? " is-on" : "") + '" data-bn-layout="wide">3. Szeroko</button>' +
+            '</div>' +
+          '</div>';
+        }
         return html;
       }
 
       /* ===== SERWIS I ZWROTY (ORYGINALNY UKŁAD U89) ===== */
       function renderServiceAndRefunds(m) {
-        if (state.mode === "start") return "";
+        if (state.mode !== "service") return "";
         var srvAmt = num0(m.serviceInput);
         var refAmt = num0(m.refundInput);
         var srvBtnTxt = "+ Dodaj " + fmtNum(srvAmt > 0 ? srvAmt : 5) + " zł";
@@ -2890,7 +3007,7 @@
           totalCost += spent;
           var bpill = document.querySelector('[data-bndiff="1"]');
           if (bpill) {
-            bpill.className = "prize-mid-pill " + (!bnHasTyped ? "is-idle" : (spent < 0 ? "is-err" : (spent > 0 ? "is-lit-bn" : "is-ok")));
+            bpill.className = "prize-mid-pill" + (state.bnLayout === "wide" ? " prize-mid-pill--wide" : "") + " " + (!bnHasTyped ? "is-idle" : (spent < 0 ? "is-err" : (spent > 0 ? "is-lit-bn" : "is-ok")));
             var bvEl = bpill.querySelector('[data-bndiff-val="1"]');
             if (bvEl) bvEl.textContent = fmtNum(spent) + " zł";
           }
@@ -2968,11 +3085,7 @@
           }
         });
 
-        var lastBind = getLastEntryBind(m);
-        var isOnLast = Boolean(activeEl && lastBind && state.activeBind === lastBind);
-
         document.body.classList.toggle("kbd-open", !!activeEl);
-        document.body.classList.toggle("on-last-field", isOnLast);
         var kbdEl = document.getElementById("customKbd");
         if (kbdEl) {
           kbdEl.classList.toggle("is-decimal", Boolean(activeEl && activeEl.getAttribute("data-decimal") === "1"));
@@ -2994,15 +3107,26 @@
             var bRect = box.getBoundingClientRect();
 
             if (isLastField) {
-              // Podnieś ostatnią pozycję lekko nad przycisk Zapisz, żeby była w pełni widoczna z odstępem
-              var desiredBottom = sRect.bottom - 16;
-              var needed = bRect.bottom - desiredBottom;
-              if (needed > 2) {
-                scroller.scrollBy({ top: needed, behavior: "smooth" });
-              } else if (bRect.top < sRect.top + 8) {
-                scroller.scrollBy({ top: bRect.top - (sRect.top + 10), behavior: "smooth" });
+              // Gdy wchodzimy w ostatnią pozycję -> podnieś widok i odsłoń przycisk Zapisz na dole nad klawiaturą
+              var saveWrap = document.getElementById("inlineSaveWrap");
+              if (saveWrap) {
+                var svRect = saveWrap.getBoundingClientRect();
+                var span = svRect.bottom - bRect.top;
+                if (span <= sRect.height - 14) {
+                  var needed = (svRect.bottom + 10) - sRect.bottom;
+                  if (needed > 2) {
+                    scroller.scrollBy({ top: needed, behavior: "smooth" });
+                  } else if (bRect.top < sRect.top + 8) {
+                    scroller.scrollBy({ top: bRect.top - (sRect.top + 10), behavior: "smooth" });
+                  }
+                } else {
+                  var topDelta = bRect.top - (sRect.top + 10);
+                  if (Math.abs(topDelta) > 10) {
+                    scroller.scrollBy({ top: topDelta, behavior: "smooth" });
+                  }
+                }
+                return;
               }
-              return;
             }
 
             var targetCenter = sRect.top + sRect.height * 0.42;
@@ -3115,12 +3239,9 @@
 
         // Na górze NA STAŁE tylko nazwa automatu
         document.getElementById("entryMachineTitle").textContent = m.displayTitle || m.name;
-        var saveBtnEl = document.getElementById("saveBtn");
-        if (saveBtnEl) {
-          saveBtnEl.textContent = isStart
-            ? "Zapisz stan początkowy i następny"
-            : "Zapisz odczyt i następny";
-        }
+        var saveLabel = isStart
+          ? "Zapisz stan początkowy i następny"
+          : "Zapisz odczyt i następny";
 
         var html = "";
         if (isSvc) {
@@ -3140,11 +3261,37 @@
           });
 
           html += renderPhysicalPrizes(m);
-          html += renderServiceAndRefunds(m);
           html += renderLiveSummary(m);
+          html += '<div class="entry-save-wrap" id="inlineSaveWrap">' +
+            '<button type="button" class="cta-btn" id="inlineSaveBtn">' + saveLabel + '</button>' +
+          '</div>';
         }
 
         document.getElementById("entryRoot").innerHTML = html;
+
+        var inlineSaveBtn = document.getElementById("inlineSaveBtn");
+        if (inlineSaveBtn) {
+          inlineSaveBtn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            playClick(225);
+            saveAndNextMachine();
+          });
+        }
+
+        // Podpięcie szybkiego przełącznika 3 wersji układu sekcji Banknoty
+        document.querySelectorAll("#entryRoot [data-bn-layout]").forEach(function (btn) {
+          btn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            var nextLay = btn.getAttribute("data-bn-layout");
+            if (nextLay === state.bnLayout) return;
+            var scroller = document.getElementById("entryScroll");
+            var prevTop = scroller ? scroller.scrollTop : 0;
+            state.bnLayout = nextLay;
+            playClick(190);
+            renderEntryScreen();
+            if (scroller) scroller.scrollTop = prevTop;
+          });
+        });
 
         // Podpięcie pól liczbowych
         document.querySelectorAll("#entryRoot .val-field").forEach(function (fld) {
@@ -3309,12 +3456,6 @@
           if (state.sound) playClick(195);
           renderSelectScreen();
         });
-      });
-
-      document.getElementById("saveBtn").addEventListener("click", function (ev) {
-        ev.stopPropagation();
-        playClick(225);
-        saveAndNextMachine();
       });
 
       // Klawiatura: 0 (krótkie = 0, przytrzymanie na polu groszowym = ,), Backspace (przytrzymanie = ciągłe kasowanie), reszta natychmiast
