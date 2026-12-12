@@ -8,19 +8,19 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#0B0E14">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <meta name="apple-mobile-web-app-title" content="LC UI TEST">
-  <title>Lucky Cash — Test UI i Klawiatury</title>
+  <meta name="apple-mobile-web-app-title" content="Lucky Cash">
+  <title>Lucky Cash</title>
   <script>
-    // Dokładny łańcuch ikon z Twojego repozytorium GitHub (jak w U77) + awaryjny SVG, gdyby brakowało pliku
+    // Ikony z Twojego repozytorium GitHub (łańcuch awaryjny jak w U77 + zapasowy SVG)
     var LC_ICO_CHAIN = {
       dolar: ["./dolar.png", "./dolar.PNG", "./Dolar.png", "./dolar.jpg", "./gotowka.JPG"],
       gift:  ["./gift.png", "./gift.PNG", "./Gift.png", "./gift.jpg", "./prezent.JPG"],
       karta: ["./karta.png?v=2", "./karta.PNG", "./Karta.png", "./Karta.PNG", "./karta.jpg", "./gotowka.JPG"]
     };
     var LC_ICO_SVG = {
-      dolar: '<svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="#1b4332" stroke="#d4a037" stroke-width="2.6"/><circle cx="18" cy="18" r="12" fill="none" stroke="#f0c75e" stroke-width="1" opacity="0.65"/><text x="18" y="23.5" text-anchor="middle" fill="#f6d57a" font-size="17" font-weight="800" font-family="-apple-system,sans-serif">$</text></svg>',
-      gift:  '<svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect x="6" y="15" width="24" height="16" rx="3" fill="#6d28d9" stroke="#a78bfa" stroke-width="1.4"/><rect x="4" y="10" width="28" height="6" rx="2" fill="#7c3aed" stroke="#c4b5fd" stroke-width="1.2"/><rect x="15.5" y="10" width="5" height="21" fill="#eab308"/><path d="M18 10 C13 4, 9 7, 13 10 M18 10 C23 4, 27 7, 23 10" fill="none" stroke="#facc15" stroke-width="2.2" stroke-linecap="round"/></svg>',
-      karta: '<svg viewBox="0 0 42 26" width="38" height="24" aria-hidden="true"><rect x="1.5" y="1.5" width="39" height="23" rx="4" fill="#1e293b" stroke="#eab308" stroke-width="2"/><rect x="1.5" y="6.5" width="39" height="4.5" fill="#d97706" opacity="0.75"/><rect x="6" y="14.5" width="8" height="5.5" rx="1.2" fill="#facc15"/></svg>'
+      dolar: '<svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="#1b4332" stroke="#d4a037" stroke-width="2.6"/><circle cx="18" cy="18" r="12" fill="none" stroke="#f0c75e" stroke-width="1" opacity="0.65"/><text x="18" y="23.5" text-anchor="middle" fill="#f6d57a" font-size="17" font-weight="800" font-family="-apple-system,sans-serif">$</text></svg>',
+      gift:  '<svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><rect x="6" y="15" width="24" height="16" rx="3" fill="#6d28d9" stroke="#a78bfa" stroke-width="1.4"/><rect x="4" y="10" width="28" height="6" rx="2" fill="#7c3aed" stroke="#c4b5fd" stroke-width="1.2"/><rect x="15.5" y="10" width="5" height="21" fill="#eab308"/><path d="M18 10 C13 4, 9 7, 13 10 M18 10 C23 4, 27 7, 23 10" fill="none" stroke="#facc15" stroke-width="2.2" stroke-linecap="round"/></svg>',
+      karta: '<svg viewBox="0 0 42 26" width="36" height="22" aria-hidden="true"><rect x="1.5" y="1.5" width="39" height="23" rx="4" fill="#1e293b" stroke="#eab308" stroke-width="2"/><rect x="1.5" y="6.5" width="39" height="4.5" fill="#d97706" opacity="0.75"/><rect x="6" y="14.5" width="8" height="5.5" rx="1.2" fill="#facc15"/></svg>'
     };
     function lcIconFallback(img) {
       try {
@@ -47,46 +47,47 @@
       color-scheme: dark;
       --bg: #0B0E14;
       --surface: #121722;
-      --surface-2: #171D2B;
-      --input-bg: #090C12;
+      --surface-2: #171E2C;
+      --field-bg: #080B11;
       --border: rgba(255, 255, 255, 0.09);
       --hairline: rgba(255, 255, 255, 0.07);
       --text: #F8FAFC;
       --muted: #94A3B8;
       --dim: #64748B;
 
-      /* Akcenty trybu — domyślnie Odczyt końcowy (bursztyn/złoto) */
-      --cash-accent: #F59E0B;
-      --cash-soft: #FBBF24;
-      --cash-glow: rgba(245, 158, 11, 0.24);
-      --cash-pill-bg: rgba(245, 158, 11, 0.16);
-      --cash-pill-border: rgba(251, 191, 36, 0.34);
+      /* Akcenty trybu — domyślnie Odczyt liczników (bursztyn/pomarańcz) */
+      --mode-accent: #F59E0B;
+      --mode-soft: #FBBF24;
+      --mode-glow: rgba(245, 158, 11, 0.25);
+      --mode-pill-bg: rgba(245, 158, 11, 0.16);
+      --mode-pill-border: rgba(251, 191, 36, 0.36);
       --cta-grad: linear-gradient(180deg, #F97316 0%, #EA580C 100%);
       --cta-shadow: 0 8px 22px rgba(234, 88, 12, 0.36);
 
       /* Nagrody — ametystowy fiolet */
       --prize-accent: #A855F7;
       --prize-soft: #C4B5FD;
-      --prize-glow: rgba(139, 92, 246, 0.26);
+      --prize-glow: rgba(168, 85, 247, 0.28);
       --prize-pill-bg: rgba(139, 92, 246, 0.18);
-      --prize-pill-border: rgba(167, 139, 250, 0.35);
+      --prize-pill-border: rgba(167, 139, 250, 0.36);
 
       /* Banknoty — szmaragd */
       --bn-accent: #10B981;
       --bn-soft: #6EE7B7;
+      --bn-glow: rgba(16, 185, 129, 0.28);
 
-      /* Ikony GitHub — takie samo przycięcie ramki jak w Twojej aplikacji (U78/U93) */
+      /* Ikony GitHub (przycięcie ramki jak w U78/U93) */
       --lc-ico-zoom: 1.55;
-      --lc-ico-size: 36px;
+      --lc-ico-size: 32px;
       --lc-ico-radius: calc(var(--lc-ico-size) / 4);
     }
 
     body.mode-start {
-      --cash-accent: #24B47E;
-      --cash-soft: #52CCA0;
-      --cash-glow: rgba(36, 180, 126, 0.25);
-      --cash-pill-bg: rgba(36, 180, 126, 0.16);
-      --cash-pill-border: rgba(52, 211, 153, 0.35);
+      --mode-accent: #24B47E;
+      --mode-soft: #52CCA0;
+      --mode-glow: rgba(36, 180, 126, 0.28);
+      --mode-pill-bg: rgba(36, 180, 126, 0.16);
+      --mode-pill-border: rgba(52, 211, 153, 0.38);
       --cta-grad: linear-gradient(180deg, #2DC48B 0%, #169868 100%);
       --cta-shadow: 0 8px 22px rgba(22, 152, 104, 0.35);
     }
@@ -94,11 +95,13 @@
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
     }
 
     html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
       height: 100%;
       height: 100dvh;
       overflow: hidden;
@@ -106,112 +109,247 @@
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-user-select: none;
       touch-action: manipulation;
     }
 
-    .app-shell {
-      display: flex;
-      flex-direction: column;
+    .app-frame {
+      position: relative;
+      width: 100%;
       height: 100%;
       height: 100dvh;
-      max-width: 480px;
+      max-width: 500px;
       margin: 0 auto;
       background: var(--bg);
-      position: relative;
-    }
-
-    /* ===== STAŁY NAGŁÓWEK (Winner Time zostaje na miejscu) ===== */
-    .fixed-header {
-      flex: 0 0 auto;
-      background: rgba(11, 14, 20, 0.94);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--hairline);
-      padding: calc(env(safe-area-inset-top, 0px) + 8px) 14px 10px;
-      z-index: 20;
-    }
-
-    .test-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      color: #93C5FD;
-      background: rgba(38, 149, 219, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.24);
-      border-radius: 9px;
-      padding: 4px 9px;
-      margin-bottom: 8px;
-    }
-    .test-strip span:last-child {
-      color: #94A3B8;
-      font-weight: 600;
-    }
-
-    .top-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 9px;
-    }
-    .machine-head {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-    .back-chev {
-      color: #64748B;
-      font-size: 18px;
-      font-weight: 600;
-      line-height: 1;
-      user-select: none;
-    }
-    .machine-title {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
       overflow: hidden;
-      text-overflow: ellipsis;
     }
-    .sn-pill {
+
+    /* ===== EKRANY (EKRAN 1: WYBÓR -> EKRAN 2: PEŁNOEKRANOWE OKNO AUTOMATU) ===== */
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+
+    .screen--select {
+      z-index: 10;
+    }
+    .screen--entry {
+      z-index: 20;
+      transform: translateX(100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    body.in-entry .screen--select {
+      transform: translateX(-22%);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    body.in-entry .screen--entry {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* =========================================================================
+       EKRAN 1: WYBÓR AUTOMATU I TRYBU
+       ========================================================================= */
+    .select-header {
       flex: 0 0 auto;
-      font-size: 11px;
+      padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px 12px;
+      border-bottom: 1px solid var(--hairline);
+      background: linear-gradient(180deg, rgba(38, 149, 219, 0.10) 0%, rgba(11, 14, 20, 0) 100%);
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .point-pill {
+      font-size: 11.5px;
       font-weight: 700;
-      color: #CBD5E1;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 2px 7px;
-      border-radius: 7px;
-      white-space: nowrap;
+      color: #7DD3FC;
+      background: rgba(38, 149, 219, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
-    .point-label {
-      flex: 0 0 auto;
-      font-size: 12px;
+    .brand-sub {
+      margin: 5px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .select-scroll {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px 16px calc(env(safe-area-inset-bottom, 0px) + 24px);
+    }
+
+    .step-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin: 0 0 10px 2px;
+    }
+
+    .machine-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .machine-tile {
+      position: relative;
+      text-align: left;
+      padding: 13px 13px 12px;
+      border-radius: 15px;
+      border: 1.5px solid var(--border);
+      background: linear-gradient(180deg, #161D2C 0%, #111622 100%);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform 0.1s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    .machine-tile:active { transform: scale(0.97); }
+    .machine-tile.is-selected {
+      border-color: #38BDF8;
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.22) 0%, rgba(17, 24, 39, 0.96) 100%);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.26), 0 8px 20px rgba(2, 132, 199, 0.22);
+    }
+    .mt-name {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .mt-sn {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #93C5FD;
+    }
+    .mt-meta {
+      font-size: 11px;
       font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Kafelki wyboru trybu — wejście w nowe okno */
+    .mode-dock {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-bottom: 20px;
+    }
+    .mode-launch-btn {
+      position: relative;
+      height: 104px;
+      padding: 14px 10px;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.11s ease, filter 0.15s ease;
+    }
+    .mode-launch-btn:active {
+      transform: scale(0.96);
+      filter: brightness(0.94);
+    }
+    .mode-launch-btn::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 14px;
+      pointer-events: none;
+    }
+    .mode-launch-btn svg {
+      width: 26px;
+      height: 26px;
+      stroke: #FFFFFF;
+      stroke-width: 2.1;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+    }
+    .mode-launch-btn .ml-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #FFFFFF;
+      text-align: center;
+      line-height: 1.18;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+    .mode-launch-btn .ml-hint {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .mode-launch-btn--start {
+      background: linear-gradient(180deg, #34C78B 0%, #148F60 54%, #0B6342 100%);
+      border: 1.5px solid #258760;
+      box-shadow: 0 8px 22px rgba(20, 143, 96, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+    .mode-launch-btn--start::after { border: 1.5px solid rgba(158, 240, 204, 0.72); }
+
+    .mode-launch-btn--end {
+      background: linear-gradient(180deg, #F5B027 0%, #C97A0C 54%, #965304 100%);
+      border: 1.5px solid #A86408;
+      box-shadow: 0 8px 22px rgba(201, 122, 12, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+    .mode-launch-btn--end::after { border: 1.5px solid rgba(253, 224, 150, 0.72); }
+
+    .pref-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pref-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .pref-lbl {
+      font-size: 12px;
+      font-weight: 700;
       color: var(--muted);
       white-space: nowrap;
     }
-
-    .controls-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 7px;
-    }
     .seg {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: #0F141F;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      background: #0A0E16;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 2px;
       gap: 2px;
+      flex: 1 1 auto;
     }
     .seg button {
       border: 1px solid transparent;
@@ -223,55 +361,83 @@
       border-radius: 8px;
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
-    .seg button.active-start {
-      background: rgba(36, 180, 126, 0.18);
-      border-color: rgba(52, 211, 153, 0.45);
-      color: #6EE7B7;
-    }
-    .seg button.active-end {
-      background: rgba(245, 158, 11, 0.18);
-      border-color: rgba(251, 191, 36, 0.45);
-      color: #FCD34D;
-    }
-    .seg button.active-view {
-      background: rgba(255, 255, 255, 0.10);
+    .seg button.is-on {
+      background: rgba(255, 255, 255, 0.11);
       border-color: rgba(255, 255, 255, 0.16);
       color: #F8FAFC;
     }
 
-    .machine-chips {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .machine-chips::-webkit-scrollbar { display: none; }
-    .chip {
-      flex: 0 0 auto;
-      border: 1px solid var(--border);
-      background: #0F141F;
-      color: var(--muted);
+    .pwa-hint {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(38, 149, 219, 0.10);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      color: #93C5FD;
       font-size: 11.5px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .chip.active {
-      background: rgba(56, 189, 248, 0.15);
-      border-color: rgba(56, 189, 248, 0.45);
-      color: #7DD3FC;
+      line-height: 1.4;
     }
 
-    /* ===== ŚRODKOWA STREFA RĘCZNEGO PRZEWIJANIA ===== */
-    .scroll-area {
+    /* =========================================================================
+       EKRAN 2: OKNO WPISYWANIA — NA GÓRZE NA STAŁE TYLKO NAZWA AUTOMATU
+       ========================================================================= */
+    .entry-header {
+      flex: 0 0 auto;
+      position: relative;
+      z-index: 40;
+      background: rgba(11, 14, 20, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: calc(env(safe-area-inset-top, 0px) + 6px) 14px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(env(safe-area-inset-top, 0px) + 46px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .entry-back {
+      position: absolute;
+      left: 8px;
+      bottom: 6px;
+      height: 34px;
+      padding: 0 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .entry-back:active { color: #FFFFFF; transform: scale(0.92); }
+
+    .entry-title-only {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: calc(100% - 88px);
+    }
+
+    /* Wszystko poniżej przewija się i CHOWA POD NAPIS WINNER TIME */
+    .entry-scroll {
       flex: 1 1 auto;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-y: contain;
-      padding: 14px 14px 360px; /* duży zapas na dole, żeby każde pole dało się wygodnie podsunąć nad klawiaturę */
+      padding: 12px 13px 40px;
+      position: relative;
+      z-index: 10;
     }
 
     .section-head {
@@ -279,17 +445,17 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 8px;
-      margin: 2px 2px 10px;
+      margin: 4px 2px 8px;
     }
     .section-head h2 {
       margin: 0;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text);
     }
     .section-meta {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
@@ -298,18 +464,18 @@
 
     /* ===== IKONY Z GITHUBA ===== */
     .ico-box {
-      width: 36px;
-      height: 36px;
-      flex: 0 0 36px;
+      width: 32px;
+      height: 32px;
+      flex: 0 0 32px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
     }
     .ico-box--card {
-      width: 40px;
-      height: 26px;
-      flex: 0 0 40px;
+      width: 36px;
+      height: 23px;
+      flex: 0 0 36px;
       overflow: visible;
     }
     .hdr-icon {
@@ -326,8 +492,8 @@
       clip-path: inset(calc((1 - 1 / var(--lc-ico-zoom)) * 50%) round calc(var(--lc-ico-radius) / var(--lc-ico-zoom)));
     }
     .hdr-icon[data-lc-ico="karta"] {
-      width: 38px;
-      height: 24px;
+      width: 36px;
+      height: 23px;
       object-fit: cover;
       transform: none;
       -webkit-clip-path: none;
@@ -339,26 +505,26 @@
       justify-content: center;
     }
 
-    /* ===== KARTA APPLE TITANIUM ===== */
+    /* ===== KARTY APPLE TITANIUM ===== */
     .ti-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 16px;
       overflow: hidden;
-      margin-bottom: 14px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+      margin-bottom: 11px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.30);
     }
 
     .ti-card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 13px 14px 12px;
+      gap: 8px;
+      padding: 10px 13px 9px;
       border-bottom: 1px solid var(--hairline);
     }
     .ti-card-head--cash {
-      background: radial-gradient(95% 130% at 32% 0%, var(--cash-glow) 0%, rgba(18, 23, 34, 0) 76%);
+      background: radial-gradient(95% 130% at 32% 0%, var(--mode-glow) 0%, rgba(18, 23, 34, 0) 76%);
     }
     .ti-card-head--prize {
       background: radial-gradient(95% 130% at 32% 0%, var(--prize-glow) 0%, rgba(18, 23, 34, 0) 76%);
@@ -370,36 +536,34 @@
     .ti-head-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
     }
     .ti-head-title {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       letter-spacing: -0.015em;
-      color: var(--text);
     }
     .ti-head-sub {
       font-size: 11px;
       font-weight: 600;
       color: var(--muted);
-      margin-top: 1px;
     }
 
     .badge-pill {
       flex: 0 0 auto;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      padding: 4px 10px;
+      padding: 3px 8px;
       border-radius: 999px;
       white-space: nowrap;
     }
     .badge-pill--cash {
-      background: var(--cash-pill-bg);
-      border: 1px solid var(--cash-pill-border);
-      color: var(--cash-soft);
+      background: var(--mode-pill-bg);
+      border: 1px solid var(--mode-pill-border);
+      color: var(--mode-soft);
     }
     .badge-pill--prize {
       background: var(--prize-pill-bg);
@@ -412,50 +576,45 @@
       color: #7DD3FC;
     }
 
-    /* ===== WIERSZE WEWNĄTRZ KARTY ===== */
+    /* ===== WIERSZE ===== */
     .ti-row {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
+      gap: 9px;
+      padding: 10px 13px;
       border-bottom: 1px solid var(--hairline);
+      transition: background 0.14s ease;
     }
-    .ti-row:last-child {
-      border-bottom: none;
-    }
+    .ti-row:last-child { border-bottom: none; }
     .ti-row.has-bar-cash::before,
     .ti-row.has-bar-prize::before,
     .ti-row.has-bar-bn::before {
       content: "";
       position: absolute;
       left: 0;
-      top: 10px;
-      bottom: 10px;
+      top: 8px;
+      bottom: 8px;
       width: 3px;
       border-radius: 0 3px 3px 0;
     }
-    .ti-row.has-bar-cash::before { background: var(--cash-accent); }
+    .ti-row.has-bar-cash::before { background: var(--mode-accent); }
     .ti-row.has-bar-prize::before { background: var(--prize-accent); }
     .ti-row.has-bar-bn::before { background: var(--bn-accent); }
-
-    .ti-row.is-error {
-      background: rgba(239, 68, 68, 0.09);
-    }
+    .ti-row.is-error { background: rgba(239, 68, 68, 0.09); }
+    .ti-row.is-active-row { background: rgba(255, 255, 255, 0.025); }
 
     .row-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
       flex: 1 1 auto;
     }
-    .row-text {
-      min-width: 0;
-    }
+    .row-text { min-width: 0; }
     .row-title {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--text);
       line-height: 1.2;
@@ -464,39 +623,90 @@
       text-overflow: ellipsis;
     }
     .row-sub {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--muted);
-      margin-top: 3px;
+      margin-top: 2px;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
     .row-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex: 0 0 auto;
+    }
+
+    /* Wiersz nagrody fizycznej z osobnym polem Ceny (Wartość zł) — jak w Winner Time */
+    .prize-item {
+      position: relative;
+      padding: 10px 13px 11px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .prize-item:last-child { border-bottom: none; }
+    .prize-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--prize-accent);
+    }
+    .prize-item.is-active-row { background: rgba(255, 255, 255, 0.025); }
+
+    .prize-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .prize-fields-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .pf-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .pf-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      padding-left: 2px;
+      transition: color 0.15s ease;
+    }
+    .pf-col.is-active-col .pf-lbl {
+      color: var(--prize-soft);
+      font-weight: 800;
+    }
+    .pf-col .val-field {
+      width: 100%;
     }
 
     .diff-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 44px;
-      padding: 4px 9px;
+      min-width: 38px;
+      padding: 3px 8px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
     .diff-pill--cash {
-      background: var(--cash-pill-bg);
-      border: 1px solid var(--cash-pill-border);
-      color: var(--cash-soft);
+      background: var(--mode-pill-bg);
+      border: 1px solid var(--mode-pill-border);
+      color: var(--mode-soft);
     }
     .diff-pill--prize {
       background: var(--prize-pill-bg);
@@ -514,91 +724,202 @@
       color: #FECACA;
     }
 
-    /* Pole wpisywania — 17px (zero zoomu na iPhone!), tabular-nums, wyrównane do prawej */
-    .num-input {
+    /* ===== KARTY DZIELONE (opcja na Ekranie 1) ===== */
+    .split-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 9px 0 5px 3px;
+    }
+    .split-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.30);
+    }
+    .split-card.is-single { grid-template-columns: 1fr; }
+    .split-half {
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .split-half + .split-half { border-left: 1px solid var(--hairline); }
+    .split-half--cash { background: radial-gradient(125% 85% at 22% 0%, var(--mode-glow) 0%, rgba(18, 23, 34, 0) 74%); }
+    .split-half--prize { background: radial-gradient(125% 85% at 22% 0%, var(--prize-glow) 0%, rgba(18, 23, 34, 0) 74%); }
+    .split-half.is-error { background: rgba(239, 68, 68, 0.12); }
+    .split-top { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 800; }
+    .split-foot { display: flex; align-items: center; justify-content: space-between; gap: 5px; font-size: 11px; font-weight: 600; color: var(--muted); }
+    .split-half .val-field { width: 100%; }
+
+    /* ===== WŁASNE POLE LICZBOWE — MIGAJĄCA RAMKA W KOLORZE + ŻÓŁTY MIGAJĄCY KURSOR ===== */
+    .val-field {
       width: 112px;
-      height: 46px;
-      padding: 0 12px;
-      border-radius: 12px;
-      background: var(--input-bg);
+      height: 44px;
+      padding: 0 11px;
+      border-radius: 11px;
+      background: var(--field-bg);
       border: 1.5px solid rgba(148, 163, 184, 0.24);
       color: var(--text);
       font-size: 17px;
       font-weight: 700;
-      text-align: right;
       font-variant-numeric: tabular-nums;
-      caret-color: #FDE047;
-      outline: none;
-      -webkit-appearance: none;
-      appearance: none;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0;
+      cursor: pointer;
+      position: relative;
+      transition: border-color 0.14s ease, background 0.14s ease;
     }
-    .num-input::placeholder {
-      color: #475569;
+    .val-field.is-empty .val-num {
+      color: #64748B;
+      font-weight: 600;
     }
-    .num-input--cash:focus {
-      border-color: var(--cash-accent);
-      box-shadow: 0 0 0 3px var(--cash-glow);
-      background: #06090F;
+    .val-suffix {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--dim);
+      margin-left: 4px;
     }
-    .num-input--prize:focus {
-      border-color: var(--prize-accent);
-      box-shadow: 0 0 0 3px var(--prize-glow);
-      background: #06090F;
+
+    /* Pulsujące / migające podświetlenie aktywnej ramki w kolorze sekcji */
+    @keyframes ringPulse {
+      0%, 100% {
+        border-color: var(--ring-color);
+        box-shadow: 0 0 0 2px var(--ring-soft), 0 0 8px var(--ring-soft);
+      }
+      50% {
+        border-color: var(--ring-bright);
+        box-shadow: 0 0 0 3.5px var(--ring-strong), 0 0 20px var(--ring-strong);
+      }
     }
-    .num-input--bn:focus {
-      border-color: var(--bn-accent);
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.26);
-      background: #06090F;
+
+    .val-field.is-focused {
+      border-width: 2px;
+      background: #05080E;
+      animation: ringPulse 1.25s ease-in-out infinite;
     }
-    .num-input.is-error {
-      border-color: #EF4444 !important;
-      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.30) !important;
+    .val-field.is-focused.val-field--cash {
+      --ring-color: var(--mode-accent);
+      --ring-bright: var(--mode-soft);
+      --ring-soft: color-mix(in srgb, var(--mode-accent) 28%, transparent);
+      --ring-strong: color-mix(in srgb, var(--mode-accent) 62%, transparent);
+    }
+    .val-field.is-focused.val-field--prize {
+      --ring-color: #9333EA;
+      --ring-bright: #C084FC;
+      --ring-soft: rgba(168, 85, 247, 0.28);
+      --ring-strong: rgba(168, 85, 247, 0.65);
+    }
+    .val-field.is-focused.val-field--bn {
+      --ring-color: #10B981;
+      --ring-bright: #6EE7B7;
+      --ring-soft: rgba(16, 185, 129, 0.28);
+      --ring-strong: rgba(16, 185, 129, 0.65);
+    }
+    .val-field.is-error {
+      border: 2px solid #EF4444 !important;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.34) !important;
       background: #2A0C10 !important;
       color: #FECACA !important;
+      animation: none !important;
+    }
+
+    /* Klasyczny, wyraźny żółty migający kursor (bez żadnego zaznaczania z dwóch stron!) */
+    .val-caret {
+      display: none;
+      width: 2px;
+      height: 21px;
+      background: #FDE047;
+      box-shadow: 0 0 6px rgba(253, 224, 71, 0.7);
+      border-radius: 1px;
+      margin-left: 2px;
+      flex: 0 0 2px;
+      animation: yellowCaret 0.95s step-end infinite;
+    }
+    .val-field.is-focused .val-caret {
+      display: inline-block;
+    }
+    @keyframes yellowCaret {
+      0%, 52% { opacity: 1; }
+      53%, 100% { opacity: 0; }
     }
 
     .conflict-banner {
-      margin: 0 14px 12px;
-      padding: 9px 11px;
-      border-radius: 11px;
+      margin: 0 13px 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
       background: rgba(245, 158, 11, 0.12);
       border: 1px solid rgba(251, 191, 36, 0.38);
       color: #FDE68A;
       font-size: 12px;
       font-weight: 600;
       line-height: 1.35;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
     }
 
     .station-label {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: #7DD3FC;
-      margin: 14px 4px 8px;
+      margin: 12px 4px 7px;
     }
 
-    /* ===== STAŁY DOLNY PASEK ===== */
+    /* Podsumowanie na żywo na dole ekranu (tylko w Odczycie) */
+    .summary-card {
+      background: #0E1522;
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 15px;
+      padding: 11px 13px;
+      margin-top: 12px;
+      margin-bottom: 10px;
+    }
+    .sum-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+      font-size: 12.5px;
+      color: #CBD5E1;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
+    }
+    .sum-row:last-of-type { border-bottom: none; }
+    .sum-row strong {
+      color: #F8FAFC;
+      font-variant-numeric: tabular-nums;
+    }
+    .sum-final {
+      margin-top: 7px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      color: #6EE7B7;
+      font-size: 13.5px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* ===== DOLNY PRZYCISK ZAPISU (chowa się, gdy wysuwa się klawiatura) ===== */
     .fixed-footer {
       flex: 0 0 auto;
       background: rgba(11, 14, 20, 0.96);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--hairline);
-      padding: 10px 14px calc(env(safe-area-inset-bottom, 0px) + 12px);
-      z-index: 20;
+      padding: 10px 14px calc(env(safe-area-inset-bottom, 0px) + 10px);
+      z-index: 30;
     }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-      align-items: center;
-    }
+    body.kbd-open .fixed-footer { display: none; }
     .cta-btn {
       width: 100%;
       height: 50px;
@@ -607,109 +928,284 @@
       background: var(--cta-grad);
       box-shadow: var(--cta-shadow);
       color: #FFFFFF;
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 800;
       letter-spacing: -0.01em;
       cursor: pointer;
-      transition: transform 0.1s ease, filter 0.15s ease;
+      transition: transform 0.09s ease, filter 0.14s ease;
     }
-    .cta-btn:active {
-      transform: scale(0.98);
-      filter: brightness(0.94);
+    .cta-btn:active { transform: scale(0.98); filter: brightness(0.93); }
+
+    /* ===== WŁASNA CIEMNA KLAWIATURA NUMERYCZNA (DO SAMEGO DOŁU) ===== */
+    .custom-kbd {
+      flex: 0 0 auto;
+      background: #0F131C;
+      border-top: 1px solid rgba(255, 255, 255, 0.11);
+      padding: 6px 8px max(8px, env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.58);
+      z-index: 40;
+      display: none;
     }
-    .next-disabled-btn {
-      height: 50px;
-      padding: 0 12px;
-      border-radius: 14px;
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      background: rgba(30, 41, 59, 0.55);
-      color: #64748B;
+    body.kbd-open .custom-kbd { display: block; }
+
+    .kbd-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 1px 4px 7px;
+    }
+    .kbd-ctx {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
       font-size: 12px;
       font-weight: 700;
-      cursor: not-allowed;
+      color: #E2E8F0;
       white-space: nowrap;
-      opacity: 0.65;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
+    .kbd-ctx-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: 0 0 7px;
+      background: var(--mode-accent);
+    }
+    .kbd-ctx-dot.is-prize { background: var(--prize-accent); }
+    .kbd-ctx-dot.is-bn { background: var(--bn-accent); }
+    .kbd-ctx-sub { color: var(--muted); font-weight: 600; }
 
-    /* Dymek potwierdzenia */
+    .kbd-bar-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+    .kbd-mini-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: #1A2130;
+      color: #CBD5E1;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .kbd-mini-btn:active { background: #273248; transform: scale(0.96); }
+    .kbd-mini-btn:disabled { opacity: 0.35; }
+
+    .kbd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: repeat(4, 46px);
+      gap: 6px;
+    }
+    .k-btn {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px;
+      background: linear-gradient(180deg, #1E2534 0%, #171D29 100%);
+      color: #F8FAFC;
+      font-size: 21px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.35);
+      transition: transform 0.06s ease, background 0.08s ease;
+    }
+    .k-btn:active,
+    .k-btn.is-hit {
+      transform: scale(0.95);
+      background: #2C364A;
+    }
+    .k-btn--fn {
+      background: linear-gradient(180deg, #171D2A 0%, #131823 100%);
+      color: #CBD5E1;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .k-btn--zero { grid-column: 2 / span 2; }
+    .k-btn--comma.is-disabled { opacity: 0.22; pointer-events: none; }
+    .k-btn--next {
+      grid-column: 4;
+      grid-row: 3 / span 2;
+      background: var(--cta-grad);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 800;
+      flex-direction: column;
+      gap: 2px;
+      line-height: 1.15;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), var(--cta-shadow);
+    }
+    .k-btn--next:active,
+    .k-btn--next.is-hit { transform: scale(0.96); filter: brightness(0.92); }
+    .k-btn--next .next-arrow { font-size: 17px; line-height: 1; }
+
+    /* Toast */
     .toast {
       position: fixed;
       left: 50%;
-      top: 112px;
+      top: calc(env(safe-area-inset-top, 0px) + 54px);
       transform: translateX(-50%) translateY(-8px);
       background: rgba(16, 185, 129, 0.96);
       color: #042014;
       font-size: 13px;
       font-weight: 800;
-      padding: 9px 16px;
+      padding: 8px 16px;
       border-radius: 999px;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 60;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 90;
       white-space: nowrap;
     }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .hidden { display: none !important; }
   </style>
 </head>
 <body class="mode-end">
   <div class="toast" id="toast" aria-live="polite"></div>
 
-  <div class="app-shell">
-    <!-- STAŁY NAGŁÓWEK -->
-    <header class="fixed-header">
-      <div class="test-strip">
-        <span>SANDBOX UI · DUŻA KLAWIATURA 1–9</span>
-        <span>bez zapisu danych</span>
-      </div>
-
-      <div class="top-nav">
-        <div class="machine-head">
-          <span class="back-chev">‹</span>
-          <span class="machine-title" id="hdrMachineName">Winner Time</span>
-          <span class="sn-pill" id="hdrMachineSn">SN: WT-01</span>
+  <div class="app-frame">
+    <!-- ===================================================================
+         EKRAN 1: NAJPIERW WYBIERASZ AUTOMAT, POTEM TRYB -> OTWIERA OKNO
+         =================================================================== -->
+    <section class="screen screen--select" id="screenSelect">
+      <header class="select-header">
+        <div class="brand-row">
+          <h1 class="brand-title">Lucky Cash</h1>
+          <span class="point-pill">Kino Kołobrzeg</span>
         </div>
-        <span class="point-label">Kino Kołobrzeg</span>
-      </div>
+        <p class="brand-sub">Wybierz automat, a potem tryb, aby otworzyć czysty ekran wpisywania.</p>
+      </header>
 
-      <div class="controls-row">
-        <div class="seg" role="tablist" aria-label="Tryb">
-          <button type="button" id="btnModeStart">Początek</button>
-          <button type="button" id="btnModeEnd" class="active-end">Odczyt</button>
+      <div class="select-scroll">
+        <div class="step-kicker">1. Wybierz automat</div>
+        <div class="machine-grid" id="machineGrid"></div>
+
+        <div class="step-kicker">2. Wybierz tryb i wejdź</div>
+        <div class="mode-dock">
+          <button type="button" class="mode-launch-btn mode-launch-btn--start" id="launchStartBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <line x1="12" y1="2" x2="12" y2="4"></line>
+              <line x1="12" y1="20" x2="12" y2="22"></line>
+              <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+              <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+              <line x1="2" y1="12" x2="4" y2="12"></line>
+              <line x1="20" y1="12" x2="22" y2="12"></line>
+              <line x1="6.34" y1="17.66" x2="4.93" y2="19.07"></line>
+              <line x1="19.07" y1="4.93" x2="17.66" y2="6.34"></line>
+            </svg>
+            <span class="ml-title">Początek sezonu</span>
+            <span class="ml-hint">Stany startowe</span>
+          </button>
+
+          <button type="button" class="mode-launch-btn mode-launch-btn--end" id="launchEndBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 14l4-4"></path>
+              <path d="M3.34 19a10 10 0 1 1 17.32 0"></path>
+            </svg>
+            <span class="ml-title">Odczyt liczników</span>
+            <span class="ml-hint">Bieżący odczyt</span>
+          </button>
         </div>
-        <div class="seg" role="tablist" aria-label="Układ kart">
-          <button type="button" id="btnViewGrouped" class="active-view">Gotówka / Nagr.</button>
-          <button type="button" id="btnViewList">Lista 1→2</button>
+
+        <div class="step-kicker">Ustawienia widoku (opcjonalnie)</div>
+        <div class="pref-card">
+          <div class="pref-row">
+            <span class="pref-lbl">Układ kart</span>
+            <div class="seg" id="segViews">
+              <button type="button" data-view="grouped">Gotówka/Nagr.</button>
+              <button type="button" data-view="list">Lista 1→2</button>
+              <button type="button" data-view="split">Dzielone</button>
+            </div>
+          </div>
+          <div class="pref-row">
+            <span class="pref-lbl">Dźwięk</span>
+            <div class="seg" id="segSound">
+              <button type="button" data-snd="1">Włączony</button>
+              <button type="button" data-snd="0">Wyłączony</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pwa-hint" id="pwaHint">
+          Otwórz tę stronę w <strong>Safari</strong> → <strong>Udostępnij</strong> → <strong>Do ekranu początkowego</strong>, a potem uruchom z ikony na pulpicie — znikną wszystkie paski przeglądarki.
         </div>
       </div>
+    </section>
 
-      <div class="machine-chips" id="machineChips"></div>
-    </header>
+    <!-- ===================================================================
+         EKRAN 2: CZYSTE OKNO WPISYWANIA — NA GÓRZE TYLKO NAZWA AUTOMATU
+         =================================================================== -->
+    <section class="screen screen--entry" id="screenEntry" aria-hidden="true">
+      <header class="entry-header">
+        <button type="button" class="entry-back" id="entryBackBtn" aria-label="Wróć">‹</button>
+        <div class="entry-title-only" id="entryMachineTitle">Winner Time</div>
+      </header>
 
-    <!-- ŚRODEK: CZYSTE RĘCZNE PRZEWIJANIE -->
-    <main class="scroll-area" id="scrollArea">
-      <div id="contentRoot"></div>
-    </main>
+      <main class="entry-scroll" id="entryScroll">
+        <div id="entryRoot"></div>
+      </main>
 
-    <!-- STAŁY DOLNY PASEK -->
-    <footer class="fixed-footer">
-      <div class="footer-grid">
+      <footer class="fixed-footer">
         <button type="button" class="cta-btn" id="saveBtn">Zapisz odczyt i następny</button>
-        <button type="button" class="next-disabled-btn" disabled title="Wyłączone do testu ręcznego przewijania">Następny ✕</button>
-      </div>
-    </footer>
+      </footer>
+
+      <section class="custom-kbd" id="customKbd" aria-label="Klawiatura numeryczna">
+        <div class="kbd-bar">
+          <div class="kbd-ctx">
+            <span class="kbd-ctx-dot" id="kbdDot"></span>
+            <span id="kbdLabel">Gotówka · Mechaniczny</span>
+            <span class="kbd-ctx-sub" id="kbdSub"></span>
+          </div>
+          <div class="kbd-bar-btns">
+            <button type="button" class="kbd-mini-btn" id="kbdPrevBtn">◀ Poprz.</button>
+            <button type="button" class="kbd-mini-btn" id="kbdCloseBtn">Gotowe ⌄</button>
+          </div>
+        </div>
+
+        <div class="kbd-grid">
+          <button type="button" class="k-btn" data-key="1">1</button>
+          <button type="button" class="k-btn" data-key="2">2</button>
+          <button type="button" class="k-btn" data-key="3">3</button>
+          <button type="button" class="k-btn k-btn--fn" data-key="back" aria-label="Usuń znak">⌫</button>
+
+          <button type="button" class="k-btn" data-key="4">4</button>
+          <button type="button" class="k-btn" data-key="5">5</button>
+          <button type="button" class="k-btn" data-key="6">6</button>
+          <button type="button" class="k-btn k-btn--fn" data-key="clear" aria-label="Wyczyść pole">C</button>
+
+          <button type="button" class="k-btn" data-key="7">7</button>
+          <button type="button" class="k-btn" data-key="8">8</button>
+          <button type="button" class="k-btn" data-key="9">9</button>
+          <button type="button" class="k-btn k-btn--next" data-key="next" id="kbdNextBtn">
+            <span id="kbdNextText">Następny</span>
+            <span class="next-arrow" id="kbdNextArrow">▶</span>
+          </button>
+
+          <button type="button" class="k-btn k-btn--fn k-btn--comma" data-key="," id="kbdCommaBtn">,</button>
+          <button type="button" class="k-btn k-btn--zero" data-key="0">0</button>
+        </div>
+      </section>
+    </section>
   </div>
 
   <script>
     (function () {
       "use strict";
 
-      // Przykładowe automaty w pamięci RAM (nie dotyka localStorage prawdziwej aplikacji)
+      // Wszystkie liczniki i stany startują na ZERO (0); ceny nagród dokładnie jak w katalogu MACHINE_SPECS z Twojego index.html
       var MACHINES = [
         {
           id: "wt",
@@ -719,18 +1215,18 @@
           cardInCounter: false,
           cardValue: "",
           stations: [
-            { label: null, mechCashStart: 120, mechCashEnd: "165", elecCashStart: 120, elecCashEnd: "165", mechPrizeStart: 30, mechPrizeEnd: "38", elecPrizeStart: 30, elecPrizeEnd: "38" }
+            { label: null, mechCashStart: "", mechCashEnd: "", elecCashStart: "", elecCashEnd: "", mechPrizeStart: "", mechPrizeEnd: "", elecPrizeStart: "", elecPrizeEnd: "" }
           ],
           prizes: [
-            { name: "Nagroda 1", desc: "brelok gumowy", val: 4, start: 80, left: "72" },
-            { name: "Nagroda 2", desc: "pluszak wisiorek", val: 10, start: 40, left: "36" },
-            { name: "Nagroda 3", desc: "gadżet", val: 20, start: 20, left: "19" },
-            { name: "Nagroda 4", desc: "gadżet duży", val: 100, start: 6, left: "6" },
-            { name: "Nagroda 5", desc: "perfum / gadżet", val: 200, start: 3, left: "3" }
+            { name: "Nagroda 1", desc: "brelok gumowy", val: "4", start: "", left: "" },
+            { name: "Nagroda 2", desc: "pluszak wisiorek", val: "10", start: "", left: "" },
+            { name: "Nagroda 3", desc: "gadżet", val: "20", start: "", left: "" },
+            { name: "Nagroda 4", desc: "gadżet", val: "100", start: "", left: "" },
+            { name: "Nagroda 5", desc: "perfum/gadżet", val: "200", start: "", left: "" }
           ],
           hasBanknotes: true,
-          bnStart: 250,
-          bnLeft: "200"
+          bnStart: "",
+          bnLeft: ""
         },
         {
           id: "cym",
@@ -738,13 +1234,13 @@
           sn: "CYM-01",
           mult: 1,
           cardInCounter: true,
-          cardValue: "45",
+          cardValue: "",
           stations: [
-            { label: null, mechCashStart: 450, mechCashEnd: "520", elecCashStart: 450, elecCashEnd: "520", mechPrizeStart: null, mechPrizeEnd: "", elecPrizeStart: null, elecPrizeEnd: "" }
+            { label: null, mechCashStart: "", mechCashEnd: "", elecCashStart: "", elecCashEnd: "", mechPrizeStart: "", mechPrizeEnd: "", elecPrizeStart: "", elecPrizeEnd: "" }
           ],
           prizes: [],
           hasBanknotes: false,
-          bnStart: 0,
+          bnStart: "",
           bnLeft: ""
         },
         {
@@ -755,25 +1251,72 @@
           cardInCounter: false,
           cardValue: "",
           stations: [
-            { label: "Stanowisko: Lewy", mechCashStart: 310, mechCashEnd: "355", elecCashStart: 310, elecCashEnd: "355", mechPrizeStart: 42, mechPrizeEnd: "49", elecPrizeStart: 42, elecPrizeEnd: "49" },
-            { label: "Stanowisko: Prawy", mechCashStart: 280, mechCashEnd: "312", elecCashStart: 280, elecCashEnd: "312", mechPrizeStart: 25, mechPrizeEnd: "30", elecPrizeStart: 25, elecPrizeEnd: "30" }
+            { label: "Lewy", mechCashStart: "", mechCashEnd: "", elecCashStart: "", elecCashEnd: "", mechPrizeStart: "", mechPrizeEnd: "", elecPrizeStart: "", elecPrizeEnd: "" },
+            { label: "Prawy", mechCashStart: "", mechCashEnd: "", elecCashStart: "", elecCashEnd: "", mechPrizeStart: "", mechPrizeEnd: "", elecPrizeStart: "", elecPrizeEnd: "" }
           ],
           prizes: [
-            { name: "Nagroda 1", desc: "brelok gumowy", val: 4, start: 100, left: "92" },
-            { name: "Nagroda 2", desc: "pluszak wisiorek", val: 10, start: 50, left: "46" },
-            { name: "Nagroda 3", desc: "gadżet", val: 20, start: 15, left: "14" }
+            { name: "Nagroda 1", desc: "brelok gumowy", val: "4", start: "", left: "" },
+            { name: "Nagroda 2", desc: "pluszak wisiorek", val: "10", start: "", left: "" },
+            { name: "Nagroda 3", desc: "gadżet", val: "20", start: "", left: "" },
+            { name: "Nagroda 4", desc: "gadżet", val: "100", start: "", left: "" },
+            { name: "Nagroda 5", desc: "perfum/gadżet", val: "200", start: "", left: "" }
           ],
           hasBanknotes: true,
-          bnStart: 150,
-          bnLeft: "150"
+          bnStart: "",
+          bnLeft: ""
+        },
+        {
+          id: "t2g",
+          name: "Teddy2Go",
+          sn: "T2G-01",
+          mult: 1,
+          cardInCounter: true,
+          cardValue: "",
+          stations: [
+            { label: null, mechCashStart: "", mechCashEnd: "", elecCashStart: "", elecCashEnd: "", mechPrizeStart: "", mechPrizeEnd: "", elecPrizeStart: "", elecPrizeEnd: "" }
+          ],
+          prizes: [
+            { name: "Nagroda 1", desc: "duży pluszak", val: "150", start: "", left: "" }
+          ],
+          hasBanknotes: false,
+          bnStart: "",
+          bnLeft: ""
         }
       ];
 
       var state = {
-        mode: "end",        // "start" | "end"
-        view: "grouped",    // "grouped" (Gotówka / Nagrody) | "list" (Jednolita lista 1->2)
-        machineIdx: 0
+        screen: "select",  // "select" | "entry"
+        mode: "end",       // "start" | "end"
+        view: "grouped",   // "grouped" | "list" | "split"
+        machineIdx: 0,
+        sound: true,
+        activeBind: null
       };
+
+      // Dźwięk „miękki silikon”
+      var audioCtx = null;
+      function playClick(pitch) {
+        if (!state.sound) return;
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx || audioCtx.state === "closed") audioCtx = new Ctx();
+          if (audioCtx.state !== "running") audioCtx.resume().catch(function () {});
+          var now = audioCtx.currentTime + 0.002;
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(pitch || 175, now);
+          osc.frequency.exponentialRampToValueAtTime((pitch || 175) * 0.56, now + 0.042);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.09, now + 0.006);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.045);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.05);
+        } catch (e) {}
+      }
 
       var toastTimer = null;
       function showToast(text) {
@@ -782,7 +1325,7 @@
         el.textContent = text;
         el.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { el.classList.remove("show"); }, 1800);
+        toastTimer = setTimeout(function () { el.classList.remove("show"); }, 1700);
       }
 
       function esc(s) {
@@ -799,10 +1342,19 @@
         return Number.isFinite(n) ? n : NaN;
       }
 
+      function num0(v) {
+        var n = parseNum(v);
+        return Number.isFinite(n) ? n : 0;
+      }
+
       function fmtNum(n) {
         if (!Number.isFinite(n)) return "0";
         var r = Math.round(n * 100) / 100;
         return Number.isInteger(r) ? String(r) : String(r).replace(".", ",");
+      }
+
+      function fmtPln(n) {
+        return (Number.isFinite(n) ? n : 0).toFixed(2).replace(".", ",") + " PLN";
       }
 
       function iconHtml(kind) {
@@ -812,62 +1364,112 @@
         return '<span class="' + cls + '"><img src="' + src + '" data-lc-ico="' + kind + '" alt="' + alt + '" class="hdr-icon lc-ico-png" onerror="lcIconFallback(this)"></span>';
       }
 
-      function renderChips() {
-        var wrap = document.getElementById("machineChips");
-        wrap.innerHTML = MACHINES.map(function (m, idx) {
-          return '<button type="button" class="chip' + (idx === state.machineIdx ? " active" : "") + '" data-midx="' + idx + '">' + esc(m.name) + ' · ' + esc(m.sn) + '</button>';
+      function computeDiffInfo(startRaw, endRaw) {
+        var s = num0(startRaw);
+        var e = parseNum(endRaw);
+        if (!Number.isFinite(e)) return { text: "0", cls: "diff-pill--zero", err: false, val: 0, hasEnd: false };
+        var d = Math.round((e - s) * 100) / 100;
+        if (d < 0) return { text: "BŁĄD", cls: "diff-pill--err", err: true, val: d, hasEnd: true };
+        if (d === 0) return { text: "0", cls: "diff-pill--zero", err: false, val: 0, hasEnd: true };
+        return { text: "+" + fmtNum(d), cls: "", err: false, val: d, hasEnd: true };
+      }
+
+      function getFieldValue(bind) {
+        var m = MACHINES[state.machineIdx];
+        var parts = bind.split(":");
+        if (parts[0] === "card") return String(m.cardValue || "");
+        if (parts[0] === "st") return String(m.stations[Number(parts[1])][parts[2]] || "");
+        if (parts[0] === "pr") return String(m.prizes[Number(parts[1])][parts[2]] || "");
+        if (parts[0] === "bn") return String(m[parts[1]] || "");
+        return "";
+      }
+
+      function setFieldValue(bind, val) {
+        var m = MACHINES[state.machineIdx];
+        var parts = bind.split(":");
+        if (parts[0] === "card") m.cardValue = val;
+        else if (parts[0] === "st") m.stations[Number(parts[1])][parts[2]] = val;
+        else if (parts[0] === "pr") m.prizes[Number(parts[1])][parts[2]] = val;
+        else if (parts[0] === "bn") m[parts[1]] = val;
+      }
+
+      function buildValField(opts) {
+        var valStr = String(opts.value == null ? "" : opts.value);
+        var isEmpty = valStr === "";
+        var isFocused = state.activeBind === opts.bind;
+        var cls = "val-field " + opts.cls +
+          (isEmpty ? " is-empty" : "") +
+          (isFocused ? " is-focused" : "") +
+          (opts.err ? " is-error" : "");
+        return '<div class="' + cls + '" role="button" tabindex="0"' +
+          ' data-bind="' + esc(opts.bind) + '"' +
+          ' data-decimal="' + (opts.decimal ? "1" : "0") + '"' +
+          ' data-kind="' + esc(opts.kind || "cash") + '"' +
+          ' data-label="' + esc(opts.label || "") + '"' +
+          ' data-sub="' + esc(opts.sub || "") + '"' +
+          ' data-skip-if-filled="' + (opts.skipIfFilled ? "1" : "0") + '"' +
+          ' data-placeholder="' + esc(opts.placeholder || "0") + '">' +
+            '<span class="val-num">' + esc(isEmpty ? (opts.placeholder || "0") : valStr) + '</span>' +
+            '<span class="val-caret"></span>' +
+            (opts.suffix ? '<span class="val-suffix">' + esc(opts.suffix) + '</span>' : '') +
+          '</div>';
+      }
+
+      /* ===== EKRAN 1: RENDEROWANIE ===== */
+      function renderSelectScreen() {
+        var grid = document.getElementById("machineGrid");
+        grid.innerHTML = MACHINES.map(function (m, idx) {
+          var meta = m.prizes.length > 0
+            ? (m.stations.length > 1 ? m.stations.length + " stan. · " : "") + m.prizes.length + (m.prizes.length === 1 ? " nagroda" : " nagród")
+            : "bez nagród";
+          return '<button type="button" class="machine-tile' + (idx === state.machineIdx ? " is-selected" : "") + '" data-midx="' + idx + '">' +
+            '<span class="mt-name">' + (idx + 1) + '. ' + esc(m.name) + '</span>' +
+            '<span class="mt-sn">SN: ' + esc(m.sn) + '</span>' +
+            '<span class="mt-meta">' + esc(meta) + '</span>' +
+          '</button>';
         }).join("");
-        wrap.querySelectorAll(".chip").forEach(function (btn) {
+
+        grid.querySelectorAll(".machine-tile").forEach(function (btn) {
           btn.addEventListener("click", function () {
+            playClick(190);
             state.machineIdx = Number(btn.getAttribute("data-midx"));
-            renderAll();
-            document.getElementById("scrollArea").scrollTop = 0;
+            renderSelectScreen();
           });
         });
+
+        document.querySelectorAll("#segViews button").forEach(function (b) {
+          b.classList.toggle("is-on", b.getAttribute("data-view") === state.view);
+        });
+        document.querySelectorAll("#segSound button").forEach(function (b) {
+          b.classList.toggle("is-on", (b.getAttribute("data-snd") === "1") === state.sound);
+        });
+
+        var isStandalone = window.navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+        document.getElementById("pwaHint").classList.toggle("hidden", isStandalone);
       }
 
-      function computeDiffInfo(startVal, endRaw) {
-        var endVal = parseNum(endRaw);
-        if (!Number.isFinite(endVal)) return { text: "0", cls: "diff-pill--zero", err: false, val: 0 };
-        var d = Math.round((endVal - startVal) * 100) / 100;
-        if (d < 0) return { text: "BŁĄD", cls: "diff-pill--err", err: true, val: d };
-        if (d === 0) return { text: "0", cls: "diff-pill--zero", err: false, val: 0 };
-        return { text: "+" + fmtNum(d), cls: "", err: false, val: d };
-      }
-
-      function buildInputTag(opts) {
-        // type="text" + inputmode="numeric" + pattern="[0-9]*" gwarantuje dużą klawiaturę 1–9 w Chrome i Safari na iPhone
-        var isDec = !!opts.decimal;
-        var im = isDec ? "decimal" : "numeric";
-        var pat = isDec ? "" : ' pattern="[0-9]*"';
-        return '<input type="text" inputmode="' + im + '"' + pat +
-          ' autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"' +
-          ' class="num-input ' + opts.cls + (opts.err ? " is-error" : "") + '"' +
-          ' name="lc_f_' + esc(opts.fieldKey) + '"' +
-          ' data-bind="' + esc(opts.bind) + '"' +
-          ' data-decimal="' + (isDec ? "1" : "0") + '"' +
-          ' placeholder="' + esc(opts.placeholder || "0") + '"' +
-          ' value="' + esc(opts.value) + '">';
-      }
-
+      /* ===== EKRAN 2: SEKCJE ===== */
       function renderCardPayment(m) {
         if (state.mode === "start") return "";
         var badge = m.cardInCounter ? "✓ w liczniku" : "poza licznikiem";
         return '<div class="ti-card">' +
           '<div class="ti-card-head ti-card-head--cardpay">' +
             '<div class="ti-head-left">' + iconHtml("karta") +
-              '<div><div class="ti-head-title">Płatność kartą</div><div class="ti-head-sub">Wpłata z terminala (zł · z przecinkiem)</div></div>' +
+              '<div><div class="ti-head-title">Płatność kartą</div><div class="ti-head-sub">Wpłata z terminala</div></div>' +
             '</div>' +
             '<span class="badge-pill badge-pill--info">' + badge + '</span>' +
           '</div>' +
-          '<div class="ti-row">' +
-            '<div class="row-left"><div class="row-text"><div class="row-title">Kwota z terminala</div><div class="row-sub">Klawiatura z przecinkiem (decimal)</div></div></div>' +
-            '<div class="row-right">' + buildInputTag({
-              cls: "num-input--cash",
-              fieldKey: "card",
+          '<div class="ti-row" data-row-bind="card">' +
+            '<div class="row-left"><div class="row-text"><div class="row-title">Kwota z terminala</div><div class="row-sub">Z groszami (zł)</div></div></div>' +
+            '<div class="row-right">' + buildValField({
+              cls: "val-field--cash",
               bind: "card",
               decimal: true,
-              placeholder: "0,00",
+              kind: "cash",
+              label: "Płatność kartą",
+              sub: "zł",
+              placeholder: "0",
+              suffix: "zł",
               value: m.cardValue
             }) + '</div>' +
           '</div>' +
@@ -878,98 +1480,109 @@
         var isStart = state.mode === "start";
         var hasPrizes = m.prizes.length > 0;
         var html = "";
+        if (stn.label) html += '<div class="station-label">Stanowisko: ' + esc(stn.label) + '</div>';
 
-        if (stn.label) {
-          html += '<div class="station-label">' + esc(stn.label) + '</div>';
-        }
+        var sMC = num0(stn.mechCashStart);
+        var sEC = num0(stn.elecCashStart);
+        var dMC = isStart ? null : computeDiffInfo(sMC, stn.mechCashEnd);
+        var dEC = isStart ? null : computeDiffInfo(sEC, stn.elecCashEnd);
+        var cashConflict = !isStart && !dMC.err && !dEC.err && dMC.hasEnd && dEC.hasEnd && dMC.val !== dEC.val;
 
-        // Karta GOTÓWKA (Mechaniczny + Elektroniczny)
-        var dMC = isStart ? null : computeDiffInfo(stn.mechCashStart, stn.mechCashEnd);
-        var dEC = isStart ? null : computeDiffInfo(stn.elecCashStart, stn.elecCashEnd);
-        var cashConflict = !isStart && !dMC.err && !dEC.err &&
-          Number.isFinite(parseNum(stn.mechCashEnd)) && Number.isFinite(parseNum(stn.elecCashEnd)) &&
-          dMC.val !== dEC.val;
+        var bMC = "st:" + sIdx + ":" + (isStart ? "mechCashStart" : "mechCashEnd");
+        var bEC = "st:" + sIdx + ":" + (isStart ? "elecCashStart" : "elecCashEnd");
 
-        html += '<div class="ti-card" data-station-cash="' + sIdx + '">' +
+        html += '<div class="ti-card">' +
           '<div class="ti-card-head ti-card-head--cash">' +
             '<div class="ti-head-left">' + iconHtml("dolar") + '<div class="ti-head-title">Gotówka</div></div>' +
             '<span class="badge-pill badge-pill--cash">' + (isStart ? "STAN STARTOWY" : "ODCZYT KOŃCOWY") + '</span>' +
           '</div>' +
-          '<div class="ti-row' + (!isStart && dMC.err ? " is-error" : "") + '" data-row="s' + sIdx + '_mc">' +
+          '<div class="ti-row' + (!isStart && dMC.err ? " is-error" : "") + '" data-row="s' + sIdx + '_mc" data-row-bind="' + bMC + '">' +
             '<div class="row-left"><div class="row-text">' +
               '<div class="row-title">Mechaniczny</div>' +
-              (isStart ? "" : '<div class="row-sub">Start: ' + fmtNum(stn.mechCashStart) + '</div>') +
+              (isStart ? "" : '<div class="row-sub">Start: ' + fmtNum(sMC) + '</div>') +
             '</div></div>' +
             '<div class="row-right">' +
               (isStart ? "" : '<span class="diff-pill ' + (dMC.cls || "diff-pill--cash") + '" data-diff="s' + sIdx + '_mc">' + dMC.text + '</span>') +
-              buildInputTag({
-                cls: "num-input--cash",
+              buildValField({
+                cls: "val-field--cash",
                 err: !isStart && dMC.err,
-                fieldKey: "s" + sIdx + "_mc",
-                bind: "st:" + sIdx + ":" + (isStart ? "mechCashStart" : "mechCashEnd"),
-                value: isStart ? String(stn.mechCashStart) : stn.mechCashEnd
+                bind: bMC,
+                kind: "cash",
+                label: (stn.label ? stn.label + " · " : "") + "Gotówka · Mechaniczny",
+                sub: isStart ? "Start" : ("Start: " + fmtNum(sMC)),
+                value: isStart ? stn.mechCashStart : stn.mechCashEnd
               }) +
             '</div>' +
           '</div>' +
-          '<div class="ti-row' + (!isStart && dEC.err ? " is-error" : "") + '" data-row="s' + sIdx + '_ec">' +
+          '<div class="ti-row' + (!isStart && dEC.err ? " is-error" : "") + '" data-row="s' + sIdx + '_ec" data-row-bind="' + bEC + '">' +
             '<div class="row-left"><div class="row-text">' +
               '<div class="row-title">Elektroniczny</div>' +
-              (isStart ? "" : '<div class="row-sub">Start: ' + fmtNum(stn.elecCashStart) + '</div>') +
+              (isStart ? "" : '<div class="row-sub">Start: ' + fmtNum(sEC) + '</div>') +
             '</div></div>' +
             '<div class="row-right">' +
               (isStart ? "" : '<span class="diff-pill ' + (dEC.cls || "diff-pill--cash") + '" data-diff="s' + sIdx + '_ec">' + dEC.text + '</span>') +
-              buildInputTag({
-                cls: "num-input--cash",
+              buildValField({
+                cls: "val-field--cash",
                 err: !isStart && dEC.err,
-                fieldKey: "s" + sIdx + "_ec",
-                bind: "st:" + sIdx + ":" + (isStart ? "elecCashStart" : "elecCashEnd"),
-                value: isStart ? String(stn.elecCashStart) : stn.elecCashEnd
+                bind: bEC,
+                kind: "cash",
+                label: (stn.label ? stn.label + " · " : "") + "Gotówka · Elektroniczny",
+                sub: isStart ? "Start" : ("Start: " + fmtNum(sEC)),
+                value: isStart ? stn.elecCashStart : stn.elecCashEnd
               }) +
             '</div>' +
           '</div>' +
           '<div class="conflict-banner' + (cashConflict ? "" : " hidden") + '" data-conflict="' + sIdx + '">' +
-            '<span>Różnice gotówki nie są równe (mech. ' + (dMC ? dMC.val : 0) + ' vs elektr. ' + (dEC ? dEC.val : 0) + ')</span>' +
+            'Różnice gotówki nie są równe (mech. ' + (dMC ? fmtNum(dMC.val) : 0) + ' vs elektr. ' + (dEC ? fmtNum(dEC.val) : 0) + ')' +
           '</div>' +
         '</div>';
 
-        // Karta NAGRODY (jeśli automat ma liczniki nagród)
         if (hasPrizes) {
-          var dMP = isStart ? null : computeDiffInfo(stn.mechPrizeStart, stn.mechPrizeEnd);
-          var dEP = isStart ? null : computeDiffInfo(stn.elecPrizeStart, stn.elecPrizeEnd);
+          var sMP = num0(stn.mechPrizeStart);
+          var sEP = num0(stn.elecPrizeStart);
+          var dMP = isStart ? null : computeDiffInfo(sMP, stn.mechPrizeEnd);
+          var dEP = isStart ? null : computeDiffInfo(sEP, stn.elecPrizeEnd);
+          var bMP = "st:" + sIdx + ":" + (isStart ? "mechPrizeStart" : "mechPrizeEnd");
+          var bEP = "st:" + sIdx + ":" + (isStart ? "elecPrizeStart" : "elecPrizeEnd");
+
           html += '<div class="ti-card">' +
             '<div class="ti-card-head ti-card-head--prize">' +
               '<div class="ti-head-left">' + iconHtml("gift") + '<div class="ti-head-title">Nagrody</div></div>' +
               '<span class="badge-pill badge-pill--prize">LICZNIKI</span>' +
             '</div>' +
-            '<div class="ti-row' + (!isStart && dMP.err ? " is-error" : "") + '" data-row="s' + sIdx + '_mp">' +
+            '<div class="ti-row' + (!isStart && dMP.err ? " is-error" : "") + '" data-row="s' + sIdx + '_mp" data-row-bind="' + bMP + '">' +
               '<div class="row-left"><div class="row-text">' +
                 '<div class="row-title">Mechaniczny</div>' +
-                (isStart ? "" : '<div class="row-sub">Start: ' + fmtNum(stn.mechPrizeStart) + '</div>') +
+                (isStart ? "" : '<div class="row-sub">Start: ' + fmtNum(sMP) + '</div>') +
               '</div></div>' +
               '<div class="row-right">' +
                 (isStart ? "" : '<span class="diff-pill ' + (dMP.cls || "diff-pill--prize") + '" data-diff="s' + sIdx + '_mp">' + dMP.text + '</span>') +
-                buildInputTag({
-                  cls: "num-input--prize",
+                buildValField({
+                  cls: "val-field--prize",
                   err: !isStart && dMP.err,
-                  fieldKey: "s" + sIdx + "_mp",
-                  bind: "st:" + sIdx + ":" + (isStart ? "mechPrizeStart" : "mechPrizeEnd"),
-                  value: isStart ? String(stn.mechPrizeStart) : stn.mechPrizeEnd
+                  bind: bMP,
+                  kind: "prize",
+                  label: (stn.label ? stn.label + " · " : "") + "Nagrody · Mechaniczny",
+                  sub: isStart ? "Start" : ("Start: " + fmtNum(sMP)),
+                  value: isStart ? stn.mechPrizeStart : stn.mechPrizeEnd
                 }) +
               '</div>' +
             '</div>' +
-            '<div class="ti-row' + (!isStart && dEP.err ? " is-error" : "") + '" data-row="s' + sIdx + '_ep">' +
+            '<div class="ti-row' + (!isStart && dEP.err ? " is-error" : "") + '" data-row="s' + sIdx + '_ep" data-row-bind="' + bEP + '">' +
               '<div class="row-left"><div class="row-text">' +
                 '<div class="row-title">Elektroniczny</div>' +
-                (isStart ? "" : '<div class="row-sub">Start: ' + fmtNum(stn.elecPrizeStart) + '</div>') +
+                (isStart ? "" : '<div class="row-sub">Start: ' + fmtNum(sEP) + '</div>') +
               '</div></div>' +
               '<div class="row-right">' +
                 (isStart ? "" : '<span class="diff-pill ' + (dEP.cls || "diff-pill--prize") + '" data-diff="s' + sIdx + '_ep">' + dEP.text + '</span>') +
-                buildInputTag({
-                  cls: "num-input--prize",
+                buildValField({
+                  cls: "val-field--prize",
                   err: !isStart && dEP.err,
-                  fieldKey: "s" + sIdx + "_ep",
-                  bind: "st:" + sIdx + ":" + (isStart ? "elecPrizeStart" : "elecPrizeEnd"),
-                  value: isStart ? String(stn.elecPrizeStart) : stn.elecPrizeEnd
+                  bind: bEP,
+                  kind: "prize",
+                  label: (stn.label ? stn.label + " · " : "") + "Nagrody · Elektroniczny",
+                  sub: isStart ? "Start" : ("Start: " + fmtNum(sEP)),
+                  value: isStart ? stn.elecPrizeStart : stn.elecPrizeEnd
                 }) +
               '</div>' +
             '</div>' +
@@ -982,112 +1595,197 @@
         var isStart = state.mode === "start";
         var hasPrizes = m.prizes.length > 0;
         var html = "";
-        if (stn.label) {
-          html += '<div class="station-label">' + esc(stn.label) + '</div>';
-        }
+        if (stn.label) html += '<div class="station-label">Stanowisko: ' + esc(stn.label) + '</div>';
 
         var rows = [
-          { key: "mc", title: "Mechaniczny", kindLabel: "Gotówka", icon: "dolar", bar: "has-bar-cash", inpCls: "num-input--cash", pillCls: "diff-pill--cash", sProp: "mechCashStart", eProp: "mechCashEnd" }
+          { key: "mc", title: "Mechaniczny", kindLabel: "Gotówka", icon: "dolar", bar: "has-bar-cash", cls: "val-field--cash", kind: "cash", pillCls: "diff-pill--cash", sProp: "mechCashStart", eProp: "mechCashEnd" }
         ];
-        if (hasPrizes) {
-          rows.push({ key: "mp", title: "Mechaniczny", kindLabel: "Nagrody", icon: "gift", bar: "has-bar-prize", inpCls: "num-input--prize", pillCls: "diff-pill--prize", sProp: "mechPrizeStart", eProp: "mechPrizeEnd" });
-        }
-        rows.push({ key: "ec", title: "Elektroniczny", kindLabel: "Gotówka", icon: "dolar", bar: "has-bar-cash", inpCls: "num-input--cash", pillCls: "diff-pill--cash", sProp: "elecCashStart", eProp: "elecCashEnd" });
-        if (hasPrizes) {
-          rows.push({ key: "ep", title: "Elektroniczny", kindLabel: "Nagrody", icon: "gift", bar: "has-bar-prize", inpCls: "num-input--prize", pillCls: "diff-pill--prize", sProp: "elecPrizeStart", eProp: "elecPrizeEnd" });
-        }
+        if (hasPrizes) rows.push({ key: "mp", title: "Mechaniczny", kindLabel: "Nagrody", icon: "gift", bar: "has-bar-prize", cls: "val-field--prize", kind: "prize", pillCls: "diff-pill--prize", sProp: "mechPrizeStart", eProp: "mechPrizeEnd" });
+        rows.push({ key: "ec", title: "Elektroniczny", kindLabel: "Gotówka", icon: "dolar", bar: "has-bar-cash", cls: "val-field--cash", kind: "cash", pillCls: "diff-pill--cash", sProp: "elecCashStart", eProp: "elecCashEnd" });
+        if (hasPrizes) rows.push({ key: "ep", title: "Elektroniczny", kindLabel: "Nagrody", icon: "gift", bar: "has-bar-prize", cls: "val-field--prize", kind: "prize", pillCls: "diff-pill--prize", sProp: "elecPrizeStart", eProp: "elecPrizeEnd" });
 
         html += '<div class="ti-card">';
         rows.forEach(function (r) {
-          var d = isStart ? null : computeDiffInfo(stn[r.sProp], stn[r.eProp]);
-          html += '<div class="ti-row ' + r.bar + (!isStart && d.err ? " is-error" : "") + '" data-row="s' + sIdx + '_' + r.key + '">' +
+          var sVal = num0(stn[r.sProp]);
+          var d = isStart ? null : computeDiffInfo(sVal, stn[r.eProp]);
+          var bind = "st:" + sIdx + ":" + (isStart ? r.sProp : r.eProp);
+          html += '<div class="ti-row ' + r.bar + (!isStart && d.err ? " is-error" : "") + '" data-row="s' + sIdx + '_' + r.key + '" data-row-bind="' + bind + '">' +
             '<div class="row-left">' + iconHtml(r.icon) +
               '<div class="row-text">' +
                 '<div class="row-title">' + r.title + '</div>' +
-                '<div class="row-sub">' + r.kindLabel + (isStart ? "" : ' · Start ' + fmtNum(stn[r.sProp])) + '</div>' +
+                '<div class="row-sub">' + r.kindLabel + (isStart ? "" : ' · Start ' + fmtNum(sVal)) + '</div>' +
               '</div>' +
             '</div>' +
             '<div class="row-right">' +
               (isStart ? "" : '<span class="diff-pill ' + (d.cls || r.pillCls) + '" data-diff="s' + sIdx + '_' + r.key + '">' + d.text + '</span>') +
-              buildInputTag({
-                cls: r.inpCls,
+              buildValField({
+                cls: r.cls,
                 err: !isStart && d.err,
-                fieldKey: "s" + sIdx + "_" + r.key,
-                bind: "st:" + sIdx + ":" + (isStart ? r.sProp : r.eProp),
-                value: isStart ? String(stn[r.sProp]) : stn[r.eProp]
+                bind: bind,
+                kind: r.kind,
+                label: (stn.label ? stn.label + " · " : "") + r.title + " · " + r.kindLabel,
+                sub: isStart ? "Start" : ("Start: " + fmtNum(sVal)),
+                value: isStart ? stn[r.sProp] : stn[r.eProp]
               }) +
             '</div>' +
           '</div>';
         });
         html += '</div>';
+        return html;
+      }
+
+      function renderSplitStation(m, stn, sIdx) {
+        var isStart = state.mode === "start";
+        var hasPrizes = m.prizes.length > 0;
+        var html = "";
+        if (stn.label) html += '<div class="station-label">Stanowisko: ' + esc(stn.label) + '</div>';
+
+        var pairs = [
+          { title: "Mechaniczne", cK: "mc", pK: "mp", cS: "mechCashStart", cE: "mechCashEnd", pS: "mechPrizeStart", pE: "mechPrizeEnd" },
+          { title: "Elektroniczne", cK: "ec", pK: "ep", cS: "elecCashStart", cE: "elecCashEnd", pS: "elecPrizeStart", pE: "elecPrizeEnd" }
+        ];
+
+        pairs.forEach(function (pr) {
+          var sC = num0(stn[pr.cS]);
+          var dC = isStart ? null : computeDiffInfo(sC, stn[pr.cE]);
+          var bC = "st:" + sIdx + ":" + (isStart ? pr.cS : pr.cE);
+
+          html += '<div class="split-lbl">' + pr.title + '</div>' +
+            '<div class="split-card' + (hasPrizes ? "" : " is-single") + '">' +
+              '<div class="split-half split-half--cash' + (!isStart && dC.err ? " is-error" : "") + '" data-row="s' + sIdx + '_' + pr.cK + '" data-row-bind="' + bC + '">' +
+                '<div class="split-top">' + iconHtml("dolar") + '<span>Gotówka</span></div>' +
+                buildValField({
+                  cls: "val-field--cash",
+                  err: !isStart && dC.err,
+                  bind: bC,
+                  kind: "cash",
+                  label: pr.title + " · Gotówka",
+                  sub: isStart ? "Start" : ("Start: " + fmtNum(sC)),
+                  value: isStart ? stn[pr.cS] : stn[pr.cE]
+                }) +
+                (isStart ? "" : '<div class="split-foot"><span>Start: ' + fmtNum(sC) + '</span><span class="diff-pill ' + (dC.cls || "diff-pill--cash") + '" data-diff="s' + sIdx + '_' + pr.cK + '">' + dC.text + '</span></div>') +
+              '</div>';
+
+          if (hasPrizes) {
+            var sP = num0(stn[pr.pS]);
+            var dP = isStart ? null : computeDiffInfo(sP, stn[pr.pE]);
+            var bP = "st:" + sIdx + ":" + (isStart ? pr.pS : pr.pE);
+            html += '<div class="split-half split-half--prize' + (!isStart && dP.err ? " is-error" : "") + '" data-row="s' + sIdx + '_' + pr.pK + '" data-row-bind="' + bP + '">' +
+              '<div class="split-top">' + iconHtml("gift") + '<span>Nagrody</span></div>' +
+              buildValField({
+                cls: "val-field--prize",
+                err: !isStart && dP.err,
+                bind: bP,
+                kind: "prize",
+                label: pr.title + " · Nagrody",
+                sub: isStart ? "Start" : ("Start: " + fmtNum(sP)),
+                value: isStart ? stn[pr.pS] : stn[pr.pE]
+              }) +
+              (isStart ? "" : '<div class="split-foot"><span>Start: ' + fmtNum(sP) + '</span><span class="diff-pill ' + (dP.cls || "diff-pill--prize") + '" data-diff="s' + sIdx + '_' + pr.pK + '">' + dP.text + '</span></div>') +
+            '</div>';
+          }
+          html += '</div>';
+        });
         return html;
       }
 
       function renderPhysicalPrizes(m) {
         if (!m.prizes.length && !m.hasBanknotes) return "";
         var isStart = state.mode === "start";
-        var html = '<div class="section-head" style="margin-top:18px;">' +
+        var html = '<div class="section-head" style="margin-top:16px;">' +
           '<h2>Fizyczne nagrody</h2>' +
-          '<span class="section-meta" id="prizeTotalMeta">' + (isStart ? "stany startowe" : "wpisz ile zostało") + '</span>' +
+          '<span class="section-meta" id="prizeTotalMeta">' + (isStart ? "stany i ceny" : "wydane: 0 szt. · koszt: 0 zł") + '</span>' +
         '</div>' +
         '<div class="ti-card">';
 
         m.prizes.forEach(function (p, idx) {
-          var leftVal = parseNum(p.left);
-          var issued = Number.isFinite(leftVal) ? Math.round((p.start - leftVal) * 100) / 100 : 0;
-          var sub = isStart
-            ? esc(p.desc) + ' · ' + fmtNum(p.val) + ' zł/szt.'
-            : esc(p.desc) + ' · Start ' + fmtNum(p.start);
-          var pillHtml = "";
+          var sVal = num0(p.start);
+          var lv = parseNum(p.left);
+          var issued = Number.isFinite(lv) ? Math.round((sVal - lv) * 100) / 100 : 0;
+          var unitCost = num0(p.val);
+          var cost = Math.round(issued * unitCost * 100) / 100;
+
+          var qtyBind = "pr:" + idx + ":" + (isStart ? "start" : "left");
+          var valBind = "pr:" + idx + ":val";
+          var qtyLabel = isStart ? "Stan początkowy" : "Zostało";
+
+          var badgeHtml = "";
           if (!isStart) {
             var pCls = issued < 0 ? "diff-pill--err" : (issued > 0 ? "diff-pill--prize" : "diff-pill--zero");
-            var pTxt = issued > 0 ? ("−" + fmtNum(issued)) : (issued < 0 ? ("+" + fmtNum(-issued)) : "0");
-            pillHtml = '<span class="diff-pill ' + pCls + '" data-pdiff="' + idx + '">' + pTxt + '</span>';
+            var pTxt = "wyd. " + fmtNum(issued) + " · " + fmtNum(cost) + " zł";
+            badgeHtml = '<span class="diff-pill ' + pCls + '" data-pdiff="' + idx + '">' + pTxt + '</span>';
           }
-          html += '<div class="ti-row has-bar-prize">' +
-            '<div class="row-left">' + iconHtml("gift") +
-              '<div class="row-text">' +
-                '<div class="row-title">' + esc(p.name) + '</div>' +
-                '<div class="row-sub">' + sub + '</div>' +
+
+          html += '<div class="prize-item" data-prize-card="' + idx + '">' +
+            '<div class="prize-top">' +
+              '<div class="row-left">' + iconHtml("gift") +
+                '<div class="row-text">' +
+                  '<div class="row-title">' + esc(p.name) + '</div>' +
+                  '<div class="row-sub">' + esc(p.desc) + (isStart ? "" : ' · Start: ' + fmtNum(sVal)) + '</div>' +
+                '</div>' +
               '</div>' +
+              badgeHtml +
             '</div>' +
-            '<div class="row-right">' +
-              pillHtml +
-              buildInputTag({
-                cls: "num-input--prize",
-                fieldKey: "p_" + idx,
-                bind: "pr:" + idx + ":" + (isStart ? "start" : "left"),
-                value: isStart ? String(p.start) : p.left
-              }) +
+            '<div class="prize-fields-grid">' +
+              '<div class="pf-col" data-col-bind="' + qtyBind + '">' +
+                '<span class="pf-lbl">' + qtyLabel + '</span>' +
+                buildValField({
+                  cls: "val-field--prize",
+                  bind: qtyBind,
+                  kind: "prize",
+                  label: p.name + " · " + qtyLabel,
+                  sub: isStart ? p.desc : ("Start: " + fmtNum(sVal)),
+                  suffix: "szt.",
+                  value: isStart ? p.start : p.left
+                }) +
+              '</div>' +
+              '<div class="pf-col" data-col-bind="' + valBind + '">' +
+                '<span class="pf-lbl">Cena nagrody</span>' +
+                buildValField({
+                  cls: "val-field--prize",
+                  bind: valBind,
+                  decimal: true,
+                  kind: "prize",
+                  label: p.name + " · Cena nagrody",
+                  sub: "zł / szt.",
+                  suffix: "zł",
+                  skipIfFilled: true,
+                  value: p.val
+                }) +
+              '</div>' +
             '</div>' +
           '</div>';
         });
 
         if (m.hasBanknotes) {
-          var bnLeftNum = parseNum(m.bnLeft);
-          var bnSpent = Number.isFinite(bnLeftNum) ? Math.round((m.bnStart - bnLeftNum) * 100) / 100 : 0;
+          var bnS = num0(m.bnStart);
+          var bnL = parseNum(m.bnLeft);
+          var bnSpent = Number.isFinite(bnL) ? Math.round((bnS - bnL) * 100) / 100 : 0;
+          var bnBind = "bn:" + (isStart ? "bnStart" : "bnLeft");
           var bnPill = "";
           if (!isStart) {
             var bCls = bnSpent < 0 ? "diff-pill--err" : (bnSpent > 0 ? "diff-pill--cash" : "diff-pill--zero");
-            var bTxt = bnSpent > 0 ? ("−" + fmtNum(bnSpent) + " zł") : "0 zł";
+            var bTxt = "wyd. " + fmtNum(bnSpent) + " zł";
             bnPill = '<span class="diff-pill ' + bCls + '" data-bndiff="1">' + bTxt + '</span>';
           }
-          html += '<div class="ti-row has-bar-bn">' +
+          html += '<div class="ti-row has-bar-bn" data-row-bind="' + bnBind + '">' +
             '<div class="row-left">' + iconHtml("dolar") +
               '<div class="row-text">' +
-                '<div class="row-title">Banknoty (zł)</div>' +
-                '<div class="row-sub">' + (isStart ? "Kwota początkowa (decimal)" : "Start: " + fmtNum(m.bnStart) + " zł · zostało") + '</div>' +
+                '<div class="row-title">Banknoty</div>' +
+                '<div class="row-sub">' + (isStart ? "Kwota początkowa (zł)" : "Start: " + fmtNum(bnS) + " zł · zostało") + '</div>' +
               '</div>' +
             '</div>' +
             '<div class="row-right">' +
               bnPill +
-              buildInputTag({
-                cls: "num-input--bn",
-                fieldKey: "bn",
-                bind: "bn:" + (isStart ? "bnStart" : "bnLeft"),
+              buildValField({
+                cls: "val-field--bn",
+                bind: bnBind,
                 decimal: true,
-                placeholder: "0,00",
-                value: isStart ? String(m.bnStart) : m.bnLeft
+                kind: "bn",
+                label: "Banknoty",
+                sub: isStart ? "Kwota pocz." : ("Start: " + fmtNum(bnS) + " zł"),
+                suffix: "zł",
+                value: isStart ? m.bnStart : m.bnLeft
               }) +
             '</div>' +
           '</div>';
@@ -1097,178 +1795,395 @@
         return html;
       }
 
+      function renderLiveSummary(m) {
+        if (state.mode === "start") return "";
+        return '<div class="summary-card" id="liveSummaryCard">' +
+          '<div class="sum-row"><span>Obrót wg liczników:</span><strong id="sumMeter">0,00 PLN</strong></div>' +
+          '<div class="sum-row"><span>Wpłaty kartą:</span><strong id="sumCard">0,00 PLN</strong></div>' +
+          '<div class="sum-row"><span>Koszt nagród' + (m.hasBanknotes ? " i banknotów" : "") + ':</span><strong id="sumPrizes">0,00 PLN</strong></div>' +
+          '<div class="sum-final"><span>Kwota do podziału:</span><span id="sumNet">0,00 PLN</span></div>' +
+        '</div>';
+      }
+
+      function getAllFields() {
+        return Array.from(document.querySelectorAll("#entryRoot .val-field"));
+      }
+
       function updateLiveCalculations() {
         var m = MACHINES[state.machineIdx];
         if (state.mode === "start") return;
 
+        var totalMeterDiff = 0;
+
         m.stations.forEach(function (stn, sIdx) {
+          var sMC = num0(stn.mechCashStart);
+          var sEC = num0(stn.elecCashStart);
+          var dMC = computeDiffInfo(sMC, stn.mechCashEnd);
+          var dEC = computeDiffInfo(sEC, stn.elecCashEnd);
+
+          if (!dMC.err && dMC.hasEnd) totalMeterDiff += dMC.val;
+          else if (!dEC.err && dEC.hasEnd) totalMeterDiff += dEC.val;
+
           var defs = [
-            { k: "mc", s: stn.mechCashStart, e: stn.mechCashEnd, base: "diff-pill--cash" },
-            { k: "ec", s: stn.elecCashStart, e: stn.elecCashEnd, base: "diff-pill--cash" }
+            { k: "mc", info: dMC, base: "diff-pill--cash" },
+            { k: "ec", info: dEC, base: "diff-pill--cash" }
           ];
           if (m.prizes.length > 0) {
-            defs.push({ k: "mp", s: stn.mechPrizeStart, e: stn.mechPrizeEnd, base: "diff-pill--prize" });
-            defs.push({ k: "ep", s: stn.elecPrizeStart, e: stn.elecPrizeEnd, base: "diff-pill--prize" });
+            defs.push({ k: "mp", info: computeDiffInfo(num0(stn.mechPrizeStart), stn.mechPrizeEnd), base: "diff-pill--prize" });
+            defs.push({ k: "ep", info: computeDiffInfo(num0(stn.elecPrizeStart), stn.elecPrizeEnd), base: "diff-pill--prize" });
           }
           defs.forEach(function (d) {
-            var info = computeDiffInfo(d.s, d.e);
             var pill = document.querySelector('[data-diff="s' + sIdx + '_' + d.k + '"]');
             var row = document.querySelector('[data-row="s' + sIdx + '_' + d.k + '"]');
-            var inp = row ? row.querySelector("input") : null;
+            var fld = row ? row.querySelector(".val-field") : null;
             if (pill) {
-              pill.textContent = info.text;
-              pill.className = "diff-pill " + (info.cls || d.base);
+              pill.textContent = d.info.text;
+              pill.className = "diff-pill " + (d.info.cls || d.base);
             }
-            if (row) row.classList.toggle("is-error", info.err);
-            if (inp) inp.classList.toggle("is-error", info.err);
+            if (row) row.classList.toggle("is-error", d.info.err);
+            if (fld) fld.classList.toggle("is-error", d.info.err);
           });
 
           var confEl = document.querySelector('[data-conflict="' + sIdx + '"]');
           if (confEl) {
-            var dMC = computeDiffInfo(stn.mechCashStart, stn.mechCashEnd);
-            var dEC = computeDiffInfo(stn.elecCashStart, stn.elecCashEnd);
-            var showConf = !dMC.err && !dEC.err &&
-              Number.isFinite(parseNum(stn.mechCashEnd)) && Number.isFinite(parseNum(stn.elecCashEnd)) &&
-              dMC.val !== dEC.val;
+            var showConf = !dMC.err && !dEC.err && dMC.hasEnd && dEC.hasEnd && dMC.val !== dEC.val;
             confEl.classList.toggle("hidden", !showConf);
             if (showConf) {
-              confEl.innerHTML = '<span>Różnice gotówki nie są równe (mech. ' + fmtNum(dMC.val) + ' vs elektr. ' + fmtNum(dEC.val) + ')</span>';
+              confEl.textContent = "Różnice gotówki nie są równe (mech. " + fmtNum(dMC.val) + " vs elektr. " + fmtNum(dEC.val) + ")";
             }
           }
         });
 
         var totalIssued = 0, totalCost = 0;
         m.prizes.forEach(function (p, idx) {
+          var sVal = num0(p.start);
           var lv = parseNum(p.left);
-          var iss = Number.isFinite(lv) ? Math.round((p.start - lv) * 100) / 100 : 0;
+          var iss = Number.isFinite(lv) ? Math.round((sVal - lv) * 100) / 100 : 0;
+          var cost = Math.round(iss * num0(p.val) * 100) / 100;
           totalIssued += iss;
-          totalCost += iss * p.val;
+          totalCost += cost;
           var pill = document.querySelector('[data-pdiff="' + idx + '"]');
           if (pill) {
             pill.className = "diff-pill " + (iss < 0 ? "diff-pill--err" : (iss > 0 ? "diff-pill--prize" : "diff-pill--zero"));
-            pill.textContent = iss > 0 ? ("−" + fmtNum(iss)) : (iss < 0 ? ("+" + fmtNum(-iss)) : "0");
+            pill.textContent = "wyd. " + fmtNum(iss) + " · " + fmtNum(cost) + " zł";
           }
         });
 
         if (m.hasBanknotes) {
+          var bnS = num0(m.bnStart);
           var bl = parseNum(m.bnLeft);
-          var spent = Number.isFinite(bl) ? Math.round((m.bnStart - bl) * 100) / 100 : 0;
+          var spent = Number.isFinite(bl) ? Math.round((bnS - bl) * 100) / 100 : 0;
           totalCost += spent;
           var bpill = document.querySelector('[data-bndiff="1"]');
           if (bpill) {
             bpill.className = "diff-pill " + (spent < 0 ? "diff-pill--err" : (spent > 0 ? "diff-pill--cash" : "diff-pill--zero"));
-            bpill.textContent = spent > 0 ? ("−" + fmtNum(spent) + " zł") : (spent < 0 ? ("+" + fmtNum(-spent) + " zł") : "0 zł");
+            bpill.textContent = "wyd. " + fmtNum(spent) + " zł";
           }
         }
 
         var meta = document.getElementById("prizeTotalMeta");
-        if (meta) {
-          meta.textContent = "wydane: " + fmtNum(totalIssued) + " szt. · koszt: " + fmtNum(totalCost) + " zł";
-        }
+        if (meta) meta.textContent = "wydane: " + fmtNum(totalIssued) + " szt. · koszt: " + fmtNum(totalCost) + " zł";
+
+        var meterAmt = Math.round(totalMeterDiff * m.mult * 100) / 100;
+        var cardAmt = num0(m.cardValue);
+        var gross = m.cardInCounter ? meterAmt : (meterAmt + cardAmt);
+        var net = Math.round((gross - totalCost) * 100) / 100;
+
+        var sm = document.getElementById("sumMeter");
+        var sc = document.getElementById("sumCard");
+        var sp = document.getElementById("sumPrizes");
+        var sn = document.getElementById("sumNet");
+        if (sm) sm.textContent = fmtPln(meterAmt);
+        if (sc) sc.textContent = fmtPln(cardAmt);
+        if (sp) sp.textContent = fmtPln(totalCost);
+        if (sn) sn.textContent = fmtPln(net);
       }
 
-      function bindInputs() {
-        var m = MACHINES[state.machineIdx];
-        document.querySelectorAll("#contentRoot input.num-input").forEach(function (inp) {
-          inp.addEventListener("input", function () {
-            var isDec = inp.getAttribute("data-decimal") === "1";
-            var raw = inp.value;
-            var cleaned = isDec
-              ? raw.replace(/[^0-9.,]/g, "").replace(/([.,].*)[.,]/g, "$1")
-              : raw.replace(/[^0-9]/g, "");
-            if (cleaned !== raw) inp.value = cleaned;
+      function getNextFieldIndex(fields, curIdx) {
+        for (var i = curIdx + 1; i < fields.length; i++) {
+          var f = fields[i];
+          var skip = f.getAttribute("data-skip-if-filled") === "1";
+          var val = num0(getFieldValue(f.getAttribute("data-bind")));
+          if (skip && val > 0) continue;
+          return i;
+        }
+        return -1;
+      }
 
-            var parts = inp.getAttribute("data-bind").split(":");
-            if (parts[0] === "card") {
-              m.cardValue = cleaned;
-            } else if (parts[0] === "st") {
-              var sIdx = Number(parts[1]), prop = parts[2];
-              m.stations[sIdx][prop] = prop.endsWith("Start") ? (parseNum(cleaned) || 0) : cleaned;
-            } else if (parts[0] === "pr") {
-              var pIdx = Number(parts[1]), pProp = parts[2];
-              m.prizes[pIdx][pProp] = pProp === "start" ? (parseNum(cleaned) || 0) : cleaned;
-            } else if (parts[0] === "bn") {
-              var bProp = parts[1];
-              m[bProp] = bProp === "bnStart" ? (parseNum(cleaned) || 0) : cleaned;
-            }
-            updateLiveCalculations();
-          });
+      function getPrevFieldIndex(fields, curIdx) {
+        for (var i = curIdx - 1; i >= 0; i--) {
+          var f = fields[i];
+          var skip = f.getAttribute("data-skip-if-filled") === "1";
+          var val = num0(getFieldValue(f.getAttribute("data-bind")));
+          if (skip && val > 0) continue;
+          return i;
+        }
+        return -1;
+      }
 
-          // Zaznaczenie całej liczby przy dotknięciu pola — jedno tapnięcie i od razu wpisujesz nową wartość
-          inp.addEventListener("focus", function () {
-            setTimeout(function () {
-              try { inp.select(); } catch (e) {}
-            }, 30);
-          });
+      function syncActiveFieldVisual() {
+        var fields = getAllFields();
+        var activeEl = null;
+        var activeIdx = -1;
+
+        document.querySelectorAll("#entryRoot .is-active-row, #entryRoot .is-active-col").forEach(function (n) {
+          n.classList.remove("is-active-row", "is-active-col");
+        });
+
+        fields.forEach(function (el, idx) {
+          var bind = el.getAttribute("data-bind");
+          var isAct = bind === state.activeBind;
+          var valStr = getFieldValue(bind);
+          var isEmpty = valStr === "";
+
+          el.classList.toggle("is-focused", isAct);
+          el.classList.toggle("is-empty", isEmpty);
+
+          var numSpan = el.querySelector(".val-num");
+          if (numSpan) numSpan.textContent = isEmpty ? (el.getAttribute("data-placeholder") || "0") : valStr;
+
+          if (isAct) {
+            activeEl = el;
+            activeIdx = idx;
+            var row = el.closest(".ti-row, .prize-item");
+            if (row) row.classList.add("is-active-row");
+            var col = el.closest(".pf-col");
+            if (col) col.classList.add("is-active-col");
+          }
+        });
+
+        document.body.classList.toggle("kbd-open", !!activeEl);
+        if (!activeEl) return;
+
+        var kind = activeEl.getAttribute("data-kind") || "cash";
+        var dot = document.getElementById("kbdDot");
+        dot.className = "kbd-ctx-dot" + (kind === "prize" ? " is-prize" : (kind === "bn" ? " is-bn" : ""));
+        document.getElementById("kbdLabel").textContent = activeEl.getAttribute("data-label") || "";
+        document.getElementById("kbdSub").textContent = activeEl.getAttribute("data-sub") || "";
+
+        var isDec = activeEl.getAttribute("data-decimal") === "1";
+        document.getElementById("kbdCommaBtn").classList.toggle("is-disabled", !isDec);
+
+        var prevIdx = getPrevFieldIndex(fields, activeIdx);
+        var nextIdx = getNextFieldIndex(fields, activeIdx);
+        document.getElementById("kbdPrevBtn").disabled = prevIdx < 0;
+
+        var isLast = nextIdx < 0;
+        document.getElementById("kbdNextText").textContent = isLast ? "Zapisz" : "Następny";
+        document.getElementById("kbdNextArrow").textContent = isLast ? "✓" : "▶";
+      }
+
+      function scrollActiveIntoView(el) {
+        if (!el) return;
+        var scroller = document.getElementById("entryScroll");
+        if (!scroller) return;
+        requestAnimationFrame(function () {
+          var box = el.closest(".ti-row, .prize-item, .split-half") || el;
+          var sRect = scroller.getBoundingClientRect();
+          var bRect = box.getBoundingClientRect();
+          var targetCenter = sRect.top + sRect.height * 0.42;
+          var delta = (bRect.top + bRect.height / 2) - targetCenter;
+          if (bRect.top < sRect.top + 8 || bRect.bottom > sRect.bottom - 10 || Math.abs(delta) > 70) {
+            scroller.scrollBy({ top: delta, behavior: "smooth" });
+          }
         });
       }
 
-      function renderAll() {
+      function focusField(bind) {
+        state.activeBind = bind;
+        syncActiveFieldVisual();
+        var el = document.querySelector('#entryRoot .val-field[data-bind="' + bind + '"]');
+        scrollActiveIntoView(el);
+      }
+
+      function closeKeypad() {
+        state.activeBind = null;
+        syncActiveFieldVisual();
+      }
+
+      function openEntryScreen(mode) {
+        state.mode = mode;
+        state.screen = "entry";
+        state.activeBind = null;
+        document.body.classList.toggle("mode-start", mode === "start");
+        document.body.classList.toggle("mode-end", mode === "end");
+        renderEntryScreen();
+        document.getElementById("entryScroll").scrollTop = 0;
+        document.body.classList.add("in-entry");
+        document.getElementById("screenEntry").setAttribute("aria-hidden", "false");
+      }
+
+      function closeEntryScreen() {
+        closeKeypad();
+        state.screen = "select";
+        document.body.classList.remove("in-entry");
+        document.getElementById("screenEntry").setAttribute("aria-hidden", "true");
+        renderSelectScreen();
+      }
+
+      function saveAndNextMachine() {
+        var cur = MACHINES[state.machineIdx];
+        closeKeypad();
+        state.machineIdx = (state.machineIdx + 1) % MACHINES.length;
+        renderEntryScreen();
+        document.getElementById("entryScroll").scrollTop = 0;
+        showToast("✓ Zapisano " + cur.name + " → " + MACHINES[state.machineIdx].name);
+      }
+
+      function handleKey(key) {
+        if (!state.activeBind) return;
+        var el = document.querySelector('#entryRoot .val-field[data-bind="' + state.activeBind + '"]');
+        if (!el) return;
+        var isDec = el.getAttribute("data-decimal") === "1";
+        var cur = getFieldValue(state.activeBind);
+
+        if (key === "next") {
+          playClick(220);
+          var fields = getAllFields();
+          var idx = fields.indexOf(el);
+          var nxtIdx = getNextFieldIndex(fields, idx);
+          if (nxtIdx >= 0) {
+            focusField(fields[nxtIdx].getAttribute("data-bind"));
+          } else {
+            saveAndNextMachine();
+          }
+          return;
+        }
+
+        playClick(key === "back" || key === "clear" ? 135 : 180);
+
+        if (key === "clear") {
+          setFieldValue(state.activeBind, "");
+        } else if (key === "back") {
+          setFieldValue(state.activeBind, cur.slice(0, -1));
+        } else if (key === ",") {
+          if (!isDec) return;
+          if (cur === "") setFieldValue(state.activeBind, "0,");
+          else if (cur.indexOf(",") === -1 && cur.indexOf(".") === -1) setFieldValue(state.activeBind, cur + ",");
+        } else if (/^[0-9]$/.test(key)) {
+          // Normalne wpisywanie od końca: jeśli jest samo "0", pierwsza cyfra je zastępuje; inaczej dopisuje na końcu
+          var nextVal = cur === "0" ? key : (cur + key);
+          if (nextVal.length <= 9) setFieldValue(state.activeBind, nextVal);
+        }
+
+        syncActiveFieldVisual();
+        updateLiveCalculations();
+      }
+
+      function renderEntryScreen() {
         var m = MACHINES[state.machineIdx];
         var isStart = state.mode === "start";
 
-        document.body.classList.toggle("mode-start", isStart);
-        document.body.classList.toggle("mode-end", !isStart);
-
-        document.getElementById("hdrMachineName").textContent = m.name;
-        document.getElementById("hdrMachineSn").textContent = "SN: " + m.sn;
-
-        document.getElementById("btnModeStart").className = isStart ? "active-start" : "";
-        document.getElementById("btnModeEnd").className = !isStart ? "active-end" : "";
-        document.getElementById("btnViewGrouped").className = state.view === "grouped" ? "active-view" : "";
-        document.getElementById("btnViewList").className = state.view === "list" ? "active-view" : "";
-
+        // Na górze NA STAŁE tylko nazwa automatu (bez trybów, chipów i zębatek)
+        document.getElementById("entryMachineTitle").textContent = m.name;
         document.getElementById("saveBtn").textContent = isStart
           ? "Zapisz stan początkowy i następny"
           : "Zapisz odczyt i następny";
 
-        renderChips();
-
         var html = renderCardPayment(m);
         html += '<div class="section-head">' +
           '<h2>' + (isStart ? "Liczniki początkowe" : "Liczniki końcowe") + '</h2>' +
-          '<span class="section-meta">Mnożnik: ' + m.mult + '</span>' +
+          '<span class="section-meta">SN: ' + esc(m.sn) + ' · Mnożnik: ' + m.mult + '</span>' +
         '</div>';
 
         m.stations.forEach(function (stn, idx) {
-          html += state.view === "grouped"
-            ? renderGroupedStation(m, stn, idx)
-            : renderListStation(m, stn, idx);
+          if (state.view === "grouped") html += renderGroupedStation(m, stn, idx);
+          else if (state.view === "list") html += renderListStation(m, stn, idx);
+          else html += renderSplitStation(m, stn, idx);
         });
 
         html += renderPhysicalPrizes(m);
+        html += renderLiveSummary(m);
 
-        document.getElementById("contentRoot").innerHTML = html;
-        bindInputs();
+        document.getElementById("entryRoot").innerHTML = html;
+
+        document.querySelectorAll("#entryRoot .val-field").forEach(function (fld) {
+          fld.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            playClick(195);
+            focusField(fld.getAttribute("data-bind"));
+          });
+        });
+
+        syncActiveFieldVisual();
         updateLiveCalculations();
       }
 
-      document.getElementById("btnModeStart").addEventListener("click", function () {
-        state.mode = "start";
-        renderAll();
-      });
-      document.getElementById("btnModeEnd").addEventListener("click", function () {
-        state.mode = "end";
-        renderAll();
-      });
-      document.getElementById("btnViewGrouped").addEventListener("click", function () {
-        state.view = "grouped";
-        renderAll();
-      });
-      document.getElementById("btnViewList").addEventListener("click", function () {
-        state.view = "list";
-        renderAll();
-      });
-      document.getElementById("saveBtn").addEventListener("click", function () {
-        var cur = MACHINES[state.machineIdx];
-        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-        state.machineIdx = (state.machineIdx + 1) % MACHINES.length;
-        renderAll();
-        document.getElementById("scrollArea").scrollTop = 0;
-        showToast("✓ Zapisano (test) · " + cur.name + " → " + MACHINES[state.machineIdx].name);
+      /* ===== ZDARZENIA ===== */
+      document.getElementById("launchStartBtn").addEventListener("click", function () {
+        playClick(210);
+        openEntryScreen("start");
       });
 
-      renderAll();
+      document.getElementById("launchEndBtn").addEventListener("click", function () {
+        playClick(210);
+        openEntryScreen("end");
+      });
+
+      document.getElementById("entryBackBtn").addEventListener("click", function () {
+        playClick(160);
+        closeEntryScreen();
+      });
+
+      document.querySelectorAll("#segViews button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          playClick(185);
+          state.view = b.getAttribute("data-view");
+          renderSelectScreen();
+        });
+      });
+
+      document.querySelectorAll("#segSound button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          state.sound = b.getAttribute("data-snd") === "1";
+          if (state.sound) playClick(195);
+          renderSelectScreen();
+        });
+      });
+
+      document.getElementById("saveBtn").addEventListener("click", function () {
+        playClick(225);
+        saveAndNextMachine();
+      });
+
+      document.querySelectorAll("#customKbd .k-btn").forEach(function (btn) {
+        btn.addEventListener("pointerdown", function (ev) {
+          ev.preventDefault();
+          btn.classList.add("is-hit");
+          setTimeout(function () { btn.classList.remove("is-hit"); }, 105);
+          handleKey(btn.getAttribute("data-key"));
+        });
+      });
+
+      document.getElementById("kbdPrevBtn").addEventListener("pointerdown", function (ev) {
+        ev.preventDefault();
+        if (!state.activeBind) return;
+        var fields = getAllFields();
+        var curEl = document.querySelector('#entryRoot .val-field[data-bind="' + state.activeBind + '"]');
+        var prevIdx = getPrevFieldIndex(fields, fields.indexOf(curEl));
+        if (prevIdx >= 0) {
+          playClick(165);
+          focusField(fields[prevIdx].getAttribute("data-bind"));
+        }
+      });
+
+      document.getElementById("kbdCloseBtn").addEventListener("pointerdown", function (ev) {
+        ev.preventDefault();
+        playClick(150);
+        closeKeypad();
+      });
+
+      // Klawiatura fizyczna (do testów na komputerze)
+      document.addEventListener("keydown", function (ev) {
+        if (state.screen !== "entry" || !state.activeBind) return;
+        if (/^[0-9]$/.test(ev.key)) { ev.preventDefault(); handleKey(ev.key); }
+        else if (ev.key === "," || ev.key === ".") { ev.preventDefault(); handleKey(","); }
+        else if (ev.key === "Backspace") { ev.preventDefault(); handleKey("back"); }
+        else if (ev.key === "Enter" || ev.key === "Tab") { ev.preventDefault(); handleKey("next"); }
+        else if (ev.key === "Escape") { ev.preventDefault(); closeKeypad(); }
+      });
+
+      renderSelectScreen();
     })();
   </script>
 </body>
