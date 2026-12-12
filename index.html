@@ -936,80 +936,31 @@
     }
     .cta-btn:active { transform: scale(0.98); filter: brightness(0.93); }
 
-    /* ===== WŁASNA CIEMNA KLAWIATURA NUMERYCZNA (DO SAMEGO DOŁU) ===== */
+    /* ===== WŁASNA CIEMNA KLAWIATURA 3x4 (CZYSTA GÓRA, DO SAMEGO DOŁU) ===== */
     .custom-kbd {
       flex: 0 0 auto;
       background: #0F131C;
-      border-top: 1px solid rgba(255, 255, 255, 0.11);
-      padding: 6px 8px max(8px, env(safe-area-inset-bottom, 0px));
-      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.58);
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+      padding: 8px 10px max(8px, env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.56);
       z-index: 40;
       display: none;
     }
     body.kbd-open .custom-kbd { display: block; }
 
-    .kbd-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 1px 4px 7px;
-    }
-    .kbd-ctx {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-      font-size: 12px;
-      font-weight: 700;
-      color: #E2E8F0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .kbd-ctx-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex: 0 0 7px;
-      background: var(--mode-accent);
-    }
-    .kbd-ctx-dot.is-prize { background: var(--prize-accent); }
-    .kbd-ctx-dot.is-bn { background: var(--bn-accent); }
-    .kbd-ctx-sub { color: var(--muted); font-weight: 600; }
-
-    .kbd-bar-btns {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex: 0 0 auto;
-    }
-    .kbd-mini-btn {
-      height: 28px;
-      padding: 0 10px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      background: #1A2130;
-      color: #CBD5E1;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .kbd-mini-btn:active { background: #273248; transform: scale(0.96); }
-    .kbd-mini-btn:disabled { opacity: 0.35; }
-
     .kbd-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      grid-template-rows: repeat(4, 46px);
-      gap: 6px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(4, 48px);
+      gap: 7px;
     }
     .k-btn {
+      position: relative;
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 11px;
-      background: linear-gradient(180deg, #1E2534 0%, #171D29 100%);
+      border-radius: 12px;
+      background: linear-gradient(180deg, #1E2534 0%, #161C28 100%);
       color: #F8FAFC;
-      font-size: 21px;
+      font-size: 23px;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       display: flex;
@@ -1024,30 +975,48 @@
       transform: scale(0.95);
       background: #2C364A;
     }
-    .k-btn--fn {
-      background: linear-gradient(180deg, #171D2A 0%, #131823 100%);
+    .k-btn--back {
+      background: linear-gradient(180deg, #181F2D 0%, #131824 100%);
       color: #CBD5E1;
-      font-size: 16px;
-      font-weight: 700;
     }
-    .k-btn--zero { grid-column: 2 / span 2; }
-    .k-btn--comma.is-disabled { opacity: 0.22; pointer-events: none; }
-    .k-btn--next {
-      grid-column: 4;
-      grid-row: 3 / span 2;
+    .k-btn--back svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+    .k-btn--zero .zero-comma-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #64748B;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.14s ease;
+    }
+    .custom-kbd.is-decimal .k-btn--zero .zero-comma-hint {
+      opacity: 1;
+    }
+    .k-btn--save {
       background: var(--cta-grad);
       border-color: rgba(255, 255, 255, 0.18);
       color: #FFFFFF;
-      font-size: 13.5px;
+      font-size: 16px;
       font-weight: 800;
-      flex-direction: column;
-      gap: 2px;
-      line-height: 1.15;
+      letter-spacing: -0.01em;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), var(--cta-shadow);
     }
-    .k-btn--next:active,
-    .k-btn--next.is-hit { transform: scale(0.96); filter: brightness(0.92); }
-    .k-btn--next .next-arrow { font-size: 17px; line-height: 1; }
+    .k-btn--save:active,
+    .k-btn--save.is-hit {
+      transform: scale(0.96);
+      filter: brightness(0.92);
+    }
 
     /* Toast */
     .toast {
@@ -1163,39 +1132,28 @@
       </footer>
 
       <section class="custom-kbd" id="customKbd" aria-label="Klawiatura numeryczna">
-        <div class="kbd-bar">
-          <div class="kbd-ctx">
-            <span class="kbd-ctx-dot" id="kbdDot"></span>
-            <span id="kbdLabel">Gotówka · Mechaniczny</span>
-            <span class="kbd-ctx-sub" id="kbdSub"></span>
-          </div>
-          <div class="kbd-bar-btns">
-            <button type="button" class="kbd-mini-btn" id="kbdPrevBtn">◀ Poprz.</button>
-            <button type="button" class="kbd-mini-btn" id="kbdCloseBtn">Gotowe ⌄</button>
-          </div>
-        </div>
-
         <div class="kbd-grid">
           <button type="button" class="k-btn" data-key="1">1</button>
           <button type="button" class="k-btn" data-key="2">2</button>
           <button type="button" class="k-btn" data-key="3">3</button>
-          <button type="button" class="k-btn k-btn--fn" data-key="back" aria-label="Usuń znak">⌫</button>
 
           <button type="button" class="k-btn" data-key="4">4</button>
           <button type="button" class="k-btn" data-key="5">5</button>
           <button type="button" class="k-btn" data-key="6">6</button>
-          <button type="button" class="k-btn k-btn--fn" data-key="clear" aria-label="Wyczyść pole">C</button>
 
           <button type="button" class="k-btn" data-key="7">7</button>
           <button type="button" class="k-btn" data-key="8">8</button>
           <button type="button" class="k-btn" data-key="9">9</button>
-          <button type="button" class="k-btn k-btn--next" data-key="next" id="kbdNextBtn">
-            <span id="kbdNextText">Następny</span>
-            <span class="next-arrow" id="kbdNextArrow">▶</span>
-          </button>
 
-          <button type="button" class="k-btn k-btn--fn k-btn--comma" data-key="," id="kbdCommaBtn">,</button>
-          <button type="button" class="k-btn k-btn--zero" data-key="0">0</button>
+          <button type="button" class="k-btn k-btn--back" data-key="back" aria-label="Usuń jeden znak">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"></path>
+              <line x1="17.5" y1="9.5" x2="12.5" y2="14.5"></line>
+              <line x1="12.5" y1="9.5" x2="17.5" y2="14.5"></line>
+            </svg>
+          </button>
+          <button type="button" class="k-btn k-btn--zero" data-key="0" id="kbdZeroBtn"><span>0</span><span class="zero-comma-hint">,</span></button>
+          <button type="button" class="k-btn k-btn--save" data-key="save" id="kbdSaveBtn">Zapisz</button>
         </div>
       </section>
     </section>
@@ -1953,24 +1911,10 @@
         });
 
         document.body.classList.toggle("kbd-open", !!activeEl);
-        if (!activeEl) return;
-
-        var kind = activeEl.getAttribute("data-kind") || "cash";
-        var dot = document.getElementById("kbdDot");
-        dot.className = "kbd-ctx-dot" + (kind === "prize" ? " is-prize" : (kind === "bn" ? " is-bn" : ""));
-        document.getElementById("kbdLabel").textContent = activeEl.getAttribute("data-label") || "";
-        document.getElementById("kbdSub").textContent = activeEl.getAttribute("data-sub") || "";
-
-        var isDec = activeEl.getAttribute("data-decimal") === "1";
-        document.getElementById("kbdCommaBtn").classList.toggle("is-disabled", !isDec);
-
-        var prevIdx = getPrevFieldIndex(fields, activeIdx);
-        var nextIdx = getNextFieldIndex(fields, activeIdx);
-        document.getElementById("kbdPrevBtn").disabled = prevIdx < 0;
-
-        var isLast = nextIdx < 0;
-        document.getElementById("kbdNextText").textContent = isLast ? "Zapisz" : "Następny";
-        document.getElementById("kbdNextArrow").textContent = isLast ? "✓" : "▶";
+        var kbdEl = document.getElementById("customKbd");
+        if (kbdEl) {
+          kbdEl.classList.toggle("is-decimal", Boolean(activeEl && activeEl.getAttribute("data-decimal") === "1"));
+        }
       }
 
       function scrollActiveIntoView(el) {
@@ -2037,31 +1981,21 @@
         var isDec = el.getAttribute("data-decimal") === "1";
         var cur = getFieldValue(state.activeBind);
 
-        if (key === "next") {
-          playClick(220);
-          var fields = getAllFields();
-          var idx = fields.indexOf(el);
-          var nxtIdx = getNextFieldIndex(fields, idx);
-          if (nxtIdx >= 0) {
-            focusField(fields[nxtIdx].getAttribute("data-bind"));
-          } else {
-            saveAndNextMachine();
-          }
+        if (key === "save") {
+          playClick(225);
+          saveAndNextMachine();
           return;
         }
 
-        playClick(key === "back" || key === "clear" ? 135 : 180);
+        playClick(key === "back" ? 135 : 180);
 
-        if (key === "clear") {
-          setFieldValue(state.activeBind, "");
-        } else if (key === "back") {
+        if (key === "back") {
           setFieldValue(state.activeBind, cur.slice(0, -1));
         } else if (key === ",") {
           if (!isDec) return;
           if (cur === "") setFieldValue(state.activeBind, "0,");
           else if (cur.indexOf(",") === -1 && cur.indexOf(".") === -1) setFieldValue(state.activeBind, cur + ",");
         } else if (/^[0-9]$/.test(key)) {
-          // Normalne wpisywanie od końca: jeśli jest samo "0", pierwsza cyfra je zastępuje; inaczej dopisuje na końcu
           var nextVal = cur === "0" ? key : (cur + key);
           if (nextVal.length <= 9) setFieldValue(state.activeBind, nextVal);
         }
@@ -2146,30 +2080,51 @@
         saveAndNextMachine();
       });
 
+      var zeroHoldTimer = null;
+      var zeroHeld = false;
+
       document.querySelectorAll("#customKbd .k-btn").forEach(function (btn) {
+        var key = btn.getAttribute("data-key");
+        if (key === "0") {
+          btn.addEventListener("pointerdown", function (ev) {
+            ev.preventDefault();
+            zeroHeld = false;
+            btn.classList.add("is-hit");
+            clearTimeout(zeroHoldTimer);
+            var isDec = document.getElementById("customKbd").classList.contains("is-decimal");
+            if (isDec) {
+              zeroHoldTimer = setTimeout(function () {
+                zeroHeld = true;
+                handleKey(",");
+              }, 360);
+            }
+          });
+          var finishZero = function (cancelOnly) {
+            clearTimeout(zeroHoldTimer);
+            btn.classList.remove("is-hit");
+            if (!cancelOnly && !zeroHeld) {
+              handleKey("0");
+            }
+            zeroHeld = false;
+          };
+          btn.addEventListener("pointerup", function (ev) { ev.preventDefault(); finishZero(false); });
+          btn.addEventListener("pointercancel", function () { finishZero(true); });
+          btn.addEventListener("pointerleave", function () { finishZero(true); });
+          return;
+        }
+
         btn.addEventListener("pointerdown", function (ev) {
           ev.preventDefault();
           btn.classList.add("is-hit");
           setTimeout(function () { btn.classList.remove("is-hit"); }, 105);
-          handleKey(btn.getAttribute("data-key"));
+          handleKey(key);
         });
       });
 
-      document.getElementById("kbdPrevBtn").addEventListener("pointerdown", function (ev) {
-        ev.preventDefault();
+      // Dotknięcie pustego miejsca w przewijanym obszarze chowa klawiaturę
+      document.getElementById("entryScroll").addEventListener("click", function (ev) {
         if (!state.activeBind) return;
-        var fields = getAllFields();
-        var curEl = document.querySelector('#entryRoot .val-field[data-bind="' + state.activeBind + '"]');
-        var prevIdx = getPrevFieldIndex(fields, fields.indexOf(curEl));
-        if (prevIdx >= 0) {
-          playClick(165);
-          focusField(fields[prevIdx].getAttribute("data-bind"));
-        }
-      });
-
-      document.getElementById("kbdCloseBtn").addEventListener("pointerdown", function (ev) {
-        ev.preventDefault();
-        playClick(150);
+        if (ev.target && ev.target.closest && ev.target.closest(".val-field")) return;
         closeKeypad();
       });
 
@@ -2179,7 +2134,7 @@
         if (/^[0-9]$/.test(ev.key)) { ev.preventDefault(); handleKey(ev.key); }
         else if (ev.key === "," || ev.key === ".") { ev.preventDefault(); handleKey(","); }
         else if (ev.key === "Backspace") { ev.preventDefault(); handleKey("back"); }
-        else if (ev.key === "Enter" || ev.key === "Tab") { ev.preventDefault(); handleKey("next"); }
+        else if (ev.key === "Enter") { ev.preventDefault(); handleKey("save"); }
         else if (ev.key === "Escape") { ev.preventDefault(); closeKeypad(); }
       });
 
