@@ -168,41 +168,205 @@
     }
 
     /* =========================================================================
-       EKRAN 1: WYBÓR AUTOMATU (PEŁNY KATALOG + TYTANOWA RAMKA) I 3 TRYBY
+       EKRAN 1: SIATKA 3-KOLUMNOWA + 4 KOLORY STATUSU + STAŁY DOLNY DOCK TRYBÓW
        ========================================================================= */
     .select-header {
       flex: 0 0 auto;
-      padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px 10px;
+      padding: calc(env(safe-area-inset-top, 0px) + 10px) 12px 9px;
       border-bottom: 1px solid var(--hairline);
       background: linear-gradient(180deg, rgba(38, 149, 219, 0.10) 0%, rgba(11, 14, 20, 0) 100%);
+      z-index: 25;
     }
     .brand-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
     .brand-title {
       margin: 0;
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 800;
       letter-spacing: -0.025em;
     }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
     .point-pill {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: #7DD3FC;
       background: rgba(38, 149, 219, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.32);
       padding: 4px 10px;
       border-radius: 999px;
+      white-space: nowrap;
+    }
+    .gear-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: #CBD5E1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .gear-btn:active { transform: scale(0.94); }
+    .gear-btn.is-open {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #FFFFFF;
+    }
+    .gear-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Pasek 4 statusów (legenda + filtr jednym kliknięciem) */
+    .status-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+      margin-top: 9px;
+    }
+    .st-chip {
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+      padding: 5px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+    .st-chip:active { transform: scale(0.96); }
+    .st-chip-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #F8FAFC;
+    }
+    .st-chip-lbl {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .st-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: 0 0 7px;
+    }
+    .st-dot--to_init  { background: #64748B; }
+    .st-dot--init_done { background: #38BDF8; box-shadow: 0 0 6px rgba(56, 189, 248, 0.7); }
+    .st-dot--to_read  { background: #F59E0B; box-shadow: 0 0 6px rgba(245, 158, 11, 0.75); }
+    .st-dot--read_done { background: #10B981; box-shadow: 0 0 6px rgba(16, 185, 129, 0.75); }
+
+    .st-chip.is-filter-on[data-filter="to_init"]  { background: rgba(100, 116, 139, 0.24); border-color: #94A3B8; }
+    .st-chip.is-filter-on[data-filter="init_done"] { background: rgba(56, 189, 248, 0.20); border-color: #38BDF8; }
+    .st-chip.is-filter-on[data-filter="to_read"]  { background: rgba(245, 158, 11, 0.20); border-color: #F59E0B; }
+    .st-chip.is-filter-on[data-filter="read_done"] { background: rgba(16, 185, 129, 0.20); border-color: #10B981; }
+
+    /* Rozwijany panel ustawień pod nagłówkiem */
+    .pref-drawer {
+      flex: 0 0 auto;
+      padding: 10px 12px;
+      background: #0F141F;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 22;
+    }
+    .pref-drawer.hidden { display: none; }
+    .pref-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .pref-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .seg {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      background: #080B11;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+      flex: 1 1 auto;
+    }
+    .seg button {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .seg button.is-on {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #F8FAFC;
+    }
+    .drawer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 2px;
+    }
+    .drawer-act-btn {
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #172033;
+      color: #E2E8F0;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .drawer-act-btn:active { transform: scale(0.97); }
+    .drawer-act-btn--amber {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(251, 191, 36, 0.42);
+      color: #FDE68A;
     }
 
     .select-scroll {
       flex: 1 1 auto;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 14px 14px calc(env(safe-area-inset-bottom, 0px) + 22px);
+      padding: 10px 10px 14px;
     }
 
     .step-row {
@@ -210,86 +374,219 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin: 0 2px 9px;
+      margin: 0 2px 8px;
     }
     .step-kicker {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--dim);
     }
-    .more-link {
-      border: none;
-      background: transparent;
-      color: #7DD3FC;
-      font-size: 11.5px;
+    .round-shortcut {
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      background: rgba(245, 158, 11, 0.12);
+      color: #FCD34D;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 2px 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
       cursor: pointer;
+      white-space: nowrap;
     }
+    .round-shortcut:active { transform: scale(0.96); }
 
+    /* ===== SIATKA 3 KOLUMNY OBOK SIEBIE + 4 KOLORY STATUSÓW ===== */
     .machine-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 10px;
     }
     .machine-tile {
       position: relative;
       text-align: left;
-      padding: 11px 12px 10px;
-      border-radius: 14px;
-      border: 1.5px solid var(--border);
-      background: linear-gradient(180deg, #161D2C 0%, #111622 100%);
+      padding: 8px 8px 7px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(148, 163, 184, 0.14);
+      background: linear-gradient(180deg, #151B28 0%, #101520 100%);
       color: var(--text);
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      transition: transform 0.09s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      justify-content: space-between;
+      gap: 5px;
+      min-height: 84px;
+      overflow: hidden;
+      transition: transform 0.09s ease, border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
-    .machine-tile:active { transform: scale(0.97); }
+    .machine-tile::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: rgba(148, 163, 184, 0.25);
+    }
+    .machine-tile:active { transform: scale(0.96); }
+
+    /* Status 1: DO SPISANIA (brak stanu początkowego — stonowany grafit) */
+    .machine-tile.st-to_init {
+      border-color: rgba(148, 163, 184, 0.15);
+      background: linear-gradient(180deg, #151B28 0%, #0F141E 100%);
+    }
+    .machine-tile.st-to_init::before { background: #475569; }
+
+    /* Status 2: SPISANY START (błękitny / Crystal Sky) */
+    .machine-tile.st-init_done {
+      border-color: rgba(56, 189, 248, 0.38);
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.16) 0%, #101929 100%);
+    }
+    .machine-tile.st-init_done::before { background: linear-gradient(90deg, #38BDF8, #0EA5E9); }
+
+    /* Status 3: DO ODCZYTU (bursztynowy / pomarańczowy — wyraźnie zwraca uwagę) */
+    .machine-tile.st-to_read {
+      border-color: rgba(245, 158, 11, 0.48);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.18) 0%, #1B1710 100%);
+    }
+    .machine-tile.st-to_read::before { background: linear-gradient(90deg, #FBBF24, #F59E0B); }
+
+    /* Status 4: ODCZYTANY (szmaragdowo-zielony — załatwiony ✓) */
+    .machine-tile.st-read_done {
+      border-color: rgba(16, 185, 129, 0.44);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.17) 0%, #0D1C17 100%);
+    }
+    .machine-tile.st-read_done::before { background: linear-gradient(90deg, #34D399, #10B981); }
+
+    /* Zaznaczony kafelek — czysta biała/tytanowa ramka (nie gryzie się z żadnym z 4 kolorów!) */
     .machine-tile.is-selected {
-      border-color: #38BDF8;
-      background: linear-gradient(180deg, rgba(14, 165, 233, 0.22) 0%, rgba(17, 24, 39, 0.96) 100%);
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25), 0 6px 18px rgba(2, 132, 199, 0.22);
+      border-color: #FFFFFF !important;
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35), 0 6px 18px rgba(0, 0, 0, 0.50);
     }
-    .mt-name {
-      font-size: 14px;
+
+    .mt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-top: 1px;
+    }
+    .mt-num {
+      font-size: 10px;
       font-weight: 800;
-      line-height: 1.2;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .mt-sn {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #94A3B8;
+      letter-spacing: 0.01em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .mt-sn {
-      font-size: 11px;
-      font-weight: 700;
-      color: #93C5FD;
+    .mt-name {
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.18;
+      color: #F8FAFC;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 28px;
     }
-    .mt-meta {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--muted);
+    .mt-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      align-self: flex-start;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+    .mt-badge--to_init {
+      background: rgba(100, 116, 139, 0.16);
+      color: #94A3B8;
+    }
+    .mt-badge--init_done {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7DD3FC;
+    }
+    .mt-badge--to_read {
+      background: rgba(245, 158, 11, 0.22);
+      color: #FCD34D;
+    }
+    .mt-badge--read_done {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6EE7B7;
     }
 
-    /* Podgląd wybranego automatu w oryginalnej tytanowej ramce (ramka.png + MACHINE_PNG_FIT z U101/U102) */
-    .sel-media-wrap {
-      display: flex;
-      justify-content: center;
-      margin: 4px 0 14px;
+    .grid-empty-note {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 22px 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
     }
-    .sel-media-wrap.hidden { display: none; }
-    .sel-media-frame {
+
+    .pwa-hint {
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: rgba(38, 149, 219, 0.09);
+      border: 1px solid rgba(56, 189, 248, 0.20);
+      color: #93C5FD;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    /* ===== STAŁY DOLNY DOCK (WYBRANY AUTOMAT + 3 PRZYCISKI TRYBÓW ZAWSZE POD KCIUKIEM) ===== */
+    .select-dock-footer {
+      flex: 0 0 auto;
+      background: rgba(11, 14, 20, 0.97);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 8px 10px max(10px, calc(env(safe-area-inset-bottom, 0px) - 10px));
+      box-shadow: 0 -10px 26px rgba(0, 0, 0, 0.50);
+      z-index: 30;
+    }
+
+    .sel-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      padding: 4px 4px 8px;
+    }
+    .sel-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .sel-mini-frame {
       position: relative;
-      width: min(210px, 58vw);
-      aspect-ratio: 1 / 1;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
       clip-path: inset(6.69% round 9.33%);
       overflow: hidden;
       background: #0F1629;
     }
-    .sel-media-frame::after {
+    .sel-mini-frame.hidden { display: none; }
+    .sel-mini-frame::after {
       content: "";
       position: absolute;
       inset: 0;
@@ -297,52 +594,77 @@
       pointer-events: none;
       z-index: 2;
     }
-    .sel-media-frame img {
+    .sel-mini-frame img {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: fill;
       transform-origin: 0 0;
     }
+    .sel-bar-text { min-width: 0; }
+    .sel-bar-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sel-bar-meta {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sel-bar-status {
+      flex: 0 0 auto;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
 
-    /* 3 oryginalne przyciski trybów (dokładny styl .lc-mode-dock z U58) */
+    /* 3 oryginalne przyciski trybów w kompaktowej wersji zawsze na dole */
     .lc-mode-dock {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
-      padding: 8px;
+      gap: 7px;
+      padding: 6px;
       background: #101725;
-      border: 1.5px solid #283449;
-      border-radius: 20px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
-      margin-bottom: 16px;
+      border: 1px solid #283449;
+      border-radius: 17px;
     }
     .lc-mode-btn {
       position: relative;
-      height: 86px;
-      padding: 10px 6px;
-      border-radius: 15px;
+      height: 62px;
+      padding: 6px 5px;
+      border-radius: 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 4px;
       cursor: pointer;
       overflow: hidden;
-      transition: transform 0.11s ease, filter 0.14s ease;
+      transition: transform 0.10s ease, filter 0.14s ease;
     }
     .lc-mode-btn:active { transform: scale(0.96); filter: brightness(0.94); }
     .lc-mode-btn::after {
       content: "";
       position: absolute;
-      inset: 2.5px;
-      border-radius: 11.5px;
+      inset: 2px;
+      border-radius: 9.5px;
       pointer-events: none;
       z-index: 2;
     }
     .lc-mode-btn svg {
-      width: 24px;
-      height: 24px;
+      width: 19px;
+      height: 19px;
       stroke: #FFFFFF;
       stroke-width: 2.1;
       fill: none;
@@ -355,9 +677,9 @@
     .lc-mode-btn .lbl {
       position: relative;
       z-index: 3;
-      font-size: 12.5px;
+      font-size: 11px;
       font-weight: 700;
-      line-height: 1.18;
+      line-height: 1.12;
       text-align: center;
       color: #FFFFFF;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.42);
@@ -365,83 +687,23 @@
     .lc-mode-btn.green {
       background: linear-gradient(180deg, #34C78B 0%, #148F60 52%, #0B6342 100%);
       border: 1.5px solid #258760;
-      box-shadow: 0 0 14px rgba(20, 143, 96, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.30);
+      box-shadow: 0 0 12px rgba(20, 143, 96, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
-    .lc-mode-btn.green::after { border: 1.5px solid #9EF0CC; }
+    .lc-mode-btn.green::after { border: 1px solid rgba(158, 240, 204, 0.78); }
 
     .lc-mode-btn.amber {
       background: linear-gradient(180deg, #F5B027 0%, #C97A0C 52%, #965304 100%);
       border: 1.5px solid #A86408;
-      box-shadow: 0 0 14px rgba(201, 122, 12, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.30);
+      box-shadow: 0 0 12px rgba(201, 122, 12, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
-    .lc-mode-btn.amber::after { border: 1.5px solid #FDE096; }
+    .lc-mode-btn.amber::after { border: 1px solid rgba(253, 224, 150, 0.78); }
 
     .lc-mode-btn.blue {
       background: linear-gradient(180deg, #4AB3F4 0%, #1F7CC1 52%, #12568D 100%);
       border: 1.5px solid #1B6CA8;
-      box-shadow: 0 0 14px rgba(31, 124, 193, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.30);
+      box-shadow: 0 0 12px rgba(31, 124, 193, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
-    .lc-mode-btn.blue::after { border: 1.5px solid #A8E0FF; }
-
-    .pref-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-    .pref-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .pref-lbl {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-    .seg {
-      display: grid;
-      grid-auto-flow: column;
-      grid-auto-columns: 1fr;
-      background: #0A0E16;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 2px;
-      gap: 2px;
-      flex: 1 1 auto;
-    }
-    .seg button {
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 6px 4px;
-      border-radius: 8px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .seg button.is-on {
-      background: rgba(255, 255, 255, 0.11);
-      border-color: rgba(255, 255, 255, 0.16);
-      color: #F8FAFC;
-    }
-
-    .pwa-hint {
-      margin-top: 12px;
-      padding: 9px 11px;
-      border-radius: 12px;
-      background: rgba(38, 149, 219, 0.10);
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      color: #93C5FD;
-      font-size: 11.5px;
-      line-height: 1.38;
-    }
+    .lc-mode-btn.blue::after { border: 1px solid rgba(168, 224, 255, 0.78); }
 
     /* =========================================================================
        EKRAN 2: CZYSTE OKNO AUTOMATU — NA STAŁE TYLKO NAZWA AUTOMATU
@@ -1493,33 +1755,94 @@
 
   <div class="app-frame">
     <!-- ===================================================================
-         EKRAN 1: WYBÓR AUTOMATU (PEŁNY WZORZEC Z ORYGINALNEJ APLIKACJI)
+         EKRAN 1: SIATKA 3-KOLUMNOWA + 4 STATUSY + STAŁY DOLNY DOCK TRYBÓW
          =================================================================== -->
     <section class="screen screen--select" id="screenSelect">
       <header class="select-header">
         <div class="brand-row">
           <h1 class="brand-title">Lucky Cash</h1>
-          <span class="point-pill">Kino Kołobrzeg</span>
-        </div>
-      </header>
-
-      <div class="select-scroll">
-        <div class="step-row">
-          <span class="step-kicker">1. Wybierz automat</span>
-          <button type="button" class="more-link" id="toggleAllMachinesBtn">Wszystkie modele (23) ▾</button>
-        </div>
-        <div class="machine-grid" id="machineGrid"></div>
-
-        <!-- Podgląd automatu w oryginalnej tytanowej ramce (ramka.png) -->
-        <div class="sel-media-wrap hidden" id="selMediaWrap">
-          <div class="sel-media-frame">
-            <img id="selMediaImg" alt="">
+          <div class="header-actions">
+            <span class="point-pill">Kino Kołobrzeg</span>
+            <button type="button" class="gear-btn" id="togglePrefsBtn" aria-label="Ustawienia widoku">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </button>
           </div>
         </div>
 
-        <div class="step-row">
-          <span class="step-kicker">2. Wybierz tryb i wejdź</span>
+        <!-- 4 statusy kolorystyczne (kliknięcie filtruje siatkę; drugie kliknięcie pokazuje wszystko) -->
+        <div class="status-strip" id="statusStrip">
+          <button type="button" class="st-chip" data-filter="to_init">
+            <span class="st-chip-top"><span class="st-dot st-dot--to_init"></span><span id="cntToInit">0</span></span>
+            <span class="st-chip-lbl">Do spisania</span>
+          </button>
+          <button type="button" class="st-chip" data-filter="init_done">
+            <span class="st-chip-top"><span class="st-dot st-dot--init_done"></span><span id="cntInitDone">0</span></span>
+            <span class="st-chip-lbl">Start OK</span>
+          </button>
+          <button type="button" class="st-chip" data-filter="to_read">
+            <span class="st-chip-top"><span class="st-dot st-dot--to_read"></span><span id="cntToRead">0</span></span>
+            <span class="st-chip-lbl">Do odczytu</span>
+          </button>
+          <button type="button" class="st-chip" data-filter="read_done">
+            <span class="st-chip-top"><span class="st-dot st-dot--read_done"></span><span id="cntReadDone">0</span></span>
+            <span class="st-chip-lbl">Odczyt ✓</span>
+          </button>
         </div>
+      </header>
+
+      <!-- Ustawienia rozwijane pod ikoną koła zębatego -->
+      <div class="pref-drawer hidden" id="prefDrawer">
+        <div class="pref-row">
+          <span class="pref-lbl">Układ kart</span>
+          <div class="seg" id="segViews">
+            <button type="button" data-view="grouped">Gotówka/Nagr.</button>
+            <button type="button" data-view="list">Lista 1→2</button>
+            <button type="button" data-view="split">Dzielone</button>
+          </div>
+        </div>
+        <div class="pref-row">
+          <span class="pref-lbl">Dźwięk</span>
+          <div class="seg" id="segSound">
+            <button type="button" data-snd="1">Włączony</button>
+            <button type="button" data-snd="0">Wyłączony</button>
+          </div>
+        </div>
+        <div class="drawer-actions">
+          <button type="button" class="drawer-act-btn drawer-act-btn--amber" id="startRoundBtn">Rozpocznij odczyt</button>
+          <button type="button" class="drawer-act-btn" id="resetStatusesBtn">Resetuj statusy</button>
+        </div>
+      </div>
+
+      <div class="select-scroll">
+        <div class="step-row">
+          <span class="step-kicker" id="gridKicker">Wszystkie automaty (23)</span>
+          <button type="button" class="round-shortcut" id="quickRoundBtn">Nowa tura odczytu →</button>
+        </div>
+        <div class="machine-grid" id="machineGrid"></div>
+
+        <div class="pwa-hint" id="pwaHint">
+          Otwórz tę stronę w <strong>Safari</strong> → <strong>Udostępnij</strong> → <strong>Do ekranu początkowego</strong>, a potem uruchom z ikony na pulpicie.
+        </div>
+      </div>
+
+      <!-- Stały dolny dock: wybrany automat + 3 tryby (zawsze pod kciukiem bez przewijania!) -->
+      <footer class="select-dock-footer">
+        <div class="sel-bar">
+          <div class="sel-bar-left">
+            <div class="sel-mini-frame hidden" id="selMediaWrap">
+              <img id="selMediaImg" alt="">
+            </div>
+            <div class="sel-bar-text">
+              <div class="sel-bar-name" id="selBarName">1. Winner Time</div>
+              <div class="sel-bar-meta" id="selBarMeta">SN: WT-01 · 5 nagród</div>
+            </div>
+          </div>
+          <span class="sel-bar-status mt-badge--to_init" id="selBarStatus">Do spisania</span>
+        </div>
+
         <div class="lc-mode-dock">
           <button type="button" class="lc-mode-btn green" id="launchStartBtn">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1554,29 +1877,7 @@
             <span class="lbl">Nagrody i<br>serwis</span>
           </button>
         </div>
-
-        <div class="pref-card">
-          <div class="pref-row">
-            <span class="pref-lbl">Układ kart</span>
-            <div class="seg" id="segViews">
-              <button type="button" data-view="grouped">Gotówka/Nagr.</button>
-              <button type="button" data-view="list">Lista 1→2</button>
-              <button type="button" data-view="split">Dzielone</button>
-            </div>
-          </div>
-          <div class="pref-row">
-            <span class="pref-lbl">Dźwięk</span>
-            <div class="seg" id="segSound">
-              <button type="button" data-snd="1">Włączony</button>
-              <button type="button" data-snd="0">Wyłączony</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="pwa-hint" id="pwaHint">
-          Otwórz tę stronę w <strong>Safari</strong> → <strong>Udostępnij</strong> → <strong>Do ekranu początkowego</strong>, a potem uruchom z ikony na pulpicie.
-        </div>
-      </div>
+      </footer>
     </section>
 
     <!-- ===================================================================
@@ -1691,12 +1992,28 @@
       };
 
       // Budujemy listę wszystkich 23 automatów — wszystkie liczniki i stany na ZERO (0), ceny nagród z katalogu!
-      var MACHINES = Object.keys(MACHINE_SPECS).map(function (name) {
+      // Przykładowe statusy startowe na podglądzie 4 kolorów (nr 1 Winner Time czysty "Do spisania"; wszystkie liczniki = 0)
+      var DEMO_INIT_STATUS = {
+        1: "init_done",
+        2: "to_read",
+        3: "read_done",
+        4: "to_read",
+        5: "init_done"
+      };
+      var STATUS_META = {
+        to_init:   { short: "Do spisania", full: "Do spisania",   dot: "○" },
+        init_done: { short: "Start OK",    full: "Spisany start", dot: "●" },
+        to_read:   { short: "Do odczytu",  full: "Do odczytu",    dot: "●" },
+        read_done: { short: "Odczyt ✓",    full: "Odczytany ✓",   dot: "✓" }
+      };
+
+      var MACHINES = Object.keys(MACHINE_SPECS).map(function (name, mIndex) {
         var sp = MACHINE_SPECS[name];
         var stLabels = Array.isArray(sp.counters) && sp.counters.length ? sp.counters : [null];
         return {
           name: name,
           sn: sp.prefix + "01",
+          status: DEMO_INIT_STATUS[mIndex] || "to_init",
           mult: sp.mult,
           cardInCounter: Boolean(sp.cardInCounter),
           hasPrizeCounter: Boolean(sp.hasPrizeCounter),
@@ -1740,7 +2057,8 @@
         mode: "end",       // "start" | "end" | "service"
         view: "grouped",   // "grouped" | "list" | "split"
         machineIdx: 0,
-        showAllMachines: false,
+        statusFilter: null, // null | "to_init" | "init_done" | "to_read" | "read_done"
+        prefsOpen: false,
         sound: true,
         activeBind: null
       };
@@ -1897,22 +2215,57 @@
         img.src = "./" + list[0] + ".png";
       }
 
-      /* ===== EKRAN 1 ===== */
+      /* ===== EKRAN 1 (SIATKA 3-KOLUMNOWA + KOLORY STATUSÓW) ===== */
       function renderSelectScreen() {
-        var visibleCount = state.showAllMachines ? MACHINES.length : 6;
-        if (state.machineIdx >= visibleCount) visibleCount = MACHINES.length;
+        var counts = { to_init: 0, init_done: 0, to_read: 0, read_done: 0 };
+        MACHINES.forEach(function (m) {
+          counts[m.status] = (counts[m.status] || 0) + 1;
+        });
+
+        document.getElementById("cntToInit").textContent = String(counts.to_init);
+        document.getElementById("cntInitDone").textContent = String(counts.init_done);
+        document.getElementById("cntToRead").textContent = String(counts.to_read);
+        document.getElementById("cntReadDone").textContent = String(counts.read_done);
+
+        document.querySelectorAll("#statusStrip .st-chip").forEach(function (chip) {
+          chip.classList.toggle("is-filter-on", chip.getAttribute("data-filter") === state.statusFilter);
+        });
+
+        var filtered = [];
+        MACHINES.forEach(function (m, idx) {
+          if (!state.statusFilter || m.status === state.statusFilter) {
+            filtered.push({ m: m, idx: idx });
+          }
+        });
+
+        var kickerEl = document.getElementById("gridKicker");
+        if (kickerEl) {
+          if (state.statusFilter && STATUS_META[state.statusFilter]) {
+            kickerEl.textContent = STATUS_META[state.statusFilter].full + " (" + filtered.length + ") · dotknij filtr, aby pokazać wszystkie";
+          } else {
+            kickerEl.textContent = "Wszystkie automaty (" + MACHINES.length + ")";
+          }
+        }
 
         var grid = document.getElementById("machineGrid");
-        grid.innerHTML = MACHINES.slice(0, visibleCount).map(function (m, idx) {
-          var meta = m.prizes.length > 0
-            ? (m.stations.length > 1 ? m.stations.length + " stan. · " : "") + m.prizes.length + (m.prizes.length === 1 ? " nagroda" : " nagród")
-            : "bez nagród";
-          return '<button type="button" class="machine-tile' + (idx === state.machineIdx ? " is-selected" : "") + '" data-midx="' + idx + '">' +
-            '<span class="mt-name">' + (idx + 1) + '. ' + esc(m.name) + '</span>' +
-            '<span class="mt-sn">SN: ' + esc(m.sn) + '</span>' +
-            '<span class="mt-meta">' + esc(meta) + '</span>' +
-          '</button>';
-        }).join("");
+        if (!filtered.length) {
+          grid.innerHTML = '<div class="grid-empty-note">Brak automatów w tym statusie. Dotknij aktywnego filtra powyżej, aby wrócić do pełnej listy.</div>';
+        } else {
+          grid.innerHTML = filtered.map(function (item) {
+            var m = item.m;
+            var idx = item.idx;
+            var st = m.status || "to_init";
+            var sm = STATUS_META[st] || STATUS_META.to_init;
+            return '<button type="button" class="machine-tile st-' + st + (idx === state.machineIdx ? " is-selected" : "") + '" data-midx="' + idx + '">' +
+              '<div class="mt-top">' +
+                '<span class="mt-num">#' + (idx + 1) + '</span>' +
+                '<span class="mt-sn">' + esc(m.sn) + '</span>' +
+              '</div>' +
+              '<span class="mt-name">' + esc(m.name) + '</span>' +
+              '<span class="mt-badge mt-badge--' + st + '">' + esc(sm.short) + '</span>' +
+            '</button>';
+          }).join("");
+        }
 
         grid.querySelectorAll(".machine-tile").forEach(function (btn) {
           btn.addEventListener("click", function () {
@@ -1922,10 +2275,23 @@
           });
         });
 
-        var moreBtn = document.getElementById("toggleAllMachinesBtn");
-        moreBtn.textContent = state.showAllMachines ? "Zwiń listę ▴" : ("Wszystkie modele (" + MACHINES.length + ") ▾");
+        // Aktualizacja paska wybranego automatu w stałym dolnym docku
+        var selM = MACHINES[state.machineIdx];
+        var selSt = selM.status || "to_init";
+        var selSm = STATUS_META[selSt] || STATUS_META.to_init;
+        var metaTxt = selM.prizes.length > 0
+          ? "SN: " + selM.sn + " · " + (selM.stations.length > 1 ? selM.stations.length + " stan. · " : "") + selM.prizes.length + (selM.prizes.length === 1 ? " nagroda" : " nagród")
+          : "SN: " + selM.sn + " · bez nagród";
+        document.getElementById("selBarName").textContent = (state.machineIdx + 1) + ". " + selM.name;
+        document.getElementById("selBarMeta").textContent = metaTxt;
+        var selStatusEl = document.getElementById("selBarStatus");
+        selStatusEl.textContent = selSm.full;
+        selStatusEl.className = "sel-bar-status mt-badge--" + selSt;
 
-        updateSelectedMachinePhoto(MACHINES[state.machineIdx]);
+        updateSelectedMachinePhoto(selM);
+
+        document.getElementById("prefDrawer").classList.toggle("hidden", !state.prefsOpen);
+        document.getElementById("togglePrefsBtn").classList.toggle("is-open", state.prefsOpen);
 
         document.querySelectorAll("#segViews button").forEach(function (b) {
           b.classList.toggle("is-on", b.getAttribute("data-view") === state.view);
@@ -2631,6 +2997,23 @@
         syncActiveFieldVisual();
       }
 
+      function startNewReadingRound() {
+        var changed = 0;
+        MACHINES.forEach(function (m) {
+          if (m.status === "init_done" || m.status === "read_done") {
+            m.status = "to_read";
+            changed++;
+          }
+        });
+        state.statusFilter = null;
+        renderSelectScreen();
+        if (changed > 0) {
+          showToast("Nowa tura: " + changed + " automatów oznaczono „Do odczytu”");
+        } else {
+          showToast("Najpierw spisz stan początkowy (Początek sezonu)");
+        }
+      }
+
       function openEntryScreen(mode) {
         state.mode = mode;
         state.screen = "entry";
@@ -2654,12 +3037,17 @@
 
       function saveAndNextMachine() {
         var cur = MACHINES[state.machineIdx];
+        if (state.mode === "start") {
+          cur.status = "init_done";
+        } else if (state.mode === "end") {
+          cur.status = "read_done";
+        }
         closeKeypad();
-        var poolLen = state.showAllMachines ? MACHINES.length : 6;
-        state.machineIdx = (state.machineIdx + 1) % poolLen;
+        state.machineIdx = (state.machineIdx + 1) % MACHINES.length;
         renderEntryScreen();
         document.getElementById("entryScroll").scrollTop = 0;
-        showToast("✓ Zapisano " + cur.name + " → " + MACHINES[state.machineIdx].name);
+        var stLbl = state.mode === "start" ? "Start OK" : "Odczyt ✓";
+        showToast("✓ " + cur.name + " (" + stLbl + ") → " + MACHINES[state.machineIdx].name);
       }
 
       function handleKey(key) {
@@ -2828,10 +3216,39 @@
       }
 
       /* ===== ZDARZENIA ===== */
-      document.getElementById("toggleAllMachinesBtn").addEventListener("click", function () {
-        playClick(185);
-        state.showAllMachines = !state.showAllMachines;
+      document.getElementById("togglePrefsBtn").addEventListener("click", function () {
+        playClick(180);
+        state.prefsOpen = !state.prefsOpen;
         renderSelectScreen();
+      });
+
+      document.querySelectorAll("#statusStrip .st-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          playClick(185);
+          var f = chip.getAttribute("data-filter");
+          state.statusFilter = (state.statusFilter === f) ? null : f;
+          renderSelectScreen();
+        });
+      });
+
+      document.getElementById("quickRoundBtn").addEventListener("click", function () {
+        playClick(205);
+        startNewReadingRound();
+      });
+
+      document.getElementById("startRoundBtn").addEventListener("click", function () {
+        playClick(205);
+        state.prefsOpen = false;
+        startNewReadingRound();
+      });
+
+      document.getElementById("resetStatusesBtn").addEventListener("click", function () {
+        playClick(155);
+        MACHINES.forEach(function (m) { m.status = "to_init"; });
+        state.statusFilter = null;
+        state.prefsOpen = false;
+        renderSelectScreen();
+        showToast("Wszystkie automaty ustawione na „Do spisania”");
       });
 
       document.getElementById("launchStartBtn").addEventListener("click", function () {
