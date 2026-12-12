@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-title" content="Lucky Cash">
   <title>Lucky Cash</title>
   <script>
-    // Ikony z Twojego repozytorium GitHub (łańcuch awaryjny jak w U77 + zapasowy SVG)
+    // Łańcuch ikon z Twojego repozytorium GitHub (U77) + awaryjny SVG i natychmiastowy preload
     var LC_ICO_CHAIN = {
       dolar: ["./dolar.png", "./dolar.PNG", "./Dolar.png", "./dolar.jpg", "./gotowka.JPG"],
       gift:  ["./gift.png", "./gift.PNG", "./Gift.png", "./gift.jpg", "./prezent.JPG"],
@@ -22,6 +22,15 @@
       gift:  '<svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><rect x="6" y="15" width="24" height="16" rx="3" fill="#6d28d9" stroke="#a78bfa" stroke-width="1.4"/><rect x="4" y="10" width="28" height="6" rx="2" fill="#7c3aed" stroke="#c4b5fd" stroke-width="1.2"/><rect x="15.5" y="10" width="5" height="21" fill="#eab308"/><path d="M18 10 C13 4, 9 7, 13 10 M18 10 C23 4, 27 7, 23 10" fill="none" stroke="#facc15" stroke-width="2.2" stroke-linecap="round"/></svg>',
       karta: '<svg viewBox="0 0 42 26" width="36" height="22" aria-hidden="true"><rect x="1.5" y="1.5" width="39" height="23" rx="4" fill="#1e293b" stroke="#eab308" stroke-width="2"/><rect x="1.5" y="6.5" width="39" height="4.5" fill="#d97706" opacity="0.75"/><rect x="6" y="14.5" width="8" height="5.5" rx="1.2" fill="#facc15"/></svg>'
     };
+    // Preload ikon od razu przy starcie strony, żeby Safari miało je w pamięci przed wejściem w automat
+    (function () {
+      try {
+        ["./dolar.png", "./gift.png", "./karta.png?v=2", "./ramka.png?v=1"].forEach(function (src) {
+          var im = new Image();
+          im.src = src;
+        });
+      } catch (e) {}
+    })();
     function lcIconFallback(img) {
       try {
         var key = img.getAttribute("data-lc-ico"), chain = LC_ICO_CHAIN[key];
@@ -36,8 +45,6 @@
         }
         var src = chain[i];
         img.setAttribute("data-lc-ico-i", String(i));
-        img.classList.remove("lc-ico-png", "lc-ico-jpg", "lc-ico-old");
-        img.classList.add(/\.png/i.test(src) ? "lc-ico-png" : (/gotowka|prezent/.test(src) ? "lc-ico-old" : "lc-ico-jpg"));
         img.src = src;
       } catch (e) { img.style.display = "none"; }
     }
@@ -74,12 +81,10 @@
       /* Banknoty — szmaragd */
       --bn-accent: #10B981;
       --bn-soft: #6EE7B7;
-      --bn-glow: rgba(16, 185, 129, 0.28);
 
-      /* Ikony GitHub (przycięcie ramki jak w U78/U93) */
-      --lc-ico-zoom: 1.55;
-      --lc-ico-size: 32px;
-      --lc-ico-radius: calc(var(--lc-ico-size) / 4);
+      /* Serwis — Crystal Sky (niebieski) */
+      --sky-accent: #38BDF8;
+      --sky-soft: #8FD3FF;
     }
 
     body.mode-start {
@@ -90,6 +95,16 @@
       --mode-pill-border: rgba(52, 211, 153, 0.38);
       --cta-grad: linear-gradient(180deg, #2DC48B 0%, #169868 100%);
       --cta-shadow: 0 8px 22px rgba(22, 152, 104, 0.35);
+    }
+
+    body.mode-service {
+      --mode-accent: #2695DB;
+      --mode-soft: #8FD3FF;
+      --mode-glow: rgba(38, 149, 219, 0.28);
+      --mode-pill-bg: rgba(38, 149, 219, 0.16);
+      --mode-pill-border: rgba(96, 194, 255, 0.45);
+      --cta-grad: linear-gradient(180deg, #63BFFF 0%, #2695DB 48%, #1574B5 100%);
+      --cta-shadow: 0 8px 22px rgba(21, 116, 181, 0.36);
     }
 
     * {
@@ -125,42 +140,32 @@
       overflow: hidden;
     }
 
-    /* ===== EKRANY (EKRAN 1: WYBÓR -> EKRAN 2: PEŁNOEKRANOWE OKNO AUTOMATU) ===== */
+    /* ===== EKRANY (BEZ STALE AKTYWNEGO TRANSFORM NA EKRANIE 2 -> BRAK BŁĘDÓW SAFARI Z IKONAMI) ===== */
     .screen {
       position: absolute;
       inset: 0;
       display: flex;
       flex-direction: column;
       background: var(--bg);
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
     }
-
-    .screen--select {
-      z-index: 10;
-    }
+    .screen--select { z-index: 10; }
     .screen--entry {
       z-index: 20;
-      transform: translateX(100%);
-      opacity: 0;
-      pointer-events: none;
+      display: none;
     }
     body.in-entry .screen--select {
-      transform: translateX(-22%);
-      opacity: 0.35;
-      pointer-events: none;
+      display: none;
     }
     body.in-entry .screen--entry {
-      transform: translateX(0);
-      opacity: 1;
-      pointer-events: auto;
+      display: flex;
     }
 
     /* =========================================================================
-       EKRAN 1: WYBÓR AUTOMATU I TRYBU
+       EKRAN 1: WYBÓR AUTOMATU (PEŁNY KATALOG + TYTANOWA RAMKA) I 3 TRYBY
        ========================================================================= */
     .select-header {
       flex: 0 0 auto;
-      padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px 12px;
+      padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px 10px;
       border-bottom: 1px solid var(--hairline);
       background: linear-gradient(180deg, rgba(38, 149, 219, 0.10) 0%, rgba(11, 14, 20, 0) 100%);
     }
@@ -172,7 +177,7 @@
     }
     .brand-title {
       margin: 0;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       letter-spacing: -0.025em;
     }
@@ -185,148 +190,200 @@
       padding: 4px 10px;
       border-radius: 999px;
     }
-    .brand-sub {
-      margin: 5px 0 0;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
 
     .select-scroll {
       flex: 1 1 auto;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 16px 16px calc(env(safe-area-inset-bottom, 0px) + 24px);
+      padding: 14px 14px calc(env(safe-area-inset-bottom, 0px) + 22px);
     }
 
+    .step-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 2px 9px;
+    }
     .step-kicker {
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--dim);
-      margin: 0 0 10px 2px;
+    }
+    .more-link {
+      border: none;
+      background: transparent;
+      color: #7DD3FC;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 4px;
+      cursor: pointer;
     }
 
     .machine-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 20px;
+      gap: 9px;
+      margin-bottom: 14px;
     }
     .machine-tile {
       position: relative;
       text-align: left;
-      padding: 13px 13px 12px;
-      border-radius: 15px;
+      padding: 11px 12px 10px;
+      border-radius: 14px;
       border: 1.5px solid var(--border);
       background: linear-gradient(180deg, #161D2C 0%, #111622 100%);
       color: var(--text);
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      transition: transform 0.1s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+      gap: 3px;
+      transition: transform 0.09s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .machine-tile:active { transform: scale(0.97); }
     .machine-tile.is-selected {
       border-color: #38BDF8;
       background: linear-gradient(180deg, rgba(14, 165, 233, 0.22) 0%, rgba(17, 24, 39, 0.96) 100%);
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.26), 0 8px 20px rgba(2, 132, 199, 0.22);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25), 0 6px 18px rgba(2, 132, 199, 0.22);
     }
     .mt-name {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .mt-sn {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: #93C5FD;
     }
     .mt-meta {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       color: var(--muted);
-      margin-top: 2px;
     }
 
-    /* Kafelki wyboru trybu — wejście w nowe okno */
-    .mode-dock {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 11px;
-      margin-bottom: 20px;
+    /* Podgląd wybranego automatu w oryginalnej tytanowej ramce (ramka.png + MACHINE_PNG_FIT z U101/U102) */
+    .sel-media-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 4px 0 14px;
     }
-    .mode-launch-btn {
+    .sel-media-wrap.hidden { display: none; }
+    .sel-media-frame {
       position: relative;
-      height: 104px;
-      padding: 14px 10px;
-      border-radius: 18px;
+      width: min(210px, 58vw);
+      aspect-ratio: 1 / 1;
+      clip-path: inset(6.69% round 9.33%);
+      overflow: hidden;
+      background: #0F1629;
+    }
+    .sel-media-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("./ramka.png?v=1") center / contain no-repeat;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .sel-media-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      transform-origin: 0 0;
+    }
+
+    /* 3 oryginalne przyciski trybów (dokładny styl .lc-mode-dock z U58) */
+    .lc-mode-dock {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      padding: 8px;
+      background: #101725;
+      border: 1.5px solid #283449;
+      border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      margin-bottom: 16px;
+    }
+    .lc-mode-btn {
+      position: relative;
+      height: 86px;
+      padding: 10px 6px;
+      border-radius: 15px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       cursor: pointer;
       overflow: hidden;
-      transition: transform 0.11s ease, filter 0.15s ease;
+      transition: transform 0.11s ease, filter 0.14s ease;
     }
-    .mode-launch-btn:active {
-      transform: scale(0.96);
-      filter: brightness(0.94);
-    }
-    .mode-launch-btn::after {
+    .lc-mode-btn:active { transform: scale(0.96); filter: brightness(0.94); }
+    .lc-mode-btn::after {
       content: "";
       position: absolute;
-      inset: 3px;
-      border-radius: 14px;
+      inset: 2.5px;
+      border-radius: 11.5px;
       pointer-events: none;
+      z-index: 2;
     }
-    .mode-launch-btn svg {
-      width: 26px;
-      height: 26px;
+    .lc-mode-btn svg {
+      width: 24px;
+      height: 24px;
       stroke: #FFFFFF;
       stroke-width: 2.1;
       fill: none;
       stroke-linecap: round;
       stroke-linejoin: round;
-      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+      position: relative;
+      z-index: 3;
+      filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35));
     }
-    .mode-launch-btn .ml-title {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: #FFFFFF;
-      text-align: center;
+    .lc-mode-btn .lbl {
+      position: relative;
+      z-index: 3;
+      font-size: 12.5px;
+      font-weight: 700;
       line-height: 1.18;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      color: #FFFFFF;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.42);
     }
-    .mode-launch-btn .ml-hint {
-      font-size: 11px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.85);
-    }
-    .mode-launch-btn--start {
-      background: linear-gradient(180deg, #34C78B 0%, #148F60 54%, #0B6342 100%);
+    .lc-mode-btn.green {
+      background: linear-gradient(180deg, #34C78B 0%, #148F60 52%, #0B6342 100%);
       border: 1.5px solid #258760;
-      box-shadow: 0 8px 22px rgba(20, 143, 96, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      box-shadow: 0 0 14px rgba(20, 143, 96, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.30);
     }
-    .mode-launch-btn--start::after { border: 1.5px solid rgba(158, 240, 204, 0.72); }
+    .lc-mode-btn.green::after { border: 1.5px solid #9EF0CC; }
 
-    .mode-launch-btn--end {
-      background: linear-gradient(180deg, #F5B027 0%, #C97A0C 54%, #965304 100%);
+    .lc-mode-btn.amber {
+      background: linear-gradient(180deg, #F5B027 0%, #C97A0C 52%, #965304 100%);
       border: 1.5px solid #A86408;
-      box-shadow: 0 8px 22px rgba(201, 122, 12, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      box-shadow: 0 0 14px rgba(201, 122, 12, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.30);
     }
-    .mode-launch-btn--end::after { border: 1.5px solid rgba(253, 224, 150, 0.72); }
+    .lc-mode-btn.amber::after { border: 1.5px solid #FDE096; }
+
+    .lc-mode-btn.blue {
+      background: linear-gradient(180deg, #4AB3F4 0%, #1F7CC1 52%, #12568D 100%);
+      border: 1.5px solid #1B6CA8;
+      box-shadow: 0 0 14px rgba(31, 124, 193, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.30);
+    }
+    .lc-mode-btn.blue::after { border: 1.5px solid #A8E0FF; }
 
     .pref-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 12px;
+      border-radius: 14px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
     .pref-row {
       display: flex;
@@ -369,18 +426,18 @@
     }
 
     .pwa-hint {
-      margin-top: 14px;
-      padding: 10px 12px;
+      margin-top: 12px;
+      padding: 9px 11px;
       border-radius: 12px;
       background: rgba(38, 149, 219, 0.10);
       border: 1px solid rgba(56, 189, 248, 0.22);
       color: #93C5FD;
       font-size: 11.5px;
-      line-height: 1.4;
+      line-height: 1.38;
     }
 
     /* =========================================================================
-       EKRAN 2: OKNO WPISYWANIA — NA GÓRZE NA STAŁE TYLKO NAZWA AUTOMATU
+       EKRAN 2: CZYSTE OKNO AUTOMATU — NA STAŁE TYLKO NAZWA AUTOMATU
        ========================================================================= */
     .entry-header {
       flex: 0 0 auto;
@@ -429,13 +486,12 @@
       max-width: calc(100% - 88px);
     }
 
-    /* Wszystko poniżej przewija się i CHOWA POD NAPIS WINNER TIME */
     .entry-scroll {
       flex: 1 1 auto;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-y: contain;
-      padding: 12px 13px 40px;
+      padding: 12px 13px 34px;
       position: relative;
       z-index: 10;
     }
@@ -462,47 +518,46 @@
       white-space: nowrap;
     }
 
-    /* ===== IKONY Z GITHUBA ===== */
+    /* ===== IKONY Z GITHUBA — BEZ CLIP-PATH I SCALE (100% STABILNE NA iOS SAFARI!) ===== */
     .ico-box {
-      width: 32px;
-      height: 32px;
-      flex: 0 0 32px;
-      display: flex;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      border-radius: 8.5px;
+      overflow: hidden;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
+      position: relative;
     }
     .ico-box--card {
-      width: 36px;
-      height: 23px;
-      flex: 0 0 36px;
+      width: 38px;
+      height: 24px;
+      flex: 0 0 38px;
+      border-radius: 0;
       overflow: visible;
     }
     .hdr-icon {
       display: block;
-      width: var(--lc-ico-size);
-      height: var(--lc-ico-size);
+      width: 53px;   /* 34px * 1.55 = dokładne przycięcie metalicznej ramki bez transform/clip-path! */
+      height: 53px;
+      max-width: none;
+      max-height: none;
       object-fit: contain;
       flex-shrink: 0;
-    }
-    .hdr-icon.lc-ico-png:not([data-lc-ico="karta"]),
-    .hdr-icon.lc-ico-jpg:not([data-lc-ico="karta"]) {
-      transform: scale(var(--lc-ico-zoom));
-      -webkit-clip-path: inset(calc((1 - 1 / var(--lc-ico-zoom)) * 50%) round calc(var(--lc-ico-radius) / var(--lc-ico-zoom)));
-      clip-path: inset(calc((1 - 1 / var(--lc-ico-zoom)) * 50%) round calc(var(--lc-ico-radius) / var(--lc-ico-zoom)));
+      pointer-events: none;
     }
     .hdr-icon[data-lc-ico="karta"] {
-      width: 36px;
-      height: 23px;
+      width: 38px;
+      height: 24px;
       object-fit: cover;
-      transform: none;
-      -webkit-clip-path: none;
-      clip-path: none;
     }
     .ico-svg-fallback {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      width: 100%;
+      height: 100%;
     }
 
     /* ===== KARTY APPLE TITANIUM ===== */
@@ -639,7 +694,7 @@
       flex: 0 0 auto;
     }
 
-    /* Wiersz nagrody fizycznej z osobnym polem Ceny (Wartość zł) — jak w Winner Time */
+    /* Nagrody fizyczne (stan / zostało + cena nagrody) */
     .prize-item {
       position: relative;
       padding: 10px 13px 11px;
@@ -681,15 +736,12 @@
       font-weight: 600;
       color: var(--muted);
       padding-left: 2px;
-      transition: color 0.15s ease;
     }
     .pf-col.is-active-col .pf-lbl {
       color: var(--prize-soft);
       font-weight: 800;
     }
-    .pf-col .val-field {
-      width: 100%;
-    }
+    .pf-col .val-field { width: 100%; }
 
     .diff-pill {
       display: inline-flex;
@@ -724,7 +776,131 @@
       color: #FECACA;
     }
 
-    /* ===== KARTY DZIELONE (opcja na Ekranie 1) ===== */
+    /* Konflikt liczników (oryginalny wybór Mechaniczny / Elektroniczny) */
+    .conflict-box {
+      margin: 0 13px 11px;
+      padding: 9px 10px;
+      border-radius: 11px;
+      background: rgba(245, 158, 11, 0.11);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+    }
+    .conflict-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #FDE68A;
+      margin-bottom: 7px;
+    }
+    .conflict-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .pick-btn {
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #172033;
+      color: #E2E8F0;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pick-btn.is-picked {
+      background: #15803D;
+      border-color: #4ADE80;
+      color: #FFFFFF;
+    }
+
+    /* Serwis / Zwroty i Dołóż nagrody (oryginalne karty U54/U89 z naszą klawiaturą) */
+    .lcm-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 10px 12px 11px;
+      margin-bottom: 10px;
+    }
+    .lcm-top {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 14px;
+      color: #F8FAFC;
+      margin-bottom: 8px;
+    }
+    .lcm-top strong { font-weight: 800; }
+    .lcm-sub { color: var(--muted); font-size: 12px; font-weight: 500; }
+    .lcm-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .lcm-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .lcm-added {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .lcm-added.is-active { color: #5EBDFF; }
+    .lcm-pill {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #FBBF24;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.44);
+    }
+    .lcm-pill--sky {
+      color: #8FD3FF;
+      background: rgba(38, 149, 219, 0.16);
+      border-color: rgba(96, 194, 255, 0.46);
+    }
+    .lcm-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .lcm-ctrl .val-field { width: 82px; height: 42px; font-size: 16px; }
+    .act-pill-btn {
+      height: 38px;
+      min-width: 96px;
+      padding: 0 11px;
+      border: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+    .act-pill-btn:active { transform: scale(0.96); }
+    .act-pill-btn--service {
+      color: #2B1700;
+      background: linear-gradient(180deg, #F5A623 0%, #E67E22 100%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 4px 12px rgba(245, 166, 35, 0.30);
+    }
+    .act-pill-btn--refund {
+      color: #FFFFFF;
+      background: linear-gradient(180deg, #3A6EA5 0%, #2C5282 100%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 4px 12px rgba(58, 110, 165, 0.30);
+    }
+    .act-pill-btn--sky {
+      color: #FFFFFF;
+      background: linear-gradient(180deg, #63BFFF 0%, #2695DB 48%, #1574B5 100%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.48), 0 4px 12px rgba(21, 116, 181, 0.34);
+    }
+
+    /* Karty dzielone (opcja na Ekranie 1) */
     .split-lbl {
       font-size: 11.5px;
       font-weight: 700;
@@ -757,7 +933,7 @@
     .split-foot { display: flex; align-items: center; justify-content: space-between; gap: 5px; font-size: 11px; font-weight: 600; color: var(--muted); }
     .split-half .val-field { width: 100%; }
 
-    /* ===== WŁASNE POLE LICZBOWE — MIGAJĄCA RAMKA W KOLORZE + ŻÓŁTY MIGAJĄCY KURSOR ===== */
+    /* ===== WŁASNE POLE LICZBOWE — MIGAJĄCA RAMKA + ŻÓŁTY MIGAJĄCY KURSOR ===== */
     .val-field {
       width: 112px;
       height: 44px;
@@ -788,7 +964,6 @@
       margin-left: 4px;
     }
 
-    /* Pulsujące / migające podświetlenie aktywnej ramki w kolorze sekcji */
     @keyframes ringPulse {
       0%, 100% {
         border-color: var(--ring-color);
@@ -823,6 +998,12 @@
       --ring-soft: rgba(16, 185, 129, 0.28);
       --ring-strong: rgba(16, 185, 129, 0.65);
     }
+    .val-field.is-focused.val-field--sky {
+      --ring-color: #2695DB;
+      --ring-bright: #7DD3FC;
+      --ring-soft: rgba(56, 189, 248, 0.28);
+      --ring-strong: rgba(56, 189, 248, 0.65);
+    }
     .val-field.is-error {
       border: 2px solid #EF4444 !important;
       box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.34) !important;
@@ -831,7 +1012,6 @@
       animation: none !important;
     }
 
-    /* Klasyczny, wyraźny żółty migający kursor (bez żadnego zaznaczania z dwóch stron!) */
     .val-caret {
       display: none;
       width: 2px;
@@ -843,24 +1023,10 @@
       flex: 0 0 2px;
       animation: yellowCaret 0.95s step-end infinite;
     }
-    .val-field.is-focused .val-caret {
-      display: inline-block;
-    }
+    .val-field.is-focused .val-caret { display: inline-block; }
     @keyframes yellowCaret {
       0%, 52% { opacity: 1; }
       53%, 100% { opacity: 0; }
-    }
-
-    .conflict-banner {
-      margin: 0 13px 10px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(251, 191, 36, 0.38);
-      color: #FDE68A;
-      font-size: 12px;
-      font-weight: 600;
-      line-height: 1.35;
     }
 
     .station-label {
@@ -872,7 +1038,7 @@
       margin: 12px 4px 7px;
     }
 
-    /* Podsumowanie na żywo na dole ekranu (tylko w Odczycie) */
+    /* Podsumowanie wyniku odczytu — dokładnie jak w oryginalnej aplikacji */
     .summary-card {
       background: #0E1522;
       border: 1px solid rgba(56, 189, 248, 0.24);
@@ -881,19 +1047,30 @@
       margin-top: 12px;
       margin-bottom: 10px;
     }
+    .sum-head {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #7DD3FC;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
     .sum-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 4px 0;
-      font-size: 12.5px;
+      font-size: 12px;
       color: #CBD5E1;
       border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
+      gap: 8px;
     }
     .sum-row:last-of-type { border-bottom: none; }
     .sum-row strong {
       color: #F8FAFC;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
     .sum-final {
       margin-top: 7px;
@@ -909,7 +1086,7 @@
       align-items: center;
     }
 
-    /* ===== DOLNY PRZYCISK ZAPISU (chowa się, gdy wysuwa się klawiatura) ===== */
+    /* ===== DOLNY PRZYCISK ZAPISU (POZA KLAWIATURĄ — POJAWIA SIĘ PO SCHOWANIU KLAWIATURY) ===== */
     .fixed-footer {
       flex: 0 0 auto;
       background: rgba(11, 14, 20, 0.96);
@@ -919,7 +1096,8 @@
       padding: 10px 14px calc(env(safe-area-inset-bottom, 0px) + 10px);
       z-index: 30;
     }
-    body.kbd-open .fixed-footer { display: none; }
+    body.kbd-open .fixed-footer,
+    body.mode-service .fixed-footer { display: none; }
     .cta-btn {
       width: 100%;
       height: 50px;
@@ -936,7 +1114,7 @@
     }
     .cta-btn:active { transform: scale(0.98); filter: brightness(0.93); }
 
-    /* ===== WŁASNA CIEMNA KLAWIATURA 3x4 (CZYSTA GÓRA, DO SAMEGO DOŁU) ===== */
+    /* ===== KLAWIATURA 3x4 BANKOWA (LEWO: SCHOWAJ ⌄ · ŚRODEK: 0 · PRAWO: KASUJ ⌫) ===== */
     .custom-kbd {
       flex: 0 0 auto;
       background: #0F131C;
@@ -975,11 +1153,11 @@
       transform: scale(0.95);
       background: #2C364A;
     }
-    .k-btn--back {
+    .k-btn--fn {
       background: linear-gradient(180deg, #181F2D 0%, #131824 100%);
       color: #CBD5E1;
     }
-    .k-btn--back svg {
+    .k-btn--fn svg {
       width: 24px;
       height: 24px;
       stroke: currentColor;
@@ -992,7 +1170,7 @@
     .k-btn--zero .zero-comma-hint {
       position: absolute;
       right: 12px;
-      bottom: 6px;
+      bottom: 5px;
       font-size: 13px;
       font-weight: 700;
       color: #64748B;
@@ -1000,23 +1178,7 @@
       pointer-events: none;
       transition: opacity 0.14s ease;
     }
-    .custom-kbd.is-decimal .k-btn--zero .zero-comma-hint {
-      opacity: 1;
-    }
-    .k-btn--save {
-      background: var(--cta-grad);
-      border-color: rgba(255, 255, 255, 0.18);
-      color: #FFFFFF;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), var(--cta-shadow);
-    }
-    .k-btn--save:active,
-    .k-btn--save.is-hit {
-      transform: scale(0.96);
-      filter: brightness(0.92);
-    }
+    .custom-kbd.is-decimal .k-btn--zero .zero-comma-hint { opacity: 1; }
 
     /* Toast */
     .toast {
@@ -1046,7 +1208,7 @@
 
   <div class="app-frame">
     <!-- ===================================================================
-         EKRAN 1: NAJPIERW WYBIERASZ AUTOMAT, POTEM TRYB -> OTWIERA OKNO
+         EKRAN 1: WYBÓR AUTOMATU (PEŁNY WZORZEC Z ORYGINALNEJ APLIKACJI)
          =================================================================== -->
     <section class="screen screen--select" id="screenSelect">
       <header class="select-header">
@@ -1054,16 +1216,27 @@
           <h1 class="brand-title">Lucky Cash</h1>
           <span class="point-pill">Kino Kołobrzeg</span>
         </div>
-        <p class="brand-sub">Wybierz automat, a potem tryb, aby otworzyć czysty ekran wpisywania.</p>
       </header>
 
       <div class="select-scroll">
-        <div class="step-kicker">1. Wybierz automat</div>
+        <div class="step-row">
+          <span class="step-kicker">1. Wybierz automat</span>
+          <button type="button" class="more-link" id="toggleAllMachinesBtn">Wszystkie modele (23) ▾</button>
+        </div>
         <div class="machine-grid" id="machineGrid"></div>
 
-        <div class="step-kicker">2. Wybierz tryb i wejdź</div>
-        <div class="mode-dock">
-          <button type="button" class="mode-launch-btn mode-launch-btn--start" id="launchStartBtn">
+        <!-- Podgląd automatu w oryginalnej tytanowej ramce (ramka.png) -->
+        <div class="sel-media-wrap hidden" id="selMediaWrap">
+          <div class="sel-media-frame">
+            <img id="selMediaImg" alt="">
+          </div>
+        </div>
+
+        <div class="step-row">
+          <span class="step-kicker">2. Wybierz tryb i wejdź</span>
+        </div>
+        <div class="lc-mode-dock">
+          <button type="button" class="lc-mode-btn green" id="launchStartBtn">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="12" r="4"></circle>
               <line x1="12" y1="2" x2="12" y2="4"></line>
@@ -1075,21 +1248,28 @@
               <line x1="6.34" y1="17.66" x2="4.93" y2="19.07"></line>
               <line x1="19.07" y1="4.93" x2="17.66" y2="6.34"></line>
             </svg>
-            <span class="ml-title">Początek sezonu</span>
-            <span class="ml-hint">Stany startowe</span>
+            <span class="lbl">Początek<br>sezonu</span>
           </button>
 
-          <button type="button" class="mode-launch-btn mode-launch-btn--end" id="launchEndBtn">
+          <button type="button" class="lc-mode-btn amber" id="launchEndBtn">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 14l4-4"></path>
               <path d="M3.34 19a10 10 0 1 1 17.32 0"></path>
             </svg>
-            <span class="ml-title">Odczyt liczników</span>
-            <span class="ml-hint">Bieżący odczyt</span>
+            <span class="lbl">Odczyt<br>liczników</span>
+          </button>
+
+          <button type="button" class="lc-mode-btn blue" id="launchServiceBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+              <line x1="12" y1="8" x2="12" y2="21"></line>
+              <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
+              <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
+            </svg>
+            <span class="lbl">Nagrody i<br>serwis</span>
           </button>
         </div>
 
-        <div class="step-kicker">Ustawienia widoku (opcjonalnie)</div>
         <div class="pref-card">
           <div class="pref-row">
             <span class="pref-lbl">Układ kart</span>
@@ -1109,13 +1289,13 @@
         </div>
 
         <div class="pwa-hint" id="pwaHint">
-          Otwórz tę stronę w <strong>Safari</strong> → <strong>Udostępnij</strong> → <strong>Do ekranu początkowego</strong>, a potem uruchom z ikony na pulpicie — znikną wszystkie paski przeglądarki.
+          Otwórz tę stronę w <strong>Safari</strong> → <strong>Udostępnij</strong> → <strong>Do ekranu początkowego</strong>, a potem uruchom z ikony na pulpicie.
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         EKRAN 2: CZYSTE OKNO WPISYWANIA — NA GÓRZE TYLKO NAZWA AUTOMATU
+         EKRAN 2: CZYSTE OKNO WPISYWANIA — NA GÓRZE NA STAŁE TYLKO NAZWA AUTOMATU
          =================================================================== -->
     <section class="screen screen--entry" id="screenEntry" aria-hidden="true">
       <header class="entry-header">
@@ -1127,10 +1307,12 @@
         <div id="entryRoot"></div>
       </main>
 
+      <!-- Przycisk zapisu POZA klawiaturą (pojawia się czysto po schowaniu klawiatury) -->
       <footer class="fixed-footer">
         <button type="button" class="cta-btn" id="saveBtn">Zapisz odczyt i następny</button>
       </footer>
 
+      <!-- KLAWIATURA BANKOWA 3x4: CZYSTA GÓRA · LEWO: SCHOWAJ ⌄ · ŚRODEK: 0 · PRAWO: KASUJ ⌫ -->
       <section class="custom-kbd" id="customKbd" aria-label="Klawiatura numeryczna">
         <div class="kbd-grid">
           <button type="button" class="k-btn" data-key="1">1</button>
@@ -1145,15 +1327,28 @@
           <button type="button" class="k-btn" data-key="8">8</button>
           <button type="button" class="k-btn" data-key="9">9</button>
 
-          <button type="button" class="k-btn k-btn--back" data-key="back" aria-label="Usuń jeden znak">
+          <button type="button" class="k-btn k-btn--fn" data-key="hide" aria-label="Schowaj klawiaturę">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2.5" y="4" width="19" height="11" rx="2.2"></rect>
+              <line x1="6" y1="8" x2="7.5" y2="8"></line>
+              <line x1="11.2" y1="8" x2="12.8" y2="8"></line>
+              <line x1="16.5" y1="8" x2="18" y2="8"></line>
+              <line x1="8" y1="11.5" x2="16" y2="11.5"></line>
+              <polyline points="8.5 18.2 12 21.5 15.5 18.2"></polyline>
+            </svg>
+          </button>
+
+          <button type="button" class="k-btn k-btn--zero" data-key="0" id="kbdZeroBtn">
+            <span>0</span><span class="zero-comma-hint">,</span>
+          </button>
+
+          <button type="button" class="k-btn k-btn--fn" data-key="back" aria-label="Kasuj znak">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"></path>
               <line x1="17.5" y1="9.5" x2="12.5" y2="14.5"></line>
               <line x1="12.5" y1="9.5" x2="17.5" y2="14.5"></line>
             </svg>
           </button>
-          <button type="button" class="k-btn k-btn--zero" data-key="0" id="kbdZeroBtn"><span>0</span><span class="zero-comma-hint">,</span></button>
-          <button type="button" class="k-btn k-btn--save" data-key="save" id="kbdSaveBtn">Zapisz</button>
         </div>
       </section>
     </section>
@@ -1163,90 +1358,103 @@
     (function () {
       "use strict";
 
-      // Wszystkie liczniki i stany startują na ZERO (0); ceny nagród dokładnie jak w katalogu MACHINE_SPECS z Twojego index.html
-      var MACHINES = [
-        {
-          id: "wt",
-          name: "Winner Time",
-          sn: "WT-01",
-          mult: 1,
-          cardInCounter: false,
+      // Pełny, dokładny wzorzec modeli z oryginalnej aplikacji (MACHINE_SPECS) — kolejność z Winner Time na start
+      var MACHINE_SPECS = {
+        "Winner Time": { mult: 1, prizeTiers: 5, hasBanknotes: true, hasPrizeCounter: true, counters: null, cardInCounter: false, prefix: "WT-", prizeDefs: [{ name: "brelok gumowy", val: 4 }, { name: "pluszak wisiorek", val: 10 }, { name: "gadżet", val: 20 }, { name: "gadżet", val: 100 }, { name: "perfum/gadżet", val: 200 }] },
+        "Teddy2Go": { mult: 1, prizeTiers: 1, hasBanknotes: false, hasPrizeCounter: true, counters: null, cardInCounter: true, prefix: "T2G-", prizeDefs: [{ name: "duży pluszak", val: 150 }] },
+        "Lucky Star": { mult: 1, prizeTiers: 5, hasBanknotes: true, hasPrizeCounter: true, counters: ["Lewy", "Prawy"], cardInCounter: false, prefix: "LS-", prizeDefs: [{ name: "brelok gumowy", val: 4 }, { name: "pluszak wisiorek", val: 10 }, { name: "gadżet", val: 20 }, { name: "gadżet", val: 100 }, { name: "perfum/gadżet", val: 200 }] },
+        "Cymbergaj": { mult: 1, prizeTiers: 0, hasBanknotes: false, hasPrizeCounter: false, counters: null, cardInCounter: true, prefix: "CYM-", prizeDefs: [] },
+        "Spin Win": { mult: 1, prizeTiers: 5, hasBanknotes: true, hasPrizeCounter: true, counters: null, cardInCounter: true, prefix: "SPW-", prizeDefs: [{ name: "gadżet", val: 10 }, { name: "gadżet", val: 20 }, { name: "gadżet", val: 100 }, { name: "perfum/gadżet", val: 200 }, { name: "telefon gadżet", val: 3000 }] },
+        "Gift Wheel": { mult: 1, prizeTiers: 5, hasBanknotes: true, hasPrizeCounter: true, counters: null, cardInCounter: true, prefix: "GW-", prizeDefs: [{ name: "brelok gumowy", val: 4 }, { name: "pluszak wisiorek", val: 10 }, { name: "gadżet", val: 20 }, { name: "gadżet", val: 100 }, { name: "perfum/gadżet", val: 200 }] },
+        "Pink Date": { mult: 1, prizeTiers: 1, hasBanknotes: false, hasPrizeCounter: true, counters: null, cardInCounter: false, prefix: "PD-", prizeDefs: [{ name: "duży pluszak", val: 150 }] },
+        "Super Shop": { mult: 5, prizeTiers: 2, hasBanknotes: false, hasPrizeCounter: true, counters: null, cardInCounter: false, prefix: "SS-", prizeDefs: [{ name: "pluszak", val: 10 }, { name: "pluszak/gadżet", val: 20 }] },
+        "Hello Kitty łapka": { mult: 1, prizeTiers: 3, hasBanknotes: false, hasPrizeCounter: true, counters: ["Górny lewy", "Górny prawy", "Dolny lewy", "Dolny prawy"], cardInCounter: false, prefix: "HK-", prizeDefs: [{ name: "brelok", val: 4 }, { name: "pluszak wisiorek", val: 10 }, { name: "gadżet", val: 20 }] },
+        "Treasure Alliance": { mult: 1, prizeTiers: 3, hasBanknotes: true, hasPrizeCounter: true, counters: ["Stanowisko 1", "Stanowisko 2", "Stanowisko 3", "Stanowisko 4"], cardInCounter: true, prefix: "TA-", prizeDefs: [{ name: "brelok gumowy", val: 4 }, { name: "pluszak wisiorek", val: 10 }, { name: "gadżet", val: 20 }] },
+        "Sky Carnival": { mult: 1, prizeTiers: 5, hasBanknotes: true, hasPrizeCounter: true, counters: null, cardInCounter: true, prefix: "SC-", prizeDefs: [{ name: "gadżet", val: 10 }, { name: "gadżet", val: 20 }, { name: "gadżet", val: 100 }, { name: "perfum/gadżet", val: 200 }, { name: "telefon gadżet", val: 3000 }] },
+        "Cute Party": { mult: 1, prizeTiers: 5, hasBanknotes: true, hasPrizeCounter: true, counters: null, cardInCounter: true, prefix: "CP-", prizeDefs: [{ name: "gadżet", val: 10 }, { name: "gadżet", val: 20 }, { name: "gadżet", val: 100 }, { name: "perfum/gadżet", val: 200 }, { name: "telefon gadżet", val: 3000 }] },
+        "Fancy Toyland": { mult: 1, prizeTiers: 5, hasBanknotes: true, hasPrizeCounter: true, counters: null, cardInCounter: true, prefix: "FT-", prizeDefs: [{ name: "brelok gumowy", val: 4 }, { name: "pluszak wisiorek", val: 10 }, { name: "gadżet", val: 20 }, { name: "gadżet", val: 100 }, { name: "perfum/gadżet", val: 200 }] },
+        "Happy Moment": { mult: 5, prizeTiers: 5, hasBanknotes: true, hasPrizeCounter: true, counters: null, cardInCounter: false, prefix: "HM-", prizeDefs: [{ name: "brelok gumowy", val: 4 }, { name: "pluszak wisiorek", val: 10 }, { name: "gadżet", val: 20 }, { name: "gadżet", val: 100 }, { name: "perfum/gadżet", val: 200 }] },
+        "Starry Destiny": { mult: 1, prizeTiers: 5, hasBanknotes: true, hasPrizeCounter: true, counters: null, cardInCounter: true, prefix: "SD-", prizeDefs: [{ name: "brelok gumowy", val: 4 }, { name: "pluszak wisiorek", val: 10 }, { name: "gadżet", val: 20 }, { name: "gadżet", val: 100 }, { name: "perfum/gadżet", val: 200 }] },
+        "Łapa duża": { mult: 1, prizeTiers: 2, hasBanknotes: true, hasPrizeCounter: true, counters: null, cardInCounter: false, prefix: "LD-", prizeDefs: [{ name: "pluszak", val: 10 }, { name: "pluszak/gadżet", val: 20 }] },
+        "Lucky 7": { mult: 1, prizeTiers: 1, hasBanknotes: false, hasPrizeCounter: true, counters: null, cardInCounter: true, prefix: "L7-", prizeDefs: [{ name: "Gadżet", val: 500 }] },
+        "Cymbergaj mały": { mult: 1, prizeTiers: 0, hasBanknotes: false, hasPrizeCounter: false, counters: null, cardInCounter: true, prefix: "CYMM-", prizeDefs: [] },
+        "Zbijak": { mult: 1, prizeTiers: 0, hasBanknotes: false, hasPrizeCounter: false, counters: null, cardInCounter: true, prefix: "ZB-", prizeDefs: [] },
+        "Bokser": { mult: 1, prizeTiers: 0, hasBanknotes: false, hasPrizeCounter: false, counters: null, cardInCounter: true, prefix: "BOK-", prizeDefs: [] },
+        "Bujak": { mult: 5, prizeTiers: 0, hasBanknotes: false, hasPrizeCounter: false, counters: null, cardInCounter: false, prefix: "B-", prizeDefs: [] },
+        "Buldożer": { mult: 1, prizeTiers: 1, hasBanknotes: false, hasPrizeCounter: true, counters: null, cardInCounter: true, prefix: "BUL-", prizeDefs: [{ name: "pluszak", val: 1000 }] },
+        "Młot": { mult: 1, prizeTiers: 0, hasBanknotes: false, hasPrizeCounter: false, counters: null, cardInCounter: true, prefix: "MLT-", prizeDefs: [] }
+      };
+
+      // Dokładne dopasowanie zdjęć automatów do tytanowej ramki (U100/U102)
+      var MACHINE_PNG = {
+        "Teddy2Go": "tedy1", "Lucky Star": "luckystar1", "Pink Date": "pink1", "Cymbergaj": "cymberduzy3",
+        "Cymbergaj mały": "malycymber1", "Zbijak": "zbijak1", "Spin Win": "spinw1", "Gift Wheel": "gift1",
+        "Super Shop": "supershop", "Sky Carnival": "skycarnival1", "Cute Party": ["cute1", "cuteparty1"],
+        "Fancy Toyland": "fancy1", "Happy Moment": "moment1", "Winner Time": "winnertime1",
+        "Hello Kitty łapka": "minilapka1", "Treasure Alliance": "tresure1", "Łapa duża": "duzalapka1",
+        "Lucky 7": "luckyseven1", "Bokser": "boxer3", "Bujak": "bujak5", "Buldożer": "buldozer1",
+        "Młot": "mlot1", "Starry Destiny": "starry1"
+      };
+      var MACHINE_PNG_FIT = {
+        "gift1": [1.0454, -2.19, -0.99], "fancy1": [1.0273, -0.64, -0.99], "tresure1": [1.0528, -1.9, -1.4],
+        "spinw1": [1.0272, -0.63, -1.13], "luckystar1": [1.0454, -2.17, -0.99], "mlot1": [1.0528, -1.9, -1.4],
+        "luckyseven1": [1.028, -0.65, -0.97], "minilapka1": [1.0275, -0.87, -0.95], "moment1": [1.028, -0.7, -1.02],
+        "pink1": [1.0528, -1.9, -1.4], "zbijak1": [1.0286, -0.7, -1.61], "cute1": [1.0454, -2.17, -0.99],
+        "boxer3": [1.022, -1.37, -1.27], "tedy1": [1.0528, -1.9, -1.4], "buldozer1": [1.0525, -1.86, -1.39],
+        "winnertime1": [1.0454, -2.17, -0.99], "skycarnival1": [1.0454, -2.19, -0.99], "starry1": [1.0528, -1.9, -1.4],
+        "duzalapka1": [0.9661, 1.62, 1.67]
+      };
+
+      // Budujemy listę wszystkich 23 automatów — wszystkie liczniki i stany na ZERO (0), ceny nagród z katalogu!
+      var MACHINES = Object.keys(MACHINE_SPECS).map(function (name) {
+        var sp = MACHINE_SPECS[name];
+        var stLabels = Array.isArray(sp.counters) && sp.counters.length ? sp.counters : [null];
+        return {
+          name: name,
+          sn: sp.prefix + "01",
+          mult: sp.mult,
+          cardInCounter: Boolean(sp.cardInCounter),
+          hasPrizeCounter: Boolean(sp.hasPrizeCounter),
+          hasBanknotes: Boolean(sp.hasBanknotes),
           cardValue: "",
-          stations: [
-            { label: null, mechCashStart: "", mechCashEnd: "", elecCashStart: "", elecCashEnd: "", mechPrizeStart: "", mechPrizeEnd: "", elecPrizeStart: "", elecPrizeEnd: "" }
-          ],
-          prizes: [
-            { name: "Nagroda 1", desc: "brelok gumowy", val: "4", start: "", left: "" },
-            { name: "Nagroda 2", desc: "pluszak wisiorek", val: "10", start: "", left: "" },
-            { name: "Nagroda 3", desc: "gadżet", val: "20", start: "", left: "" },
-            { name: "Nagroda 4", desc: "gadżet", val: "100", start: "", left: "" },
-            { name: "Nagroda 5", desc: "perfum/gadżet", val: "200", start: "", left: "" }
-          ],
-          hasBanknotes: true,
+          serviceInput: "",
+          refundInput: "",
+          servicePeriod: 0,
+          refundPeriod: 0,
+          stations: stLabels.map(function (lbl) {
+            return {
+              label: lbl,
+              mechCashStart: "", mechCashEnd: "",
+              elecCashStart: "", elecCashEnd: "",
+              mechPrizeStart: "", mechPrizeEnd: "",
+              elecPrizeStart: "", elecPrizeEnd: "",
+              choice: ""
+            };
+          }),
+          prizes: (sp.prizeDefs || []).map(function (pd, i) {
+            return {
+              name: "Nagroda " + (i + 1),
+              desc: pd.name || "",
+              val: pd.val > 0 ? String(pd.val) : "",
+              start: "",
+              left: "",
+              added: 0,
+              topupInput: ""
+            };
+          }),
           bnStart: "",
-          bnLeft: ""
-        },
-        {
-          id: "cym",
-          name: "Cymbergaj",
-          sn: "CYM-01",
-          mult: 1,
-          cardInCounter: true,
-          cardValue: "",
-          stations: [
-            { label: null, mechCashStart: "", mechCashEnd: "", elecCashStart: "", elecCashEnd: "", mechPrizeStart: "", mechPrizeEnd: "", elecPrizeStart: "", elecPrizeEnd: "" }
-          ],
-          prizes: [],
-          hasBanknotes: false,
-          bnStart: "",
-          bnLeft: ""
-        },
-        {
-          id: "ls",
-          name: "Lucky Star",
-          sn: "LS-01",
-          mult: 1,
-          cardInCounter: false,
-          cardValue: "",
-          stations: [
-            { label: "Lewy", mechCashStart: "", mechCashEnd: "", elecCashStart: "", elecCashEnd: "", mechPrizeStart: "", mechPrizeEnd: "", elecPrizeStart: "", elecPrizeEnd: "" },
-            { label: "Prawy", mechCashStart: "", mechCashEnd: "", elecCashStart: "", elecCashEnd: "", mechPrizeStart: "", mechPrizeEnd: "", elecPrizeStart: "", elecPrizeEnd: "" }
-          ],
-          prizes: [
-            { name: "Nagroda 1", desc: "brelok gumowy", val: "4", start: "", left: "" },
-            { name: "Nagroda 2", desc: "pluszak wisiorek", val: "10", start: "", left: "" },
-            { name: "Nagroda 3", desc: "gadżet", val: "20", start: "", left: "" },
-            { name: "Nagroda 4", desc: "gadżet", val: "100", start: "", left: "" },
-            { name: "Nagroda 5", desc: "perfum/gadżet", val: "200", start: "", left: "" }
-          ],
-          hasBanknotes: true,
-          bnStart: "",
-          bnLeft: ""
-        },
-        {
-          id: "t2g",
-          name: "Teddy2Go",
-          sn: "T2G-01",
-          mult: 1,
-          cardInCounter: true,
-          cardValue: "",
-          stations: [
-            { label: null, mechCashStart: "", mechCashEnd: "", elecCashStart: "", elecCashEnd: "", mechPrizeStart: "", mechPrizeEnd: "", elecPrizeStart: "", elecPrizeEnd: "" }
-          ],
-          prizes: [
-            { name: "Nagroda 1", desc: "duży pluszak", val: "150", start: "", left: "" }
-          ],
-          hasBanknotes: false,
-          bnStart: "",
-          bnLeft: ""
-        }
-      ];
+          bnLeft: "",
+          bnAdded: 0,
+          bnTopupInput: ""
+        };
+      });
 
       var state = {
         screen: "select",  // "select" | "entry"
-        mode: "end",       // "start" | "end"
+        mode: "end",       // "start" | "end" | "service"
         view: "grouped",   // "grouped" | "list" | "split"
         machineIdx: 0,
+        showAllMachines: false,
         sound: true,
         activeBind: null
       };
@@ -1319,7 +1527,7 @@
         var src = kind === "dolar" ? "./dolar.png" : (kind === "gift" ? "./gift.png" : "./karta.png?v=2");
         var alt = kind === "dolar" ? "Gotówka" : (kind === "gift" ? "Nagrody" : "Karta");
         var cls = kind === "karta" ? "ico-box ico-box--card" : "ico-box";
-        return '<span class="' + cls + '"><img src="' + src + '" data-lc-ico="' + kind + '" alt="' + alt + '" class="hdr-icon lc-ico-png" onerror="lcIconFallback(this)"></span>';
+        return '<span class="' + cls + '"><img src="' + src + '" data-lc-ico="' + kind + '" alt="' + alt + '" class="hdr-icon" decoding="sync" onerror="lcIconFallback(this)"></span>';
       }
 
       function computeDiffInfo(startRaw, endRaw) {
@@ -1336,6 +1544,8 @@
         var m = MACHINES[state.machineIdx];
         var parts = bind.split(":");
         if (parts[0] === "card") return String(m.cardValue || "");
+        if (parts[0] === "srv") return String(m.serviceInput || "");
+        if (parts[0] === "ref") return String(m.refundInput || "");
         if (parts[0] === "st") return String(m.stations[Number(parts[1])][parts[2]] || "");
         if (parts[0] === "pr") return String(m.prizes[Number(parts[1])][parts[2]] || "");
         if (parts[0] === "bn") return String(m[parts[1]] || "");
@@ -1346,6 +1556,8 @@
         var m = MACHINES[state.machineIdx];
         var parts = bind.split(":");
         if (parts[0] === "card") m.cardValue = val;
+        else if (parts[0] === "srv") m.serviceInput = val;
+        else if (parts[0] === "ref") m.refundInput = val;
         else if (parts[0] === "st") m.stations[Number(parts[1])][parts[2]] = val;
         else if (parts[0] === "pr") m.prizes[Number(parts[1])][parts[2]] = val;
         else if (parts[0] === "bn") m[parts[1]] = val;
@@ -1362,10 +1574,6 @@
         return '<div class="' + cls + '" role="button" tabindex="0"' +
           ' data-bind="' + esc(opts.bind) + '"' +
           ' data-decimal="' + (opts.decimal ? "1" : "0") + '"' +
-          ' data-kind="' + esc(opts.kind || "cash") + '"' +
-          ' data-label="' + esc(opts.label || "") + '"' +
-          ' data-sub="' + esc(opts.sub || "") + '"' +
-          ' data-skip-if-filled="' + (opts.skipIfFilled ? "1" : "0") + '"' +
           ' data-placeholder="' + esc(opts.placeholder || "0") + '">' +
             '<span class="val-num">' + esc(isEmpty ? (opts.placeholder || "0") : valStr) + '</span>' +
             '<span class="val-caret"></span>' +
@@ -1373,10 +1581,40 @@
           '</div>';
       }
 
-      /* ===== EKRAN 1: RENDEROWANIE ===== */
+      /* ===== PODGLĄD ZDJĘCIA W TYTANOWEJ RAMCE NA EKRANIE 1 ===== */
+      function updateSelectedMachinePhoto(m) {
+        var wrap = document.getElementById("selMediaWrap");
+        var img = document.getElementById("selMediaImg");
+        if (!wrap || !img) return;
+        var raw = MACHINE_PNG[m.name];
+        var list = Array.isArray(raw) ? raw.slice() : (raw ? [raw] : []);
+        if (!list.length) { wrap.classList.add("hidden"); return; }
+
+        var idx = 0;
+        img.onerror = function () {
+          idx++;
+          if (idx < list.length) {
+            img.src = "./" + list[idx] + ".png";
+          } else {
+            wrap.classList.add("hidden");
+          }
+        };
+        img.onload = function () {
+          var key = list[idx];
+          var f = MACHINE_PNG_FIT[key];
+          img.style.transform = f ? ("translate(" + f[1] + "%, " + f[2] + "%) scale(" + f[0] + ")") : "";
+          wrap.classList.remove("hidden");
+        };
+        img.src = "./" + list[0] + ".png";
+      }
+
+      /* ===== EKRAN 1 ===== */
       function renderSelectScreen() {
+        var visibleCount = state.showAllMachines ? MACHINES.length : 6;
+        if (state.machineIdx >= visibleCount) visibleCount = MACHINES.length;
+
         var grid = document.getElementById("machineGrid");
-        grid.innerHTML = MACHINES.map(function (m, idx) {
+        grid.innerHTML = MACHINES.slice(0, visibleCount).map(function (m, idx) {
           var meta = m.prizes.length > 0
             ? (m.stations.length > 1 ? m.stations.length + " stan. · " : "") + m.prizes.length + (m.prizes.length === 1 ? " nagroda" : " nagród")
             : "bez nagród";
@@ -1395,6 +1633,11 @@
           });
         });
 
+        var moreBtn = document.getElementById("toggleAllMachinesBtn");
+        moreBtn.textContent = state.showAllMachines ? "Zwiń listę ▴" : ("Wszystkie modele (" + MACHINES.length + ") ▾");
+
+        updateSelectedMachinePhoto(MACHINES[state.machineIdx]);
+
         document.querySelectorAll("#segViews button").forEach(function (b) {
           b.classList.toggle("is-on", b.getAttribute("data-view") === state.view);
         });
@@ -1408,24 +1651,24 @@
 
       /* ===== EKRAN 2: SEKCJE ===== */
       function renderCardPayment(m) {
-        if (state.mode === "start") return "";
-        var badge = m.cardInCounter ? "✓ w liczniku" : "poza licznikiem";
+        if (state.mode !== "end") return "";
+        var badge = m.cardInCounter ? "✓ w liczniku" : "✕ poza licznikiem";
+        var hint = m.cardInCounter
+          ? "Pomniejsza gotówkę na punkcie"
+          : "Dopisywana do obrotu";
         return '<div class="ti-card">' +
           '<div class="ti-card-head ti-card-head--cardpay">' +
             '<div class="ti-head-left">' + iconHtml("karta") +
-              '<div><div class="ti-head-title">Płatność kartą</div><div class="ti-head-sub">Wpłata z terminala</div></div>' +
+              '<div><div class="ti-head-title">Płatność kartą</div><div class="ti-head-sub">' + hint + '</div></div>' +
             '</div>' +
             '<span class="badge-pill badge-pill--info">' + badge + '</span>' +
           '</div>' +
           '<div class="ti-row" data-row-bind="card">' +
-            '<div class="row-left"><div class="row-text"><div class="row-title">Kwota z terminala</div><div class="row-sub">Z groszami (zł)</div></div></div>' +
+            '<div class="row-left"><div class="row-text"><div class="row-title">Wpłata z terminala</div><div class="row-sub">Kwota (zł) · przytrzymaj 0 dla przecinka</div></div></div>' +
             '<div class="row-right">' + buildValField({
               cls: "val-field--cash",
               bind: "card",
               decimal: true,
-              kind: "cash",
-              label: "Płatność kartą",
-              sub: "zł",
               placeholder: "0",
               suffix: "zł",
               value: m.cardValue
@@ -1434,9 +1677,20 @@
         '</div>';
       }
 
+      function renderConflictHtml(sIdx, stn, dMC, dEC) {
+        var showConf = state.mode === "end" && !dMC.err && !dEC.err && dMC.hasEnd && dEC.hasEnd && dMC.val !== dEC.val;
+        return '<div class="conflict-box' + (showConf ? "" : " hidden") + '" data-conflict="' + sIdx + '">' +
+          '<div class="conflict-title" data-conflict-title="' + sIdx + '">Wybierz licznik gotówki (mech. ' + fmtNum(dMC ? dMC.val : 0) + ' vs elektr. ' + fmtNum(dEC ? dEC.val : 0) + '):</div>' +
+          '<div class="conflict-btns">' +
+            '<button type="button" class="pick-btn' + (stn.choice === "mech" ? " is-picked" : "") + '" data-pick="' + sIdx + ':mech">Mechaniczny (' + fmtNum(dMC ? dMC.val : 0) + ')</button>' +
+            '<button type="button" class="pick-btn' + (stn.choice === "elec" ? " is-picked" : "") + '" data-pick="' + sIdx + ':elec">Elektroniczny (' + fmtNum(dEC ? dEC.val : 0) + ')</button>' +
+          '</div>' +
+        '</div>';
+      }
+
       function renderGroupedStation(m, stn, sIdx) {
         var isStart = state.mode === "start";
-        var hasPrizes = m.prizes.length > 0;
+        var hasPrizes = m.hasPrizeCounter && m.prizes.length > 0;
         var html = "";
         if (stn.label) html += '<div class="station-label">Stanowisko: ' + esc(stn.label) + '</div>';
 
@@ -1444,8 +1698,6 @@
         var sEC = num0(stn.elecCashStart);
         var dMC = isStart ? null : computeDiffInfo(sMC, stn.mechCashEnd);
         var dEC = isStart ? null : computeDiffInfo(sEC, stn.elecCashEnd);
-        var cashConflict = !isStart && !dMC.err && !dEC.err && dMC.hasEnd && dEC.hasEnd && dMC.val !== dEC.val;
-
         var bMC = "st:" + sIdx + ":" + (isStart ? "mechCashStart" : "mechCashEnd");
         var bEC = "st:" + sIdx + ":" + (isStart ? "elecCashStart" : "elecCashEnd");
 
@@ -1461,15 +1713,7 @@
             '</div></div>' +
             '<div class="row-right">' +
               (isStart ? "" : '<span class="diff-pill ' + (dMC.cls || "diff-pill--cash") + '" data-diff="s' + sIdx + '_mc">' + dMC.text + '</span>') +
-              buildValField({
-                cls: "val-field--cash",
-                err: !isStart && dMC.err,
-                bind: bMC,
-                kind: "cash",
-                label: (stn.label ? stn.label + " · " : "") + "Gotówka · Mechaniczny",
-                sub: isStart ? "Start" : ("Start: " + fmtNum(sMC)),
-                value: isStart ? stn.mechCashStart : stn.mechCashEnd
-              }) +
+              buildValField({ cls: "val-field--cash", err: !isStart && dMC.err, bind: bMC, value: isStart ? stn.mechCashStart : stn.mechCashEnd }) +
             '</div>' +
           '</div>' +
           '<div class="ti-row' + (!isStart && dEC.err ? " is-error" : "") + '" data-row="s' + sIdx + '_ec" data-row-bind="' + bEC + '">' +
@@ -1479,20 +1723,10 @@
             '</div></div>' +
             '<div class="row-right">' +
               (isStart ? "" : '<span class="diff-pill ' + (dEC.cls || "diff-pill--cash") + '" data-diff="s' + sIdx + '_ec">' + dEC.text + '</span>') +
-              buildValField({
-                cls: "val-field--cash",
-                err: !isStart && dEC.err,
-                bind: bEC,
-                kind: "cash",
-                label: (stn.label ? stn.label + " · " : "") + "Gotówka · Elektroniczny",
-                sub: isStart ? "Start" : ("Start: " + fmtNum(sEC)),
-                value: isStart ? stn.elecCashStart : stn.elecCashEnd
-              }) +
+              buildValField({ cls: "val-field--cash", err: !isStart && dEC.err, bind: bEC, value: isStart ? stn.elecCashStart : stn.elecCashEnd }) +
             '</div>' +
           '</div>' +
-          '<div class="conflict-banner' + (cashConflict ? "" : " hidden") + '" data-conflict="' + sIdx + '">' +
-            'Różnice gotówki nie są równe (mech. ' + (dMC ? fmtNum(dMC.val) : 0) + ' vs elektr. ' + (dEC ? fmtNum(dEC.val) : 0) + ')' +
-          '</div>' +
+          renderConflictHtml(sIdx, stn, dMC, dEC) +
         '</div>';
 
         if (hasPrizes) {
@@ -1515,15 +1749,7 @@
               '</div></div>' +
               '<div class="row-right">' +
                 (isStart ? "" : '<span class="diff-pill ' + (dMP.cls || "diff-pill--prize") + '" data-diff="s' + sIdx + '_mp">' + dMP.text + '</span>') +
-                buildValField({
-                  cls: "val-field--prize",
-                  err: !isStart && dMP.err,
-                  bind: bMP,
-                  kind: "prize",
-                  label: (stn.label ? stn.label + " · " : "") + "Nagrody · Mechaniczny",
-                  sub: isStart ? "Start" : ("Start: " + fmtNum(sMP)),
-                  value: isStart ? stn.mechPrizeStart : stn.mechPrizeEnd
-                }) +
+                buildValField({ cls: "val-field--prize", err: !isStart && dMP.err, bind: bMP, value: isStart ? stn.mechPrizeStart : stn.mechPrizeEnd }) +
               '</div>' +
             '</div>' +
             '<div class="ti-row' + (!isStart && dEP.err ? " is-error" : "") + '" data-row="s' + sIdx + '_ep" data-row-bind="' + bEP + '">' +
@@ -1533,15 +1759,7 @@
               '</div></div>' +
               '<div class="row-right">' +
                 (isStart ? "" : '<span class="diff-pill ' + (dEP.cls || "diff-pill--prize") + '" data-diff="s' + sIdx + '_ep">' + dEP.text + '</span>') +
-                buildValField({
-                  cls: "val-field--prize",
-                  err: !isStart && dEP.err,
-                  bind: bEP,
-                  kind: "prize",
-                  label: (stn.label ? stn.label + " · " : "") + "Nagrody · Elektroniczny",
-                  sub: isStart ? "Start" : ("Start: " + fmtNum(sEP)),
-                  value: isStart ? stn.elecPrizeStart : stn.elecPrizeEnd
-                }) +
+                buildValField({ cls: "val-field--prize", err: !isStart && dEP.err, bind: bEP, value: isStart ? stn.elecPrizeStart : stn.elecPrizeEnd }) +
               '</div>' +
             '</div>' +
           '</div>';
@@ -1551,16 +1769,19 @@
 
       function renderListStation(m, stn, sIdx) {
         var isStart = state.mode === "start";
-        var hasPrizes = m.prizes.length > 0;
+        var hasPrizes = m.hasPrizeCounter && m.prizes.length > 0;
         var html = "";
         if (stn.label) html += '<div class="station-label">Stanowisko: ' + esc(stn.label) + '</div>';
 
+        var dMC = isStart ? null : computeDiffInfo(num0(stn.mechCashStart), stn.mechCashEnd);
+        var dEC = isStart ? null : computeDiffInfo(num0(stn.elecCashStart), stn.elecCashEnd);
+
         var rows = [
-          { key: "mc", title: "Mechaniczny", kindLabel: "Gotówka", icon: "dolar", bar: "has-bar-cash", cls: "val-field--cash", kind: "cash", pillCls: "diff-pill--cash", sProp: "mechCashStart", eProp: "mechCashEnd" }
+          { key: "mc", title: "Mechaniczny", kindLabel: "Gotówka", icon: "dolar", bar: "has-bar-cash", cls: "val-field--cash", pillCls: "diff-pill--cash", sProp: "mechCashStart", eProp: "mechCashEnd" }
         ];
-        if (hasPrizes) rows.push({ key: "mp", title: "Mechaniczny", kindLabel: "Nagrody", icon: "gift", bar: "has-bar-prize", cls: "val-field--prize", kind: "prize", pillCls: "diff-pill--prize", sProp: "mechPrizeStart", eProp: "mechPrizeEnd" });
-        rows.push({ key: "ec", title: "Elektroniczny", kindLabel: "Gotówka", icon: "dolar", bar: "has-bar-cash", cls: "val-field--cash", kind: "cash", pillCls: "diff-pill--cash", sProp: "elecCashStart", eProp: "elecCashEnd" });
-        if (hasPrizes) rows.push({ key: "ep", title: "Elektroniczny", kindLabel: "Nagrody", icon: "gift", bar: "has-bar-prize", cls: "val-field--prize", kind: "prize", pillCls: "diff-pill--prize", sProp: "elecPrizeStart", eProp: "elecPrizeEnd" });
+        if (hasPrizes) rows.push({ key: "mp", title: "Mechaniczny", kindLabel: "Nagrody", icon: "gift", bar: "has-bar-prize", cls: "val-field--prize", pillCls: "diff-pill--prize", sProp: "mechPrizeStart", eProp: "mechPrizeEnd" });
+        rows.push({ key: "ec", title: "Elektroniczny", kindLabel: "Gotówka", icon: "dolar", bar: "has-bar-cash", cls: "val-field--cash", pillCls: "diff-pill--cash", sProp: "elecCashStart", eProp: "elecCashEnd" });
+        if (hasPrizes) rows.push({ key: "ep", title: "Elektroniczny", kindLabel: "Nagrody", icon: "gift", bar: "has-bar-prize", cls: "val-field--prize", pillCls: "diff-pill--prize", sProp: "elecPrizeStart", eProp: "elecPrizeEnd" });
 
         html += '<div class="ti-card">';
         rows.forEach(function (r) {
@@ -1576,27 +1797,22 @@
             '</div>' +
             '<div class="row-right">' +
               (isStart ? "" : '<span class="diff-pill ' + (d.cls || r.pillCls) + '" data-diff="s' + sIdx + '_' + r.key + '">' + d.text + '</span>') +
-              buildValField({
-                cls: r.cls,
-                err: !isStart && d.err,
-                bind: bind,
-                kind: r.kind,
-                label: (stn.label ? stn.label + " · " : "") + r.title + " · " + r.kindLabel,
-                sub: isStart ? "Start" : ("Start: " + fmtNum(sVal)),
-                value: isStart ? stn[r.sProp] : stn[r.eProp]
-              }) +
+              buildValField({ cls: r.cls, err: !isStart && d.err, bind: bind, value: isStart ? stn[r.sProp] : stn[r.eProp] }) +
             '</div>' +
           '</div>';
         });
-        html += '</div>';
+        html += renderConflictHtml(sIdx, stn, dMC, dEC) + '</div>';
         return html;
       }
 
       function renderSplitStation(m, stn, sIdx) {
         var isStart = state.mode === "start";
-        var hasPrizes = m.prizes.length > 0;
+        var hasPrizes = m.hasPrizeCounter && m.prizes.length > 0;
         var html = "";
         if (stn.label) html += '<div class="station-label">Stanowisko: ' + esc(stn.label) + '</div>';
+
+        var dMC = isStart ? null : computeDiffInfo(num0(stn.mechCashStart), stn.mechCashEnd);
+        var dEC = isStart ? null : computeDiffInfo(num0(stn.elecCashStart), stn.elecCashEnd);
 
         var pairs = [
           { title: "Mechaniczne", cK: "mc", pK: "mp", cS: "mechCashStart", cE: "mechCashEnd", pS: "mechPrizeStart", pE: "mechPrizeEnd" },
@@ -1612,15 +1828,7 @@
             '<div class="split-card' + (hasPrizes ? "" : " is-single") + '">' +
               '<div class="split-half split-half--cash' + (!isStart && dC.err ? " is-error" : "") + '" data-row="s' + sIdx + '_' + pr.cK + '" data-row-bind="' + bC + '">' +
                 '<div class="split-top">' + iconHtml("dolar") + '<span>Gotówka</span></div>' +
-                buildValField({
-                  cls: "val-field--cash",
-                  err: !isStart && dC.err,
-                  bind: bC,
-                  kind: "cash",
-                  label: pr.title + " · Gotówka",
-                  sub: isStart ? "Start" : ("Start: " + fmtNum(sC)),
-                  value: isStart ? stn[pr.cS] : stn[pr.cE]
-                }) +
+                buildValField({ cls: "val-field--cash", err: !isStart && dC.err, bind: bC, value: isStart ? stn[pr.cS] : stn[pr.cE] }) +
                 (isStart ? "" : '<div class="split-foot"><span>Start: ' + fmtNum(sC) + '</span><span class="diff-pill ' + (dC.cls || "diff-pill--cash") + '" data-diff="s' + sIdx + '_' + pr.cK + '">' + dC.text + '</span></div>') +
               '</div>';
 
@@ -1630,20 +1838,13 @@
             var bP = "st:" + sIdx + ":" + (isStart ? pr.pS : pr.pE);
             html += '<div class="split-half split-half--prize' + (!isStart && dP.err ? " is-error" : "") + '" data-row="s' + sIdx + '_' + pr.pK + '" data-row-bind="' + bP + '">' +
               '<div class="split-top">' + iconHtml("gift") + '<span>Nagrody</span></div>' +
-              buildValField({
-                cls: "val-field--prize",
-                err: !isStart && dP.err,
-                bind: bP,
-                kind: "prize",
-                label: pr.title + " · Nagrody",
-                sub: isStart ? "Start" : ("Start: " + fmtNum(sP)),
-                value: isStart ? stn[pr.pS] : stn[pr.pE]
-              }) +
+              buildValField({ cls: "val-field--prize", err: !isStart && dP.err, bind: bP, value: isStart ? stn[pr.pS] : stn[pr.pE] }) +
               (isStart ? "" : '<div class="split-foot"><span>Start: ' + fmtNum(sP) + '</span><span class="diff-pill ' + (dP.cls || "diff-pill--prize") + '" data-diff="s' + sIdx + '_' + pr.pK + '">' + dP.text + '</span></div>') +
             '</div>';
           }
           html += '</div>';
         });
+        html += renderConflictHtml(sIdx, stn, dMC, dEC);
         return html;
       }
 
@@ -1660,8 +1861,7 @@
           var sVal = num0(p.start);
           var lv = parseNum(p.left);
           var issued = Number.isFinite(lv) ? Math.round((sVal - lv) * 100) / 100 : 0;
-          var unitCost = num0(p.val);
-          var cost = Math.round(issued * unitCost * 100) / 100;
+          var cost = Math.round(issued * num0(p.val) * 100) / 100;
 
           var qtyBind = "pr:" + idx + ":" + (isStart ? "start" : "left");
           var valBind = "pr:" + idx + ":val";
@@ -1670,11 +1870,10 @@
           var badgeHtml = "";
           if (!isStart) {
             var pCls = issued < 0 ? "diff-pill--err" : (issued > 0 ? "diff-pill--prize" : "diff-pill--zero");
-            var pTxt = "wyd. " + fmtNum(issued) + " · " + fmtNum(cost) + " zł";
-            badgeHtml = '<span class="diff-pill ' + pCls + '" data-pdiff="' + idx + '">' + pTxt + '</span>';
+            badgeHtml = '<span class="diff-pill ' + pCls + '" data-pdiff="' + idx + '">wyd. ' + fmtNum(issued) + ' · ' + fmtNum(cost) + ' zł</span>';
           }
 
-          html += '<div class="prize-item" data-prize-card="' + idx + '">' +
+          html += '<div class="prize-item">' +
             '<div class="prize-top">' +
               '<div class="row-left">' + iconHtml("gift") +
                 '<div class="row-text">' +
@@ -1687,29 +1886,11 @@
             '<div class="prize-fields-grid">' +
               '<div class="pf-col" data-col-bind="' + qtyBind + '">' +
                 '<span class="pf-lbl">' + qtyLabel + '</span>' +
-                buildValField({
-                  cls: "val-field--prize",
-                  bind: qtyBind,
-                  kind: "prize",
-                  label: p.name + " · " + qtyLabel,
-                  sub: isStart ? p.desc : ("Start: " + fmtNum(sVal)),
-                  suffix: "szt.",
-                  value: isStart ? p.start : p.left
-                }) +
+                buildValField({ cls: "val-field--prize", bind: qtyBind, suffix: "szt.", value: isStart ? p.start : p.left }) +
               '</div>' +
               '<div class="pf-col" data-col-bind="' + valBind + '">' +
                 '<span class="pf-lbl">Cena nagrody</span>' +
-                buildValField({
-                  cls: "val-field--prize",
-                  bind: valBind,
-                  decimal: true,
-                  kind: "prize",
-                  label: p.name + " · Cena nagrody",
-                  sub: "zł / szt.",
-                  suffix: "zł",
-                  skipIfFilled: true,
-                  value: p.val
-                }) +
+                buildValField({ cls: "val-field--prize", bind: valBind, decimal: true, suffix: "zł", value: p.val }) +
               '</div>' +
             '</div>' +
           '</div>';
@@ -1723,8 +1904,7 @@
           var bnPill = "";
           if (!isStart) {
             var bCls = bnSpent < 0 ? "diff-pill--err" : (bnSpent > 0 ? "diff-pill--cash" : "diff-pill--zero");
-            var bTxt = "wyd. " + fmtNum(bnSpent) + " zł";
-            bnPill = '<span class="diff-pill ' + bCls + '" data-bndiff="1">' + bTxt + '</span>';
+            bnPill = '<span class="diff-pill ' + bCls + '" data-bndiff="1">wyd. ' + fmtNum(bnSpent) + ' zł</span>';
           }
           html += '<div class="ti-row has-bar-bn" data-row-bind="' + bnBind + '">' +
             '<div class="row-left">' + iconHtml("dolar") +
@@ -1735,16 +1915,7 @@
             '</div>' +
             '<div class="row-right">' +
               bnPill +
-              buildValField({
-                cls: "val-field--bn",
-                bind: bnBind,
-                decimal: true,
-                kind: "bn",
-                label: "Banknoty",
-                sub: isStart ? "Kwota pocz." : ("Start: " + fmtNum(bnS) + " zł"),
-                suffix: "zł",
-                value: isStart ? m.bnStart : m.bnLeft
-              }) +
+              buildValField({ cls: "val-field--bn", bind: bnBind, decimal: true, suffix: "zł", value: isStart ? m.bnStart : m.bnLeft }) +
             '</div>' +
           '</div>';
         }
@@ -1753,40 +1924,157 @@
         return html;
       }
 
-      function renderLiveSummary(m) {
+      /* ===== SERWIS I ZWROTY (ORYGINALNY UKŁAD U89) ===== */
+      function renderServiceAndRefunds(m) {
         if (state.mode === "start") return "";
-        return '<div class="summary-card" id="liveSummaryCard">' +
-          '<div class="sum-row"><span>Obrót wg liczników:</span><strong id="sumMeter">0,00 PLN</strong></div>' +
-          '<div class="sum-row"><span>Wpłaty kartą:</span><strong id="sumCard">0,00 PLN</strong></div>' +
-          '<div class="sum-row"><span>Koszt nagród' + (m.hasBanknotes ? " i banknotów" : "") + ':</span><strong id="sumPrizes">0,00 PLN</strong></div>' +
-          '<div class="sum-final"><span>Kwota do podziału:</span><span id="sumNet">0,00 PLN</span></div>' +
-        '</div>';
+        var srvAmt = num0(m.serviceInput);
+        var refAmt = num0(m.refundInput);
+        var srvBtnTxt = "+ Dodaj " + fmtNum(srvAmt > 0 ? srvAmt : 5) + " zł";
+        var refBtnTxt = refAmt > 0 ? ("+ Zwrot " + fmtNum(refAmt) + " zł") : "+ Zwrot";
+
+        return '<div class="section-head" style="margin-top:16px;"><h2>Serwis i zwroty</h2><span class="section-meta">bieżący okres</span></div>' +
+          '<div class="lcm-card" data-row-bind="srv">' +
+            '<div class="lcm-top"><strong>Serwisowe wrzuty monet</strong><span class="lcm-sub">· bieżący okres</span></div>' +
+            '<div class="lcm-bottom">' +
+              '<div class="lcm-info">' +
+                '<div class="lcm-added' + (m.servicePeriod > 0 ? " is-active" : "") + '" id="srvPeriodTxt">W okresie: ' + fmtNum(m.servicePeriod) + ' zł</div>' +
+                '<span class="lcm-pill" id="srvYearPill">W roku: ' + fmtNum(m.servicePeriod) + ' zł</span>' +
+              '</div>' +
+              '<div class="lcm-ctrl">' +
+                buildValField({ cls: "val-field--sky", bind: "srv", decimal: true, placeholder: "Ile zł", value: m.serviceInput }) +
+                '<button type="button" class="act-pill-btn act-pill-btn--service" id="btnAddService">' + srvBtnTxt + '</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="lcm-card" data-row-bind="ref">' +
+            '<div class="lcm-top"><strong>Zwroty</strong><span class="lcm-sub">· bieżący okres</span></div>' +
+            '<div class="lcm-bottom">' +
+              '<div class="lcm-info">' +
+                '<div class="lcm-added' + (m.refundPeriod > 0 ? " is-active" : "") + '" id="refPeriodTxt">W okresie: ' + fmtNum(m.refundPeriod) + ' zł</div>' +
+                '<span class="lcm-pill lcm-pill--sky" id="refYearPill">W roku: ' + fmtNum(m.refundPeriod) + ' zł</span>' +
+              '</div>' +
+              '<div class="lcm-ctrl">' +
+                buildValField({ cls: "val-field--sky", bind: "ref", decimal: true, placeholder: "Ile zł", value: m.refundInput }) +
+                '<button type="button" class="act-pill-btn act-pill-btn--refund" id="btnAddRefund">' + refBtnTxt + '</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
       }
 
-      function getAllFields() {
-        return Array.from(document.querySelectorAll("#entryRoot .val-field"));
+      /* ===== TRYB 3: NAGRODY I SERWIS (KARTY DOŁÓŻ U54/U93) ===== */
+      function renderServiceModeTopups(m) {
+        if (!m.prizes.length && !m.hasBanknotes) {
+          return '<div class="ti-card" style="padding:13px;font-size:13px;color:#CBD5E1;">Ten automat nie ma nagród fizycznych — poniżej możesz dodać serwisowe wrzuty monet lub zwrot.</div>';
+        }
+        var html = '<div class="section-head"><h2>Dołóż nagrody</h2><span class="section-meta">SN: ' + esc(m.sn) + '</span></div>';
+        m.prizes.forEach(function (p, idx) {
+          var step = idx === 0 ? 10 : 1;
+          var typed = num0(p.topupInput);
+          var btnTxt = "+ Dołóż " + fmtNum(typed > 0 ? typed : step);
+          var bind = "pr:" + idx + ":topupInput";
+          html += '<div class="lcm-card" data-row-bind="' + bind + '">' +
+            '<div class="lcm-top">' + iconHtml("gift") + '<div><strong>' + esc(p.name) + '</strong> <span class="lcm-sub">— ' + esc(p.desc) + ' · ' + fmtPln(num0(p.val)) + '</span></div></div>' +
+            '<div class="lcm-bottom">' +
+              '<div class="lcm-info">' +
+                '<div class="lcm-added' + (p.added > 0 ? " is-active" : "") + '">Dołożono: +' + fmtNum(p.added) + ' szt.</div>' +
+                '<span class="lcm-pill lcm-pill--sky">Stan: ' + fmtNum(num0(p.start)) + ' szt.</span>' +
+              '</div>' +
+              '<div class="lcm-ctrl">' +
+                buildValField({ cls: "val-field--sky", bind: bind, placeholder: "Ile", value: p.topupInput }) +
+                '<button type="button" class="act-pill-btn act-pill-btn--sky" data-topup="pr:' + idx + ':' + step + '">' + btnTxt + '</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        });
+        if (m.hasBanknotes) {
+          var bnTyped = num0(m.bnTopupInput);
+          var bnBtn = "+ Dołóż " + fmtNum(bnTyped > 0 ? bnTyped : 50) + " zł";
+          html += '<div class="lcm-card" data-row-bind="bn:bnTopupInput">' +
+            '<div class="lcm-top">' + iconHtml("dolar") + '<div><strong>Banknoty</strong> <span class="lcm-sub">· kwota zł</span></div></div>' +
+            '<div class="lcm-bottom">' +
+              '<div class="lcm-info">' +
+                '<div class="lcm-added' + (m.bnAdded > 0 ? " is-active" : "") + '">Dołożono: +' + fmtNum(m.bnAdded) + ' zł</div>' +
+                '<span class="lcm-pill">Stan: ' + fmtNum(num0(m.bnStart)) + ' PLN</span>' +
+              '</div>' +
+              '<div class="lcm-ctrl">' +
+                buildValField({ cls: "val-field--sky", bind: "bn:bnTopupInput", decimal: true, placeholder: "Ile zł", value: m.bnTopupInput }) +
+                '<button type="button" class="act-pill-btn act-pill-btn--sky" data-topup="bn:0:50">' + bnBtn + '</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }
+        return html;
+      }
+
+      function renderLiveSummary(m) {
+        if (state.mode !== "end") return "";
+        return '<div class="summary-card">' +
+          '<div class="sum-head"><span>Wynik odczytu: ' + esc(m.name) + ' [' + esc(m.sn) + ']</span><span>' + (m.cardInCounter ? "✓ w liczniku" : "✕ poza licznikiem") + '</span></div>' +
+          '<div class="sum-row"><span>Obrót wg liczników:</span><strong id="sumMeter">0,00 PLN</strong></div>' +
+          '<div class="sum-row"><span>Wpłaty kartą:</span><strong id="sumCard">0,00 PLN</strong></div>' +
+          '<div class="sum-row"><span>Serwis / Zwroty:</span><strong id="sumSrvRef">0,00 PLN</strong></div>' +
+          '<div class="sum-row"><span>Szacowana fizyczna gotówka:</span><strong id="sumCash">0,00 PLN</strong></div>' +
+          '<div class="sum-row"><span>Koszt nagród' + (m.hasBanknotes ? " i banknotów" : "") + ':</span><strong id="sumPrizes">0,00 PLN</strong></div>' +
+          '<div class="sum-row"><span>Kwota do podziału:</span><strong id="sumToSplit">0,00 PLN</strong></div>' +
+          '<div class="sum-final"><span>50% do podziału:</span><span id="sumHalf">0,00 PLN</span></div>' +
+        '</div>';
       }
 
       function updateLiveCalculations() {
         var m = MACHINES[state.machineIdx];
+
+        // Aktualizuj napisy na przyciskach Serwis / Zwrot
+        var btnSrv = document.getElementById("btnAddService");
+        if (btnSrv) {
+          var sv = num0(m.serviceInput);
+          btnSrv.textContent = "+ Dodaj " + fmtNum(sv > 0 ? sv : 5) + " zł";
+        }
+        var btnRef = document.getElementById("btnAddRefund");
+        if (btnRef) {
+          var rv = num0(m.refundInput);
+          btnRef.textContent = rv > 0 ? ("+ Zwrot " + fmtNum(rv) + " zł") : "+ Zwrot";
+        }
+        if (state.mode === "service") {
+          document.querySelectorAll("[data-topup]").forEach(function (b) {
+            var p = b.getAttribute("data-topup").split(":");
+            if (p[0] === "pr") {
+              var pr = m.prizes[Number(p[1])];
+              var v = num0(pr.topupInput);
+              b.textContent = "+ Dołóż " + fmtNum(v > 0 ? v : Number(p[2]));
+            } else {
+              var bv = num0(m.bnTopupInput);
+              b.textContent = "+ Dołóż " + fmtNum(bv > 0 ? bv : 50) + " zł";
+            }
+          });
+          return;
+        }
         if (state.mode === "start") return;
 
         var totalMeterDiff = 0;
-
         m.stations.forEach(function (stn, sIdx) {
-          var sMC = num0(stn.mechCashStart);
-          var sEC = num0(stn.elecCashStart);
-          var dMC = computeDiffInfo(sMC, stn.mechCashEnd);
-          var dEC = computeDiffInfo(sEC, stn.elecCashEnd);
+          var dMC = computeDiffInfo(num0(stn.mechCashStart), stn.mechCashEnd);
+          var dEC = computeDiffInfo(num0(stn.elecCashStart), stn.elecCashEnd);
 
-          if (!dMC.err && dMC.hasEnd) totalMeterDiff += dMC.val;
-          else if (!dEC.err && dEC.hasEnd) totalMeterDiff += dEC.val;
+          var conflict = !dMC.err && !dEC.err && dMC.hasEnd && dEC.hasEnd && dMC.val !== dEC.val;
+          if (!conflict) stn.choice = "";
+
+          if (!dMC.err && !dEC.err) {
+            if (dMC.hasEnd && dEC.hasEnd) {
+              if (!conflict) totalMeterDiff += dMC.val;
+              else if (stn.choice === "mech") totalMeterDiff += dMC.val;
+              else if (stn.choice === "elec") totalMeterDiff += dEC.val;
+            } else if (dMC.hasEnd) {
+              totalMeterDiff += dMC.val;
+            } else if (dEC.hasEnd) {
+              totalMeterDiff += dEC.val;
+            }
+          }
 
           var defs = [
             { k: "mc", info: dMC, base: "diff-pill--cash" },
             { k: "ec", info: dEC, base: "diff-pill--cash" }
           ];
-          if (m.prizes.length > 0) {
+          if (m.hasPrizeCounter && m.prizes.length > 0) {
             defs.push({ k: "mp", info: computeDiffInfo(num0(stn.mechPrizeStart), stn.mechPrizeEnd), base: "diff-pill--prize" });
             defs.push({ k: "ep", info: computeDiffInfo(num0(stn.elecPrizeStart), stn.elecPrizeEnd), base: "diff-pill--prize" });
           }
@@ -1804,10 +2092,14 @@
 
           var confEl = document.querySelector('[data-conflict="' + sIdx + '"]');
           if (confEl) {
-            var showConf = !dMC.err && !dEC.err && dMC.hasEnd && dEC.hasEnd && dMC.val !== dEC.val;
-            confEl.classList.toggle("hidden", !showConf);
-            if (showConf) {
-              confEl.textContent = "Różnice gotówki nie są równe (mech. " + fmtNum(dMC.val) + " vs elektr. " + fmtNum(dEC.val) + ")";
+            confEl.classList.toggle("hidden", !conflict);
+            if (conflict) {
+              var tEl = confEl.querySelector('[data-conflict-title="' + sIdx + '"]');
+              if (tEl) tEl.textContent = "Wybierz licznik gotówki (mech. " + fmtNum(dMC.val) + " vs elektr. " + fmtNum(dEC.val) + "):";
+              var bM = confEl.querySelector('[data-pick="' + sIdx + ':mech"]');
+              var bE = confEl.querySelector('[data-pick="' + sIdx + ':elec"]');
+              if (bM) { bM.textContent = "Mechaniczny (" + fmtNum(dMC.val) + ")"; bM.classList.toggle("is-picked", stn.choice === "mech"); }
+              if (bE) { bE.textContent = "Elektroniczny (" + fmtNum(dEC.val) + ")"; bE.classList.toggle("is-picked", stn.choice === "elec"); }
             }
           }
         });
@@ -1844,51 +2136,31 @@
 
         var meterAmt = Math.round(totalMeterDiff * m.mult * 100) / 100;
         var cardAmt = num0(m.cardValue);
-        var gross = m.cardInCounter ? meterAmt : (meterAmt + cardAmt);
-        var net = Math.round((gross - totalCost) * 100) / 100;
+        var srvRef = Math.round((m.servicePeriod + m.refundPeriod) * 100) / 100;
+        var cashExpected = m.cardInCounter ? (meterAmt - cardAmt - srvRef) : (meterAmt - srvRef);
+        var turnover = m.cardInCounter ? (meterAmt - srvRef) : (meterAmt + cardAmt - srvRef);
+        var toSplit = Math.round((turnover - totalCost) * 100) / 100;
+        var half = Math.round((toSplit * 0.5) * 100) / 100;
 
-        var sm = document.getElementById("sumMeter");
-        var sc = document.getElementById("sumCard");
-        var sp = document.getElementById("sumPrizes");
-        var sn = document.getElementById("sumNet");
-        if (sm) sm.textContent = fmtPln(meterAmt);
-        if (sc) sc.textContent = fmtPln(cardAmt);
-        if (sp) sp.textContent = fmtPln(totalCost);
-        if (sn) sn.textContent = fmtPln(net);
-      }
-
-      function getNextFieldIndex(fields, curIdx) {
-        for (var i = curIdx + 1; i < fields.length; i++) {
-          var f = fields[i];
-          var skip = f.getAttribute("data-skip-if-filled") === "1";
-          var val = num0(getFieldValue(f.getAttribute("data-bind")));
-          if (skip && val > 0) continue;
-          return i;
-        }
-        return -1;
-      }
-
-      function getPrevFieldIndex(fields, curIdx) {
-        for (var i = curIdx - 1; i >= 0; i--) {
-          var f = fields[i];
-          var skip = f.getAttribute("data-skip-if-filled") === "1";
-          var val = num0(getFieldValue(f.getAttribute("data-bind")));
-          if (skip && val > 0) continue;
-          return i;
-        }
-        return -1;
+        var setT = function (id, txt) { var e = document.getElementById(id); if (e) e.textContent = txt; };
+        setT("sumMeter", fmtPln(meterAmt));
+        setT("sumCard", fmtPln(cardAmt));
+        setT("sumSrvRef", fmtPln(srvRef));
+        setT("sumCash", fmtPln(cashExpected));
+        setT("sumPrizes", fmtPln(totalCost));
+        setT("sumToSplit", fmtPln(toSplit));
+        setT("sumHalf", fmtPln(half));
       }
 
       function syncActiveFieldVisual() {
-        var fields = getAllFields();
+        var fields = Array.from(document.querySelectorAll("#entryRoot .val-field"));
         var activeEl = null;
-        var activeIdx = -1;
 
         document.querySelectorAll("#entryRoot .is-active-row, #entryRoot .is-active-col").forEach(function (n) {
           n.classList.remove("is-active-row", "is-active-col");
         });
 
-        fields.forEach(function (el, idx) {
+        fields.forEach(function (el) {
           var bind = el.getAttribute("data-bind");
           var isAct = bind === state.activeBind;
           var valStr = getFieldValue(bind);
@@ -1902,8 +2174,7 @@
 
           if (isAct) {
             activeEl = el;
-            activeIdx = idx;
-            var row = el.closest(".ti-row, .prize-item");
+            var row = el.closest(".ti-row, .prize-item, .lcm-card");
             if (row) row.classList.add("is-active-row");
             var col = el.closest(".pf-col");
             if (col) col.classList.add("is-active-col");
@@ -1922,12 +2193,12 @@
         var scroller = document.getElementById("entryScroll");
         if (!scroller) return;
         requestAnimationFrame(function () {
-          var box = el.closest(".ti-row, .prize-item, .split-half") || el;
+          var box = el.closest(".ti-row, .prize-item, .split-half, .lcm-card") || el;
           var sRect = scroller.getBoundingClientRect();
           var bRect = box.getBoundingClientRect();
           var targetCenter = sRect.top + sRect.height * 0.42;
           var delta = (bRect.top + bRect.height / 2) - targetCenter;
-          if (bRect.top < sRect.top + 8 || bRect.bottom > sRect.bottom - 10 || Math.abs(delta) > 70) {
+          if (bRect.top < sRect.top + 8 || bRect.bottom > sRect.bottom - 10 || Math.abs(delta) > 75) {
             scroller.scrollBy({ top: delta, behavior: "smooth" });
           }
         });
@@ -1951,10 +2222,11 @@
         state.activeBind = null;
         document.body.classList.toggle("mode-start", mode === "start");
         document.body.classList.toggle("mode-end", mode === "end");
+        document.body.classList.toggle("mode-service", mode === "service");
         renderEntryScreen();
-        document.getElementById("entryScroll").scrollTop = 0;
         document.body.classList.add("in-entry");
         document.getElementById("screenEntry").setAttribute("aria-hidden", "false");
+        document.getElementById("entryScroll").scrollTop = 0;
       }
 
       function closeEntryScreen() {
@@ -1968,24 +2240,24 @@
       function saveAndNextMachine() {
         var cur = MACHINES[state.machineIdx];
         closeKeypad();
-        state.machineIdx = (state.machineIdx + 1) % MACHINES.length;
+        var poolLen = state.showAllMachines ? MACHINES.length : 6;
+        state.machineIdx = (state.machineIdx + 1) % poolLen;
         renderEntryScreen();
         document.getElementById("entryScroll").scrollTop = 0;
         showToast("✓ Zapisano " + cur.name + " → " + MACHINES[state.machineIdx].name);
       }
 
       function handleKey(key) {
+        if (key === "hide") {
+          playClick(150);
+          closeKeypad();
+          return;
+        }
         if (!state.activeBind) return;
         var el = document.querySelector('#entryRoot .val-field[data-bind="' + state.activeBind + '"]');
         if (!el) return;
         var isDec = el.getAttribute("data-decimal") === "1";
         var cur = getFieldValue(state.activeBind);
-
-        if (key === "save") {
-          playClick(225);
-          saveAndNextMachine();
-          return;
-        }
 
         playClick(key === "back" ? 135 : 180);
 
@@ -2007,30 +2279,39 @@
       function renderEntryScreen() {
         var m = MACHINES[state.machineIdx];
         var isStart = state.mode === "start";
+        var isSvc = state.mode === "service";
 
-        // Na górze NA STAŁE tylko nazwa automatu (bez trybów, chipów i zębatek)
+        // Na górze NA STAŁE tylko nazwa automatu
         document.getElementById("entryMachineTitle").textContent = m.name;
         document.getElementById("saveBtn").textContent = isStart
           ? "Zapisz stan początkowy i następny"
           : "Zapisz odczyt i następny";
 
-        var html = renderCardPayment(m);
-        html += '<div class="section-head">' +
-          '<h2>' + (isStart ? "Liczniki początkowe" : "Liczniki końcowe") + '</h2>' +
-          '<span class="section-meta">SN: ' + esc(m.sn) + ' · Mnożnik: ' + m.mult + '</span>' +
-        '</div>';
+        var html = "";
+        if (isSvc) {
+          html += renderServiceModeTopups(m);
+          html += renderServiceAndRefunds(m);
+        } else {
+          html += renderCardPayment(m);
+          html += '<div class="section-head">' +
+            '<h2>' + (isStart ? "Liczniki początkowe" : "Liczniki końcowe") + '</h2>' +
+            '<span class="section-meta">SN: ' + esc(m.sn) + ' · Mnożnik: ' + m.mult + '</span>' +
+          '</div>';
 
-        m.stations.forEach(function (stn, idx) {
-          if (state.view === "grouped") html += renderGroupedStation(m, stn, idx);
-          else if (state.view === "list") html += renderListStation(m, stn, idx);
-          else html += renderSplitStation(m, stn, idx);
-        });
+          m.stations.forEach(function (stn, idx) {
+            if (state.view === "grouped") html += renderGroupedStation(m, stn, idx);
+            else if (state.view === "list") html += renderListStation(m, stn, idx);
+            else html += renderSplitStation(m, stn, idx);
+          });
 
-        html += renderPhysicalPrizes(m);
-        html += renderLiveSummary(m);
+          html += renderPhysicalPrizes(m);
+          html += renderServiceAndRefunds(m);
+          html += renderLiveSummary(m);
+        }
 
         document.getElementById("entryRoot").innerHTML = html;
 
+        // Podpięcie pól liczbowych
         document.querySelectorAll("#entryRoot .val-field").forEach(function (fld) {
           fld.addEventListener("click", function (ev) {
             ev.stopPropagation();
@@ -2039,11 +2320,89 @@
           });
         });
 
+        // Podpięcie wyboru konfliktu (Mechaniczny / Elektroniczny)
+        document.querySelectorAll("#entryRoot [data-pick]").forEach(function (btn) {
+          btn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            var p = btn.getAttribute("data-pick").split(":");
+            m.stations[Number(p[0])].choice = p[1];
+            playClick(205);
+            updateLiveCalculations();
+          });
+        });
+
+        // Podpięcie przycisków Serwis / Zwrot
+        var btnSrv = document.getElementById("btnAddService");
+        if (btnSrv) {
+          btnSrv.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            var amt = num0(m.serviceInput);
+            if (!(amt > 0)) amt = 5;
+            m.servicePeriod = Math.round((m.servicePeriod + amt) * 100) / 100;
+            m.serviceInput = "";
+            playClick(215);
+            showToast("Serwis +" + fmtNum(amt) + " zł");
+            renderEntryScreen();
+          });
+        }
+        var btnRef = document.getElementById("btnAddRefund");
+        if (btnRef) {
+          btnRef.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            var amt = num0(m.refundInput);
+            if (!(amt > 0)) {
+              playClick(140);
+              focusField("ref");
+              showToast("Wpisz kwotę zwrotu");
+              return;
+            }
+            m.refundPeriod = Math.round((m.refundPeriod + amt) * 100) / 100;
+            m.refundInput = "";
+            playClick(215);
+            showToast("Zwrot +" + fmtNum(amt) + " zł");
+            renderEntryScreen();
+          });
+        }
+
+        // Podpięcie przycisków Dołóż (tryb Nagrody i serwis)
+        document.querySelectorAll("#entryRoot [data-topup]").forEach(function (btn) {
+          btn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            var p = btn.getAttribute("data-topup").split(":");
+            var step = Number(p[2]);
+            if (p[0] === "pr") {
+              var pr = m.prizes[Number(p[1])];
+              var q = num0(pr.topupInput);
+              if (!(q > 0)) q = step;
+              pr.start = String(Math.round((num0(pr.start) + q) * 100) / 100);
+              pr.added = Math.round((pr.added + q) * 100) / 100;
+              pr.topupInput = "";
+              playClick(215);
+              showToast("Dołożono +" + fmtNum(q) + " szt. (" + pr.name + ")");
+            } else {
+              var bq = num0(m.bnTopupInput);
+              if (!(bq > 0)) bq = step;
+              m.bnStart = String(Math.round((num0(m.bnStart) + bq) * 100) / 100);
+              m.bnAdded = Math.round((m.bnAdded + bq) * 100) / 100;
+              m.bnTopupInput = "";
+              playClick(215);
+              showToast("Dołożono +" + fmtNum(bq) + " zł (Banknoty)");
+            }
+            renderEntryScreen();
+          });
+        });
+
         syncActiveFieldVisual();
         updateLiveCalculations();
       }
 
       /* ===== ZDARZENIA ===== */
+      document.getElementById("toggleAllMachinesBtn").addEventListener("click", function () {
+        playClick(185);
+        state.showAllMachines = !state.showAllMachines;
+        renderSelectScreen();
+      });
+
       document.getElementById("launchStartBtn").addEventListener("click", function () {
         playClick(210);
         openEntryScreen("start");
@@ -2052,6 +2411,11 @@
       document.getElementById("launchEndBtn").addEventListener("click", function () {
         playClick(210);
         openEntryScreen("end");
+      });
+
+      document.getElementById("launchServiceBtn").addEventListener("click", function () {
+        playClick(210);
+        openEntryScreen("service");
       });
 
       document.getElementById("entryBackBtn").addEventListener("click", function () {
@@ -2080,36 +2444,56 @@
         saveAndNextMachine();
       });
 
-      var zeroHoldTimer = null;
-      var zeroHeld = false;
+      // Klawiatura: 0 (krótkie = 0, przytrzymanie na polu groszowym = ,), Backspace (przytrzymanie = ciągłe kasowanie), reszta natychmiast
+      var zeroHoldTimer = null, zeroHeld = false;
+      var backHoldTimer = null, backRepeat = null;
 
       document.querySelectorAll("#customKbd .k-btn").forEach(function (btn) {
         var key = btn.getAttribute("data-key");
+
         if (key === "0") {
           btn.addEventListener("pointerdown", function (ev) {
             ev.preventDefault();
             zeroHeld = false;
             btn.classList.add("is-hit");
             clearTimeout(zeroHoldTimer);
-            var isDec = document.getElementById("customKbd").classList.contains("is-decimal");
-            if (isDec) {
+            if (document.getElementById("customKbd").classList.contains("is-decimal")) {
               zeroHoldTimer = setTimeout(function () {
                 zeroHeld = true;
                 handleKey(",");
-              }, 360);
+              }, 350);
             }
           });
           var finishZero = function (cancelOnly) {
             clearTimeout(zeroHoldTimer);
             btn.classList.remove("is-hit");
-            if (!cancelOnly && !zeroHeld) {
-              handleKey("0");
-            }
+            if (!cancelOnly && !zeroHeld) handleKey("0");
             zeroHeld = false;
           };
           btn.addEventListener("pointerup", function (ev) { ev.preventDefault(); finishZero(false); });
           btn.addEventListener("pointercancel", function () { finishZero(true); });
           btn.addEventListener("pointerleave", function () { finishZero(true); });
+          return;
+        }
+
+        if (key === "back") {
+          var stopBack = function () {
+            clearTimeout(backHoldTimer);
+            clearInterval(backRepeat);
+            btn.classList.remove("is-hit");
+          };
+          btn.addEventListener("pointerdown", function (ev) {
+            ev.preventDefault();
+            stopBack();
+            btn.classList.add("is-hit");
+            handleKey("back");
+            backHoldTimer = setTimeout(function () {
+              backRepeat = setInterval(function () { handleKey("back"); }, 75);
+            }, 380);
+          });
+          btn.addEventListener("pointerup", stopBack);
+          btn.addEventListener("pointercancel", stopBack);
+          btn.addEventListener("pointerleave", stopBack);
           return;
         }
 
@@ -2121,20 +2505,19 @@
         });
       });
 
-      // Dotknięcie pustego miejsca w przewijanym obszarze chowa klawiaturę
+      // Dotknięcie pustego tła między kartami również chowa klawiaturę
       document.getElementById("entryScroll").addEventListener("click", function (ev) {
         if (!state.activeBind) return;
-        if (ev.target && ev.target.closest && ev.target.closest(".val-field")) return;
+        if (ev.target && ev.target.closest && ev.target.closest(".val-field, button")) return;
         closeKeypad();
       });
 
-      // Klawiatura fizyczna (do testów na komputerze)
+      // Obsługa klawiatury fizycznej (na komputerze)
       document.addEventListener("keydown", function (ev) {
         if (state.screen !== "entry" || !state.activeBind) return;
         if (/^[0-9]$/.test(ev.key)) { ev.preventDefault(); handleKey(ev.key); }
         else if (ev.key === "," || ev.key === ".") { ev.preventDefault(); handleKey(","); }
         else if (ev.key === "Backspace") { ev.preventDefault(); handleKey("back"); }
-        else if (ev.key === "Enter") { ev.preventDefault(); handleKey("save"); }
         else if (ev.key === "Escape") { ev.preventDefault(); closeKeypad(); }
       });
 
