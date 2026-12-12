@@ -59,84 +59,97 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0A0B0F;
-      --surface: #1B1E24;
-      --surface-2: #242830;
-      --field-bg: #08090D;
-      --border: rgba(212, 208, 200, 0.22);
-      --hairline: rgba(212, 208, 200, 0.11);
-      --text: #F6F5F1;
-      --muted: #9DA1AA;
-      --dim: #6E737E;
+      --bg: #0A0B0E;
+      --surface: #1D1B18;
+      --surface-2: #26231F;
+      --field-bg: #08090C;
+      --border: rgba(218, 198, 158, 0.26);
+      --hairline: rgba(218, 198, 158, 0.12);
+      --text: #F7F4EC;
+      --muted: #A6A095;
+      --dim: #757068;
 
-      /* Naturalny szczotkowany tytan (zaokrąglone ramki 3D jak w IMG_2736, bez ostrych ścięć) */
-      --ti-bezel-top: rgba(224, 220, 212, 0.72);
-      --ti-bezel-mid: rgba(138, 136, 132, 0.44);
-      --ti-bezel-bot: rgba(196, 192, 184, 0.62);
-      --ti-inner-line: rgba(255, 252, 245, 0.14);
-      --ti-tile-border: rgba(190, 188, 182, 0.48);
+      /* Tytanowo-złote rzeźbione ramki 3D (ciepły złoty tytan — NIE chłodne srebro!) */
+      --tg-hi: rgba(246, 230, 192, 0.90);
+      --tg-mid: rgba(182, 160, 120, 0.62);
+      --tg-low: rgba(114, 98, 72, 0.56);
+      --tg-bot: rgba(226, 206, 164, 0.80);
+      --tg-inner: rgba(240, 224, 188, 0.24);
+      --tg-tile-hi: rgba(226, 208, 170, 0.72);
+      --tg-tile-mid: rgba(154, 138, 108, 0.44);
+      --tg-tile-bot: rgba(206, 188, 150, 0.62);
 
-      /* Jednolite kolory pionowych diod LED (zero białego prześwietlenia w środku!) + realna poświata */
-      --lamp-init-bg: linear-gradient(180deg, #8DA0B5 0%, #B4C5D8 50%, #8DA0B5 100%);
-      --lamp-init-op: 0.85;
-      --lamp-init-shadow: 0 0 6px rgba(168, 185, 204, 0.35);
-      --lamp-init-disp: block;
-      --glow-init-bg: radial-gradient(ellipse 100% 75% at 0% 50%, rgba(168, 185, 204, 0.22) 0%, rgba(168, 185, 204, 0) 72%);
-      --glow-init-op: 0.15;
-      --chip-init-dot: #A8B9CC;
-      --chip-init-bg: rgba(168, 185, 204, 0.15);
-      --chip-init-bd: rgba(168, 185, 204, 0.56);
+      /* Trapezoidalne pionowe diody LED (jednolity nasycony kolor bez białego prześwitu!) + realna poświata */
+      --lamp-init-bg: linear-gradient(180deg, #748599 0%, #99ABC0 25%, #AEC0D4 50%, #99ABC0 75%, #748599 100%);
+      --lamp-init-op: 0.86;
+      --lamp-init-filter: drop-shadow(0 0 4px rgba(168, 185, 204, 0.30));
+      --lamp-init-socket-bd: rgba(176, 192, 210, 0.32);
+      --glow-init-bg: radial-gradient(ellipse 56% 74% at 4% 50%, rgba(168, 185, 204, 0.20) 0%, rgba(24, 24, 24, 0) 80%);
+      --glow-init-op: 0.20;
+      --chip-init-dot: #AABCCF;
+      --chip-init-bg: rgba(168, 185, 204, 0.08);
+      --chip-init-bd: rgba(168, 185, 204, 0.30);
+      --chip-init-act-bg: rgba(168, 185, 204, 0.18);
+      --chip-init-act-bd: rgba(168, 185, 204, 0.70);
+      --chip-init-shadow: 0 0 5px rgba(168, 185, 204, 0.40);
 
-      --lamp-read-bg: linear-gradient(180deg, #D9A908 0%, #F7CE24 50%, #D9A908 100%);
+      --lamp-read-bg: linear-gradient(180deg, #B89008 0%, #E8BA10 25%, #FACC15 50%, #E8BA10 75%, #B89008 100%);
       --lamp-read-op: 0.92;
-      --lamp-read-shadow: 0 0 8px rgba(250, 204, 21, 0.50);
-      --lamp-read-disp: block;
-      --glow-read-bg: radial-gradient(ellipse 100% 75% at 0% 50%, rgba(250, 204, 21, 0.30) 0%, rgba(250, 204, 21, 0) 74%);
-      --glow-read-op: 0.35;
+      --lamp-read-filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.55));
+      --lamp-read-socket-bd: rgba(250, 204, 21, 0.40);
+      --glow-read-bg: radial-gradient(ellipse 62% 76% at 4% 50%, rgba(250, 204, 21, 0.28) 0%, rgba(24, 24, 24, 0) 80%);
+      --glow-read-op: 0.40;
       --chip-read-dot: #FACC15;
-      --chip-read-bg: rgba(250, 204, 21, 0.15);
-      --chip-read-bd: rgba(250, 204, 21, 0.58);
+      --chip-read-bg: rgba(250, 204, 21, 0.08);
+      --chip-read-bd: rgba(250, 204, 21, 0.34);
+      --chip-read-act-bg: rgba(250, 204, 21, 0.18);
+      --chip-read-act-bd: rgba(250, 204, 21, 0.72);
+      --chip-read-shadow: 0 0 6px rgba(250, 204, 21, 0.55);
 
-      --lamp-done-bg: linear-gradient(180deg, #169C48 0%, #2BD46A 50%, #169C48 100%);
-      --lamp-done-op: 0.95;
-      --lamp-done-shadow: 0 0 9px rgba(34, 197, 94, 0.55);
-      --lamp-done-disp: block;
-      --glow-done-bg: radial-gradient(ellipse 100% 75% at 0% 50%, rgba(34, 197, 94, 0.32) 0%, rgba(34, 197, 94, 0) 74%);
-      --glow-done-op: 0.40;
-      --chip-done-dot: #22C55E;
-      --chip-done-bg: rgba(34, 197, 94, 0.15);
-      --chip-done-bd: rgba(34, 197, 94, 0.58);
+      --lamp-done-bg: linear-gradient(180deg, #137D38 0%, #1CA84E 25%, #2ED068 50%, #1CA84E 75%, #137D38 100%);
+      --lamp-done-op: 0.94;
+      --lamp-done-filter: drop-shadow(0 0 7px rgba(34, 197, 94, 0.60));
+      --lamp-done-socket-bd: rgba(46, 208, 104, 0.42);
+      --glow-done-bg: radial-gradient(ellipse 64% 76% at 4% 50%, rgba(34, 197, 94, 0.30) 0%, rgba(24, 24, 24, 0) 80%);
+      --glow-done-op: 0.45;
+      --chip-done-dot: #2ED068;
+      --chip-done-bg: rgba(34, 197, 94, 0.10);
+      --chip-done-bd: rgba(46, 208, 104, 0.38);
+      --chip-done-act-bg: rgba(34, 197, 94, 0.20);
+      --chip-done-act-bd: rgba(46, 208, 104, 0.75);
+      --chip-done-shadow: 0 0 7px rgba(34, 197, 94, 0.62);
 
-      /* Zaznaczony kafelek (domyślnie: Szampańskie Złoto 3D jak Winner Time w IMG_2736) */
-      --sel-border-grad: linear-gradient(155deg, rgba(240, 216, 166, 0.95) 0%, rgba(196, 164, 108, 0.72) 50%, rgba(232, 204, 148, 0.92) 100%);
-      --sel-inner-bd-css: rgba(224, 194, 134, 0.36);
-      --sel-bg-css: linear-gradient(180deg, #2D2A24 0%, #22201C 54%, #1A1916 100%);
-      --sel-shadow-css: inset 0 0 0 2.5px #141311, 0 0 14px -2px rgba(224, 194, 134, 0.40), 0 8px 20px rgba(0, 0, 0, 0.56);
+      /* Zaznaczony kafelek — rzeźbiona 3D złota ramka (jak Winner Time w IMG_2740, zaokrąglone rogi) */
+      --sel-bezel-grad: linear-gradient(150deg, #FBF0D2 0%, #E2C78E 22%, #9B7F4B 50%, #E8CFA0 80%, #B89A62 100%);
+      --sel-inner-bd-css: rgba(242, 218, 166, 0.44);
+      --sel-bg-css: linear-gradient(180deg, #322C22 0%, #242019 54%, #1B1813 100%);
+      --sel-shadow-css: inset 0 0 0 2px #14110C, 0 0 14px -2px rgba(226, 196, 134, 0.45), 0 8px 22px rgba(0, 0, 0, 0.60);
+      --sel-title-color: #F4E4BE;
 
-      /* Mała kropka w przycisku Dźwięk: WŁ */
+      /* Kropka w przycisku Dźwięk: WŁ */
       --snd-dot-bg: #DFC184;
-      --snd-dot-shadow: 0 0 6px rgba(223, 193, 132, 0.50);
-      --snd-pill-bg: linear-gradient(180deg, #2B2E34 0%, #1B1E23 100%);
+      --snd-dot-shadow: 0 0 6px rgba(223, 193, 132, 0.55);
+      --snd-pill-bg: linear-gradient(180deg, #2F2B24 0%, #1C1A16 100%);
 
-      /* Dolna tacka ze szczotkowanego tytanu + 3 szklane przyciski */
-      --dock-plate-bg: linear-gradient(180deg, #8B867E 0%, #6A665F 32%, #47443F 100%);
-      --dock-plate-top-bd: rgba(232, 228, 220, 0.62);
+      /* Dolna tacka ze szczotkowanego złotego tytanu + 3 szklane przyciski */
+      --dock-plate-bg: linear-gradient(180deg, #96876D 0%, #72654F 34%, #4B4234 100%);
+      --dock-plate-top-bd: rgba(242, 226, 190, 0.68);
 
       --dock1-bg: linear-gradient(180deg, #355D4B 0%, #1B3328 100%);
       --dock1-bd: rgba(132, 206, 166, 0.66);
-      --dock1-shadow: inset 0 1px 0 rgba(235, 255, 245, 0.28), 0 6px 14px rgba(0, 0, 0, 0.42);
+      --dock1-shadow: inset 0 1px 0 rgba(235, 255, 245, 0.28), 0 6px 14px rgba(0, 0, 0, 0.44);
       --dock1-txt: #EAF7F0;
       --dock1-ico-glow: none;
 
-      --dock2-bg: linear-gradient(180deg, #6E5D40 0%, #372D1D 100%);
-      --dock2-bd: rgba(228, 200, 146, 0.68);
-      --dock2-shadow: inset 0 1px 0 rgba(255, 248, 228, 0.28), 0 6px 14px rgba(0, 0, 0, 0.42);
+      --dock2-bg: linear-gradient(180deg, #74603E 0%, #392E1C 100%);
+      --dock2-bd: rgba(236, 208, 150, 0.72);
+      --dock2-shadow: inset 0 1px 0 rgba(255, 248, 228, 0.30), 0 6px 14px rgba(0, 0, 0, 0.44);
       --dock2-txt: #FAF2E0;
       --dock2-ico-glow: none;
 
       --dock3-bg: linear-gradient(180deg, #324A6B 0%, #19263B 100%);
       --dock3-bd: rgba(142, 178, 226, 0.66);
-      --dock3-shadow: inset 0 1px 0 rgba(232, 244, 255, 0.26), 0 6px 14px rgba(0, 0, 0, 0.42);
+      --dock3-shadow: inset 0 1px 0 rgba(232, 244, 255, 0.26), 0 6px 14px rgba(0, 0, 0, 0.44);
       --dock3-txt: #EAF2FC;
       --dock3-ico-glow: none;
 
@@ -239,16 +252,16 @@
     }
 
     /* =========================================================================
-       EKRAN 1: NATURALNY SZCZOTKOWANY TYTAN (ZAOKRĄGLONY IMG_2736) + LEWE DIODY LED
+       EKRAN 1: RZEŹBIONE TYTANOWO-ZŁOTE RAMKI 3D (IMG_2740-2742) · ZAOKRĄGLONE ROGI · TRAPEZOWA DIODA
        ========================================================================= */
     .screen--select {
-      background: #0A0B0F;
+      background: #0A0B0E;
     }
 
     .select-header {
       flex: 0 0 auto;
       padding: calc(env(safe-area-inset-top, 0px) + 11px) 15px 8px;
-      background: #0A0B0F;
+      background: #0A0B0E;
       z-index: 25;
       display: flex;
       flex-direction: column;
@@ -262,16 +275,19 @@
       gap: 10px;
       padding: 0 2px 1px;
     }
+    /* Pogrubiony złoty tytuł LUCKY CASH (gruby font, bogate ciepłe złoto — nie cienki i nie srebrny!) */
     .brand-title {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 800;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.045em;
       text-transform: uppercase;
-      background: linear-gradient(180deg, #FFFFFF 0%, #DCD9D2 58%, #B2AEA6 100%);
+      color: #EAD29B;
+      background: linear-gradient(180deg, #FFF5D4 0%, #E7CD90 48%, #BC9959 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.65));
       white-space: nowrap;
     }
     .header-actions {
@@ -280,21 +296,21 @@
       gap: 8px;
     }
 
-    /* Zaokrąglona tytanowa pigułka Dźwięk: WŁ */
+    /* Rzeźbiona tytanowo-złota pigułka Dźwięk: WŁ (jak w IMG_2742) */
     .sound-pill {
       position: relative;
-      height: 33px;
+      height: 34px;
       padding: 0 13px 0 11px;
       border-radius: 999px;
-      border: 1.4px solid transparent;
+      border: 2.2px solid transparent;
       background:
         var(--snd-pill-bg) padding-box,
-        linear-gradient(160deg, var(--ti-bezel-top) 0%, var(--ti-bezel-mid) 50%, var(--ti-bezel-bot) 100%) border-box;
+        linear-gradient(155deg, var(--tg-hi) 0%, var(--tg-mid) 46%, var(--tg-low) 64%, var(--tg-bot) 100%) border-box;
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.16),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.50),
-        0 4px 12px rgba(0, 0, 0, 0.45);
-      color: #F4F2EC;
+        inset 0 0 0 1.4px #12100C,
+        inset 0 2px 0 rgba(255, 248, 228, 0.16),
+        0 4px 12px rgba(0, 0, 0, 0.50);
+      color: #F6F1E6;
       font-size: 12.5px;
       font-weight: 600;
       letter-spacing: -0.01em;
@@ -307,39 +323,39 @@
     }
     .sound-pill:active { transform: scale(0.96); }
     .sound-pill .snd-dot {
-      width: 7px;
-      height: 7px;
+      width: 7.5px;
+      height: 7.5px;
       border-radius: 50%;
       background: var(--snd-dot-bg);
       box-shadow: var(--snd-dot-shadow);
-      flex: 0 0 7px;
+      flex: 0 0 7.5px;
     }
     .sound-pill.is-off {
       background:
-        linear-gradient(180deg, #1E2026 0%, #14161B 100%) padding-box,
-        linear-gradient(160deg, rgba(160, 162, 168, 0.32) 0%, rgba(72, 74, 80, 0.30) 100%) border-box;
-      color: #7D818B;
+        linear-gradient(180deg, #1F1E1C 0%, #141312 100%) padding-box,
+        linear-gradient(155deg, rgba(168, 156, 136, 0.34) 0%, rgba(72, 68, 60, 0.34) 100%) border-box;
+      color: #7E7A72;
     }
     .sound-pill.is-off .snd-dot {
-      background: #4E535D;
+      background: #4E4C47;
       box-shadow: none;
     }
 
-    /* Okrągły tytanowy przycisk ustawień ⚙ */
+    /* Okrągły rzeźbiony tytanowo-złoty przycisk ⚙ (jak w IMG_2742) */
     .hdr-icon-btn {
       position: relative;
-      width: 33px;
-      height: 33px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      border: 1.4px solid transparent;
+      border: 2.2px solid transparent;
       background:
-        linear-gradient(180deg, #2D3036 0%, #1B1E23 100%) padding-box,
-        linear-gradient(160deg, var(--ti-bezel-top) 0%, var(--ti-bezel-mid) 50%, var(--ti-bezel-bot) 100%) border-box;
+        linear-gradient(180deg, #302C25 0%, #1B1915 100%) padding-box,
+        linear-gradient(155deg, var(--tg-hi) 0%, var(--tg-mid) 46%, var(--tg-low) 64%, var(--tg-bot) 100%) border-box;
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.18),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.50),
-        0 4px 12px rgba(0, 0, 0, 0.45);
-      color: #E0DDD6;
+        inset 0 0 0 1.4px #12100C,
+        inset 0 1.5px 0 rgba(255, 248, 228, 0.18),
+        0 4px 12px rgba(0, 0, 0, 0.50);
+      color: #E8DAC0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -351,44 +367,44 @@
       position: absolute;
       inset: 2.5px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.10);
+      border: 1px solid var(--tg-inner);
       pointer-events: none;
     }
     .hdr-icon-btn:active { transform: scale(0.93); }
     .hdr-icon-btn.is-open {
       background:
-        linear-gradient(180deg, #3A362E 0%, #24221D 100%) padding-box,
-        linear-gradient(155deg, #F4E2BE 0%, #C6A870 100%) border-box;
-      box-shadow: 0 0 12px rgba(224, 194, 134, 0.30), inset 0 1px 0 rgba(255, 248, 232, 0.28);
+        linear-gradient(180deg, #423928 0%, #262118 100%) padding-box,
+        linear-gradient(150deg, #FFF2CF 0%, #DFC080 55%, #A6864C 100%) border-box;
+      box-shadow: 0 0 12px rgba(228, 196, 132, 0.36), inset 0 0 0 1.2px #14110C;
       color: #FFFDF8;
     }
     .hdr-icon-btn svg {
       width: 16px;
       height: 16px;
       stroke: currentColor;
-      stroke-width: 1.75;
+      stroke-width: 1.8;
       fill: none;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
-    /* ===== GÓRNA KARTA PUNKTU — SZCZOTKOWANY TYTAN 3D Z ZAOKRĄGLONYMI KĄTAMI I JEDNOLITYM TŁEM (BEZ CIACHNIĘCIA NA PÓŁ!) ===== */
+    /* ===== GÓRNA KARTA PUNKTU — GRUBA RZEŹBIONA RAMKA 3D Z TYTANOWEGO ZŁOTA + ZAOKRĄGLONE ROGI (IMG_2742) ===== */
     .point-hero-btn {
       position: relative;
       width: 100%;
       padding: 15px 17px;
-      border-radius: 18px;
-      border: 1.8px solid transparent;
+      border-radius: 17px;
+      border: 3.2px solid transparent;
+      /* Jednolite szczotkowane tytanowo-złote wnętrze (subtelny refleks, bez ostrego przecięcia na pół) */
       background:
-        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 1px, transparent 1px, transparent 3px) padding-box,
-        radial-gradient(90% 100% at 28% 0%, rgba(255, 252, 244, 0.075) 0%, rgba(40, 44, 50, 0) 65%) padding-box,
-        linear-gradient(180deg, #33363C 0%, #26292F 50%, #1D2025 100%) padding-box,
-        linear-gradient(160deg, var(--ti-bezel-top) 0%, var(--ti-bezel-mid) 44%, var(--ti-bezel-bot) 100%) border-box;
+        repeating-linear-gradient(0deg, rgba(255, 248, 232, 0.016) 0px, rgba(255, 248, 232, 0.016) 1px, transparent 1px, transparent 3px) padding-box,
+        radial-gradient(92% 95% at 32% 0%, rgba(255, 244, 214, 0.09) 0%, rgba(44, 39, 32, 0) 64%) padding-box,
+        linear-gradient(180deg, #3D372E 0%, #2D2922 52%, #221F1A 100%) padding-box,
+        linear-gradient(152deg, var(--tg-hi) 0%, var(--tg-mid) 30%, var(--tg-low) 54%, var(--tg-bot) 82%, var(--tg-mid) 100%) border-box;
       box-shadow:
-        inset 0 0 0 2.5px #181A1F,
-        inset 0 1px 0 rgba(255, 255, 255, 0.24),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.60),
-        0 9px 22px rgba(0, 0, 0, 0.56);
+        inset 0 0 0 2px #15120D,
+        inset 0 2px 3px rgba(255, 246, 224, 0.14),
+        0 9px 22px rgba(0, 0, 0, 0.60);
       color: var(--text);
       display: flex;
       align-items: center;
@@ -399,14 +415,15 @@
       overflow: hidden;
       transition: transform 0.08s ease, filter 0.14s ease;
     }
-    /* Wewnętrzne zaokrąglone przetłoczenie tytanowe */
+    /* Wewnętrzna precyzyjna złota obwódka oddzielona ciemnym rowkiem (dokładnie jak na IMG_2742, tylko zaokrąglone rogi) */
     .point-hero-btn::after {
       content: "";
       position: absolute;
-      inset: 3px;
-      border-radius: 14px;
-      border: 1px solid var(--ti-inner-line);
-      border-bottom-color: rgba(0, 0, 0, 0.40);
+      inset: 2px;
+      border-radius: 12px;
+      border: 1.15px solid var(--tg-inner);
+      border-top-color: rgba(255, 244, 218, 0.34);
+      border-bottom-color: rgba(212, 190, 146, 0.22);
       pointer-events: none;
       z-index: 1;
     }
@@ -426,17 +443,17 @@
       font-size: 19px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: #F7F5F0;
+      color: #FAF5E8;
       line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
     }
     .ph-date {
       font-size: 12.5px;
       font-weight: 500;
-      color: #A5A8B0;
+      color: #B4AB9B;
       font-variant-numeric: tabular-nums;
     }
     .ph-right {
@@ -446,26 +463,27 @@
       align-items: center;
       flex: 0 0 auto;
     }
-    /* Zaokrąglona tytanowa tabliczka 100% po prawej */
+    /* Rzeźbiona 3D zaokrąglona tabliczka 100% (jak na IMG_2742, w ciepłym tytanowym złocie!) */
     .ph-share-pill {
-      padding: 6px 13px;
+      position: relative;
+      padding: 6px 14px;
       border-radius: 11px;
-      border: 1.4px solid transparent;
+      border: 2.5px solid transparent;
       background:
-        linear-gradient(180deg, #3B3D42 0%, #26282D 55%, #1E2025 100%) padding-box,
-        linear-gradient(155deg, var(--ti-bezel-top) 0%, var(--ti-bezel-mid) 50%, var(--ti-bezel-bot) 100%) border-box;
+        linear-gradient(180deg, #433D33 0%, #2D2922 56%, #221E19 100%) padding-box,
+        linear-gradient(150deg, var(--tg-hi) 0%, var(--tg-mid) 44%, var(--tg-low) 64%, var(--tg-bot) 100%) border-box;
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.55),
-        0 3px 8px rgba(0, 0, 0, 0.36);
-      color: #F4F1EA;
-      font-size: 14px;
+        inset 0 0 0 1.4px #16130E,
+        inset 0 1px 0 rgba(255, 246, 224, 0.22),
+        0 4px 10px rgba(0, 0, 0, 0.45);
+      color: #F8ECD2;
+      font-size: 14.5px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.01em;
     }
 
-    /* ===== PRZYCISKI EDYTUJ | + AUTOMAT — SZCZOTKOWANY TYTAN Z ZAOKRĄGLONYMI KĄTAMI ===== */
+    /* ===== PRZYCISKI EDYTUJ | + AUTOMAT — GRUBA RZEŹBIONA RAMKA 3D TYTANOWO-ZŁOTA + ZAOKRĄGLONE ROGI (IMG_2740 / 2742) ===== */
     .top-action-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -473,20 +491,20 @@
     }
     .metal-btn {
       position: relative;
-      height: 43px;
+      height: 45px;
       padding: 0 12px;
       border-radius: 13px;
-      border: 1.5px solid transparent;
+      border: 2.8px solid transparent;
       background:
-        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.012) 0px, rgba(255, 255, 255, 0.012) 1px, transparent 1px, transparent 3px) padding-box,
-        radial-gradient(85% 95% at 50% 0%, rgba(255, 255, 255, 0.06) 0%, transparent 65%) padding-box,
-        linear-gradient(180deg, #2D3036 0%, #21242A 54%, #191C21 100%) padding-box,
-        linear-gradient(160deg, var(--ti-bezel-top) 0%, var(--ti-bezel-mid) 48%, var(--ti-bezel-bot) 100%) border-box;
+        repeating-linear-gradient(0deg, rgba(255, 248, 232, 0.012) 0px, rgba(255, 248, 232, 0.012) 1px, transparent 1px, transparent 3px) padding-box,
+        radial-gradient(85% 95% at 50% 0%, rgba(255, 244, 214, 0.06) 0%, transparent 64%) padding-box,
+        linear-gradient(180deg, #322E27 0%, #23211D 54%, #1A1916 100%) padding-box,
+        linear-gradient(152deg, var(--tg-hi) 0%, var(--tg-mid) 34%, var(--tg-low) 56%, var(--tg-bot) 86%, var(--tg-mid) 100%) border-box;
       box-shadow:
-        inset 0 0 0 2px #16181D,
-        inset 0 1px 0 rgba(255, 255, 255, 0.18),
-        0 5px 14px rgba(0, 0, 0, 0.42);
-      color: #F4F2EC;
+        inset 0 0 0 1.8px #14120D,
+        inset 0 1.5px 0 rgba(255, 246, 224, 0.16),
+        0 5px 14px rgba(0, 0, 0, 0.46);
+      color: #F7F2E6;
       font-size: 14.5px;
       font-weight: 600;
       letter-spacing: -0.01em;
@@ -500,36 +518,34 @@
     .metal-btn::after {
       content: "";
       position: absolute;
-      inset: 2.5px;
-      border-radius: 9.5px;
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      inset: 2px;
+      border-radius: 8.5px;
+      border: 1px solid var(--tg-inner);
       pointer-events: none;
     }
     .metal-btn:active { transform: scale(0.975); filter: brightness(1.08); }
     .metal-btn svg {
       position: relative;
       z-index: 2;
-      width: 15.5px;
-      height: 15.5px;
-      stroke: #DDDAD2;
-      stroke-width: 1.85;
+      width: 16.5px;
+      height: 16.5px;
+      stroke: #E8DAC0;
+      stroke-width: 1.9;
       fill: none;
       stroke-linecap: round;
       stroke-linejoin: round;
-      flex: 0 0 15.5px;
+      flex: 0 0 16.5px;
     }
     .metal-btn span { position: relative; z-index: 2; }
 
-    /* ===== 3 PIGUŁKI STATUSÓW (STYL IMG_2736) ===== */
+    /* ===== 3 PIGUŁKI STATUSÓW — DOKŁADNY STYL IMG_2740 / 2741 / 2742 (DELIKATNY KOLOR RAMKI + KOLOROWY ✓) ===== */
     .status-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
     }
     .st-chip {
-      height: 34px;
-      border: 1px solid rgba(168, 172, 180, 0.24);
-      background: linear-gradient(180deg, #1F2229 0%, #15181E 100%);
+      height: 35px;
       border-radius: 11px;
       padding: 0 7px;
       display: inline-flex;
@@ -538,18 +554,35 @@
       gap: 6px;
       cursor: pointer;
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.08),
-        0 4px 10px rgba(0, 0, 0, 0.30);
+        inset 0 1px 0 rgba(255, 255, 255, 0.07),
+        0 4px 10px rgba(0, 0, 0, 0.34);
       transition: transform 0.08s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+    .st-chip[data-filter="to_init"] {
+      border: 1px solid var(--chip-init-bd);
+      background: linear-gradient(180deg, var(--chip-init-bg) 0%, rgba(16, 17, 20, 0.94) 100%);
+    }
+    .st-chip[data-filter="to_read"] {
+      border: 1px solid var(--chip-read-bd);
+      background: linear-gradient(180deg, var(--chip-read-bg) 0%, rgba(16, 17, 20, 0.94) 100%);
+    }
+    .st-chip[data-filter="read_done"] {
+      border: 1px solid var(--chip-done-bd);
+      background: linear-gradient(180deg, var(--chip-done-bg) 0%, rgba(16, 17, 20, 0.94) 100%);
     }
     .st-chip:active { transform: scale(0.96); }
     .st-chip-lbl {
       font-size: 11.5px;
       font-weight: 600;
-      color: #E2E0DA;
+      color: #EAE6DC;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+    .st-chk {
+      color: var(--chip-done-dot);
+      font-weight: 800;
+      margin-left: 1px;
     }
     .st-bar {
       width: 8px;
@@ -560,42 +593,42 @@
     .st-bar--to_init {
       background: var(--chip-init-dot);
       opacity: var(--lamp-init-op);
-      box-shadow: var(--lamp-init-shadow);
+      box-shadow: var(--chip-init-shadow);
     }
     .st-bar--to_read {
       background: var(--chip-read-dot);
       opacity: var(--lamp-read-op);
-      box-shadow: var(--lamp-read-shadow);
+      box-shadow: var(--chip-read-shadow);
     }
     .st-bar--read_done {
       background: var(--chip-done-dot);
       opacity: var(--lamp-done-op);
-      box-shadow: var(--lamp-done-shadow);
+      box-shadow: var(--chip-done-shadow);
     }
 
     .st-chip.is-filter-on[data-filter="to_init"] {
-      background: var(--chip-init-bg);
-      border-color: var(--chip-init-bd);
+      background: var(--chip-init-act-bg);
+      border-color: var(--chip-init-act-bd);
     }
     .st-chip.is-filter-on[data-filter="to_read"] {
-      background: var(--chip-read-bg);
-      border-color: var(--chip-read-bd);
+      background: var(--chip-read-act-bg);
+      border-color: var(--chip-read-act-bd);
     }
     .st-chip.is-filter-on[data-filter="read_done"] {
-      background: var(--chip-done-bg);
-      border-color: var(--chip-done-bd);
+      background: var(--chip-done-act-bg);
+      border-color: var(--chip-done-act-bd);
     }
     .st-chip.is-filter-on .st-chip-lbl { color: #FFFFFF; }
 
-    /* ===== ROZBUDOWANE, KOMPAKTOWE STUDIO PERSONALIZACJI POD ⚙ (4 ZAKŁADKI, 24 KOLORY, PODGLĄD NA ŻYWO) ===== */
+    /* ===== ROZBUDOWANE STUDIO PERSONALIZACJI POD ⚙ (4 ZAKŁADKI, 24 KOLORY, PODGLĄD NA ŻYWO) ===== */
     .pref-drawer {
       flex: 0 0 auto;
       margin: 0 14px 6px;
       padding: 9px 11px 10px;
       border-radius: 16px;
-      background: linear-gradient(180deg, #1E2128 0%, #13161C 100%);
-      border: 1px solid rgba(208, 204, 196, 0.34);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.62);
+      background: linear-gradient(180deg, #211F1B 0%, #141311 100%);
+      border: 1.2px solid rgba(224, 204, 164, 0.36);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.64);
       display: flex;
       flex-direction: column;
       gap: 7px;
@@ -612,15 +645,15 @@
       gap: 3px;
       padding: 2px;
       border-radius: 10px;
-      background: #0B0D12;
-      border: 1px solid rgba(212, 208, 200, 0.16);
+      background: #0B0B0D;
+      border: 1px solid rgba(224, 204, 164, 0.18);
     }
     .drawer-tabs button {
       height: 27px;
       border: 1px solid transparent;
       border-radius: 8px;
       background: transparent;
-      color: #90949E;
+      color: #969084;
       font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
@@ -628,8 +661,8 @@
       padding: 0 2px;
     }
     .drawer-tabs button.is-on {
-      background: linear-gradient(180deg, rgba(224, 218, 206, 0.18) 0%, rgba(160, 152, 138, 0.12) 100%);
-      border-color: rgba(224, 214, 194, 0.46);
+      background: linear-gradient(180deg, rgba(228, 202, 148, 0.22) 0%, rgba(164, 138, 86, 0.14) 100%);
+      border-color: rgba(232, 208, 158, 0.48);
       color: #FFFDF8;
     }
 
@@ -646,8 +679,8 @@
       display: grid;
       grid-auto-flow: column;
       grid-auto-columns: 1fr;
-      background: #0B0D12;
-      border: 1px solid rgba(212, 208, 200, 0.16);
+      background: #0B0B0D;
+      border: 1px solid rgba(224, 204, 164, 0.18);
       border-radius: 9px;
       padding: 2px;
       gap: 2px;
@@ -657,7 +690,7 @@
       border: 1px solid transparent;
       border-radius: 7px;
       background: transparent;
-      color: #9498A2;
+      color: #9A9488;
       font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
@@ -665,8 +698,8 @@
       padding: 0 4px;
     }
     .mini-seg button.is-on {
-      background: rgba(224, 214, 194, 0.16);
-      border-color: rgba(224, 214, 194, 0.44);
+      background: rgba(228, 202, 148, 0.18);
+      border-color: rgba(232, 208, 158, 0.46);
       color: #FFFDF8;
     }
 
@@ -685,10 +718,10 @@
     .onoff-pill.is-off {
       border-color: rgba(148, 163, 184, 0.25);
       background: rgba(255, 255, 255, 0.04);
-      color: #7E8594;
+      color: #827D74;
     }
 
-    /* 24 kolory: 3 rzędy po 8 dużych, wygodnych kółek (8 żółtych/złotych, 8 zielonych, 8 stal/niebieski/rubin) */
+    /* 24 kolory: 3 rzędy po 8 dużych kółek */
     .swatch-strip {
       display: grid;
       grid-template-columns: repeat(8, 1fr);
@@ -711,7 +744,7 @@
     .sw-dot-btn.is-on {
       border: 2.2px solid #FFFFFF;
       transform: scale(1.16);
-      box-shadow: 0 0 0 2px rgba(224, 212, 188, 0.52);
+      box-shadow: 0 0 0 2px rgba(232, 206, 154, 0.56);
     }
 
     .sw-caption-row {
@@ -719,10 +752,10 @@
       justify-content: space-between;
       align-items: center;
       font-size: 10.5px;
-      color: #A2A5AE;
+      color: #A8A296;
       margin-top: -2px;
     }
-    .sw-caption-row strong { color: #F5E8CC; font-weight: 700; }
+    .sw-caption-row strong { color: #F7E7C0; font-weight: 700; }
 
     .br-row {
       display: grid;
@@ -733,7 +766,7 @@
     .br-lbl {
       font-size: 11px;
       font-weight: 600;
-      color: #DDDAD2;
+      color: #E2DCD0;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -744,7 +777,7 @@
       width: 100%;
       height: 5px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 248, 232, 0.14);
       outline: none;
       margin: 0;
     }
@@ -754,8 +787,8 @@
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: linear-gradient(180deg, #F6F3EC 0%, #C6C0B4 100%);
-      border: 1.5px solid #16181E;
+      background: linear-gradient(180deg, #FBF0D2 0%, #C8AE78 100%);
+      border: 1.5px solid #161410;
       box-shadow: 0 2px 7px rgba(0, 0, 0, 0.55);
       cursor: pointer;
     }
@@ -763,7 +796,7 @@
       font-size: 11px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
-      color: #E5D5B4;
+      color: #EAD6A8;
       text-align: right;
     }
 
@@ -775,9 +808,9 @@
     .dp-btn {
       height: 28px;
       border-radius: 8px;
-      border: 1px solid rgba(212, 208, 200, 0.20);
-      background: #0E1016;
-      color: #BDB8AC;
+      border: 1px solid rgba(224, 204, 164, 0.22);
+      background: #0F0E0D;
+      color: #C2B9A8;
       font-size: 10px;
       font-weight: 700;
       cursor: pointer;
@@ -788,8 +821,8 @@
       padding: 0 2px;
     }
     .dp-btn.is-on {
-      border-color: #EFE0C4;
-      background: rgba(216, 204, 180, 0.16);
+      border-color: #F4E2B8;
+      background: rgba(224, 198, 146, 0.18);
       color: #FFFFFF;
     }
     .dp-mini { width: 6px; height: 6px; border-radius: 50%; }
@@ -803,15 +836,15 @@
     .pref-lbl {
       font-size: 11px;
       font-weight: 700;
-      color: #B4B0A6;
+      color: #BAB2A2;
       white-space: nowrap;
     }
     .seg {
       display: grid;
       grid-auto-flow: column;
       grid-auto-columns: 1fr;
-      background: #0B0D12;
-      border: 1px solid rgba(212, 208, 200, 0.18);
+      background: #0B0B0D;
+      border: 1px solid rgba(224, 204, 164, 0.18);
       border-radius: 10px;
       padding: 2px;
       gap: 2px;
@@ -829,8 +862,8 @@
       white-space: nowrap;
     }
     .seg button.is-on {
-      background: linear-gradient(180deg, rgba(224, 216, 200, 0.18) 0%, rgba(154, 146, 132, 0.12) 100%);
-      border-color: rgba(224, 212, 188, 0.46);
+      background: linear-gradient(180deg, rgba(228, 202, 148, 0.20) 0%, rgba(154, 130, 86, 0.14) 100%);
+      border-color: rgba(232, 208, 158, 0.48);
       color: #FAF6ED;
     }
     .drawer-actions {
@@ -841,18 +874,18 @@
     .drawer-act-btn {
       height: 31px;
       border-radius: 9px;
-      border: 1px solid rgba(212, 208, 200, 0.24);
-      background: linear-gradient(180deg, #252830 0%, #171A20 100%);
-      color: #E8E5DE;
+      border: 1px solid rgba(224, 204, 164, 0.24);
+      background: linear-gradient(180deg, #27241F 0%, #191714 100%);
+      color: #ECE6DA;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
     }
     .drawer-act-btn:active { transform: scale(0.97); }
     .drawer-act-btn--sky {
-      border-color: rgba(224, 202, 158, 0.46);
-      background: linear-gradient(180deg, rgba(224, 202, 158, 0.16) 0%, rgba(24, 26, 32, 0.92) 100%);
-      color: #F6E8CA;
+      border-color: rgba(232, 206, 154, 0.48);
+      background: linear-gradient(180deg, rgba(228, 202, 148, 0.18) 0%, rgba(26, 23, 19, 0.94) 100%);
+      color: #F7E8C4;
     }
 
     .select-scroll {
@@ -874,10 +907,10 @@
       font-weight: 600;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: #848892;
+      color: #8E887C;
     }
 
-    /* ===== IPHONOWSKIE OKNA MODALNE (SZCZOTKOWANY TYTAN) ===== */
+    /* ===== IPHONOWSKIE OKNA MODALNE (CIEPŁY ZŁOTY TYTAN) ===== */
     .ios-sheet-backdrop {
       position: fixed;
       inset: 0;
@@ -899,16 +932,16 @@
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       border-radius: 22px;
-      border: 1.5px solid rgba(212, 208, 200, 0.42);
-      background: linear-gradient(180deg, #23262D 0%, #14161B 100%);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.80), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(226, 204, 162, 0.46);
+      background: linear-gradient(180deg, #25221D 0%, #151412 100%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.80), inset 0 1px 0 rgba(255, 248, 228, 0.16);
       padding: 12px 14px 15px;
     }
     .sheet-handle {
       width: 38px;
       height: 4px;
       border-radius: 999px;
-      background: rgba(216, 212, 204, 0.36);
+      background: rgba(226, 204, 162, 0.36);
       margin: 0 auto 10px;
     }
     .sheet-head {
@@ -923,15 +956,15 @@
       font-size: 17px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: #FAF8F4;
+      color: #FAF6EC;
     }
     .sheet-close {
       width: 30px;
       height: 30px;
       border-radius: 999px;
-      border: 1px solid rgba(216, 212, 204, 0.30);
-      background: rgba(255, 255, 255, 0.06);
-      color: #E2DED6;
+      border: 1px solid rgba(226, 204, 162, 0.32);
+      background: rgba(255, 248, 228, 0.06);
+      color: #E8D9BC;
       font-size: 14px;
       font-weight: 700;
       display: inline-flex;
@@ -945,7 +978,7 @@
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #8E9098;
+      color: #968F82;
       margin: 10px 2px 6px;
     }
     .sheet-sec-lbl:first-of-type { margin-top: 2px; }
@@ -958,7 +991,7 @@
     .sheet-field label {
       font-size: 11.5px;
       font-weight: 700;
-      color: #D6D4CE;
+      color: #DDD6C8;
       padding-left: 2px;
     }
     .sheet-input,
@@ -967,9 +1000,9 @@
       height: 42px;
       padding: 0 12px;
       border-radius: 12px;
-      border: 1px solid rgba(212, 208, 200, 0.24);
-      background: #0C0E12;
-      color: #FAF8F4;
+      border: 1px solid rgba(226, 204, 162, 0.24);
+      background: #0D0C0B;
+      color: #FAF6EC;
       font-family: inherit;
       font-size: 15px;
       font-weight: 600;
@@ -990,7 +1023,7 @@
     .sheet-spec-note {
       font-size: 11.5px;
       font-weight: 600;
-      color: #E8D9BC;
+      color: #EBD8B2;
       background: rgba(223, 193, 132, 0.10);
       border: 1px solid rgba(223, 193, 132, 0.28);
       border-radius: 10px;
@@ -1007,9 +1040,9 @@
       width: 100%;
       padding: 10px 12px;
       border-radius: 13px;
-      border: 1px solid rgba(212, 208, 200, 0.20);
-      background: linear-gradient(180deg, #24272E 0%, #171A20 100%);
-      color: #FAF8F4;
+      border: 1px solid rgba(226, 204, 162, 0.20);
+      background: linear-gradient(180deg, #27241F 0%, #181613 100%);
+      color: #FAF6EC;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1018,19 +1051,19 @@
       text-align: left;
     }
     .pt-item.is-active {
-      border-color: rgba(226, 198, 146, 0.72);
-      background: linear-gradient(180deg, rgba(226, 198, 146, 0.14) 0%, #191B20 100%);
+      border-color: rgba(232, 204, 148, 0.72);
+      background: linear-gradient(180deg, rgba(226, 198, 146, 0.16) 0%, #1B1814 100%);
       box-shadow: 0 0 14px rgba(216, 198, 170, 0.16);
     }
     .pt-item-name {
       font-size: 14px;
       font-weight: 700;
-      color: #FAF8F4;
+      color: #FAF6EC;
     }
     .pt-item-meta {
       font-size: 11px;
       font-weight: 500;
-      color: #9A9CA4;
+      color: #A29B8E;
       margin-top: 2px;
     }
     .sheet-actions {
@@ -1073,11 +1106,11 @@
     }
     .sheet-divider {
       height: 1px;
-      background: rgba(212, 208, 200, 0.14);
+      background: rgba(226, 204, 162, 0.14);
       margin: 12px 0;
     }
 
-    /* ===== SIATKA 2 KOLUMNY — JEDNOLITY TYTANOWO-STALOWO-SZARY + ZAOKRĄGLONE KĄTY + PIONOWA LEWA DIODA LED ===== */
+    /* ===== SIATKA 2 KOLUMNY — RZEŹBIONE TYTANOWO-ZŁOTE KAFELKI 3D + TRAPEZOWE GNIAZDO DIODY LED (IMG_2740 / 2741) ===== */
     .machine-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1087,113 +1120,127 @@
     .machine-tile {
       position: relative;
       text-align: left;
-      padding: 15px 13px 14px 19px;
-      border-radius: 16px;
-      border: 1.4px solid transparent;
-      /* Jednolite tło tytanowo-stalowo-szare z bardzo subtelnym refleksem (bez ostrego ciachnięcia na pół!) */
+      padding: 15px 12px 14px 23px;
+      border-radius: 15px;
+      border: 2.4px solid transparent;
+      /* Jednolite ciemne tytanowo-stalowe wnętrze z subtelnym refleksem + ciepła tytanowo-złota ramka 3D */
       background:
-        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.010) 0px, rgba(255, 255, 255, 0.010) 1px, transparent 1px, transparent 3px) padding-box,
-        radial-gradient(95% 85% at 50% 0%, rgba(255, 255, 255, 0.045) 0%, rgba(30, 33, 39, 0) 62%) padding-box,
-        linear-gradient(180deg, #272A30 0%, #1E2127 54%, #171A1F 100%) padding-box,
-        linear-gradient(160deg, var(--ti-tile-border) 0%, rgba(114, 118, 126, 0.34) 48%, rgba(176, 174, 168, 0.44) 100%) border-box;
+        repeating-linear-gradient(0deg, rgba(255, 248, 232, 0.010) 0px, rgba(255, 248, 232, 0.010) 1px, transparent 1px, transparent 3px) padding-box,
+        radial-gradient(95% 85% at 50% 0%, rgba(255, 246, 224, 0.048) 0%, rgba(30, 29, 27, 0) 62%) padding-box,
+        linear-gradient(180deg, #272624 0%, #1D1D1D 54%, #16171A 100%) padding-box,
+        linear-gradient(155deg, var(--tg-tile-hi) 0%, var(--tg-tile-mid) 44%, var(--tg-low) 64%, var(--tg-tile-bot) 100%) border-box;
       box-shadow:
-        inset 0 0 0 2.5px #14161B,
-        inset 0 1px 0 rgba(255, 255, 255, 0.14),
-        0 6px 15px rgba(0, 0, 0, 0.44);
+        inset 0 0 0 1.8px #12110E,
+        inset 0 1.5px 0 rgba(255, 246, 224, 0.14),
+        0 6px 16px rgba(0, 0, 0, 0.48);
       color: var(--text);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: center;
       gap: 4px;
-      min-height: 86px;
+      min-height: 88px;
       overflow: hidden;
       transition: transform 0.08s ease;
     }
+    /* Wewnętrzna precyzyjna obwódka oddzielona ciemnym rowkiem 1.8px (identyczna konstrukcja jak w IMG_2740/2741) */
     .machine-tile::after {
       content: "";
       position: absolute;
-      inset: 3px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      inset: 2px;
+      border-radius: 10.5px;
+      border: 1px solid rgba(226, 208, 170, 0.18);
       pointer-events: none;
       z-index: 2;
     }
     .machine-tile:active { transform: scale(0.975); }
 
-    /* Realna, płynnie regulowana warstwa poświaty (0% = całkowicie niewidoczna, 100% = wyraźny miękki blask z lewej diody!) */
+    /* Miękka, regulowana poświata z lewej diody rozchodząca się w głąb kafelka (0% = brak, 100% = wyraźna) */
     .mt-glow {
       position: absolute;
       left: 0;
       top: 0;
       bottom: 0;
-      width: 58%;
+      width: 62%;
       pointer-events: none;
       z-index: 1;
     }
-    .mt-glow--to_init {
-      display: var(--lamp-init-disp);
-      background: var(--glow-init-bg);
-      opacity: var(--glow-init-op);
-    }
-    .mt-glow--to_read {
-      display: var(--lamp-read-disp);
-      background: var(--glow-read-bg);
-      opacity: var(--glow-read-op);
-    }
-    .mt-glow--read_done {
-      display: var(--lamp-done-disp);
-      background: var(--glow-done-bg);
-      opacity: var(--glow-done-op);
-    }
+    .mt-glow--to_init { background: var(--glow-init-bg); opacity: var(--glow-init-op); }
+    .mt-glow--to_read { background: var(--glow-read-bg); opacity: var(--glow-read-op); }
+    .mt-glow--read_done { background: var(--glow-done-bg); opacity: var(--glow-done-op); }
 
-    /* ===== PIONOWA DIODA LED Z LEWEJ STRONY (JAK W IMG_2736, JEDNOLITY KOLOR BEZ BIAŁEGO PRZEŚWITU!) ===== */
-    .mt-lamp {
+    /* ===== DOKŁADNY KSZTAŁT DIODY Z IMG_2740 / 2741: ŚCIĘTY TRAPEZ W FREZOWANYM GNIEŹDZIE PO LEWEJ ===== */
+    .mt-led-socket {
       position: absolute;
-      left: 6px;
+      left: 3.5px;
       top: 15px;
       bottom: 15px;
-      width: 4.5px;
-      border-radius: 999px;
+      width: 10px;
       z-index: 4;
       pointer-events: none;
     }
-    .mt-lamp--to_init {
-      display: var(--lamp-init-disp);
-      background: var(--lamp-init-bg);
-      opacity: var(--lamp-init-op);
-      box-shadow: var(--lamp-init-shadow);
+    .mt-led-socket--to_init { filter: var(--lamp-init-filter); }
+    .mt-led-socket--to_read { filter: var(--lamp-read-filter); }
+    .mt-led-socket--read_done { filter: var(--lamp-done-filter); }
+
+    /* Zewnętrzny metaliczny kołnierz gniazda (trapez ze ściętymi końcami pod 45°, jak w Lucky Star / Sky Carnival / Winner Time) */
+    .mt-led-housing {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0% 0%, 100% 14%, 100% 86%, 0% 100%);
+      -webkit-clip-path: polygon(0% 0%, 100% 14%, 100% 86%, 0% 100%);
     }
-    .mt-lamp--to_read {
-      display: var(--lamp-read-disp);
-      background: var(--lamp-read-bg);
-      opacity: var(--lamp-read-op);
-      box-shadow: var(--lamp-read-shadow);
-    }
-    .mt-lamp--read_done {
-      display: var(--lamp-done-disp);
-      background: var(--lamp-done-bg);
-      opacity: var(--lamp-done-op);
-      box-shadow: var(--lamp-done-shadow);
+    .mt-led-socket--to_init .mt-led-housing { background: var(--lamp-init-socket-bd); }
+    .mt-led-socket--to_read .mt-led-housing { background: var(--lamp-read-socket-bd); }
+    .mt-led-socket--read_done .mt-led-housing { background: var(--lamp-done-socket-bd); }
+
+    /* Ciemny frezowany rowek wokół samej diody */
+    .mt-led-groove {
+      position: absolute;
+      inset: 1px 1.2px 1px 0.8px;
+      background: #101113;
+      clip-path: polygon(0% 0%, 100% 13.5%, 100% 86.5%, 0% 100%);
+      -webkit-clip-path: polygon(0% 0%, 100% 13.5%, 100% 86.5%, 0% 100%);
     }
 
-    /* ===== ZAZNACZONY KAFELEK — ZAOKRĄGLONA 3D RAMKA (DOMYŚLNIE ZŁOTO SZAMPAŃSKIE JAK WINNER TIME W IMG_2736) ===== */
+    /* Sama świecąca trapezoidalna dioda LED (jednolity nasycony kolor bez białego prześwitu!) */
+    .mt-led-bar {
+      position: absolute;
+      inset: 2px 2.2px 2px 1.6px;
+      clip-path: polygon(0% 0%, 100% 13%, 100% 87%, 0% 100%);
+      -webkit-clip-path: polygon(0% 0%, 100% 13%, 100% 87%, 0% 100%);
+    }
+    .mt-led-socket--to_init .mt-led-bar {
+      background: var(--lamp-init-bg);
+      opacity: var(--lamp-init-op);
+    }
+    .mt-led-socket--to_read .mt-led-bar {
+      background: var(--lamp-read-bg);
+      opacity: var(--lamp-read-op);
+    }
+    .mt-led-socket--read_done .mt-led-bar {
+      background: var(--lamp-done-bg);
+      opacity: var(--lamp-done-op);
+    }
+
+    /* ===== ZAZNACZONY KAFELEK — GRUBA RZEŹBIONA 3D ZŁOTA RAMKA Z ZAOKRĄGLONYMI ROGAMI (IMG_2740 WINNER TIME) ===== */
     .machine-tile.is-selected {
-      border: 1.8px solid transparent !important;
+      border: 3.2px solid transparent !important;
       background:
         var(--sel-bg-css) padding-box,
-        var(--sel-border-grad) border-box !important;
+        var(--sel-bezel-grad) border-box !important;
       box-shadow: var(--sel-shadow-css) !important;
     }
     .machine-tile.is-selected::after {
       border-color: var(--sel-inner-bd-css);
+      border-width: 1.15px;
     }
     .machine-tile.is-selected .mt-name {
-      color: #FFFFFF;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.50);
+      color: var(--sel-title-color);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
     }
     .machine-tile.is-selected .mt-sn {
-      color: rgba(245, 240, 228, 0.84);
+      color: rgba(242, 232, 208, 0.84);
     }
 
     .mt-name {
@@ -1202,7 +1249,7 @@
       font-size: 16px;
       font-weight: 700;
       line-height: 1.2;
-      color: #F6F5F1;
+      color: #F7F4EC;
       letter-spacing: -0.015em;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -1214,7 +1261,7 @@
       z-index: 3;
       font-size: 12px;
       font-weight: 500;
-      color: #A2A6B0;
+      color: #A6A196;
       letter-spacing: 0.01em;
       white-space: nowrap;
       overflow: hidden;
@@ -1227,8 +1274,8 @@
       padding: 22px 12px;
       font-size: 12.5px;
       color: var(--muted);
-      background: linear-gradient(180deg, #1E2127 0%, #14161B 100%);
-      border: 1px dashed rgba(212, 208, 200, 0.24);
+      background: linear-gradient(180deg, #211F1B 0%, #151412 100%);
+      border: 1px dashed rgba(226, 204, 162, 0.26);
       border-radius: 15px;
     }
 
@@ -1236,25 +1283,25 @@
       margin-top: 6px;
       padding: 8px 10px;
       border-radius: 11px;
-      background: rgba(212, 204, 188, 0.08);
-      border: 1px solid rgba(212, 204, 188, 0.22);
-      color: #DFD2B8;
+      background: rgba(226, 204, 162, 0.08);
+      border: 1px solid rgba(226, 204, 162, 0.24);
+      color: #E5D4B2;
       font-size: 11px;
       line-height: 1.35;
     }
 
-    /* ===== STAŁY DOLNY DOCK — SZCZOTKOWANY TYTAN Z ZAOKRĄGLONĄ GÓRĄ + 3 SZKLANE PRZYCISKI (IMG_2736) ===== */
+    /* ===== STAŁY DOLNY DOCK — SZCZOTKOWANY ZŁOTY TYTAN Z ZAOKRĄGLONĄ GÓRĄ + 3 RZEŹBIONE SZKLANE PRZYCISKI ===== */
     .select-dock-footer {
       flex: 0 0 auto;
       background:
-        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.016) 0px, rgba(255, 255, 255, 0.016) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(0deg, rgba(255, 248, 228, 0.018) 0px, rgba(255, 248, 228, 0.018) 1px, transparent 1px, transparent 3px),
         var(--dock-plate-bg);
-      border-top: 1.5px solid var(--dock-plate-top-bd);
+      border-top: 1.8px solid var(--dock-plate-top-bd);
       border-radius: 24px 24px 0 0;
       padding: 13px 14px max(15px, calc(env(safe-area-inset-bottom, 0px) - 5px));
       box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.34),
-        0 -10px 28px rgba(0, 0, 0, 0.68);
+        inset 0 1.5px 0 rgba(255, 248, 228, 0.36),
+        0 -10px 28px rgba(0, 0, 0, 0.70);
       z-index: 30;
     }
 
@@ -1281,9 +1328,9 @@
     .lc-mode-btn::after {
       content: "";
       position: absolute;
-      inset: 2px;
-      border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.10);
+      inset: 2.5px;
+      border-radius: 10.5px;
+      border: 1px solid rgba(255, 248, 232, 0.16);
       pointer-events: none;
       z-index: 2;
     }
@@ -1305,12 +1352,12 @@
       line-height: 1.12;
       text-align: center;
       letter-spacing: -0.015em;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.42);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
     }
 
     .lc-mode-btn.green {
       background: var(--dock1-bg);
-      border: 1.35px solid var(--dock1-bd);
+      border: 1.8px solid var(--dock1-bd);
       box-shadow: var(--dock1-shadow);
       color: var(--dock1-txt);
     }
@@ -1318,7 +1365,7 @@
 
     .lc-mode-btn.amber {
       background: var(--dock2-bg);
-      border: 1.35px solid var(--dock2-bd);
+      border: 1.8px solid var(--dock2-bd);
       box-shadow: var(--dock2-shadow);
       color: var(--dock2-txt);
     }
@@ -1326,7 +1373,7 @@
 
     .lc-mode-btn.blue {
       background: var(--dock3-bg);
-      border: 1.35px solid var(--dock3-bd);
+      border: 1.8px solid var(--dock3-bd);
       box-shadow: var(--dock3-shadow);
       color: var(--dock3-txt);
     }
@@ -1475,7 +1522,7 @@
     /* ===== KARTY APPLE TITANIUM ===== */
     .ti-card {
       background: linear-gradient(180deg, #21242B 0%, #15181D 100%);
-      border: 1px solid rgba(208, 204, 196, 0.22);
+      border: 1px solid rgba(226, 204, 162, 0.24);
       border-radius: 16px;
       overflow: hidden;
       margin-bottom: 11px;
@@ -2495,7 +2542,8 @@
         <div class="top-action-row">
           <button type="button" class="metal-btn" id="openEditMachineBtn">
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
+              <path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
             </svg>
             <span>Edytuj</span>
           </button>
@@ -2520,7 +2568,7 @@
           </button>
           <button type="button" class="st-chip" data-filter="read_done">
             <span class="st-bar st-bar--read_done"></span>
-            <span class="st-chip-lbl">Odczyt ✓</span>
+            <span class="st-chip-lbl">Odczyt <span class="st-chk">✓</span></span>
           </button>
         </div>
       </header>
@@ -2601,7 +2649,7 @@
             <span class="br-val" id="valDockGlow">25%</span>
           </div>
           <div class="br-row">
-            <span class="br-lbl">Tytan ramek</span>
+            <span class="br-lbl">Złoto ramek</span>
             <input type="range" class="br-slider" id="slGoldBorder" min="25" max="100" step="5" value="75">
             <span class="br-val" id="valGoldBorder">75%</span>
           </div>
@@ -3231,7 +3279,7 @@
       function loadVisualConfig() {
         var def = defaultVisualConfig();
         try {
-          var raw = localStorage.getItem("lc_visual_studio_v3");
+          var raw = localStorage.getItem("lc_visual_studio_v4");
           if (!raw) return def;
           var p = JSON.parse(raw);
           if (p && p.lamps) {
@@ -3269,86 +3317,131 @@
         return Math.round(a + (b - a) * t);
       }
 
-      // Precyzyjny silnik wizualny (100% Safari-safe, jednolity kolor diody bez białego prześwitu + realna poświata .mt-glow!)
+      function mixWithWhite(rgb, amt) {
+        return [
+          lerp(rgb[0], 255, amt),
+          lerp(rgb[1], 252, amt),
+          lerp(rgb[2], 240, amt)
+        ];
+      }
+
+      function darkenRgb(rgb, factor) {
+        return [
+          Math.round(rgb[0] * factor),
+          Math.round(rgb[1] * factor),
+          Math.round(rgb[2] * factor)
+        ];
+      }
+
+      // Silnik wizualny 3D Tytanowe Złoto + Trapezowe diody LED (jednolity rdzeń bez białego prześwitu + realna poświata)
       function applyVisualStudio() {
         var v = state.vis;
         var rs = document.documentElement.style;
 
-        // 1. Tytanowe ramki (góra, przyciski, kafelki)
+        // 1. Tytanowo-złote ramki 3D (góra, 100%, Edytuj/+Automat, kafelki)
         var g = v.goldBorder / 100;
-        rs.setProperty("--ti-bezel-top",   "rgba(232, 228, 220, " + (0.26 + 0.62 * g).toFixed(3) + ")");
-        rs.setProperty("--ti-bezel-mid",   "rgba(138, 136, 132, " + (0.18 + 0.36 * g).toFixed(3) + ")");
-        rs.setProperty("--ti-bezel-bot",   "rgba(202, 198, 190, " + (0.22 + 0.54 * g).toFixed(3) + ")");
-        rs.setProperty("--ti-inner-line",  "rgba(255, 252, 245, " + (0.06 + 0.14 * g).toFixed(3) + ")");
-        rs.setProperty("--ti-tile-border", "rgba(198, 195, 188, " + (0.20 + 0.44 * g).toFixed(3) + ")");
+        rs.setProperty("--tg-hi",       "rgba(248, 232, 194, " + (0.34 + 0.62 * g).toFixed(3) + ")");
+        rs.setProperty("--tg-mid",      "rgba(186, 162, 120, " + (0.24 + 0.48 * g).toFixed(3) + ")");
+        rs.setProperty("--tg-low",      "rgba(116, 100, 72, "  + (0.24 + 0.42 * g).toFixed(3) + ")");
+        rs.setProperty("--tg-bot",      "rgba(228, 206, 162, " + (0.30 + 0.56 * g).toFixed(3) + ")");
+        rs.setProperty("--tg-inner",    "rgba(240, 224, 186, " + (0.10 + 0.20 * g).toFixed(3) + ")");
+        rs.setProperty("--tg-tile-hi",  "rgba(228, 208, 168, " + (0.26 + 0.54 * g).toFixed(3) + ")");
+        rs.setProperty("--tg-tile-mid", "rgba(156, 140, 108, " + (0.20 + 0.34 * g).toFixed(3) + ")");
+        rs.setProperty("--tg-tile-bot", "rgba(208, 188, 148, " + (0.24 + 0.46 * g).toFixed(3) + ")");
 
-        // 2. 3 pionowe diody LED (jednolity nasycony kolor od krawędzi do środka + wyraźna, płynnie regulowana poświata!)
+        // 2. 3 trapezoidalne pionowe diody LED w frezowanym gnieździe
         ["init", "read", "done"].forEach(function (k) {
           var cfg = v.lamps[k];
           var pal = getPaletteItem(cfg.color);
-          var op = cfg.on ? (cfg.led / 100) : 0;
+          var op = cfg.on ? (cfg.led / 100) : 0.35;
           var gl = cfg.on ? (cfg.glow / 100) : 0;
 
-          rs.setProperty("--lamp-" + k + "-disp", cfg.on ? "block" : "none");
-          // Jednolity pionowy gradient w tym samym kolorze (bez białego środka!)
-          rs.setProperty("--lamp-" + k + "-bg", "linear-gradient(180deg, " + pal.edge + " 0%, " + pal.hex + " 22%, " + pal.mid + " 50%, " + pal.hex + " 78%, " + pal.edge + " 100%)");
-          rs.setProperty("--lamp-" + k + "-op", op.toFixed(2));
-          rs.setProperty("--chip-" + k + "-dot", pal.mid);
-
-          if (gl <= 0.005 || !cfg.on) {
-            rs.setProperty("--lamp-" + k + "-shadow", "none");
+          if (!cfg.on) {
+            // Wyłączona dioda = eleganckie zgaszone ciemne gniazdo (jak nieświecąca lampka fizyczna)
+            rs.setProperty("--lamp-" + k + "-bg", "linear-gradient(180deg, #1E1F22 0%, #26272B 50%, #1E1F22 100%)");
+            rs.setProperty("--lamp-" + k + "-op", "0.70");
+            rs.setProperty("--lamp-" + k + "-socket-bd", "rgba(166, 154, 134, 0.24)");
+            rs.setProperty("--lamp-" + k + "-filter", "none");
             rs.setProperty("--glow-" + k + "-op", "0");
             rs.setProperty("--glow-" + k + "-bg", "none");
-          } else {
-            // Wyraźna, czysta poświata bezpośrednio na pasku LED + miękka poświata na warstwie .mt-glow wewnątrz kafelka
-            var r1 = (2 + 6 * gl).toFixed(1);
-            var r2 = (5 + 14 * gl).toFixed(1);
-            var sh = "0 0 " + r1 + "px " + rgbaStr(pal.rgb, 0.85 * gl) + ", 0 0 " + r2 + "px " + rgbaStr(pal.rgb, 0.55 * gl);
-            rs.setProperty("--lamp-" + k + "-shadow", sh);
-
-            var spread = Math.round(42 + 44 * gl);
-            var gBg = "radial-gradient(ellipse " + spread + "% 74% at 4% 50%, " + rgbaStr(pal.rgb, 0.42 * gl) + " 0%, " + rgbaStr(pal.rgb, 0.14 * gl) + " 46%, rgba(24, 27, 33, 0) 82%)";
-            rs.setProperty("--glow-" + k + "-bg", gBg);
-            rs.setProperty("--glow-" + k + "-op", "1");
+            rs.setProperty("--chip-" + k + "-dot", "#64625D");
+            rs.setProperty("--chip-" + k + "-shadow", "none");
+            rs.setProperty("--chip-" + k + "-bg", "rgba(120, 118, 114, 0.06)");
+            rs.setProperty("--chip-" + k + "-bd", "rgba(156, 148, 134, 0.22)");
+            rs.setProperty("--chip-" + k + "-act-bg", "rgba(156, 148, 134, 0.16)");
+            rs.setProperty("--chip-" + k + "-act-bd", "rgba(216, 198, 162, 0.56)");
+            return;
           }
 
-          rs.setProperty("--chip-" + k + "-bg", rgbaStr(pal.rgb, 0.15));
-          rs.setProperty("--chip-" + k + "-bd", rgbaStr(pal.rgb, 0.58));
+          // Jednolity nasycony kolor od brzegów do środka (zero białego prześwitu!)
+          rs.setProperty("--lamp-" + k + "-bg", "linear-gradient(180deg, " + pal.edge + " 0%, " + pal.hex + " 22%, " + pal.mid + " 50%, " + pal.hex + " 78%, " + pal.edge + " 100%)");
+          rs.setProperty("--lamp-" + k + "-op", op.toFixed(2));
+          rs.setProperty("--lamp-" + k + "-socket-bd", rgbaStr(pal.rgb, 0.30 + 0.42 * gl));
+          rs.setProperty("--chip-" + k + "-dot", pal.mid);
+
+          if (gl <= 0.005) {
+            rs.setProperty("--lamp-" + k + "-filter", "none");
+            rs.setProperty("--glow-" + k + "-op", "0");
+            rs.setProperty("--glow-" + k + "-bg", "none");
+            rs.setProperty("--chip-" + k + "-shadow", "none");
+          } else {
+            // drop-shadow na .mt-led-socket podąża dokładnie za kształtem ściętego trapezu + .mt-glow wlewa miękki blask do kafelka
+            var r1 = (2 + 6 * gl).toFixed(1);
+            var r2 = (5 + 12 * gl).toFixed(1);
+            var flt = "drop-shadow(0 0 " + r1 + "px " + rgbaStr(pal.rgb, 0.85 * gl) + ") drop-shadow(0 0 " + r2 + "px " + rgbaStr(pal.rgb, 0.52 * gl) + ")";
+            rs.setProperty("--lamp-" + k + "-filter", flt);
+
+            var spread = Math.round(44 + 44 * gl);
+            var gBg = "radial-gradient(ellipse " + spread + "% 76% at 5% 50%, " + rgbaStr(pal.rgb, 0.42 * gl) + " 0%, " + rgbaStr(pal.rgb, 0.14 * gl) + " 48%, rgba(24, 24, 24, 0) 84%)";
+            rs.setProperty("--glow-" + k + "-bg", gBg);
+            rs.setProperty("--glow-" + k + "-op", "1");
+            rs.setProperty("--chip-" + k + "-shadow", "0 0 " + (3 + 6 * gl).toFixed(1) + "px " + rgbaStr(pal.rgb, 0.80 * gl));
+          }
+
+          rs.setProperty("--chip-" + k + "-bg", rgbaStr(pal.rgb, 0.09));
+          rs.setProperty("--chip-" + k + "-bd", rgbaStr(pal.rgb, 0.36));
+          rs.setProperty("--chip-" + k + "-act-bg", rgbaStr(pal.rgb, 0.20));
+          rs.setProperty("--chip-" + k + "-act-bd", rgbaStr(pal.rgb, 0.74));
         });
 
-        // 3. Zaznaczony kafelek — 3D zaokrąglona ramka + osobne suwaki ramki, poświaty ramki i poświaty wnętrza
+        // 3. Zaznaczony kafelek — gruba rzeźbiona ramka 3D (jak Winner Time w IMG_2740, zaokrąglone rogi)
         var selPal = getPaletteItem(v.sel.color);
         var sb = v.sel.border / 100;
         var sg = v.sel.glow / 100;
         var sf = v.sel.fill / 100;
 
-        var selGrad = "linear-gradient(155deg, " +
-          rgbaStr(selPal.rgb, 0.30 + 0.70 * sb) + " 0%, " +
-          rgbaStr(selPal.rgb, 0.18 + 0.46 * sb) + " 48%, " +
-          rgbaStr(selPal.rgb, 0.28 + 0.66 * sb) + " 100%)";
-        rs.setProperty("--sel-border-grad", selGrad);
-        rs.setProperty("--sel-inner-bd-css", rgbaStr(selPal.rgb, 0.14 + 0.36 * sb));
+        var selHi   = mixWithWhite(selPal.rgb, 0.48);
+        var selDark = darkenRgb(selPal.rgb, 0.54);
+        var selBezel = "linear-gradient(150deg, " +
+          rgbaStr(selHi, 0.36 + 0.64 * sb) + " 0%, " +
+          rgbaStr(selPal.rgb, 0.30 + 0.68 * sb) + " 24%, " +
+          rgbaStr(selDark, 0.36 + 0.56 * sb) + " 52%, " +
+          rgbaStr(selHi, 0.30 + 0.62 * sb) + " 82%, " +
+          rgbaStr(selPal.rgb, 0.28 + 0.58 * sb) + " 100%)";
+        rs.setProperty("--sel-bezel-grad", selBezel);
+        rs.setProperty("--sel-inner-bd-css", rgbaStr(selHi, 0.16 + 0.38 * sb));
+        rs.setProperty("--sel-title-color", "rgb(" + mixWithWhite(selPal.rgb, 0.68).join(",") + ")");
 
-        var baseTileGrad = "linear-gradient(180deg, #272A30 0%, #1E2127 54%, #171A1F 100%)";
+        var baseTileGrad = "linear-gradient(180deg, #272624 0%, #1D1D1D 54%, #16171A 100%)";
         if (sf <= 0.005) {
           rs.setProperty("--sel-bg-css", baseTileGrad);
         } else {
           var selBg =
-            "radial-gradient(85% 90% at 14% 50%, " + rgbaStr(selPal.rgb, 0.28 * sf) + " 0%, rgba(26, 28, 34, 0) 72%), " +
-            "radial-gradient(85% 70% at 50% 100%, " + rgbaStr(selPal.rgb, 0.24 * sf) + " 0%, rgba(26, 28, 34, 0) 76%), " +
+            "radial-gradient(85% 90% at 14% 50%, " + rgbaStr(selPal.rgb, 0.28 * sf) + " 0%, rgba(28, 26, 22, 0) 72%), " +
+            "radial-gradient(85% 70% at 50% 100%, " + rgbaStr(selPal.rgb, 0.26 * sf) + " 0%, rgba(28, 26, 22, 0) 76%), " +
             baseTileGrad;
           rs.setProperty("--sel-bg-css", selBg);
         }
 
-        var selShadows = ["inset 0 0 0 2.5px #14161B"];
+        var selShadows = ["inset 0 0 0 2px #14110C"];
         if (sf > 0.005) {
-          selShadows.push("inset 0 0 " + (6 + 14 * sf).toFixed(1) + "px " + rgbaStr(selPal.rgb, 0.24 * sf));
+          selShadows.push("inset 0 0 " + (6 + 14 * sf).toFixed(1) + "px " + rgbaStr(selPal.rgb, 0.26 * sf));
         }
         if (sg > 0.005) {
-          selShadows.push("0 0 " + (3 + 7 * sg).toFixed(1) + "px " + rgbaStr(selPal.rgb, 0.50 * sg));
-          selShadows.push("0 0 " + (8 + 18 * sg).toFixed(1) + "px -2px " + rgbaStr(selPal.rgb, 0.56 * sg));
+          selShadows.push("0 0 " + (3 + 7 * sg).toFixed(1) + "px " + rgbaStr(selPal.rgb, 0.54 * sg));
+          selShadows.push("0 0 " + (8 + 18 * sg).toFixed(1) + "px -2px " + rgbaStr(selPal.rgb, 0.60 * sg));
         }
-        selShadows.push("0 8px 20px rgba(0, 0, 0, 0.54)");
+        selShadows.push("0 8px 22px rgba(0, 0, 0, 0.58)");
         rs.setProperty("--sel-shadow-css", selShadows.join(", "));
 
         // 4. Kropka w przycisku „Dźwięk: WŁ”
@@ -3357,19 +3450,19 @@
         rs.setProperty("--snd-dot-bg", sndPal.mid);
         if (sndG <= 0.005) {
           rs.setProperty("--snd-dot-shadow", "none");
-          rs.setProperty("--snd-pill-bg", "linear-gradient(180deg, #2B2E34 0%, #1B1E23 100%)");
+          rs.setProperty("--snd-pill-bg", "linear-gradient(180deg, #2F2B24 0%, #1C1A16 100%)");
         } else {
           rs.setProperty("--snd-dot-shadow", "0 0 " + (3 + 8 * sndG).toFixed(1) + "px " + rgbaStr(sndPal.rgb, 0.90 * sndG));
-          rs.setProperty("--snd-pill-bg", "radial-gradient(48% 120% at 17% 50%, " + rgbaStr(sndPal.rgb, 0.26 * sndG) + " 0%, rgba(28, 31, 37, 0) 70%), linear-gradient(180deg, #2B2E34 0%, #1B1E23 100%)");
+          rs.setProperty("--snd-pill-bg", "radial-gradient(48% 120% at 17% 50%, " + rgbaStr(sndPal.rgb, 0.26 * sndG) + " 0%, rgba(30, 27, 22, 0) 70%), linear-gradient(180deg, #2F2B24 0%, #1C1A16 100%)");
         }
 
-        // 5. Dolna tacka ze szczotkowanego tytanu (suwak Jasność tacki: od ciemnego grafitu po jasny naturalny tytan z IMG_2736)
+        // 5. Dolna tacka ze szczotkowanego ZŁOTEGO TYTANU (ciepła złoto-tytanowa, NIE chłodne srebro!)
         var pt = v.dockPlate / 100;
-        var topR = lerp(34, 152, pt), topG = lerp(37, 146, pt), topB = lerp(44, 138, pt);
-        var midR = lerp(24, 114, pt), midG = lerp(27, 110, pt), midB = lerp(33, 102, pt);
-        var botR = lerp(16, 76,  pt), botG = lerp(18, 72,  pt), botB = lerp(23, 66,  pt);
+        var topR = lerp(38, 168, pt), topG = lerp(35, 150, pt), topB = lerp(30, 118, pt);
+        var midR = lerp(26, 128, pt), midG = lerp(24, 112, pt), midB = lerp(21, 86,  pt);
+        var botR = lerp(18, 86,  pt), botG = lerp(16, 74,  pt), botB = lerp(14, 56,  pt);
         rs.setProperty("--dock-plate-bg", "linear-gradient(180deg, rgb(" + topR + "," + topG + "," + topB + ") 0%, rgb(" + midR + "," + midG + "," + midB + ") 38%, rgb(" + botR + "," + botG + "," + botB + ") 100%)");
-        rs.setProperty("--dock-plate-top-bd", "rgba(235, 232, 224, " + (0.18 + 0.56 * pt).toFixed(3) + ")");
+        rs.setProperty("--dock-plate-top-bd", "rgba(246, 230, 192, " + (0.22 + 0.58 * pt).toFixed(3) + ")");
 
         // 6. 3 dolne szklane przyciski
         var dp = getDockPreset(v.dockPreset);
@@ -3381,10 +3474,10 @@
         ].forEach(function (pair) {
           var num = pair[0], d = pair[1];
           rs.setProperty("--dock" + num + "-txt", d.txt);
-          rs.setProperty("--dock" + num + "-bd", rgbaStr(d.rgb, 0.42 + 0.42 * dg));
+          rs.setProperty("--dock" + num + "-bd", rgbaStr(d.rgb, 0.44 + 0.44 * dg));
           if (dg <= 0.005) {
             rs.setProperty("--dock" + num + "-bg", "linear-gradient(180deg, " + d.top + " 0%, " + d.bot + " 100%)");
-            rs.setProperty("--dock" + num + "-shadow", "inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 5px 12px rgba(0, 0, 0, 0.40)");
+            rs.setProperty("--dock" + num + "-shadow", "inset 0 1px 0 rgba(255, 248, 232, 0.22), 0 5px 12px rgba(0, 0, 0, 0.44)");
             rs.setProperty("--dock" + num + "-ico-glow", "none");
           } else {
             var dBg =
@@ -3392,12 +3485,12 @@
               "radial-gradient(80% 45% at 50% 105%, " + rgbaStr(d.rgb, 0.30 * dg) + " 0%, transparent 74%), " +
               "linear-gradient(180deg, " + d.top + " 0%, " + d.bot + " 100%)";
             rs.setProperty("--dock" + num + "-bg", dBg);
-            rs.setProperty("--dock" + num + "-shadow", "inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 0 " + (6 + 16 * dg).toFixed(1) + "px -2px " + rgbaStr(d.rgb, 0.56 * dg) + ", 0 5px 12px rgba(0, 0, 0, 0.38)");
+            rs.setProperty("--dock" + num + "-shadow", "inset 0 1px 0 rgba(255, 248, 232, 0.30), 0 0 " + (6 + 16 * dg).toFixed(1) + "px -2px " + rgbaStr(d.rgb, 0.56 * dg) + ", 0 5px 12px rgba(0, 0, 0, 0.42)");
             rs.setProperty("--dock" + num + "-ico-glow", "drop-shadow(0 0 " + (2 + 5 * dg).toFixed(1) + "px " + rgbaStr(d.rgb, 0.65 * dg) + ")");
           }
         });
 
-        try { localStorage.setItem("lc_visual_studio_v3", JSON.stringify(v)); } catch (e) {}
+        try { localStorage.setItem("lc_visual_studio_v4", JSON.stringify(v)); } catch (e) {}
       }
 
       var _todayIso = getTodayIso();
@@ -3816,7 +3909,11 @@
             var st = m.status || "to_init";
             return '<button type="button" class="machine-tile st-' + st + (idx === state.machineIdx ? " is-selected" : "") + '" data-midx="' + idx + '">' +
               '<span class="mt-glow mt-glow--' + st + '" aria-hidden="true"></span>' +
-              '<span class="mt-lamp mt-lamp--' + st + '" aria-hidden="true"></span>' +
+              '<span class="mt-led-socket mt-led-socket--' + st + '" aria-hidden="true">' +
+                '<span class="mt-led-housing"></span>' +
+                '<span class="mt-led-groove"></span>' +
+                '<span class="mt-led-bar"></span>' +
+              '</span>' +
               '<span class="mt-name">' + esc(m.name) + '</span>' +
               '<span class="mt-sn">SN: ' + esc(m.sn) + '</span>' +
             '</button>';
