@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#0A0B0F">
+  <meta name="theme-color" content="#0C0F16">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Lucky Cash">
   <title>Lucky Cash</title>
@@ -59,98 +59,68 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0A0B0E;
-      --surface: #1D1B18;
-      --surface-2: #26231F;
-      --field-bg: #08090C;
-      --border: rgba(218, 198, 158, 0.26);
-      --hairline: rgba(218, 198, 158, 0.12);
-      --text: #F7F4EC;
-      --muted: #A6A095;
-      --dim: #757068;
+      --bg: #0C0F16;
+      --surface: #171D26;
+      --surface-2: #1E2530;
+      --field-bg: #080B10;
+      --border: rgba(206, 210, 218, 0.20);
+      --hairline: rgba(206, 210, 218, 0.10);
+      --text: #F6F7FA;
+      --muted: #98A0AE;
+      --dim: #6C7382;
 
-      /* Tytanowo-złote rzeźbione ramki 3D (ciepły złoty tytan — NIE chłodne srebro!) */
-      --tg-hi: rgba(246, 230, 192, 0.90);
-      --tg-mid: rgba(182, 160, 120, 0.62);
-      --tg-low: rgba(114, 98, 72, 0.56);
-      --tg-bot: rgba(226, 206, 164, 0.80);
-      --tg-inner: rgba(240, 224, 188, 0.24);
-      --tg-tile-hi: rgba(226, 208, 170, 0.72);
-      --tg-tile-mid: rgba(154, 138, 108, 0.44);
-      --tg-tile-bot: rgba(206, 188, 150, 0.62);
+      /* Kolory pigułek statusu (sterowane na żywo z applyVisualStudio) */
+      --chip-init-dot: #9EB2C8;
+      --chip-init-bg: rgba(158, 178, 200, 0.08);
+      --chip-init-bd: rgba(158, 178, 200, 0.28);
+      --chip-init-act-bg: rgba(158, 178, 200, 0.18);
+      --chip-init-act-bd: rgba(158, 178, 200, 0.70);
+      --chip-init-shadow: 0 0 5px rgba(158, 178, 200, 0.40);
 
-      /* Trapezoidalne pionowe diody LED (jednolity nasycony kolor bez białego prześwitu!) + realna poświata */
-      --lamp-init-bg: linear-gradient(180deg, #748599 0%, #99ABC0 25%, #AEC0D4 50%, #99ABC0 75%, #748599 100%);
-      --lamp-init-op: 0.86;
-      --lamp-init-filter: drop-shadow(0 0 4px rgba(168, 185, 204, 0.30));
-      --lamp-init-socket-bd: rgba(176, 192, 210, 0.32);
-      --glow-init-bg: radial-gradient(ellipse 56% 74% at 4% 50%, rgba(168, 185, 204, 0.20) 0%, rgba(24, 24, 24, 0) 80%);
-      --glow-init-op: 0.20;
-      --chip-init-dot: #AABCCF;
-      --chip-init-bg: rgba(168, 185, 204, 0.08);
-      --chip-init-bd: rgba(168, 185, 204, 0.30);
-      --chip-init-act-bg: rgba(168, 185, 204, 0.18);
-      --chip-init-act-bd: rgba(168, 185, 204, 0.70);
-      --chip-init-shadow: 0 0 5px rgba(168, 185, 204, 0.40);
-
-      --lamp-read-bg: linear-gradient(180deg, #B89008 0%, #E8BA10 25%, #FACC15 50%, #E8BA10 75%, #B89008 100%);
-      --lamp-read-op: 0.92;
-      --lamp-read-filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.55));
-      --lamp-read-socket-bd: rgba(250, 204, 21, 0.40);
-      --glow-read-bg: radial-gradient(ellipse 62% 76% at 4% 50%, rgba(250, 204, 21, 0.28) 0%, rgba(24, 24, 24, 0) 80%);
-      --glow-read-op: 0.40;
       --chip-read-dot: #FACC15;
       --chip-read-bg: rgba(250, 204, 21, 0.08);
       --chip-read-bd: rgba(250, 204, 21, 0.34);
       --chip-read-act-bg: rgba(250, 204, 21, 0.18);
       --chip-read-act-bd: rgba(250, 204, 21, 0.72);
-      --chip-read-shadow: 0 0 6px rgba(250, 204, 21, 0.55);
+      --chip-read-shadow: 0 0 6px rgba(250, 204, 21, 0.52);
 
-      --lamp-done-bg: linear-gradient(180deg, #137D38 0%, #1CA84E 25%, #2ED068 50%, #1CA84E 75%, #137D38 100%);
-      --lamp-done-op: 0.94;
-      --lamp-done-filter: drop-shadow(0 0 7px rgba(34, 197, 94, 0.60));
-      --lamp-done-socket-bd: rgba(46, 208, 104, 0.42);
-      --glow-done-bg: radial-gradient(ellipse 64% 76% at 4% 50%, rgba(34, 197, 94, 0.30) 0%, rgba(24, 24, 24, 0) 80%);
-      --glow-done-op: 0.45;
       --chip-done-dot: #2ED068;
-      --chip-done-bg: rgba(34, 197, 94, 0.10);
+      --chip-done-bg: rgba(46, 208, 104, 0.10);
       --chip-done-bd: rgba(46, 208, 104, 0.38);
-      --chip-done-act-bg: rgba(34, 197, 94, 0.20);
-      --chip-done-act-bd: rgba(46, 208, 104, 0.75);
-      --chip-done-shadow: 0 0 7px rgba(34, 197, 94, 0.62);
+      --chip-done-act-bg: rgba(46, 208, 104, 0.20);
+      --chip-done-act-bd: rgba(46, 208, 104, 0.74);
+      --chip-done-shadow: 0 0 7px rgba(46, 208, 104, 0.58);
 
-      /* Zaznaczony kafelek — rzeźbiona 3D złota ramka (jak Winner Time w IMG_2740, zaokrąglone rogi) */
-      --sel-bezel-grad: linear-gradient(150deg, #FBF0D2 0%, #E2C78E 22%, #9B7F4B 50%, #E8CFA0 80%, #B89A62 100%);
-      --sel-inner-bd-css: rgba(242, 218, 166, 0.44);
-      --sel-bg-css: linear-gradient(180deg, #322C22 0%, #242019 54%, #1B1813 100%);
-      --sel-shadow-css: inset 0 0 0 2px #14110C, 0 0 14px -2px rgba(226, 196, 134, 0.45), 0 8px 22px rgba(0, 0, 0, 0.60);
-      --sel-title-color: #F4E4BE;
+      /* Zewnętrzna poświata zaznaczonego kafelka + kolor tytułu aktywnego (IMG_2750) */
+      --sel-outer-shadow: 0 0 14px -2px rgba(226, 196, 134, 0.42), 0 8px 20px rgba(0, 0, 0, 0.56);
+      --sel-title-color: #F4E1B6;
+      --sel-sn-color: rgba(242, 228, 196, 0.84);
 
       /* Kropka w przycisku Dźwięk: WŁ */
       --snd-dot-bg: #DFC184;
-      --snd-dot-shadow: 0 0 6px rgba(223, 193, 132, 0.55);
-      --snd-pill-bg: linear-gradient(180deg, #2F2B24 0%, #1C1A16 100%);
+      --snd-dot-shadow: 0 0 6px rgba(223, 193, 132, 0.52);
+      --snd-pill-bg: linear-gradient(180deg, #212732 0%, #151A22 100%);
 
-      /* Dolna tacka ze szczotkowanego złotego tytanu + 3 szklane przyciski */
-      --dock-plate-bg: linear-gradient(180deg, #96876D 0%, #72654F 34%, #4B4234 100%);
-      --dock-plate-top-bd: rgba(242, 226, 190, 0.68);
+      /* Dolna tacka (domyślnie ciemne przydymione szkło IMG_2749, suwakiem aż do szczotkowanego tytanu IMG_2750) */
+      --dock-plate-bg: linear-gradient(180deg, #232833 0%, #161A23 48%, #10131A 100%);
+      --dock-plate-top-bd: rgba(212, 218, 230, 0.26);
 
-      --dock1-bg: linear-gradient(180deg, #355D4B 0%, #1B3328 100%);
-      --dock1-bd: rgba(132, 206, 166, 0.66);
-      --dock1-shadow: inset 0 1px 0 rgba(235, 255, 245, 0.28), 0 6px 14px rgba(0, 0, 0, 0.44);
-      --dock1-txt: #EAF7F0;
+      --dock1-bg: linear-gradient(180deg, #2E644E 0%, #162B25 100%);
+      --dock1-bd: rgba(114, 198, 158, 0.64);
+      --dock1-shadow: inset 0 1px 0 rgba(235, 255, 245, 0.26), 0 6px 14px rgba(0, 0, 0, 0.44);
+      --dock1-txt: #D6F5E6;
       --dock1-ico-glow: none;
 
-      --dock2-bg: linear-gradient(180deg, #74603E 0%, #392E1C 100%);
-      --dock2-bd: rgba(236, 208, 150, 0.72);
-      --dock2-shadow: inset 0 1px 0 rgba(255, 248, 228, 0.30), 0 6px 14px rgba(0, 0, 0, 0.44);
-      --dock2-txt: #FAF2E0;
+      --dock2-bg: linear-gradient(180deg, #6E5838 0%, #2C2317 100%);
+      --dock2-bd: rgba(226, 192, 132, 0.68);
+      --dock2-shadow: inset 0 1px 0 rgba(255, 248, 228, 0.26), 0 6px 14px rgba(0, 0, 0, 0.44);
+      --dock2-txt: #F6E6C4;
       --dock2-ico-glow: none;
 
-      --dock3-bg: linear-gradient(180deg, #324A6B 0%, #19263B 100%);
-      --dock3-bd: rgba(142, 178, 226, 0.66);
-      --dock3-shadow: inset 0 1px 0 rgba(232, 244, 255, 0.26), 0 6px 14px rgba(0, 0, 0, 0.44);
-      --dock3-txt: #EAF2FC;
+      --dock3-bg: linear-gradient(180deg, #324B6E 0%, #162135 100%);
+      --dock3-bd: rgba(124, 162, 216, 0.64);
+      --dock3-shadow: inset 0 1px 0 rgba(232, 244, 255, 0.24), 0 6px 14px rgba(0, 0, 0, 0.44);
+      --dock3-txt: #D4E4FA;
       --dock3-ico-glow: none;
 
       /* Akcenty trybu — domyślnie Odczyt liczników (bursztyn/pomarańcz) */
@@ -252,16 +222,18 @@
     }
 
     /* =========================================================================
-       EKRAN 1: RZEŹBIONE TYTANOWO-ZŁOTE RAMKI 3D (IMG_2740-2742) · ZAOKRĄGLONE ROGI · TRAPEZOWA DIODA
+       EKRAN 1: WEKTOROWE RAMKI 3D (IMG_2747/2750 ZAOKRĄGLONE R) + WNĘTRZA IMG_2749
        ========================================================================= */
     .screen--select {
-      background: #0A0B0E;
+      background:
+        radial-gradient(120% 42% at 50% 0%, rgba(30, 38, 52, 0.42) 0%, rgba(12, 15, 22, 0) 68%),
+        #0C0F16;
     }
 
     .select-header {
       flex: 0 0 auto;
       padding: calc(env(safe-area-inset-top, 0px) + 11px) 15px 8px;
-      background: #0A0B0E;
+      background: transparent;
       z-index: 25;
       display: flex;
       flex-direction: column;
@@ -275,7 +247,7 @@
       gap: 10px;
       padding: 0 2px 1px;
     }
-    /* Pogrubiony złoty tytuł LUCKY CASH (gruby font, bogate ciepłe złoto — nie cienki i nie srebrny!) */
+    /* Pogrubiony, szlachetny złoty tytuł LUCKY CASH */
     .brand-title {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
@@ -283,11 +255,11 @@
       font-weight: 800;
       letter-spacing: 0.045em;
       text-transform: uppercase;
-      color: #EAD29B;
-      background: linear-gradient(180deg, #FFF5D4 0%, #E7CD90 48%, #BC9959 100%);
+      color: #ECD49E;
+      background: linear-gradient(180deg, #FFF6DA 0%, #E7CE93 52%, #BC9B5C 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.65));
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.60));
       white-space: nowrap;
     }
     .header-actions {
@@ -296,21 +268,21 @@
       gap: 8px;
     }
 
-    /* Rzeźbiona tytanowo-złota pigułka Dźwięk: WŁ (jak w IMG_2742) */
+    /* Srebrno-tytanowa zaokrąglona pigułka 3D Dźwięk: WŁ z ciemnym wnętrzem IMG_2749 */
     .sound-pill {
       position: relative;
       height: 34px;
       padding: 0 13px 0 11px;
       border-radius: 999px;
-      border: 2.2px solid transparent;
+      border: 2px solid transparent;
       background:
         var(--snd-pill-bg) padding-box,
-        linear-gradient(155deg, var(--tg-hi) 0%, var(--tg-mid) 46%, var(--tg-low) 64%, var(--tg-bot) 100%) border-box;
+        linear-gradient(155deg, #E2E1DD 0%, #9E9E9B 38%, #5B5D63 62%, #CBCAC4 100%) border-box;
       box-shadow:
-        inset 0 0 0 1.4px #12100C,
-        inset 0 2px 0 rgba(255, 248, 228, 0.16),
-        0 4px 12px rgba(0, 0, 0, 0.50);
-      color: #F6F1E6;
+        inset 0 0 0 1.4px #0D1017,
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.14),
+        0 4px 12px rgba(0, 0, 0, 0.46);
+      color: #F4F5F8;
       font-size: 12.5px;
       font-weight: 600;
       letter-spacing: -0.01em;
@@ -332,30 +304,30 @@
     }
     .sound-pill.is-off {
       background:
-        linear-gradient(180deg, #1F1E1C 0%, #141312 100%) padding-box,
-        linear-gradient(155deg, rgba(168, 156, 136, 0.34) 0%, rgba(72, 68, 60, 0.34) 100%) border-box;
-      color: #7E7A72;
+        linear-gradient(180deg, #1A1F28 0%, #12161E 100%) padding-box,
+        linear-gradient(155deg, rgba(164, 168, 176, 0.34) 0%, rgba(74, 78, 86, 0.34) 100%) border-box;
+      color: #7A808E;
     }
     .sound-pill.is-off .snd-dot {
-      background: #4E4C47;
+      background: #4E5460;
       box-shadow: none;
     }
 
-    /* Okrągły rzeźbiony tytanowo-złoty przycisk ⚙ (jak w IMG_2742) */
+    /* Okrągły srebrno-tytanowy przycisk ⚙ 3D */
     .hdr-icon-btn {
       position: relative;
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 2.2px solid transparent;
+      border: 2px solid transparent;
       background:
-        linear-gradient(180deg, #302C25 0%, #1B1915 100%) padding-box,
-        linear-gradient(155deg, var(--tg-hi) 0%, var(--tg-mid) 46%, var(--tg-low) 64%, var(--tg-bot) 100%) border-box;
+        linear-gradient(180deg, #212732 0%, #151A22 100%) padding-box,
+        linear-gradient(155deg, #E2E1DD 0%, #9E9E9B 38%, #5B5D63 62%, #CBCAC4 100%) border-box;
       box-shadow:
-        inset 0 0 0 1.4px #12100C,
-        inset 0 1.5px 0 rgba(255, 248, 228, 0.18),
-        0 4px 12px rgba(0, 0, 0, 0.50);
-      color: #E8DAC0;
+        inset 0 0 0 1.4px #0D1017,
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.16),
+        0 4px 12px rgba(0, 0, 0, 0.46);
+      color: #DFE2E8;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -367,15 +339,15 @@
       position: absolute;
       inset: 2.5px;
       border-radius: 50%;
-      border: 1px solid var(--tg-inner);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       pointer-events: none;
     }
     .hdr-icon-btn:active { transform: scale(0.93); }
     .hdr-icon-btn.is-open {
       background:
-        linear-gradient(180deg, #423928 0%, #262118 100%) padding-box,
-        linear-gradient(150deg, #FFF2CF 0%, #DFC080 55%, #A6864C 100%) border-box;
-      box-shadow: 0 0 12px rgba(228, 196, 132, 0.36), inset 0 0 0 1.2px #14110C;
+        linear-gradient(180deg, #332E24 0%, #1E1B16 100%) padding-box,
+        linear-gradient(150deg, #FFF3D4 0%, #DFC184 55%, #9B7D48 100%) border-box;
+      box-shadow: 0 0 12px rgba(226, 196, 134, 0.34), inset 0 0 0 1.2px #12100C;
       color: #FFFDF8;
     }
     .hdr-icon-btn svg {
@@ -388,23 +360,27 @@
       stroke-linejoin: round;
     }
 
-    /* ===== GÓRNA KARTA PUNKTU — GRUBA RZEŹBIONA RAMKA 3D Z TYTANOWEGO ZŁOTA + ZAOKRĄGLONE ROGI (IMG_2742) ===== */
+    /* Wspólna warstwa dla precyzyjnych wektorowych ramek SVG */
+    .svg-frame-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      display: block;
+    }
+
+    /* ===== GÓRNA KARTA PUNKTU — GRUBA FAZOWANA SREBRNO-TYTANOWA RAMKA 3D (SVG, ZAOKRĄGLONE ROGI R) + WNĘTRZE IMG_2749 ===== */
     .point-hero-btn {
       position: relative;
       width: 100%;
-      padding: 15px 17px;
+      height: 82px;
+      padding: 0 18px;
       border-radius: 17px;
-      border: 3.2px solid transparent;
-      /* Jednolite szczotkowane tytanowo-złote wnętrze (subtelny refleks, bez ostrego przecięcia na pół) */
-      background:
-        repeating-linear-gradient(0deg, rgba(255, 248, 232, 0.016) 0px, rgba(255, 248, 232, 0.016) 1px, transparent 1px, transparent 3px) padding-box,
-        radial-gradient(92% 95% at 32% 0%, rgba(255, 244, 214, 0.09) 0%, rgba(44, 39, 32, 0) 64%) padding-box,
-        linear-gradient(180deg, #3D372E 0%, #2D2922 52%, #221F1A 100%) padding-box,
-        linear-gradient(152deg, var(--tg-hi) 0%, var(--tg-mid) 30%, var(--tg-low) 54%, var(--tg-bot) 82%, var(--tg-mid) 100%) border-box;
-      box-shadow:
-        inset 0 0 0 2px #15120D,
-        inset 0 2px 3px rgba(255, 246, 224, 0.14),
-        0 9px 22px rgba(0, 0, 0, 0.60);
+      border: none;
+      background: transparent;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.54);
       color: var(--text);
       display: flex;
       align-items: center;
@@ -412,20 +388,7 @@
       gap: 10px;
       text-align: left;
       cursor: pointer;
-      overflow: hidden;
       transition: transform 0.08s ease, filter 0.14s ease;
-    }
-    /* Wewnętrzna precyzyjna złota obwódka oddzielona ciemnym rowkiem (dokładnie jak na IMG_2742, tylko zaokrąglone rogi) */
-    .point-hero-btn::after {
-      content: "";
-      position: absolute;
-      inset: 2px;
-      border-radius: 12px;
-      border: 1.15px solid var(--tg-inner);
-      border-top-color: rgba(255, 244, 218, 0.34);
-      border-bottom-color: rgba(212, 190, 146, 0.22);
-      pointer-events: none;
-      z-index: 1;
     }
     .point-hero-btn:active {
       transform: scale(0.988);
@@ -433,57 +396,63 @@
     }
     .ph-left {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
+      padding-left: 2px;
     }
     .ph-name {
       font-size: 19px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: #FAF5E8;
+      color: #F7F8FA;
       line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.50);
     }
     .ph-date {
       font-size: 12.5px;
       font-weight: 500;
-      color: #B4AB9B;
+      color: #9DA4B2;
       font-variant-numeric: tabular-nums;
     }
     .ph-right {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       display: flex;
       align-items: center;
       flex: 0 0 auto;
     }
-    /* Rzeźbiona 3D zaokrąglona tabliczka 100% (jak na IMG_2742, w ciepłym tytanowym złocie!) */
+    /* Zaokrąglona 3D srebrno-tytanowa tabliczka 100% (z ciemnym wnętrzem IMG_2749) */
     .ph-share-pill {
       position: relative;
-      padding: 6px 14px;
-      border-radius: 11px;
-      border: 2.5px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 66px;
+      height: 33px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 2.2px solid transparent;
       background:
-        linear-gradient(180deg, #433D33 0%, #2D2922 56%, #221E19 100%) padding-box,
-        linear-gradient(150deg, var(--tg-hi) 0%, var(--tg-mid) 44%, var(--tg-low) 64%, var(--tg-bot) 100%) border-box;
+        linear-gradient(180deg, #252D38 0%, #1A2029 58%, #141921 100%) padding-box,
+        linear-gradient(150deg, #E8E7E3 0%, #A9A9A5 38%, #63656C 62%, #D4D3CE 100%) border-box;
       box-shadow:
-        inset 0 0 0 1.4px #16130E,
-        inset 0 1px 0 rgba(255, 246, 224, 0.22),
-        0 4px 10px rgba(0, 0, 0, 0.45);
-      color: #F8ECD2;
-      font-size: 14.5px;
+        inset 0 0 0 1.3px #0E1118,
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 4px 10px rgba(0, 0, 0, 0.44);
+      color: #F5F6F8;
+      font-size: 14px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.01em;
     }
 
-    /* ===== PRZYCISKI EDYTUJ | + AUTOMAT — GRUBA RZEŹBIONA RAMKA 3D TYTANOWO-ZŁOTA + ZAOKRĄGLONE ROGI (IMG_2740 / 2742) ===== */
+    /* ===== PRZYCISKI EDYTUJ | + AUTOMAT — GRUBA FAZOWANA SREBRNO-TYTANOWA RAMKA 3D (SVG, ZAOKRĄGLONE ROGI R) ===== */
     .top-action-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -494,17 +463,10 @@
       height: 45px;
       padding: 0 12px;
       border-radius: 13px;
-      border: 2.8px solid transparent;
-      background:
-        repeating-linear-gradient(0deg, rgba(255, 248, 232, 0.012) 0px, rgba(255, 248, 232, 0.012) 1px, transparent 1px, transparent 3px) padding-box,
-        radial-gradient(85% 95% at 50% 0%, rgba(255, 244, 214, 0.06) 0%, transparent 64%) padding-box,
-        linear-gradient(180deg, #322E27 0%, #23211D 54%, #1A1916 100%) padding-box,
-        linear-gradient(152deg, var(--tg-hi) 0%, var(--tg-mid) 34%, var(--tg-low) 56%, var(--tg-bot) 86%, var(--tg-mid) 100%) border-box;
-      box-shadow:
-        inset 0 0 0 1.8px #14120D,
-        inset 0 1.5px 0 rgba(255, 246, 224, 0.16),
-        0 5px 14px rgba(0, 0, 0, 0.46);
-      color: #F7F2E6;
+      border: none;
+      background: transparent;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.46);
+      color: #F5F6F8;
       font-size: 14.5px;
       font-weight: 600;
       letter-spacing: -0.01em;
@@ -515,37 +477,29 @@
       cursor: pointer;
       transition: transform 0.08s ease, filter 0.14s ease;
     }
-    .metal-btn::after {
-      content: "";
-      position: absolute;
-      inset: 2px;
-      border-radius: 8.5px;
-      border: 1px solid var(--tg-inner);
-      pointer-events: none;
-    }
     .metal-btn:active { transform: scale(0.975); filter: brightness(1.08); }
-    .metal-btn svg {
+    .metal-btn svg.btn-ico {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       width: 16.5px;
       height: 16.5px;
-      stroke: #E8DAC0;
+      stroke: #E0E3E9;
       stroke-width: 1.9;
       fill: none;
       stroke-linecap: round;
       stroke-linejoin: round;
       flex: 0 0 16.5px;
     }
-    .metal-btn span { position: relative; z-index: 2; }
+    .metal-btn span { position: relative; z-index: 3; }
 
-    /* ===== 3 PIGUŁKI STATUSÓW — DOKŁADNY STYL IMG_2740 / 2741 / 2742 (DELIKATNY KOLOR RAMKI + KOLOROWY ✓) ===== */
+    /* ===== 3 PIGUŁKI STATUSÓW (STYL IMG_2750) ===== */
     .status-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
     }
     .st-chip {
-      height: 35px;
+      height: 36px;
       border-radius: 11px;
       padding: 0 7px;
       display: inline-flex;
@@ -560,21 +514,21 @@
     }
     .st-chip[data-filter="to_init"] {
       border: 1px solid var(--chip-init-bd);
-      background: linear-gradient(180deg, var(--chip-init-bg) 0%, rgba(16, 17, 20, 0.94) 100%);
+      background: linear-gradient(180deg, var(--chip-init-bg) 0%, rgba(16, 20, 28, 0.94) 100%);
     }
     .st-chip[data-filter="to_read"] {
       border: 1px solid var(--chip-read-bd);
-      background: linear-gradient(180deg, var(--chip-read-bg) 0%, rgba(16, 17, 20, 0.94) 100%);
+      background: linear-gradient(180deg, var(--chip-read-bg) 0%, rgba(16, 20, 28, 0.94) 100%);
     }
     .st-chip[data-filter="read_done"] {
       border: 1px solid var(--chip-done-bd);
-      background: linear-gradient(180deg, var(--chip-done-bg) 0%, rgba(16, 17, 20, 0.94) 100%);
+      background: linear-gradient(180deg, var(--chip-done-bg) 0%, rgba(16, 20, 28, 0.94) 100%);
     }
     .st-chip:active { transform: scale(0.96); }
     .st-chip-lbl {
       font-size: 11.5px;
       font-weight: 600;
-      color: #EAE6DC;
+      color: #EAECEF;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -592,17 +546,14 @@
     }
     .st-bar--to_init {
       background: var(--chip-init-dot);
-      opacity: var(--lamp-init-op);
       box-shadow: var(--chip-init-shadow);
     }
     .st-bar--to_read {
       background: var(--chip-read-dot);
-      opacity: var(--lamp-read-op);
       box-shadow: var(--chip-read-shadow);
     }
     .st-bar--read_done {
       background: var(--chip-done-dot);
-      opacity: var(--lamp-done-op);
       box-shadow: var(--chip-done-shadow);
     }
 
@@ -620,20 +571,20 @@
     }
     .st-chip.is-filter-on .st-chip-lbl { color: #FFFFFF; }
 
-    /* ===== ROZBUDOWANE STUDIO PERSONALIZACJI POD ⚙ (4 ZAKŁADKI, 24 KOLORY, PODGLĄD NA ŻYWO) ===== */
+    /* ===== WYGODNE, PRZESTRONNE STUDIO PERSONALIZACJI POD ⚙ (DUŻE ODSTĘPY MIĘDZY SUWAKAMI POD KCIUK!) ===== */
     .pref-drawer {
       flex: 0 0 auto;
-      margin: 0 14px 6px;
-      padding: 9px 11px 10px;
-      border-radius: 16px;
-      background: linear-gradient(180deg, #211F1B 0%, #141311 100%);
-      border: 1.2px solid rgba(224, 204, 164, 0.36);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.64);
+      margin: 0 13px 6px;
+      padding: 12px 13px 14px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #1B212C 0%, #11151E 100%);
+      border: 1.25px solid rgba(214, 218, 226, 0.30);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.68);
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 13px;
       z-index: 26;
-      max-height: 46dvh;
+      max-height: 52dvh;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
     }
@@ -642,19 +593,20 @@
     .drawer-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 3px;
-      padding: 2px;
-      border-radius: 10px;
-      background: #0B0B0D;
-      border: 1px solid rgba(224, 204, 164, 0.18);
+      gap: 4px;
+      padding: 3px;
+      border-radius: 12px;
+      background: #0A0D13;
+      border: 1px solid rgba(214, 218, 226, 0.16);
+      flex: 0 0 auto;
     }
     .drawer-tabs button {
-      height: 27px;
+      height: 33px;
       border: 1px solid transparent;
-      border-radius: 8px;
+      border-radius: 9px;
       background: transparent;
-      color: #969084;
-      font-size: 10.5px;
+      color: #949BA8;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -662,36 +614,40 @@
     }
     .drawer-tabs button.is-on {
       background: linear-gradient(180deg, rgba(228, 202, 148, 0.22) 0%, rgba(164, 138, 86, 0.14) 100%);
-      border-color: rgba(232, 208, 158, 0.48);
+      border-color: rgba(232, 208, 158, 0.50);
       color: #FFFDF8;
     }
 
-    .drawer-pane { display: flex; flex-direction: column; gap: 7px; }
+    .drawer-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
     .drawer-pane.hidden { display: none; }
 
     .st-edit-bar {
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 7px;
+      gap: 8px;
       align-items: center;
     }
     .mini-seg {
       display: grid;
       grid-auto-flow: column;
       grid-auto-columns: 1fr;
-      background: #0B0B0D;
-      border: 1px solid rgba(224, 204, 164, 0.18);
-      border-radius: 9px;
-      padding: 2px;
-      gap: 2px;
+      background: #0A0D13;
+      border: 1px solid rgba(214, 218, 226, 0.16);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
     }
     .mini-seg button {
-      height: 26px;
+      height: 31px;
       border: 1px solid transparent;
-      border-radius: 7px;
+      border-radius: 8px;
       background: transparent;
-      color: #9A9488;
-      font-size: 10.5px;
+      color: #969CA8;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -704,13 +660,13 @@
     }
 
     .onoff-pill {
-      height: 30px;
-      padding: 0 10px;
-      border-radius: 9px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
       border: 1px solid rgba(52, 211, 153, 0.50);
       background: rgba(16, 185, 129, 0.16);
       color: #A7F3D0;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
@@ -718,21 +674,29 @@
     .onoff-pill.is-off {
       border-color: rgba(148, 163, 184, 0.25);
       background: rgba(255, 255, 255, 0.04);
-      color: #827D74;
+      color: #7E8594;
     }
 
-    /* 24 kolory: 3 rzędy po 8 dużych kółek */
+    /* 24 kolory: 3 wygodne rzędy po 8 dużych kółek z odstępami pod palec */
+    .swatch-box {
+      padding: 10px 10px 9px;
+      border-radius: 13px;
+      background: rgba(10, 13, 19, 0.62);
+      border: 1px solid rgba(214, 218, 226, 0.10);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
     .swatch-strip {
       display: grid;
       grid-template-columns: repeat(8, 1fr);
-      gap: 6px 5px;
+      gap: 10px 6px;
       align-items: center;
-      padding: 2px 1px;
     }
     .sw-dot-btn {
       position: relative;
-      width: 24px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
       margin: 0 auto;
       border-radius: 50%;
       border: 1.5px solid rgba(255, 255, 255, 0.22);
@@ -742,82 +706,94 @@
     }
     .sw-dot-btn:active { transform: scale(0.90); }
     .sw-dot-btn.is-on {
-      border: 2.2px solid #FFFFFF;
+      border: 2.5px solid #FFFFFF;
       transform: scale(1.16);
-      box-shadow: 0 0 0 2px rgba(232, 206, 154, 0.56);
+      box-shadow: 0 0 0 2.5px rgba(232, 206, 154, 0.56);
     }
-
     .sw-caption-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 10.5px;
-      color: #A8A296;
-      margin-top: -2px;
+      font-size: 11px;
+      color: #9CA3B0;
     }
     .sw-caption-row strong { color: #F7E7C0; font-weight: 700; }
 
-    .br-row {
-      display: grid;
-      grid-template-columns: 112px 1fr 36px;
+    /* Szeroko rozstawione, wygodne kafelki suwaków — osobny blok na każdy suwak, 0 szans na pomyłkę! */
+    .br-card {
+      padding: 11px 13px 10px;
+      border-radius: 13px;
+      background: rgba(10, 13, 19, 0.62);
+      border: 1px solid rgba(214, 218, 226, 0.11);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .br-head {
+      display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
     }
     .br-lbl {
-      font-size: 11px;
+      font-size: 12.5px;
       font-weight: 600;
-      color: #E2DCD0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      color: #E5E8EE;
+    }
+    .br-val {
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #F2DCAA;
+      min-width: 42px;
+      text-align: right;
     }
     .br-slider {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(255, 248, 232, 0.14);
+      height: 32px;
+      background: transparent;
       outline: none;
       margin: 0;
+      cursor: pointer;
+    }
+    .br-slider::-webkit-slider-runnable-track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
     }
     .br-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 18px;
-      height: 18px;
+      width: 28px;
+      height: 28px;
+      margin-top: -10.5px;
       border-radius: 50%;
-      background: linear-gradient(180deg, #FBF0D2 0%, #C8AE78 100%);
-      border: 1.5px solid #161410;
-      box-shadow: 0 2px 7px rgba(0, 0, 0, 0.55);
+      background: linear-gradient(180deg, #FFF5D8 0%, #DFC389 55%, #B89A60 100%);
+      border: 2px solid #12161E;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.62);
       cursor: pointer;
-    }
-    .br-val {
-      font-size: 11px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      color: #EAD6A8;
-      text-align: right;
     }
 
     .dock-preset-row {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
+      gap: 6px;
     }
     .dp-btn {
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid rgba(224, 204, 164, 0.22);
-      background: #0F0E0D;
-      color: #C2B9A8;
-      font-size: 10px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(214, 218, 226, 0.20);
+      background: #0D1119;
+      color: #C2C6D0;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 4px;
       padding: 0 2px;
     }
     .dp-btn.is-on {
@@ -825,66 +801,65 @@
       background: rgba(224, 198, 146, 0.18);
       color: #FFFFFF;
     }
-    .dp-mini { width: 6px; height: 6px; border-radius: 50%; }
+    .dp-mini { width: 7px; height: 7px; border-radius: 50%; }
 
-    .pref-row {
+    .pref-block {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      flex-direction: column;
+      gap: 7px;
     }
     .pref-lbl {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
-      color: #BAB2A2;
-      white-space: nowrap;
+      color: #AEB4C0;
+      padding-left: 2px;
     }
     .seg {
       display: grid;
       grid-auto-flow: column;
       grid-auto-columns: 1fr;
-      background: #0B0B0D;
-      border: 1px solid rgba(224, 204, 164, 0.18);
-      border-radius: 10px;
-      padding: 2px;
-      gap: 2px;
-      flex: 1 1 auto;
+      background: #0A0D13;
+      border: 1px solid rgba(214, 218, 226, 0.18);
+      border-radius: 11px;
+      padding: 3px;
+      gap: 3px;
     }
     .seg button {
+      height: 33px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 5px 4px;
+      padding: 0 6px;
       border-radius: 8px;
       cursor: pointer;
       white-space: nowrap;
     }
     .seg button.is-on {
-      background: linear-gradient(180deg, rgba(228, 202, 148, 0.20) 0%, rgba(154, 130, 86, 0.14) 100%);
-      border-color: rgba(232, 208, 158, 0.48);
+      background: linear-gradient(180deg, rgba(228, 202, 148, 0.22) 0%, rgba(154, 130, 86, 0.14) 100%);
+      border-color: rgba(232, 208, 158, 0.50);
       color: #FAF6ED;
     }
     .drawer-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      gap: 9px;
     }
     .drawer-act-btn {
-      height: 31px;
-      border-radius: 9px;
-      border: 1px solid rgba(224, 204, 164, 0.24);
-      background: linear-gradient(180deg, #27241F 0%, #191714 100%);
-      color: #ECE6DA;
-      font-size: 11px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid rgba(214, 218, 226, 0.22);
+      background: linear-gradient(180deg, #222834 0%, #151922 100%);
+      color: #ECEFF4;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
     .drawer-act-btn:active { transform: scale(0.97); }
     .drawer-act-btn--sky {
       border-color: rgba(232, 206, 154, 0.48);
-      background: linear-gradient(180deg, rgba(228, 202, 148, 0.18) 0%, rgba(26, 23, 19, 0.94) 100%);
+      background: linear-gradient(180deg, rgba(228, 202, 148, 0.18) 0%, rgba(22, 26, 36, 0.94) 100%);
       color: #F7E8C4;
     }
 
@@ -892,7 +867,7 @@
       flex: 1 1 auto;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 5px 15px 14px;
+      padding: 4px 15px 14px;
     }
 
     .step-row {
@@ -907,14 +882,14 @@
       font-weight: 600;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: #8E887C;
+      color: #8890A0;
     }
 
-    /* ===== IPHONOWSKIE OKNA MODALNE (CIEPŁY ZŁOTY TYTAN) ===== */
+    /* ===== IPHONOWSKIE OKNA MODALNE ===== */
     .ios-sheet-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(4, 5, 8, 0.78);
+      background: rgba(4, 6, 10, 0.78);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       z-index: 80;
@@ -932,16 +907,16 @@
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       border-radius: 22px;
-      border: 1.5px solid rgba(226, 204, 162, 0.46);
-      background: linear-gradient(180deg, #25221D 0%, #151412 100%);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.80), inset 0 1px 0 rgba(255, 248, 228, 0.16);
+      border: 1.5px solid rgba(214, 218, 226, 0.34);
+      background: linear-gradient(180deg, #1E2430 0%, #12161E 100%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.80), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       padding: 12px 14px 15px;
     }
     .sheet-handle {
       width: 38px;
       height: 4px;
       border-radius: 999px;
-      background: rgba(226, 204, 162, 0.36);
+      background: rgba(214, 218, 226, 0.32);
       margin: 0 auto 10px;
     }
     .sheet-head {
@@ -956,15 +931,15 @@
       font-size: 17px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: #FAF6EC;
+      color: #F7F8FA;
     }
     .sheet-close {
       width: 30px;
       height: 30px;
       border-radius: 999px;
-      border: 1px solid rgba(226, 204, 162, 0.32);
-      background: rgba(255, 248, 228, 0.06);
-      color: #E8D9BC;
+      border: 1px solid rgba(214, 218, 226, 0.28);
+      background: rgba(255, 255, 255, 0.06);
+      color: #DCE0E8;
       font-size: 14px;
       font-weight: 700;
       display: inline-flex;
@@ -978,7 +953,7 @@
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #968F82;
+      color: #8890A0;
       margin: 10px 2px 6px;
     }
     .sheet-sec-lbl:first-of-type { margin-top: 2px; }
@@ -991,7 +966,7 @@
     .sheet-field label {
       font-size: 11.5px;
       font-weight: 700;
-      color: #DDD6C8;
+      color: #D2D7E0;
       padding-left: 2px;
     }
     .sheet-input,
@@ -1000,9 +975,9 @@
       height: 42px;
       padding: 0 12px;
       border-radius: 12px;
-      border: 1px solid rgba(226, 204, 162, 0.24);
-      background: #0D0C0B;
-      color: #FAF6EC;
+      border: 1px solid rgba(214, 218, 226, 0.22);
+      background: #090C12;
+      color: #F7F8FA;
       font-family: inherit;
       font-size: 15px;
       font-weight: 600;
@@ -1040,9 +1015,9 @@
       width: 100%;
       padding: 10px 12px;
       border-radius: 13px;
-      border: 1px solid rgba(226, 204, 162, 0.20);
-      background: linear-gradient(180deg, #27241F 0%, #181613 100%);
-      color: #FAF6EC;
+      border: 1px solid rgba(214, 218, 226, 0.18);
+      background: linear-gradient(180deg, #1E2532 0%, #141923 100%);
+      color: #F7F8FA;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1052,18 +1027,18 @@
     }
     .pt-item.is-active {
       border-color: rgba(232, 204, 148, 0.72);
-      background: linear-gradient(180deg, rgba(226, 198, 146, 0.16) 0%, #1B1814 100%);
+      background: linear-gradient(180deg, rgba(226, 198, 146, 0.14) 0%, #171D28 100%);
       box-shadow: 0 0 14px rgba(216, 198, 170, 0.16);
     }
     .pt-item-name {
       font-size: 14px;
       font-weight: 700;
-      color: #FAF6EC;
+      color: #F7F8FA;
     }
     .pt-item-meta {
       font-size: 11px;
       font-weight: 500;
-      color: #A29B8E;
+      color: #969EA8;
       margin-top: 2px;
     }
     .sheet-actions {
@@ -1106,11 +1081,11 @@
     }
     .sheet-divider {
       height: 1px;
-      background: rgba(226, 204, 162, 0.14);
+      background: rgba(214, 218, 226, 0.12);
       margin: 12px 0;
     }
 
-    /* ===== SIATKA 2 KOLUMNY — RZEŹBIONE TYTANOWO-ZŁOTE KAFELKI 3D + TRAPEZOWE GNIAZDO DIODY LED (IMG_2740 / 2741) ===== */
+    /* ===== SIATKA 2 KOLUMNY — PRECYZYJNE WEKTOROWE KAFELKI 3D Z WTOPIONYM GNIAZDEM DIODY (LEWO & GÓRA) ===== */
     .machine-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1120,127 +1095,38 @@
     .machine-tile {
       position: relative;
       text-align: left;
-      padding: 15px 12px 14px 23px;
       border-radius: 15px;
-      border: 2.4px solid transparent;
-      /* Jednolite ciemne tytanowo-stalowe wnętrze z subtelnym refleksem + ciepła tytanowo-złota ramka 3D */
-      background:
-        repeating-linear-gradient(0deg, rgba(255, 248, 232, 0.010) 0px, rgba(255, 248, 232, 0.010) 1px, transparent 1px, transparent 3px) padding-box,
-        radial-gradient(95% 85% at 50% 0%, rgba(255, 246, 224, 0.048) 0%, rgba(30, 29, 27, 0) 62%) padding-box,
-        linear-gradient(180deg, #272624 0%, #1D1D1D 54%, #16171A 100%) padding-box,
-        linear-gradient(155deg, var(--tg-tile-hi) 0%, var(--tg-tile-mid) 44%, var(--tg-low) 64%, var(--tg-tile-bot) 100%) border-box;
-      box-shadow:
-        inset 0 0 0 1.8px #12110E,
-        inset 0 1.5px 0 rgba(255, 246, 224, 0.14),
-        0 6px 16px rgba(0, 0, 0, 0.48);
+      border: none;
+      background: transparent;
+      box-shadow: 0 7px 18px rgba(0, 0, 0, 0.48);
       color: var(--text);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: center;
       gap: 4px;
-      min-height: 88px;
-      overflow: hidden;
+      height: 92px;
+      overflow: visible;
       transition: transform 0.08s ease;
     }
-    /* Wewnętrzna precyzyjna obwódka oddzielona ciemnym rowkiem 1.8px (identyczna konstrukcja jak w IMG_2740/2741) */
-    .machine-tile::after {
-      content: "";
-      position: absolute;
-      inset: 2px;
-      border-radius: 10.5px;
-      border: 1px solid rgba(226, 208, 170, 0.18);
-      pointer-events: none;
-      z-index: 2;
+    .machine-tile--left {
+      padding: 14px 13px 14px 26px;
+    }
+    .machine-tile--top {
+      padding: 23px 14px 12px 17px;
     }
     .machine-tile:active { transform: scale(0.975); }
 
-    /* Miękka, regulowana poświata z lewej diody rozchodząca się w głąb kafelka (0% = brak, 100% = wyraźna) */
-    .mt-glow {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 62%;
-      pointer-events: none;
-      z-index: 1;
-    }
-    .mt-glow--to_init { background: var(--glow-init-bg); opacity: var(--glow-init-op); }
-    .mt-glow--to_read { background: var(--glow-read-bg); opacity: var(--glow-read-op); }
-    .mt-glow--read_done { background: var(--glow-done-bg); opacity: var(--glow-done-op); }
-
-    /* ===== DOKŁADNY KSZTAŁT DIODY Z IMG_2740 / 2741: ŚCIĘTY TRAPEZ W FREZOWANYM GNIEŹDZIE PO LEWEJ ===== */
-    .mt-led-socket {
-      position: absolute;
-      left: 3.5px;
-      top: 15px;
-      bottom: 15px;
-      width: 10px;
-      z-index: 4;
-      pointer-events: none;
-    }
-    .mt-led-socket--to_init { filter: var(--lamp-init-filter); }
-    .mt-led-socket--to_read { filter: var(--lamp-read-filter); }
-    .mt-led-socket--read_done { filter: var(--lamp-done-filter); }
-
-    /* Zewnętrzny metaliczny kołnierz gniazda (trapez ze ściętymi końcami pod 45°, jak w Lucky Star / Sky Carnival / Winner Time) */
-    .mt-led-housing {
-      position: absolute;
-      inset: 0;
-      clip-path: polygon(0% 0%, 100% 14%, 100% 86%, 0% 100%);
-      -webkit-clip-path: polygon(0% 0%, 100% 14%, 100% 86%, 0% 100%);
-    }
-    .mt-led-socket--to_init .mt-led-housing { background: var(--lamp-init-socket-bd); }
-    .mt-led-socket--to_read .mt-led-housing { background: var(--lamp-read-socket-bd); }
-    .mt-led-socket--read_done .mt-led-housing { background: var(--lamp-done-socket-bd); }
-
-    /* Ciemny frezowany rowek wokół samej diody */
-    .mt-led-groove {
-      position: absolute;
-      inset: 1px 1.2px 1px 0.8px;
-      background: #101113;
-      clip-path: polygon(0% 0%, 100% 13.5%, 100% 86.5%, 0% 100%);
-      -webkit-clip-path: polygon(0% 0%, 100% 13.5%, 100% 86.5%, 0% 100%);
-    }
-
-    /* Sama świecąca trapezoidalna dioda LED (jednolity nasycony kolor bez białego prześwitu!) */
-    .mt-led-bar {
-      position: absolute;
-      inset: 2px 2.2px 2px 1.6px;
-      clip-path: polygon(0% 0%, 100% 13%, 100% 87%, 0% 100%);
-      -webkit-clip-path: polygon(0% 0%, 100% 13%, 100% 87%, 0% 100%);
-    }
-    .mt-led-socket--to_init .mt-led-bar {
-      background: var(--lamp-init-bg);
-      opacity: var(--lamp-init-op);
-    }
-    .mt-led-socket--to_read .mt-led-bar {
-      background: var(--lamp-read-bg);
-      opacity: var(--lamp-read-op);
-    }
-    .mt-led-socket--read_done .mt-led-bar {
-      background: var(--lamp-done-bg);
-      opacity: var(--lamp-done-op);
-    }
-
-    /* ===== ZAZNACZONY KAFELEK — GRUBA RZEŹBIONA 3D ZŁOTA RAMKA Z ZAOKRĄGLONYMI ROGAMI (IMG_2740 WINNER TIME) ===== */
+    /* Wybrany kafelek (złota 3D ramka + złoty napis + złota wtopiona dioda — IMG_2750) */
     .machine-tile.is-selected {
-      border: 3.2px solid transparent !important;
-      background:
-        var(--sel-bg-css) padding-box,
-        var(--sel-bezel-grad) border-box !important;
-      box-shadow: var(--sel-shadow-css) !important;
-    }
-    .machine-tile.is-selected::after {
-      border-color: var(--sel-inner-bd-css);
-      border-width: 1.15px;
+      box-shadow: var(--sel-outer-shadow);
     }
     .machine-tile.is-selected .mt-name {
       color: var(--sel-title-color);
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
     }
     .machine-tile.is-selected .mt-sn {
-      color: rgba(242, 232, 208, 0.84);
+      color: var(--sel-sn-color);
     }
 
     .mt-name {
@@ -1248,8 +1134,8 @@
       z-index: 3;
       font-size: 16px;
       font-weight: 700;
-      line-height: 1.2;
-      color: #F7F4EC;
+      line-height: 1.18;
+      color: #F7F8FA;
       letter-spacing: -0.015em;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -1261,7 +1147,7 @@
       z-index: 3;
       font-size: 12px;
       font-weight: 500;
-      color: #A6A196;
+      color: #9CA3B0;
       letter-spacing: 0.01em;
       white-space: nowrap;
       overflow: hidden;
@@ -1274,8 +1160,8 @@
       padding: 22px 12px;
       font-size: 12.5px;
       color: var(--muted);
-      background: linear-gradient(180deg, #211F1B 0%, #151412 100%);
-      border: 1px dashed rgba(226, 204, 162, 0.26);
+      background: linear-gradient(180deg, #1B212C 0%, #12161E 100%);
+      border: 1px dashed rgba(214, 218, 226, 0.24);
       border-radius: 15px;
     }
 
@@ -1283,25 +1169,25 @@
       margin-top: 6px;
       padding: 8px 10px;
       border-radius: 11px;
-      background: rgba(226, 204, 162, 0.08);
-      border: 1px solid rgba(226, 204, 162, 0.24);
-      color: #E5D4B2;
+      background: rgba(223, 193, 132, 0.08);
+      border: 1px solid rgba(223, 193, 132, 0.22);
+      color: #E2D2B2;
       font-size: 11px;
       line-height: 1.35;
     }
 
-    /* ===== STAŁY DOLNY DOCK — SZCZOTKOWANY ZŁOTY TYTAN Z ZAOKRĄGLONĄ GÓRĄ + 3 RZEŹBIONE SZKLANE PRZYCISKI ===== */
+    /* ===== STAŁY DOLNY DOCK — PRZYDYMIONE SZKŁO (IMG_2749, REGULOWANE DO TYTANU IMG_2750) + 3 BARWIONE PRZYCISKI ===== */
     .select-dock-footer {
       flex: 0 0 auto;
-      background:
-        repeating-linear-gradient(0deg, rgba(255, 248, 228, 0.018) 0px, rgba(255, 248, 228, 0.018) 1px, transparent 1px, transparent 3px),
-        var(--dock-plate-bg);
-      border-top: 1.8px solid var(--dock-plate-top-bd);
+      background: var(--dock-plate-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-top: 1.5px solid var(--dock-plate-top-bd);
       border-radius: 24px 24px 0 0;
       padding: 13px 14px max(15px, calc(env(safe-area-inset-bottom, 0px) - 5px));
       box-shadow:
-        inset 0 1.5px 0 rgba(255, 248, 228, 0.36),
-        0 -10px 28px rgba(0, 0, 0, 0.70);
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 -10px 28px rgba(0, 0, 0, 0.66);
       z-index: 30;
     }
 
@@ -1330,7 +1216,7 @@
       position: absolute;
       inset: 2.5px;
       border-radius: 10.5px;
-      border: 1px solid rgba(255, 248, 232, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       pointer-events: none;
       z-index: 2;
     }
@@ -1357,7 +1243,7 @@
 
     .lc-mode-btn.green {
       background: var(--dock1-bg);
-      border: 1.8px solid var(--dock1-bd);
+      border: 1.5px solid var(--dock1-bd);
       box-shadow: var(--dock1-shadow);
       color: var(--dock1-txt);
     }
@@ -1365,7 +1251,7 @@
 
     .lc-mode-btn.amber {
       background: var(--dock2-bg);
-      border: 1.8px solid var(--dock2-bd);
+      border: 1.5px solid var(--dock2-bd);
       box-shadow: var(--dock2-shadow);
       color: var(--dock2-txt);
     }
@@ -1373,7 +1259,7 @@
 
     .lc-mode-btn.blue {
       background: var(--dock3-bg);
-      border: 1.8px solid var(--dock3-bd);
+      border: 1.5px solid var(--dock3-bd);
       box-shadow: var(--dock3-shadow);
       color: var(--dock3-txt);
     }
@@ -2527,8 +2413,9 @@
           </div>
         </div>
 
-        <!-- Wiersz 2: Karta punktu z podwójną złotą ramką (Kino Kołobrzeg · Data · [100%]) -->
+        <!-- Wiersz 2: Karta punktu z rzeźbioną srebrno-tytanową ramką 3D (SVG z zaokrąglonymi R) + wnętrze IMG_2749 -->
         <button type="button" class="point-hero-btn" id="pointSelectorBtn" aria-label="Wybierz punkt i datę">
+          <svg class="svg-frame-layer" id="venueFrameSvg" viewBox="0 0 360 82" preserveAspectRatio="none" aria-hidden="true"></svg>
           <div class="ph-left">
             <span class="ph-name" id="heroPointName">Kino Kołobrzeg</span>
             <span class="ph-date" id="heroEntryDate">12 gru 2026</span>
@@ -2538,17 +2425,19 @@
           </div>
         </button>
 
-        <!-- Wiersz 3: Przyciski Edytuj | + Automat z podwójną złotą ramką -->
+        <!-- Wiersz 3: Przyciski Edytuj | + Automat z rzeźbioną srebrno-tytanową ramką 3D (SVG, zaokrąglone R) -->
         <div class="top-action-row">
           <button type="button" class="metal-btn" id="openEditMachineBtn">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="svg-frame-layer" id="editFrameSvg" viewBox="0 0 176 45" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"></path>
               <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
             </svg>
             <span>Edytuj</span>
           </button>
           <button type="button" class="metal-btn" id="openAddMachineBtn">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="svg-frame-layer" id="addFrameSvg" viewBox="0 0 176 45" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
               <line x1="12" y1="5" x2="12" y2="19"></line>
               <line x1="5" y1="12" x2="19" y2="12"></line>
             </svg>
@@ -2573,7 +2462,7 @@
         </div>
       </header>
 
-      <!-- Studio personalizacji pod ⚙ (24 kolory: 8 żółtych/złotych, 8 zielonych, 8 stal/nieb/rubin + realna poświata) -->
+      <!-- Przestronne, wygodne pod palec studio personalizacji pod ⚙ -->
       <div class="pref-drawer hidden" id="prefDrawer">
         <div class="drawer-tabs" id="drawerTabs">
           <button type="button" data-dtab="lamps" class="is-on">Lampki</button>
@@ -2582,7 +2471,7 @@
           <button type="button" data-dtab="layout">Układ</button>
         </div>
 
-        <!-- Zakładka 1: 3 pionowe diody statusu (24 kolory, WŁ/WYŁ, jednolita jasność + realna poświata 0–100%) -->
+        <!-- Zakładka 1: Lampki statusu (wybór statusu, WŁ/WYŁ, pozycja Połowa/Lewo/Góra, 24 kolory, przestronne suwaki) -->
         <div class="drawer-pane" id="paneLamps">
           <div class="st-edit-bar">
             <div class="mini-seg" id="lampEditSeg">
@@ -2593,78 +2482,117 @@
             <button type="button" class="onoff-pill" id="lampToggleOnBtn">Dioda: WŁ</button>
           </div>
 
-          <div class="swatch-strip" id="lampColorSwatches"></div>
-          <div class="sw-caption-row">
-            <span>Kolor: <strong id="lampColorName">Stalowy Chłodny</strong></span>
-            <span>Jednolity rdzeń · 24 kolory</span>
+          <div class="pref-block">
+            <span class="pref-lbl">Wtopienie lampki w ramkę</span>
+            <div class="mini-seg" id="lampPosSeg">
+              <button type="button" data-lpos="half" class="is-on">Połowa (L + G)</button>
+              <button type="button" data-lpos="left">Z lewej</button>
+              <button type="button" data-lpos="top">U góry</button>
+            </div>
           </div>
 
-          <div class="br-row">
-            <span class="br-lbl">Jasność diody</span>
-            <input type="range" class="br-slider" id="slLampLed" min="15" max="100" step="5" value="85">
-            <span class="br-val" id="valLampLed">85%</span>
+          <div class="swatch-box">
+            <div class="swatch-strip" id="lampColorSwatches"></div>
+            <div class="sw-caption-row">
+              <span>Kolor: <strong id="lampColorName">Kanarkowy Żółty</strong></span>
+              <span>Jednolity rdzeń · 24 kolory</span>
+            </div>
           </div>
-          <div class="br-row">
-            <span class="br-lbl">Poświata diody</span>
+
+          <div class="br-card">
+            <div class="br-head">
+              <span class="br-lbl">Jasność diody</span>
+              <span class="br-val" id="valLampLed">90%</span>
+            </div>
+            <input type="range" class="br-slider" id="slLampLed" min="15" max="100" step="5" value="90">
+          </div>
+
+          <div class="br-card">
+            <div class="br-head">
+              <span class="br-lbl">Poświata diody</span>
+              <span class="br-val" id="valLampGlow">35%</span>
+            </div>
             <input type="range" class="br-slider" id="slLampGlow" min="0" max="100" step="5" value="35">
-            <span class="br-val" id="valLampGlow">35%</span>
           </div>
         </div>
 
-        <!-- Zakładka 2: Wybrane pole (24 kolory w tym Szampańskie Złoto i Stalowy + 3 niezależne suwaki) -->
+        <!-- Zakładka 2: Zaznaczony kafelek (24 kolory + szeroko rozstawione suwaki ramki, poświaty i wnętrza) -->
         <div class="drawer-pane hidden" id="paneSel">
-          <div class="swatch-strip" id="selColorSwatches"></div>
-          <div class="sw-caption-row">
-            <span>Zaznaczenie: <strong id="selColorName">Szampańskie Złoto</strong></span>
-            <span>Wnętrze 0% = czysty tytan</span>
+          <div class="swatch-box">
+            <div class="swatch-strip" id="selColorSwatches"></div>
+            <div class="sw-caption-row">
+              <span>Zaznaczenie: <strong id="selColorName">Szampańskie Złoto</strong></span>
+              <span>Dioda + napis w tym kolorze</span>
+            </div>
           </div>
 
-          <div class="br-row">
-            <span class="br-lbl">Jasność ramki</span>
+          <div class="br-card">
+            <div class="br-head">
+              <span class="br-lbl">Jasność ramki aktywnej</span>
+              <span class="br-val" id="valSelBorder">85%</span>
+            </div>
             <input type="range" class="br-slider" id="slSelBorder" min="20" max="100" step="5" value="85">
-            <span class="br-val" id="valSelBorder">85%</span>
           </div>
-          <div class="br-row">
-            <span class="br-lbl">Poświata ramki</span>
+
+          <div class="br-card">
+            <div class="br-head">
+              <span class="br-lbl">Poświata ramki aktywnej</span>
+              <span class="br-val" id="valSelGlow">35%</span>
+            </div>
             <input type="range" class="br-slider" id="slSelGlow" min="0" max="100" step="5" value="35">
-            <span class="br-val" id="valSelGlow">35%</span>
           </div>
-          <div class="br-row">
-            <span class="br-lbl">Poświata wnętrza</span>
+
+          <div class="br-card">
+            <div class="br-head">
+              <span class="br-lbl">Poświata wnętrza aktywnego</span>
+              <span class="br-val" id="valSelFill">20%</span>
+            </div>
             <input type="range" class="br-slider" id="slSelFill" min="0" max="100" step="5" value="20">
-            <span class="br-val" id="valSelFill">20%</span>
           </div>
         </div>
 
-        <!-- Zakładka 3: Kropka Dźwięk, ramki tytanowe, jasność dolnej tacki i kolory dolnych przycisków -->
+        <!-- Zakładka 3: Góra / Dół (przestronne suwaki + palety dolnych ikon + kolor kropki Dźwięk) -->
         <div class="drawer-pane hidden" id="paneChrome">
-          <div class="br-row">
-            <span class="br-lbl">Poświata „Dźwięk”</span>
+          <div class="br-card">
+            <div class="br-head">
+              <span class="br-lbl">Poświata kropki „Dźwięk”</span>
+              <span class="br-val" id="valSoundGlow">25%</span>
+            </div>
             <input type="range" class="br-slider" id="slSoundGlow" min="0" max="100" step="5" value="25">
-            <span class="br-val" id="valSoundGlow">25%</span>
           </div>
-          <div class="br-row">
-            <span class="br-lbl">Poświata dolnych</span>
+
+          <div class="br-card">
+            <div class="br-head">
+              <span class="br-lbl">Poświata dolnych przycisków</span>
+              <span class="br-val" id="valDockGlow">25%</span>
+            </div>
             <input type="range" class="br-slider" id="slDockGlow" min="0" max="100" step="5" value="25">
-            <span class="br-val" id="valDockGlow">25%</span>
           </div>
-          <div class="br-row">
-            <span class="br-lbl">Złoto ramek</span>
-            <input type="range" class="br-slider" id="slGoldBorder" min="25" max="100" step="5" value="75">
-            <span class="br-val" id="valGoldBorder">75%</span>
+
+          <div class="br-card">
+            <div class="br-head">
+              <span class="br-lbl">Jasność srebrnych ramek</span>
+              <span class="br-val" id="valGoldBorder">80%</span>
+            </div>
+            <input type="range" class="br-slider" id="slGoldBorder" min="30" max="100" step="5" value="80">
           </div>
-          <div class="br-row">
-            <span class="br-lbl">Jasność tacki</span>
-            <input type="range" class="br-slider" id="slDockPlate" min="0" max="100" step="5" value="75">
-            <span class="br-val" id="valDockPlate">75%</span>
+
+          <div class="br-card">
+            <div class="br-head">
+              <span class="br-lbl">Dolna tacka (szkło → tytan)</span>
+              <span class="br-val" id="valDockPlate">15%</span>
+            </div>
+            <input type="range" class="br-slider" id="slDockPlate" min="0" max="100" step="5" value="15">
           </div>
-          <div class="pref-row" style="gap:7px;">
-            <span class="pref-lbl">Dolne ikony</span>
-            <div class="dock-preset-row" id="dockPresetRow" style="flex:1 1 auto;"></div>
+
+          <div class="pref-block">
+            <span class="pref-lbl">Kolorystyka dolnych przycisków</span>
+            <div class="dock-preset-row" id="dockPresetRow"></div>
           </div>
-          <div class="pref-row" style="gap:7px;">
-            <span class="pref-lbl">Kropka Dźwięk</span>
-            <div class="mini-seg" id="soundColorSeg" style="flex:1 1 auto;">
+
+          <div class="pref-block">
+            <span class="pref-lbl">Kolor kropki „Dźwięk: WŁ”</span>
+            <div class="mini-seg" id="soundColorSeg">
               <button type="button" data-sc="sel">Zazn.</button>
               <button type="button" data-sc="steel_light">Stal</button>
               <button type="button" data-sc="gold_champ">Złoto</button>
@@ -2674,10 +2602,10 @@
           </div>
         </div>
 
-        <!-- Zakładka 4: Układ kart, akcje okresu, reset i kopiowanie ustawień -->
+        <!-- Zakładka 4: Układ kart ekranu 2, akcje okresu, reset i kopiowanie -->
         <div class="drawer-pane hidden" id="paneLayout">
-          <div class="pref-row">
-            <span class="pref-lbl">Układ kart</span>
+          <div class="pref-block">
+            <span class="pref-lbl">Układ kart odczytu</span>
             <div class="seg" id="segViews">
               <button type="button" data-view="grouped">Gotówka/Nagr.</button>
               <button type="button" data-view="list">Lista 1→2</button>
@@ -3107,7 +3035,7 @@
           id: "kolobrzeg",
           name: "Kino Kołobrzeg",
           share: 100,
-          machines: buildFleetFromDef(KOLOBRZEG_DEFAULT_FLEET, { 1: "to_read", 2: "to_read", 3: "read_done", 8: "read_done", 10: "to_read" })
+          machines: buildFleetFromDef(KOLOBRZEG_DEFAULT_FLEET, { 1: "to_read", 2: "to_init", 3: "read_done", 4: "to_read", 5: "read_done", 6: "to_init", 7: "to_read", 8: "read_done", 10: "to_read" })
         },
         {
           id: "pobierowo",
@@ -3256,32 +3184,34 @@
 
       function defaultVisualConfig() {
         return {
+          lampPos: "half", // "half" (połowa z lewej, połowa u góry) | "left" | "top"
           lamps: {
-            init: { on: true, color: "steel_cool", led: 80, glow: 15 },
-            read: { on: true, color: "yel_canary", led: 90, glow: 35 },
-            done: { on: true, color: "green_em",   led: 92, glow: 40 }
+            init: { on: true, color: "steel_cool", led: 82, glow: 20 },
+            read: { on: true, color: "yel_canary", led: 92, glow: 35 },
+            done: { on: true, color: "green_em",   led: 94, glow: 42 }
           },
           sel: {
             color: "gold_champ",
-            border: 85,
-            glow: 35,
+            border: 88,
+            glow: 38,
             fill: 20
           },
           soundColor: "sel",
           soundGlow: 25,
           dockPreset: "classic",
           dockGlow: 25,
-          dockPlate: 75,
-          goldBorder: 75
+          dockPlate: 15, // domyślnie ciemne przydymione szkło z IMG_2749 (suwakiem aż do jasnego tytanu IMG_2750)
+          goldBorder: 82
         };
       }
 
       function loadVisualConfig() {
         var def = defaultVisualConfig();
         try {
-          var raw = localStorage.getItem("lc_visual_studio_v4");
+          var raw = localStorage.getItem("lc_visual_studio_v5");
           if (!raw) return def;
           var p = JSON.parse(raw);
+          if (p && (p.lampPos === "half" || p.lampPos === "left" || p.lampPos === "top")) def.lampPos = p.lampPos;
           if (p && p.lamps) {
             ["init", "read", "done"].forEach(function (k) {
               var s = p.lamps[k];
@@ -3303,7 +3233,7 @@
           if (typeof p.dockPreset === "string") def.dockPreset = p.dockPreset;
           if (Number.isFinite(Number(p.dockGlow))) def.dockGlow = Math.max(0, Math.min(100, Number(p.dockGlow)));
           if (Number.isFinite(Number(p.dockPlate))) def.dockPlate = Math.max(0, Math.min(100, Number(p.dockPlate)));
-          if (Number.isFinite(Number(p.goldBorder))) def.goldBorder = Math.max(25, Math.min(100, Number(p.goldBorder)));
+          if (Number.isFinite(Number(p.goldBorder))) def.goldBorder = Math.max(30, Math.min(100, Number(p.goldBorder)));
         } catch (e) {}
         return def;
       }
@@ -3311,6 +3241,10 @@
       function rgbaStr(rgb, a) {
         var cl = Math.max(0, Math.min(1, a));
         return "rgba(" + rgb[0] + ", " + rgb[1] + ", " + rgb[2] + ", " + cl.toFixed(3) + ")";
+      }
+
+      function rgbCss(rgb) {
+        return "rgb(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ")";
       }
 
       function lerp(a, b, t) {
@@ -3321,7 +3255,7 @@
         return [
           lerp(rgb[0], 255, amt),
           lerp(rgb[1], 252, amt),
-          lerp(rgb[2], 240, amt)
+          lerp(rgb[2], 242, amt)
         ];
       }
 
@@ -3333,116 +3267,302 @@
         ];
       }
 
-      // Silnik wizualny 3D Tytanowe Złoto + Trapezowe diody LED (jednolity rdzeń bez białego prześwitu + realna poświata)
+      // Decyzja o wtopieniu diody dla konkretnego indeksu (połowa z lewej, połowa u góry — pierwsze 2 rzędy lewo, kolejne 2 góra, reszta po połowie!)
+      function getTileLampMode(idx) {
+        var pos = (state.vis && state.vis.lampPos) || "half";
+        if (pos === "left" || pos === "top") return pos;
+        // W pierwszych 6 widocznych kafelkach: rząd 1 i 2 (0..3) = z lewej, rząd 3 i 4 (4..7) = u góry; dalej grupy po 2 rzędy (10 lewo, 9 góra)
+        return (Math.floor(idx / 4) % 2 === 0) ? "left" : "top";
+      }
+
+      // Wektorowa, rzeźbiona ramka 3D z gładkimi promieniami R dla górnej karty (360x82) i przycisków Edytuj/+Automat (176x45)
+      function buildMetallicFrameSvgContent(uid, w, h, rx, bezelW, grooveW, silverBright) {
+        var s = 0.45 + 0.55 * silverBright;
+        var cHi   = "rgb(" + Math.round(234 * s) + "," + Math.round(233 * s) + "," + Math.round(229 * s) + ")";
+        var cMid  = "rgb(" + Math.round(166 * s) + "," + Math.round(166 * s) + "," + Math.round(162 * s) + ")";
+        var cDark = "rgb(" + Math.round(88 * s)  + "," + Math.round(90 * s)  + "," + Math.round(96 * s)  + ")";
+        var cBot  = "rgb(" + Math.round(196 * s) + "," + Math.round(195 * s) + "," + Math.round(190 * s) + ")";
+        var cIn   = "rgba(218, 222, 230, " + (0.28 + 0.34 * silverBright).toFixed(2) + ")";
+
+        var gx = bezelW, gy = bezelW, gw = w - 2 * bezelW, gh = h - 2 * bezelW, gr = Math.max(4, rx - bezelW + 0.8);
+        var ix = bezelW + grooveW, iy = bezelW + grooveW, iw = w - 2 * ix, ih = h - 2 * iy, ir = Math.max(3, gr - grooveW);
+
+        return '<defs>' +
+          '<linearGradient id="mbz_' + uid + '" x1="0" y1="0" x2="1" y2="1">' +
+            '<stop offset="0%" stop-color="' + cHi + '"/>' +
+            '<stop offset="20%" stop-color="' + cMid + '"/>' +
+            '<stop offset="48%" stop-color="' + cDark + '"/>' +
+            '<stop offset="76%" stop-color="' + cBot + '"/>' +
+            '<stop offset="100%" stop-color="' + cMid + '"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="mtop_' + uid + '" x1="0" y1="0" x2="1" y2="0">' +
+            '<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>' +
+            '<stop offset="28%" stop-color="#FFFFFF" stop-opacity="' + (0.42 * s).toFixed(2) + '"/>' +
+            '<stop offset="52%" stop-color="#FFFFFF" stop-opacity="' + (0.14 * s).toFixed(2) + '"/>' +
+            '<stop offset="82%" stop-color="#FFFFFF" stop-opacity="' + (0.28 * s).toFixed(2) + '"/>' +
+            '<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="mint_' + uid + '" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#222933"/>' +
+            '<stop offset="52%" stop-color="#1A2029"/>' +
+            '<stop offset="100%" stop-color="#141922"/>' +
+          '</linearGradient>' +
+        '</defs>' +
+        // Zewnętrzna fazowana srebrno-tytanowa ramka 3D z promieniem R
+        '<rect x="0.6" y="0.6" width="' + (w - 1.2).toFixed(1) + '" height="' + (h - 1.2).toFixed(1) + '" rx="' + rx.toFixed(1) + '" fill="url(#mbz_' + uid + ')" stroke="rgba(255,255,255,0.28)" stroke-width="0.7"/>' +
+        // Subtelny blik na górnej fazie metalu
+        '<rect x="1.2" y="1.1" width="' + (w - 2.4).toFixed(1) + '" height="' + (bezelW - 0.6).toFixed(1) + '" rx="' + (rx * 0.6).toFixed(1) + '" fill="url(#mtop_' + uid + ')"/>' +
+        // Ciemny frezowany rowek oddzielający zewnętrzną fazę od wnętrza
+        '<rect x="' + gx.toFixed(1) + '" y="' + gy.toFixed(1) + '" width="' + gw.toFixed(1) + '" height="' + gh.toFixed(1) + '" rx="' + gr.toFixed(1) + '" fill="#0D1016"/>' +
+        // Wnętrze IMG_2749 (gładki ciemny grafitowo-granatowy gradient) + wyraźna wewnętrzna metaliczna obwódka
+        '<rect x="' + ix.toFixed(1) + '" y="' + iy.toFixed(1) + '" width="' + iw.toFixed(1) + '" height="' + ih.toFixed(1) + '" rx="' + ir.toFixed(1) + '" fill="url(#mint_' + uid + ')" stroke="' + cIn + '" stroke-width="1.15"/>';
+      }
+
+      // Wektorowy kafelek automatu (176x92): zaokrąglona 3D ramka (srebro lub złoto IMG_2750) + wtopione gniazdo diody (lewo lub góra) + wnętrze IMG_2749!
+      function buildTileSvgMarkup(uid, mode, isSelected, stKey) {
+        var w = 176, h = 92, R = 15;
+        var v = state.vis;
+        var silverBright = v.goldBorder / 100;
+
+        // Zgodnie z punktem 4: na zaznaczonym kafelku ramka, napis ORAZ wtopiona dioda przyjmują kolor zaznaczenia (domyślnie Złoto IMG_2750)
+        var selPal = getPaletteItem(v.sel.color);
+        var sb = v.sel.border / 100;
+        var sg = v.sel.glow / 100;
+        var sf = v.sel.fill / 100;
+
+        var stMap = stKey === "read_done" ? "done" : (stKey === "to_read" ? "read" : "init");
+        var lCfg = v.lamps[stMap];
+        var ledPal = isSelected ? selPal : getPaletteItem(lCfg.color);
+        var ledOn  = isSelected ? true : lCfg.on;
+        var ledOp  = isSelected ? Math.min(1, 0.72 + 0.28 * sb) : (lCfg.on ? (lCfg.led / 100) : 0.70);
+        var ledGl  = isSelected ? Math.max(0.28, sg) : (lCfg.on ? (lCfg.glow / 100) : 0);
+
+        // Grubość ramki (wyraźna, rzeźbiona 3D z IMG_2747/2750; na wybranym kafelku złota jeszcze pełniejsza!)
+        var bw = isSelected ? 4.4 : 3.2;
+        var gw = 1.6;
+        var inset = bw + gw + 0.8; // linia wewnętrznej metalicznej obwódki
+        var ri = Math.max(4.5, R - inset + 1.4);
+
+        var x0 = inset, y0 = inset, x1 = w - inset, y1 = h - inset;
+        var innerPath = "", cradleAccent = "", ledSlotBg = "", ledBar = "", ledGlowEl = "";
+
+        if (mode === "left") {
+          // Wtopione pionowe gniazdo po lewej: wewnętrzna linia ramki płynnie wygina się do środka i obrysowuje diodę!
+          var bayX = x0 + 7.2;
+          var by0 = 19.0, by1 = h - 19.0, ramp = 7.5;
+          innerPath =
+            "M " + (x0 + ri).toFixed(2) + "," + y0.toFixed(2) +
+            " L " + (x1 - ri).toFixed(2) + "," + y0.toFixed(2) +
+            " A " + ri.toFixed(2) + "," + ri.toFixed(2) + " 0 0 1 " + x1.toFixed(2) + "," + (y0 + ri).toFixed(2) +
+            " L " + x1.toFixed(2) + "," + (y1 - ri).toFixed(2) +
+            " A " + ri.toFixed(2) + "," + ri.toFixed(2) + " 0 0 1 " + (x1 - ri).toFixed(2) + "," + y1.toFixed(2) +
+            " L " + (x0 + ri).toFixed(2) + "," + y1.toFixed(2) +
+            " A " + ri.toFixed(2) + "," + ri.toFixed(2) + " 0 0 1 " + x0.toFixed(2) + "," + (y1 - ri).toFixed(2) +
+            " L " + x0.toFixed(2) + "," + (by1 + ramp).toFixed(2) +
+            " C " + x0.toFixed(2) + "," + (by1 + 2.4).toFixed(2) + " " + bayX.toFixed(2) + "," + (by1 + 2.4).toFixed(2) + " " + bayX.toFixed(2) + "," + (by1 - 2.6).toFixed(2) +
+            " L " + bayX.toFixed(2) + "," + (by0 + 2.6).toFixed(2) +
+            " C " + bayX.toFixed(2) + "," + (by0 - 2.4).toFixed(2) + " " + x0.toFixed(2) + "," + (by0 - 2.4).toFixed(2) + " " + x0.toFixed(2) + "," + (by0 - ramp).toFixed(2) +
+            " L " + x0.toFixed(2) + "," + (y0 + ri).toFixed(2) +
+            " A " + ri.toFixed(2) + "," + ri.toFixed(2) + " 0 0 1 " + (x0 + ri).toFixed(2) + "," + y0.toFixed(2) + " Z";
+
+          // Subtelny kolorowy refleks na samej metalicznej krawędzi kołyski obok diody
+          cradleAccent =
+            "M " + x0.toFixed(2) + "," + (by1 + ramp - 1).toFixed(2) +
+            " C " + x0.toFixed(2) + "," + (by1 + 2.4).toFixed(2) + " " + bayX.toFixed(2) + "," + (by1 + 2.4).toFixed(2) + " " + bayX.toFixed(2) + "," + (by1 - 2.6).toFixed(2) +
+            " L " + bayX.toFixed(2) + "," + (by0 + 2.6).toFixed(2) +
+            " C " + bayX.toFixed(2) + "," + (by0 - 2.4).toFixed(2) + " " + x0.toFixed(2) + "," + (by0 - 2.4).toFixed(2) + " " + x0.toFixed(2) + "," + (by0 - ramp + 1).toFixed(2);
+
+          var lx = x0 - 0.5, lw = 4.6, ly = by0 + 1.0, lh = (by1 - by0) - 2.0;
+          ledSlotBg = '<rect x="' + (lx - 1.1).toFixed(2) + '" y="' + (ly - 1.6).toFixed(2) + '" width="' + (lw + 2.2).toFixed(2) + '" height="' + (lh + 3.2).toFixed(2) + '" rx="3.0" fill="#0A0C11"/>';
+          ledBar = '<rect x="' + lx.toFixed(2) + '" y="' + ly.toFixed(2) + '" width="' + lw.toFixed(2) + '" height="' + lh.toFixed(2) + '" rx="2.3" fill="url(#tled_' + uid + ')" opacity="' + ledOp.toFixed(2) + '"/>';
+          if (ledGl > 0.005) {
+            var rxG = (18 + 38 * ledGl).toFixed(1);
+            var ryG = (24 + 16 * ledGl).toFixed(1);
+            ledGlowEl = '<ellipse cx="' + (lx + 2.4).toFixed(1) + '" cy="' + (h / 2).toFixed(1) + '" rx="' + rxG + '" ry="' + ryG + '" fill="url(#tglw_' + uid + ')"/>';
+          }
+        } else {
+          // Wtopione poziome gniazdo u góry: proporcjonalna długość (78px ze 176px, centralnie u góry), płynnie wyprofilowana w górnej ramce!
+          var bayY = y0 + 6.8;
+          var bx0 = 49.0, bx1 = w - 49.0, rampT = 8.0;
+          innerPath =
+            "M " + (x0 + ri).toFixed(2) + "," + y0.toFixed(2) +
+            " L " + (bx0 - rampT).toFixed(2) + "," + y0.toFixed(2) +
+            " C " + (bx0 - 2.4).toFixed(2) + "," + y0.toFixed(2) + " " + (bx0 - 2.4).toFixed(2) + "," + bayY.toFixed(2) + " " + (bx0 + 2.8).toFixed(2) + "," + bayY.toFixed(2) +
+            " L " + (bx1 - 2.8).toFixed(2) + "," + bayY.toFixed(2) +
+            " C " + (bx1 + 2.4).toFixed(2) + "," + bayY.toFixed(2) + " " + (bx1 + 2.4).toFixed(2) + "," + y0.toFixed(2) + " " + (bx1 + rampT).toFixed(2) + "," + y0.toFixed(2) +
+            " L " + (x1 - ri).toFixed(2) + "," + y0.toFixed(2) +
+            " A " + ri.toFixed(2) + "," + ri.toFixed(2) + " 0 0 1 " + x1.toFixed(2) + "," + (y0 + ri).toFixed(2) +
+            " L " + x1.toFixed(2) + "," + (y1 - ri).toFixed(2) +
+            " A " + ri.toFixed(2) + "," + ri.toFixed(2) + " 0 0 1 " + (x1 - ri).toFixed(2) + "," + y1.toFixed(2) +
+            " L " + (x0 + ri).toFixed(2) + "," + y1.toFixed(2) +
+            " A " + ri.toFixed(2) + "," + ri.toFixed(2) + " 0 0 1 " + x0.toFixed(2) + "," + (y1 - ri).toFixed(2) +
+            " L " + x0.toFixed(2) + "," + (y0 + ri).toFixed(2) +
+            " A " + ri.toFixed(2) + "," + ri.toFixed(2) + " 0 0 1 " + (x0 + ri).toFixed(2) + "," + y0.toFixed(2) + " Z";
+
+          cradleAccent =
+            "M " + (bx0 - rampT + 1).toFixed(2) + "," + y0.toFixed(2) +
+            " C " + (bx0 - 2.4).toFixed(2) + "," + y0.toFixed(2) + " " + (bx0 - 2.4).toFixed(2) + "," + bayY.toFixed(2) + " " + (bx0 + 2.8).toFixed(2) + "," + bayY.toFixed(2) +
+            " L " + (bx1 - 2.8).toFixed(2) + "," + bayY.toFixed(2) +
+            " C " + (bx1 + 2.4).toFixed(2) + "," + bayY.toFixed(2) + " " + (bx1 + 2.4).toFixed(2) + "," + y0.toFixed(2) + " " + (bx1 + rampT - 1).toFixed(2) + "," + y0.toFixed(2);
+
+          var tx = bx0 + 1.0, tw = (bx1 - bx0) - 2.0, ty = y0 - 0.5, th = 4.4;
+          ledSlotBg = '<rect x="' + (tx - 1.6).toFixed(2) + '" y="' + (ty - 1.1).toFixed(2) + '" width="' + (tw + 3.2).toFixed(2) + '" height="' + (th + 2.2).toFixed(2) + '" rx="3.0" fill="#0A0C11"/>';
+          ledBar = '<rect x="' + tx.toFixed(2) + '" y="' + ty.toFixed(2) + '" width="' + tw.toFixed(2) + '" height="' + th.toFixed(2) + '" rx="2.2" fill="url(#tled_' + uid + ')" opacity="' + ledOp.toFixed(2) + '"/>';
+          if (ledGl > 0.005) {
+            var rxGT = (34 + 28 * ledGl).toFixed(1);
+            var ryGT = (14 + 24 * ledGl).toFixed(1);
+            ledGlowEl = '<ellipse cx="' + (w / 2).toFixed(1) + '" cy="' + (ty + 2.2).toFixed(1) + '" rx="' + rxGT + '" ry="' + ryGT + '" fill="url(#tglw_' + uid + ')"/>';
+          }
+        }
+
+        // Gradient zewnętrznej rzeźbionej ramki 3D: złoto/kolor zaznaczenia vs chłodny srebrny tytan IMG_2750
+        var bzStops = "", innerStroke = "", topGlint = "";
+        if (isSelected) {
+          var sHi   = mixWithWhite(selPal.rgb, 0.55);
+          var sMain = mixWithWhite(selPal.rgb, 0.14);
+          var sDark = darkenRgb(selPal.rgb, 0.50);
+          var opB   = (0.35 + 0.65 * sb).toFixed(2);
+          bzStops =
+            '<stop offset="0%" stop-color="' + rgbCss(sHi) + '" stop-opacity="' + opB + '"/>' +
+            '<stop offset="20%" stop-color="' + rgbCss(sMain) + '" stop-opacity="' + opB + '"/>' +
+            '<stop offset="46%" stop-color="' + rgbCss(sDark) + '" stop-opacity="' + opB + '"/>' +
+            '<stop offset="76%" stop-color="' + rgbCss(sMain) + '" stop-opacity="' + opB + '"/>' +
+            '<stop offset="90%" stop-color="' + rgbCss(sHi) + '" stop-opacity="' + opB + '"/>' +
+            '<stop offset="100%" stop-color="' + rgbCss(sDark) + '" stop-opacity="' + opB + '"/>';
+          innerStroke = rgbaStr(sHi, 0.34 + 0.44 * sb);
+          topGlint = rgbaStr(sHi, 0.55 * sb);
+        } else {
+          var ss = 0.48 + 0.52 * silverBright;
+          var gHi   = "rgb(" + Math.round(226 * ss) + "," + Math.round(226 * ss) + "," + Math.round(223 * ss) + ")";
+          var gMid  = "rgb(" + Math.round(158 * ss) + "," + Math.round(159 * ss) + "," + Math.round(158 * ss) + ")";
+          var gDark = "rgb(" + Math.round(82 * ss)  + "," + Math.round(84 * ss)  + "," + Math.round(90 * ss)  + ")";
+          var gBot  = "rgb(" + Math.round(190 * ss) + "," + Math.round(190 * ss) + "," + Math.round(186 * ss) + ")";
+          bzStops =
+            '<stop offset="0%" stop-color="' + gHi + '"/>' +
+            '<stop offset="22%" stop-color="' + gMid + '"/>' +
+            '<stop offset="50%" stop-color="' + gDark + '"/>' +
+            '<stop offset="78%" stop-color="' + gBot + '"/>' +
+            '<stop offset="100%" stop-color="' + gMid + '"/>';
+          innerStroke = "rgba(182, 188, 198, " + (0.28 + 0.34 * silverBright).toFixed(2) + ")";
+          topGlint = "rgba(255, 255, 255, " + (0.36 * ss).toFixed(2) + ")";
+        }
+
+        // Gradient samej diody (JEDNOLITY nasycony kolor bez białego prześwitu w środku!)
+        var ledGradDir = (mode === "left") ? 'x1="0" y1="0" x2="0" y2="1"' : 'x1="0" y1="0" x2="1" y2="0"';
+        var ledStops = ledOn
+          ? '<stop offset="0%" stop-color="' + ledPal.edge + '"/>' +
+            '<stop offset="20%" stop-color="' + ledPal.hex + '"/>' +
+            '<stop offset="50%" stop-color="' + ledPal.mid + '"/>' +
+            '<stop offset="80%" stop-color="' + ledPal.hex + '"/>' +
+            '<stop offset="100%" stop-color="' + ledPal.edge + '"/>'
+          : '<stop offset="0%" stop-color="#1E2128"/><stop offset="50%" stop-color="#292D36"/><stop offset="100%" stop-color="#1E2128"/>';
+
+        var selFillEl = "";
+        if (isSelected && sf > 0.005) {
+          selFillEl = '<ellipse cx="88" cy="88" rx="86" ry="38" fill="url(#tsfill_' + uid + ')"/>';
+        }
+
+        // Miękki kolorowy refleks na metalicznym brzegu gniazda diody (łączy diodę optycznie z ramką!)
+        var cradleGlowStroke = (ledOn && ledGl > 0.02)
+          ? '<path d="' + cradleAccent + '" fill="none" stroke="' + rgbaStr(ledPal.rgb, 0.45 + 0.45 * ledGl) + '" stroke-width="1.35" stroke-linecap="round"/>'
+          : '';
+
+        return '<svg class="svg-frame-layer" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true">' +
+          '<defs>' +
+            '<linearGradient id="tbg_' + uid + '" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#1F2630"/>' +
+              '<stop offset="52%" stop-color="#191F28"/>' +
+              '<stop offset="100%" stop-color="#141821"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="tbz_' + uid + '" x1="0" y1="0" x2="1" y2="1">' + bzStops + '</linearGradient>' +
+            '<linearGradient id="tlin_' + uid + '" x1="0" y1="0" x2="1" y2="0">' +
+              '<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>' +
+              '<stop offset="32%" stop-color="' + topGlint + '"/>' +
+              '<stop offset="72%" stop-color="' + topGlint + '" stop-opacity="0.35"/>' +
+              '<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="tled_' + uid + '" ' + ledGradDir + '>' + ledStops + '</linearGradient>' +
+            '<radialGradient id="tglw_' + uid + '">' +
+              '<stop offset="0%" stop-color="' + ledPal.mid + '" stop-opacity="' + (0.62 * ledGl).toFixed(2) + '"/>' +
+              '<stop offset="45%" stop-color="' + ledPal.hex + '" stop-opacity="' + (0.24 * ledGl).toFixed(2) + '"/>' +
+              '<stop offset="100%" stop-color="' + ledPal.hex + '" stop-opacity="0"/>' +
+            '</radialGradient>' +
+            (isSelected && sf > 0.005
+              ? '<radialGradient id="tsfill_' + uid + '"><stop offset="0%" stop-color="' + selPal.mid + '" stop-opacity="' + (0.34 * sf).toFixed(2) + '"/><stop offset="60%" stop-color="' + selPal.hex + '" stop-opacity="' + (0.10 * sf).toFixed(2) + '"/><stop offset="100%" stop-color="' + selPal.hex + '" stop-opacity="0"/></radialGradient>'
+              : '') +
+            '<clipPath id="tclp_' + uid + '"><path d="' + innerPath + '"/></clipPath>' +
+          '</defs>' +
+          // 1. Zewnętrzna rzeźbiona ramka 3D z promieniem R
+          '<rect x="0.6" y="0.6" width="' + (w - 1.2).toFixed(1) + '" height="' + (h - 1.2).toFixed(1) + '" rx="' + R + '" fill="url(#tbz_' + uid + ')" stroke="rgba(255,255,255,0.24)" stroke-width="0.65"/>' +
+          // 2. Blik na górnej krawędzi fazy 3D
+          '<rect x="1.5" y="1.0" width="' + (w - 3.0).toFixed(1) + '" height="' + (bw - 0.8).toFixed(1) + '" rx="' + (R * 0.55).toFixed(1) + '" fill="url(#tlin_' + uid + ')"/>' +
+          // 3. Ciemny frezowany rowek między zewnętrzną a wewnętrzną ramką
+          '<rect x="' + bw.toFixed(1) + '" y="' + bw.toFixed(1) + '" width="' + (w - 2 * bw).toFixed(1) + '" height="' + (h - 2 * bw).toFixed(1) + '" rx="' + (R - bw + 0.8).toFixed(1) + '" fill="#0C0F15"/>' +
+          // 4. Gładkie ciemne wnętrze IMG_2749 + poświata diody + ew. poświata wnętrza (przycięte do obrysu wewnętrznego)
+          '<g clip-path="url(#tclp_' + uid + ')">' +
+            '<path d="' + innerPath + '" fill="url(#tbg_' + uid + ')"/>' +
+            selFillEl +
+            ledGlowEl +
+          '</g>' +
+          // 5. Ciągła wewnętrzna metaliczna linia obrysowująca wyprofilowane gniazdo diody
+          '<path d="' + innerPath + '" fill="none" stroke="' + innerStroke + '" stroke-width="1.2"/>' +
+          cradleGlowStroke +
+          // 6. Ciemne gniazdo + jednolita świecąca dioda LED
+          ledSlotBg +
+          ledBar +
+        '</svg>';
+      }
+
+      // Aktualizuje wektorowe ramki górnego bloku (Kino Kołobrzeg, Edytuj, + Automat) i wszystkie zmienne kolorystyczne!
       function applyVisualStudio() {
         var v = state.vis;
         var rs = document.documentElement.style;
-
-        // 1. Tytanowo-złote ramki 3D (góra, 100%, Edytuj/+Automat, kafelki)
         var g = v.goldBorder / 100;
-        rs.setProperty("--tg-hi",       "rgba(248, 232, 194, " + (0.34 + 0.62 * g).toFixed(3) + ")");
-        rs.setProperty("--tg-mid",      "rgba(186, 162, 120, " + (0.24 + 0.48 * g).toFixed(3) + ")");
-        rs.setProperty("--tg-low",      "rgba(116, 100, 72, "  + (0.24 + 0.42 * g).toFixed(3) + ")");
-        rs.setProperty("--tg-bot",      "rgba(228, 206, 162, " + (0.30 + 0.56 * g).toFixed(3) + ")");
-        rs.setProperty("--tg-inner",    "rgba(240, 224, 186, " + (0.10 + 0.20 * g).toFixed(3) + ")");
-        rs.setProperty("--tg-tile-hi",  "rgba(228, 208, 168, " + (0.26 + 0.54 * g).toFixed(3) + ")");
-        rs.setProperty("--tg-tile-mid", "rgba(156, 140, 108, " + (0.20 + 0.34 * g).toFixed(3) + ")");
-        rs.setProperty("--tg-tile-bot", "rgba(208, 188, 148, " + (0.24 + 0.46 * g).toFixed(3) + ")");
 
-        // 2. 3 trapezoidalne pionowe diody LED w frezowanym gnieździe
+        // 1. Przerysuj wektorowe ramki 3D (Kino Kołobrzeg, Edytuj, + Automat) z aktualną jasnością srebrnego tytanu
+        var vSvg = document.getElementById("venueFrameSvg");
+        if (vSvg) vSvg.innerHTML = buildMetallicFrameSvgContent("ven", 360, 82, 16, 4.4, 1.8, g);
+        var eSvg = document.getElementById("editFrameSvg");
+        if (eSvg) eSvg.innerHTML = buildMetallicFrameSvgContent("edt", 176, 45, 12.5, 3.5, 1.5, g);
+        var aSvg = document.getElementById("addFrameSvg");
+        if (aSvg) aSvg.innerHTML = buildMetallicFrameSvgContent("add", 176, 45, 12.5, 3.5, 1.5, g);
+
+        // 2. Pigułki statusów u góry (zsynchronizowane z kolorami diod)
         ["init", "read", "done"].forEach(function (k) {
           var cfg = v.lamps[k];
           var pal = getPaletteItem(cfg.color);
-          var op = cfg.on ? (cfg.led / 100) : 0.35;
           var gl = cfg.on ? (cfg.glow / 100) : 0;
-
           if (!cfg.on) {
-            // Wyłączona dioda = eleganckie zgaszone ciemne gniazdo (jak nieświecąca lampka fizyczna)
-            rs.setProperty("--lamp-" + k + "-bg", "linear-gradient(180deg, #1E1F22 0%, #26272B 50%, #1E1F22 100%)");
-            rs.setProperty("--lamp-" + k + "-op", "0.70");
-            rs.setProperty("--lamp-" + k + "-socket-bd", "rgba(166, 154, 134, 0.24)");
-            rs.setProperty("--lamp-" + k + "-filter", "none");
-            rs.setProperty("--glow-" + k + "-op", "0");
-            rs.setProperty("--glow-" + k + "-bg", "none");
-            rs.setProperty("--chip-" + k + "-dot", "#64625D");
+            rs.setProperty("--chip-" + k + "-dot", "#606674");
             rs.setProperty("--chip-" + k + "-shadow", "none");
-            rs.setProperty("--chip-" + k + "-bg", "rgba(120, 118, 114, 0.06)");
-            rs.setProperty("--chip-" + k + "-bd", "rgba(156, 148, 134, 0.22)");
-            rs.setProperty("--chip-" + k + "-act-bg", "rgba(156, 148, 134, 0.16)");
-            rs.setProperty("--chip-" + k + "-act-bd", "rgba(216, 198, 162, 0.56)");
+            rs.setProperty("--chip-" + k + "-bg", "rgba(120, 126, 138, 0.06)");
+            rs.setProperty("--chip-" + k + "-bd", "rgba(150, 158, 170, 0.22)");
+            rs.setProperty("--chip-" + k + "-act-bg", "rgba(150, 158, 170, 0.16)");
+            rs.setProperty("--chip-" + k + "-act-bd", "rgba(204, 210, 222, 0.54)");
             return;
           }
-
-          // Jednolity nasycony kolor od brzegów do środka (zero białego prześwitu!)
-          rs.setProperty("--lamp-" + k + "-bg", "linear-gradient(180deg, " + pal.edge + " 0%, " + pal.hex + " 22%, " + pal.mid + " 50%, " + pal.hex + " 78%, " + pal.edge + " 100%)");
-          rs.setProperty("--lamp-" + k + "-op", op.toFixed(2));
-          rs.setProperty("--lamp-" + k + "-socket-bd", rgbaStr(pal.rgb, 0.30 + 0.42 * gl));
           rs.setProperty("--chip-" + k + "-dot", pal.mid);
-
-          if (gl <= 0.005) {
-            rs.setProperty("--lamp-" + k + "-filter", "none");
-            rs.setProperty("--glow-" + k + "-op", "0");
-            rs.setProperty("--glow-" + k + "-bg", "none");
-            rs.setProperty("--chip-" + k + "-shadow", "none");
-          } else {
-            // drop-shadow na .mt-led-socket podąża dokładnie za kształtem ściętego trapezu + .mt-glow wlewa miękki blask do kafelka
-            var r1 = (2 + 6 * gl).toFixed(1);
-            var r2 = (5 + 12 * gl).toFixed(1);
-            var flt = "drop-shadow(0 0 " + r1 + "px " + rgbaStr(pal.rgb, 0.85 * gl) + ") drop-shadow(0 0 " + r2 + "px " + rgbaStr(pal.rgb, 0.52 * gl) + ")";
-            rs.setProperty("--lamp-" + k + "-filter", flt);
-
-            var spread = Math.round(44 + 44 * gl);
-            var gBg = "radial-gradient(ellipse " + spread + "% 76% at 5% 50%, " + rgbaStr(pal.rgb, 0.42 * gl) + " 0%, " + rgbaStr(pal.rgb, 0.14 * gl) + " 48%, rgba(24, 24, 24, 0) 84%)";
-            rs.setProperty("--glow-" + k + "-bg", gBg);
-            rs.setProperty("--glow-" + k + "-op", "1");
-            rs.setProperty("--chip-" + k + "-shadow", "0 0 " + (3 + 6 * gl).toFixed(1) + "px " + rgbaStr(pal.rgb, 0.80 * gl));
-          }
-
+          rs.setProperty("--chip-" + k + "-shadow", gl > 0.005 ? ("0 0 " + (3 + 6 * gl).toFixed(1) + "px " + rgbaStr(pal.rgb, 0.80 * gl)) : "none");
           rs.setProperty("--chip-" + k + "-bg", rgbaStr(pal.rgb, 0.09));
           rs.setProperty("--chip-" + k + "-bd", rgbaStr(pal.rgb, 0.36));
           rs.setProperty("--chip-" + k + "-act-bg", rgbaStr(pal.rgb, 0.20));
           rs.setProperty("--chip-" + k + "-act-bd", rgbaStr(pal.rgb, 0.74));
         });
 
-        // 3. Zaznaczony kafelek — gruba rzeźbiona ramka 3D (jak Winner Time w IMG_2740, zaokrąglone rogi)
+        // 3. Zewnętrzna poświata i kolor napisów zaznaczonego kafelka (IMG_2750)
         var selPal = getPaletteItem(v.sel.color);
-        var sb = v.sel.border / 100;
         var sg = v.sel.glow / 100;
-        var sf = v.sel.fill / 100;
-
-        var selHi   = mixWithWhite(selPal.rgb, 0.48);
-        var selDark = darkenRgb(selPal.rgb, 0.54);
-        var selBezel = "linear-gradient(150deg, " +
-          rgbaStr(selHi, 0.36 + 0.64 * sb) + " 0%, " +
-          rgbaStr(selPal.rgb, 0.30 + 0.68 * sb) + " 24%, " +
-          rgbaStr(selDark, 0.36 + 0.56 * sb) + " 52%, " +
-          rgbaStr(selHi, 0.30 + 0.62 * sb) + " 82%, " +
-          rgbaStr(selPal.rgb, 0.28 + 0.58 * sb) + " 100%)";
-        rs.setProperty("--sel-bezel-grad", selBezel);
-        rs.setProperty("--sel-inner-bd-css", rgbaStr(selHi, 0.16 + 0.38 * sb));
-        rs.setProperty("--sel-title-color", "rgb(" + mixWithWhite(selPal.rgb, 0.68).join(",") + ")");
-
-        var baseTileGrad = "linear-gradient(180deg, #272624 0%, #1D1D1D 54%, #16171A 100%)";
-        if (sf <= 0.005) {
-          rs.setProperty("--sel-bg-css", baseTileGrad);
+        rs.setProperty("--sel-title-color", rgbCss(mixWithWhite(selPal.rgb, 0.60)));
+        rs.setProperty("--sel-sn-color", rgbaStr(mixWithWhite(selPal.rgb, 0.72), 0.84));
+        if (sg <= 0.005) {
+          rs.setProperty("--sel-outer-shadow", "0 7px 18px rgba(0, 0, 0, 0.54)");
         } else {
-          var selBg =
-            "radial-gradient(85% 90% at 14% 50%, " + rgbaStr(selPal.rgb, 0.28 * sf) + " 0%, rgba(28, 26, 22, 0) 72%), " +
-            "radial-gradient(85% 70% at 50% 100%, " + rgbaStr(selPal.rgb, 0.26 * sf) + " 0%, rgba(28, 26, 22, 0) 76%), " +
-            baseTileGrad;
-          rs.setProperty("--sel-bg-css", selBg);
+          var sSh =
+            "0 0 " + (4 + 8 * sg).toFixed(1) + "px " + rgbaStr(selPal.rgb, 0.42 * sg) + ", " +
+            "0 0 " + (10 + 18 * sg).toFixed(1) + "px -2px " + rgbaStr(selPal.rgb, 0.52 * sg) + ", " +
+            "0 8px 20px rgba(0, 0, 0, 0.56)";
+          rs.setProperty("--sel-outer-shadow", sSh);
         }
-
-        var selShadows = ["inset 0 0 0 2px #14110C"];
-        if (sf > 0.005) {
-          selShadows.push("inset 0 0 " + (6 + 14 * sf).toFixed(1) + "px " + rgbaStr(selPal.rgb, 0.26 * sf));
-        }
-        if (sg > 0.005) {
-          selShadows.push("0 0 " + (3 + 7 * sg).toFixed(1) + "px " + rgbaStr(selPal.rgb, 0.54 * sg));
-          selShadows.push("0 0 " + (8 + 18 * sg).toFixed(1) + "px -2px " + rgbaStr(selPal.rgb, 0.60 * sg));
-        }
-        selShadows.push("0 8px 22px rgba(0, 0, 0, 0.58)");
-        rs.setProperty("--sel-shadow-css", selShadows.join(", "));
 
         // 4. Kropka w przycisku „Dźwięk: WŁ”
         var sndPal = getPaletteItem(v.soundColor === "sel" ? v.sel.color : v.soundColor);
@@ -3450,19 +3570,19 @@
         rs.setProperty("--snd-dot-bg", sndPal.mid);
         if (sndG <= 0.005) {
           rs.setProperty("--snd-dot-shadow", "none");
-          rs.setProperty("--snd-pill-bg", "linear-gradient(180deg, #2F2B24 0%, #1C1A16 100%)");
+          rs.setProperty("--snd-pill-bg", "linear-gradient(180deg, #212732 0%, #151A22 100%)");
         } else {
           rs.setProperty("--snd-dot-shadow", "0 0 " + (3 + 8 * sndG).toFixed(1) + "px " + rgbaStr(sndPal.rgb, 0.90 * sndG));
-          rs.setProperty("--snd-pill-bg", "radial-gradient(48% 120% at 17% 50%, " + rgbaStr(sndPal.rgb, 0.26 * sndG) + " 0%, rgba(30, 27, 22, 0) 70%), linear-gradient(180deg, #2F2B24 0%, #1C1A16 100%)");
+          rs.setProperty("--snd-pill-bg", "radial-gradient(48% 120% at 17% 50%, " + rgbaStr(sndPal.rgb, 0.24 * sndG) + " 0%, rgba(22, 27, 36, 0) 70%), linear-gradient(180deg, #212732 0%, #151A22 100%)");
         }
 
-        // 5. Dolna tacka ze szczotkowanego ZŁOTEGO TYTANU (ciepła złoto-tytanowa, NIE chłodne srebro!)
+        // 5. Dolna tacka (0% = ciemne przydymione szkło IMG_2749 -> 100% = szczotkowany tytan IMG_2750)
         var pt = v.dockPlate / 100;
-        var topR = lerp(38, 168, pt), topG = lerp(35, 150, pt), topB = lerp(30, 118, pt);
-        var midR = lerp(26, 128, pt), midG = lerp(24, 112, pt), midB = lerp(21, 86,  pt);
-        var botR = lerp(18, 86,  pt), botG = lerp(16, 74,  pt), botB = lerp(14, 56,  pt);
-        rs.setProperty("--dock-plate-bg", "linear-gradient(180deg, rgb(" + topR + "," + topG + "," + topB + ") 0%, rgb(" + midR + "," + midG + "," + midB + ") 38%, rgb(" + botR + "," + botG + "," + botB + ") 100%)");
-        rs.setProperty("--dock-plate-top-bd", "rgba(246, 230, 192, " + (0.22 + 0.58 * pt).toFixed(3) + ")");
+        var topR = lerp(30, 152, pt), topG = lerp(35, 146, pt), topB = lerp(46, 138, pt);
+        var midR = lerp(20, 114, pt), midG = lerp(24, 110, pt), midB = lerp(32, 102, pt);
+        var botR = lerp(14, 76,  pt), botG = lerp(17, 72,  pt), botB = lerp(24, 66,  pt);
+        rs.setProperty("--dock-plate-bg", "linear-gradient(180deg, rgb(" + topR + "," + topG + "," + topB + ") 0%, rgb(" + midR + "," + midG + "," + midB + ") 42%, rgb(" + botR + "," + botG + "," + botB + ") 100%)");
+        rs.setProperty("--dock-plate-top-bd", "rgba(222, 226, 234, " + (0.20 + 0.52 * pt).toFixed(3) + ")");
 
         // 6. 3 dolne szklane przyciski
         var dp = getDockPreset(v.dockPreset);
@@ -3474,23 +3594,48 @@
         ].forEach(function (pair) {
           var num = pair[0], d = pair[1];
           rs.setProperty("--dock" + num + "-txt", d.txt);
-          rs.setProperty("--dock" + num + "-bd", rgbaStr(d.rgb, 0.44 + 0.44 * dg));
+          rs.setProperty("--dock" + num + "-bd", rgbaStr(d.rgb, 0.44 + 0.42 * dg));
           if (dg <= 0.005) {
             rs.setProperty("--dock" + num + "-bg", "linear-gradient(180deg, " + d.top + " 0%, " + d.bot + " 100%)");
-            rs.setProperty("--dock" + num + "-shadow", "inset 0 1px 0 rgba(255, 248, 232, 0.22), 0 5px 12px rgba(0, 0, 0, 0.44)");
+            rs.setProperty("--dock" + num + "-shadow", "inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 5px 12px rgba(0, 0, 0, 0.42)");
             rs.setProperty("--dock" + num + "-ico-glow", "none");
           } else {
             var dBg =
-              "radial-gradient(85% 65% at 50% 0%, " + rgbaStr(d.rgb, 0.40 * dg) + " 0%, transparent 74%), " +
-              "radial-gradient(80% 45% at 50% 105%, " + rgbaStr(d.rgb, 0.30 * dg) + " 0%, transparent 74%), " +
+              "radial-gradient(85% 65% at 50% 0%, " + rgbaStr(d.rgb, 0.38 * dg) + " 0%, transparent 74%), " +
+              "radial-gradient(80% 45% at 50% 105%, " + rgbaStr(d.rgb, 0.28 * dg) + " 0%, transparent 74%), " +
               "linear-gradient(180deg, " + d.top + " 0%, " + d.bot + " 100%)";
             rs.setProperty("--dock" + num + "-bg", dBg);
-            rs.setProperty("--dock" + num + "-shadow", "inset 0 1px 0 rgba(255, 248, 232, 0.30), 0 0 " + (6 + 16 * dg).toFixed(1) + "px -2px " + rgbaStr(d.rgb, 0.56 * dg) + ", 0 5px 12px rgba(0, 0, 0, 0.42)");
+            rs.setProperty("--dock" + num + "-shadow", "inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 " + (6 + 15 * dg).toFixed(1) + "px -2px " + rgbaStr(d.rgb, 0.54 * dg) + ", 0 5px 12px rgba(0, 0, 0, 0.40)");
             rs.setProperty("--dock" + num + "-ico-glow", "drop-shadow(0 0 " + (2 + 5 * dg).toFixed(1) + "px " + rgbaStr(d.rgb, 0.65 * dg) + ")");
           }
         });
 
-        try { localStorage.setItem("lc_visual_studio_v4", JSON.stringify(v)); } catch (e) {}
+        // 7. Szybka aktualizacja SVG w już wyrenderowanych kafelkach podczas przesuwania suwaków!
+        refreshTileFramesOnly();
+
+        try { localStorage.setItem("lc_visual_studio_v5", JSON.stringify(v)); } catch (e) {}
+      }
+
+      // Przerysowuje tylko ramki SVG w siatce automatów bez niszczenia scrolla ani utraty suwaka na iOS!
+      function refreshTileFramesOnly() {
+        var tiles = document.querySelectorAll("#machineGrid .machine-tile");
+        if (!tiles.length) return;
+        tiles.forEach(function (btn) {
+          var idx = Number(btn.getAttribute("data-midx"));
+          var m = MACHINES[idx];
+          if (!m) return;
+          var st = m.status || "to_init";
+          var mode = getTileLampMode(idx);
+          var isSel = idx === state.machineIdx;
+          btn.classList.toggle("machine-tile--left", mode === "left");
+          btn.classList.toggle("machine-tile--top", mode === "top");
+          var oldSvg = btn.querySelector("svg.svg-frame-layer");
+          if (oldSvg) {
+            var tmp = document.createElement("div");
+            tmp.innerHTML = buildTileSvgMarkup("m" + idx, mode, isSel, st);
+            if (tmp.firstChild) oldSvg.replaceWith(tmp.firstChild);
+          }
+        });
       }
 
       var _todayIso = getTodayIso();
@@ -3500,7 +3645,7 @@
         view: "grouped",    // "grouped" | "list" | "split"
         vis: loadVisualConfig(),
         drawerTab: "lamps", // "lamps" | "sel" | "chrome" | "layout"
-        editLampKey: "read",// "init" | "read" | "done" (startowo na żółtym Do odczytu, żeby od razu widzieć podgląd!)
+        editLampKey: "read",// "init" | "read" | "done"
         pointIdx: 0,
         entryYear: _todayIso.slice(0, 4),
         entryDate: _todayIso,
@@ -3907,13 +4052,10 @@
             var m = item.m;
             var idx = item.idx;
             var st = m.status || "to_init";
-            return '<button type="button" class="machine-tile st-' + st + (idx === state.machineIdx ? " is-selected" : "") + '" data-midx="' + idx + '">' +
-              '<span class="mt-glow mt-glow--' + st + '" aria-hidden="true"></span>' +
-              '<span class="mt-led-socket mt-led-socket--' + st + '" aria-hidden="true">' +
-                '<span class="mt-led-housing"></span>' +
-                '<span class="mt-led-groove"></span>' +
-                '<span class="mt-led-bar"></span>' +
-              '</span>' +
+            var mode = getTileLampMode(idx);
+            var isSel = idx === state.machineIdx;
+            return '<button type="button" class="machine-tile machine-tile--' + mode + ' st-' + st + (isSel ? " is-selected" : "") + '" data-midx="' + idx + '">' +
+              buildTileSvgMarkup("m" + idx, mode, isSel, st) +
               '<span class="mt-name">' + esc(m.name) + '</span>' +
               '<span class="mt-sn">SN: ' + esc(m.sn) + '</span>' +
             '</button>';
@@ -3944,6 +4086,9 @@
         var lCfg = state.vis.lamps[lKey];
         document.querySelectorAll("#lampEditSeg button").forEach(function (b) {
           b.classList.toggle("is-on", b.getAttribute("data-lkey") === lKey);
+        });
+        document.querySelectorAll("#lampPosSeg button").forEach(function (b) {
+          b.classList.toggle("is-on", b.getAttribute("data-lpos") === (state.vis.lampPos || "half"));
         });
         var lOnBtn = document.getElementById("lampToggleOnBtn");
         if (lOnBtn) {
@@ -5202,6 +5347,15 @@
         });
       });
 
+      document.querySelectorAll("#lampPosSeg button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          playClick(190);
+          state.vis.lampPos = b.getAttribute("data-lpos");
+          applyVisualStudio();
+          renderSelectScreen();
+        });
+      });
+
       document.getElementById("lampToggleOnBtn").addEventListener("click", function () {
         playClick(190);
         var cfg = state.vis.lamps[state.editLampKey];
@@ -5296,6 +5450,7 @@
         var v = state.vis;
         var txt =
           "Lucky Cash — ustawienia wyglądu:\n" +
+          "Pozycja lampek: " + (v.lampPos === "half" ? "Połowa (Lewo + Góra)" : (v.lampPos === "left" ? "Wszystkie z lewej" : "Wszystkie u góry")) + "\n" +
           "Do spisania: " + (v.lamps.init.on ? (getPaletteItem(v.lamps.init.color).name + " (dioda " + v.lamps.init.led + "%, poświata " + v.lamps.init.glow + "%)") : "WYŁ") + "\n" +
           "Do odczytu: " + (v.lamps.read.on ? (getPaletteItem(v.lamps.read.color).name + " (dioda " + v.lamps.read.led + "%, poświata " + v.lamps.read.glow + "%)") : "WYŁ") + "\n" +
           "Odczyt OK: " + (v.lamps.done.on ? (getPaletteItem(v.lamps.done.color).name + " (dioda " + v.lamps.done.led + "%, poświata " + v.lamps.done.glow + "%)") : "WYŁ") + "\n" +
@@ -5632,8 +5787,8 @@
         else if (ev.key === "Escape") { ev.preventDefault(); closeKeypad(); }
       });
 
-      applyVisualStudio();
       renderSelectScreen();
+      applyVisualStudio();
     })();
   </script>
 </body>
