@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#090C12">
+  <meta name="theme-color" content="#0D1017">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Lucky Cash">
   <title>Lucky Cash</title>
@@ -59,66 +59,69 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #090C12;
-      --surface: #121721;
-      --surface-2: #181E2B;
-      --field-bg: #070A0F;
-      --border: rgba(226, 198, 146, 0.16);
-      --hairline: rgba(226, 198, 146, 0.09);
-      --text: #F7F4EC;
-      --muted: #9A9CA6;
-      --dim: #6E727F;
+      --bg: #0D1017;
+      --surface: #181E27;
+      --surface-2: #1E2530;
+      --field-bg: #080B10;
+      --border: rgba(214, 194, 162, 0.24);
+      --hairline: rgba(214, 194, 162, 0.11);
+      --text: #F7F5F0;
+      --muted: #989BA4;
+      --dim: #6C707C;
 
-      /* Złota podstawa (jak na wzorze: lekkie, jubilerskie linie szampańskiego złota) */
-      --gold-hi: #F7E8C8;
-      --gold-mid: #DFC088;
-      --gold-line: rgba(226, 198, 146, 0.44);
-      --gold-line-soft: rgba(226, 198, 146, 0.22);
-      --gold-inner: rgba(226, 198, 146, 0.13);
-      --gold-glow: rgba(223, 192, 136, 0.24);
+      /* Złota podstawa (dokładny próbkowany kolor z IMG_2725 — subtelne szampańskie złoto/tytan) */
+      --gold-hi: #EFE0C2;
+      --gold-mid: #C9B18A;
+      --gold-line: rgba(212, 189, 152, 0.54);
+      --gold-line-outer: rgba(214, 192, 158, 0.56);
+      --gold-line-inner: rgba(218, 200, 172, 0.22);
+      --gold-spec: rgba(252, 238, 210, 0.85);
+      --gold-glow: rgba(216, 185, 132, 0.26);
 
-      /* Dynamiczne zmienne motywu kolorystycznego (domyślnie: 1. Rubin & Złoto — Wzór) */
-      --sel-color: #F44374;
-      --sel-bright: #FF7BA0;
-      --sel-border: rgba(251, 98, 142, 0.88);
-      --sel-glow: rgba(244, 67, 116, 0.34);
-      --sel-bg-a: rgba(244, 67, 116, 0.20);
-      --sel-bg-b: rgba(168, 32, 74, 0.08);
-      --sel-dot: #FF5C8A;
+      /* Dynamiczne zmienne motywu kolorystycznego (domyślnie: 1. Rubin & Złoto — 100% IMG_2725) */
+      --sel-color: #E83E6F;
+      --sel-bright: #FF94B2;
+      --sel-border: #E87492;
+      --sel-border-hi: #FFC4D2;
+      --sel-inner-bd: rgba(255, 168, 192, 0.36);
+      --sel-glow: rgba(236, 68, 114, 0.44);
+      --sel-bg-a: rgba(196, 54, 96, 0.34);
+      --sel-bg-b: rgba(128, 30, 62, 0.22);
+      --sel-dot: #FF5584;
 
-      --st-init: #F59E0B;
-      --st-init-glow: rgba(245, 158, 11, 0.65);
-      --st-init-bg: rgba(245, 158, 11, 0.14);
-      --st-init-bd: rgba(245, 158, 11, 0.42);
+      --st-init: #E5A035;
+      --st-init-glow: rgba(229, 160, 53, 0.72);
+      --st-init-bg: rgba(229, 160, 53, 0.14);
+      --st-init-bd: rgba(229, 160, 53, 0.46);
 
-      --st-read: #38BDF8;
-      --st-read-glow: rgba(56, 189, 248, 0.65);
-      --st-read-bg: rgba(56, 189, 248, 0.14);
-      --st-read-bd: rgba(56, 189, 248, 0.44);
+      --st-read: #4CB4EB;
+      --st-read-glow: rgba(76, 180, 235, 0.72);
+      --st-read-bg: rgba(76, 180, 235, 0.14);
+      --st-read-bd: rgba(76, 180, 235, 0.46);
 
-      --st-done: #22C55E;
-      --st-done-glow: rgba(34, 197, 94, 0.72);
-      --st-done-bg: rgba(22, 163, 106, 0.16);
-      --st-done-bd: rgba(52, 211, 153, 0.44);
+      --st-done: #3AD87A;
+      --st-done-glow: rgba(58, 216, 122, 0.85);
+      --st-done-bg: rgba(34, 197, 94, 0.18);
+      --st-done-bd: rgba(74, 222, 128, 0.46);
 
-      /* Dolny dock (3 szklane przyciski barwione w stylu wzoru) */
-      --dock1-top: rgba(16, 118, 82, 0.34);
-      --dock1-bot: rgba(10, 48, 36, 0.52);
-      --dock1-bd: rgba(52, 211, 153, 0.46);
-      --dock1-glow: rgba(16, 185, 129, 0.26);
-      --dock1-txt: #A7F3D0;
+      /* Dolny dock (dokładne próbkowane szkła z IMG_2725) */
+      --dock1-top: #2F6952;
+      --dock1-bot: #172B26;
+      --dock1-bd: rgba(102, 194, 148, 0.62);
+      --dock1-glow: rgba(76, 188, 134, 0.38);
+      --dock1-txt: #B8E6D0;
 
-      --dock2-top: rgba(186, 122, 34, 0.34);
-      --dock2-bot: rgba(56, 36, 14, 0.54);
-      --dock2-bd: rgba(245, 182, 78, 0.50);
-      --dock2-glow: rgba(245, 158, 11, 0.26);
-      --dock2-txt: #FDE6B8;
+      --dock2-top: #6B5537;
+      --dock2-bot: #272018;
+      --dock2-bd: rgba(208, 174, 116, 0.62);
+      --dock2-glow: rgba(206, 164, 92, 0.36);
+      --dock2-txt: #E8D2AA;
 
-      --dock3-top: rgba(32, 96, 186, 0.34);
-      --dock3-bot: rgba(14, 34, 68, 0.54);
-      --dock3-bd: rgba(96, 165, 250, 0.48);
-      --dock3-glow: rgba(59, 130, 246, 0.26);
-      --dock3-txt: #BFDBFE;
+      --dock3-top: #374B6B;
+      --dock3-bot: #161F30;
+      --dock3-bd: rgba(114, 148, 202, 0.58);
+      --dock3-glow: rgba(94, 138, 208, 0.34);
+      --dock3-txt: #B8CBE8;
 
       /* Akcenty trybu — domyślnie Odczyt liczników (bursztyn/pomarańcz) */
       --mode-accent: #F59E0B;
@@ -219,36 +222,39 @@
     }
 
     /* =========================================================================
-       EKRAN 1: LEKKIE ZŁOTO SZAMPAŃSKIE + ŚWIECĄCE LAMPKI LED (WZÓR IMG_2720)
+       EKRAN 1: 100% ODZWIERCIEDLENIE IMG_2725 — PODWÓJNE ZŁOTE RAMKI & LAMPKI LED
        ========================================================================= */
+    .screen--select {
+      background:
+        radial-gradient(120% 45% at 50% 0%, rgba(34, 42, 58, 0.38) 0%, rgba(13, 16, 23, 0) 68%),
+        #0D1017;
+    }
+
     .select-header {
       flex: 0 0 auto;
-      padding: calc(env(safe-area-inset-top, 0px) + 10px) 13px 10px;
-      border-bottom: 1px solid rgba(226, 198, 146, 0.11);
-      background:
-        radial-gradient(120% 85% at 50% -25%, rgba(223, 192, 136, 0.08) 0%, rgba(9, 12, 18, 0) 68%),
-        linear-gradient(180deg, #0D1119 0%, #090C12 100%);
+      padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px 8px;
+      background: transparent;
       z-index: 25;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
 
     .brand-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 0 1px;
+      gap: 10px;
+      padding: 0 1px 2px;
     }
     .brand-title {
       margin: 0;
-      font-family: "Iowan Old Style", "New York", Georgia, "Times New Roman", serif;
-      font-size: 20.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+      font-family: "Iowan Old Style", "New York", "Palatino Linotype", Georgia, serif;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.055em;
       text-transform: uppercase;
-      background: linear-gradient(180deg, #FCF3DC 0%, #E3C68D 56%, #B6955A 100%);
+      background: linear-gradient(180deg, #F6E9CE 0%, #D9C39D 62%, #B59D77 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       white-space: nowrap;
@@ -256,65 +262,74 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
-    /* Lekka, cienka pigułka Dźwięk: WŁ ze świecącą kropką motywu */
+    /* Podwójna ramka: Dźwięk: WŁ ze świecącą rubinową diodą w środku */
     .sound-pill {
       position: relative;
-      height: 30px;
-      padding: 0 10px;
+      height: 34px;
+      padding: 0 14px 0 12px;
       border-radius: 999px;
-      border: 1px solid var(--gold-line);
+      border: 1px solid rgba(214, 192, 158, 0.56);
       background:
-        radial-gradient(85% 90% at 18% 50%, var(--sel-bg-a) 0%, rgba(16, 20, 29, 0) 65%),
-        linear-gradient(180deg, rgba(25, 30, 42, 0.90) 0%, rgba(14, 18, 26, 0.96) 100%);
+        radial-gradient(60% 110% at 17% 50%, var(--sel-bg-a) 0%, rgba(24, 29, 39, 0) 70%),
+        linear-gradient(180deg, #212733 0%, #151922 100%);
       box-shadow:
-        inset 0 1px 0 rgba(255, 248, 232, 0.16),
-        0 4px 12px rgba(0, 0, 0, 0.35);
-      color: #F4EFE4;
-      font-size: 11px;
-      font-weight: 700;
+        inset 0 1px 0 rgba(255, 246, 228, 0.16),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+        0 4px 12px rgba(0, 0, 0, 0.40);
+      color: #F4F1EA;
+      font-size: 12.5px;
+      font-weight: 500;
       letter-spacing: -0.01em;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       cursor: pointer;
       white-space: nowrap;
       transition: transform 0.08s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    .sound-pill:active { transform: scale(0.95); }
+    .sound-pill::after {
+      content: "";
+      position: absolute;
+      inset: 2.5px;
+      border-radius: 999px;
+      border: 1px solid rgba(218, 200, 172, 0.18);
+      pointer-events: none;
+    }
+    .sound-pill:active { transform: scale(0.96); }
     .sound-pill .snd-dot {
-      width: 6.5px;
-      height: 6.5px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: var(--sel-dot);
-      box-shadow: 0 0 8px var(--sel-color), 0 0 3px #FFFFFF;
-      flex: 0 0 6.5px;
+      background: radial-gradient(circle at 38% 35%, #FFF2F6 0%, var(--sel-bright) 34%, var(--sel-color) 100%);
+      box-shadow: 0 0 9px var(--sel-color), 0 0 3px var(--sel-bright);
+      flex: 0 0 7px;
       transition: background 0.16s ease, box-shadow 0.16s ease;
     }
     .sound-pill.is-off {
-      border-color: rgba(160, 165, 178, 0.22);
-      background: linear-gradient(180deg, rgba(22, 26, 35, 0.85) 0%, rgba(14, 17, 24, 0.94) 100%);
-      color: #7D8391;
+      border-color: rgba(160, 166, 178, 0.28);
+      background: linear-gradient(180deg, #1A1F2A 0%, #12161E 100%);
+      color: #7E8492;
     }
     .sound-pill.is-off .snd-dot {
       background: #4E5563;
       box-shadow: none;
     }
 
-    /* Okrągłe lekkie przyciski w złotym cienkim rancie: Zmiana koloru + Ustawienia ⚙ */
+    /* Okrągły przycisk ⚙ z podwójnym koncentrycznym złotym pierścieniem (100% IMG_2725) */
     .hdr-icon-btn {
       position: relative;
-      width: 30px;
-      height: 30px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      border: 1px solid var(--gold-line);
-      background: linear-gradient(180deg, rgba(26, 31, 44, 0.90) 0%, rgba(14, 18, 26, 0.96) 100%);
+      border: 1px solid rgba(214, 192, 158, 0.56);
+      background: linear-gradient(180deg, #212733 0%, #151922 100%);
       box-shadow:
-        inset 0 1px 0 rgba(255, 248, 232, 0.16),
-        0 4px 12px rgba(0, 0, 0, 0.34);
-      color: #E8D5AE;
+        inset 0 1px 0 rgba(255, 246, 228, 0.16),
+        0 4px 12px rgba(0, 0, 0, 0.40);
+      color: #DCD2C0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -324,50 +339,43 @@
     .hdr-icon-btn::after {
       content: "";
       position: absolute;
-      inset: 2px;
+      inset: 3px;
       border-radius: 50%;
-      border: 1px solid rgba(226, 198, 146, 0.15);
+      border: 1px solid rgba(218, 200, 172, 0.22);
       pointer-events: none;
     }
     .hdr-icon-btn:active { transform: scale(0.93); }
     .hdr-icon-btn.is-open {
       border-color: var(--gold-hi);
-      box-shadow: 0 0 14px var(--gold-glow), inset 0 1px 0 rgba(255, 248, 232, 0.25);
+      box-shadow: 0 0 14px var(--gold-glow), inset 0 1px 0 rgba(255, 248, 232, 0.28);
       color: #FFFDF8;
     }
     .hdr-icon-btn svg {
-      width: 14.5px;
-      height: 14.5px;
+      width: 16px;
+      height: 16px;
       stroke: currentColor;
-      stroke-width: 1.85;
+      stroke-width: 1.65;
       fill: none;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
-    .theme-cycle-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, var(--sel-bright) 32%, var(--sel-color) 100%);
-      box-shadow: 0 0 9px var(--sel-color);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      transition: background 0.2s ease, box-shadow 0.2s ease;
-    }
 
-    /* Górna karta punktu — lekka, podwójna złota linia (dokładnie jak na zdjęciu wzorcu) */
+    /* ===== GÓRNA KARTA PUNKTU — PODWÓJNA PRECYZYJNA ZŁOTA RAMKA (3px KANAŁ) + BLIK GÓRA/DÓŁ ===== */
     .point-hero-btn {
       position: relative;
       width: 100%;
-      padding: 12px 15px;
-      border-radius: 15px;
-      border: 1px solid rgba(226, 198, 146, 0.48);
+      padding: 15px 16px;
+      border-radius: 16px;
+      border: 1.25px solid transparent;
       background:
-        radial-gradient(62% 70% at 50% 108%, rgba(226, 198, 146, 0.13) 0%, rgba(15, 20, 30, 0) 70%),
-        linear-gradient(180deg, rgba(24, 30, 43, 0.90) 0%, rgba(14, 18, 27, 0.96) 100%);
+        radial-gradient(44% 38% at 46% 0%, rgba(246, 232, 206, 0.10) 0%, rgba(26, 33, 41, 0) 100%) padding-box,
+        radial-gradient(50% 42% at 62% 105%, rgba(226, 196, 146, 0.14) 0%, rgba(20, 24, 32, 0) 100%) padding-box,
+        linear-gradient(180deg, #252C36 0%, #1C232C 48%, #151A22 100%) padding-box,
+        linear-gradient(180deg, rgba(228, 214, 194, 0.72) 0%, rgba(164, 148, 126, 0.44) 48%, rgba(214, 186, 142, 0.72) 100%) border-box;
       box-shadow:
-        inset 0 1px 0 rgba(255, 248, 232, 0.14),
-        0 8px 22px -12px rgba(226, 198, 146, 0.34),
-        0 6px 18px rgba(0, 0, 0, 0.44);
+        inset 0 0 0 3px #12161E,
+        0 8px 20px rgba(0, 0, 0, 0.48),
+        0 2px 14px -6px rgba(222, 192, 140, 0.22);
       color: var(--text);
       display: flex;
       align-items: center;
@@ -376,15 +384,19 @@
       text-align: left;
       cursor: pointer;
       overflow: hidden;
-      transition: transform 0.08s ease, border-color 0.15s ease, filter 0.14s ease;
+      transition: transform 0.08s ease, filter 0.14s ease;
     }
+    /* Druga, wewnętrzna precyzyjna ramka dokładnie 3px wewnątrz zewnętrznej (100% IMG_2725) */
     .point-hero-btn::after {
       content: "";
       position: absolute;
       inset: 3px;
-      border-radius: 11.5px;
-      border: 1px solid var(--gold-inner);
+      border-radius: 12.5px;
+      border: 1px solid rgba(220, 204, 180, 0.24);
+      border-top-color: rgba(235, 224, 206, 0.30);
+      border-bottom-color: rgba(214, 188, 146, 0.26);
       pointer-events: none;
+      z-index: 1;
     }
     .point-hero-btn:active {
       transform: scale(0.988);
@@ -396,22 +408,22 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
     }
     .ph-name {
-      font-size: 16.5px;
-      font-weight: 700;
+      font-size: 18px;
+      font-weight: 600;
       letter-spacing: -0.015em;
-      color: #FAF6ED;
+      color: #F7F5F0;
       line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .ph-date {
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 500;
-      color: #9A9892;
+      color: #9A9894;
       font-variant-numeric: tabular-nums;
     }
     .ph-right {
@@ -419,149 +431,159 @@
       z-index: 2;
       display: flex;
       align-items: center;
-      gap: 7px;
       flex: 0 0 auto;
     }
+    /* Świetlista złota ramka 100% po prawej — dokładnie bez strzałki jak na IMG_2725 */
     .ph-share-pill {
-      padding: 4.5px 11px;
-      border-radius: 9px;
-      border: 1px solid rgba(226, 198, 146, 0.62);
+      padding: 6px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(236, 204, 146, 0.78);
       background:
-        radial-gradient(90% 90% at 50% 0%, rgba(245, 224, 178, 0.16) 0%, rgba(18, 22, 31, 0) 72%),
-        rgba(20, 24, 34, 0.85);
+        radial-gradient(90% 100% at 50% 0%, rgba(242, 210, 150, 0.22) 0%, rgba(36, 30, 22, 0.20) 100%),
+        linear-gradient(180deg, rgba(64, 52, 34, 0.62) 0%, rgba(28, 24, 20, 0.85) 100%);
       box-shadow:
-        inset 0 1px 0 rgba(255, 248, 230, 0.22),
-        0 0 12px rgba(223, 192, 136, 0.18);
-      color: #F6E6C3;
-      font-size: 12.5px;
-      font-weight: 700;
+        inset 0 1px 0 rgba(255, 244, 216, 0.30),
+        0 0 16px rgba(226, 186, 114, 0.24);
+      color: #F5E6C8;
+      font-size: 14px;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.01em;
     }
-    .ph-chev {
-      width: 14px;
-      height: 14px;
-      stroke: rgba(226, 198, 146, 0.65);
-      stroke-width: 2;
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
 
-    /* Lekkie, czyste przyciski Edytuj | + Automat z cieniutkim złotym obramowaniem */
+    /* ===== PRZYCISKI EDYTUJ | + AUTOMAT — DOKŁADNA PODWÓJNA RAMKA Z IMG_2725 ===== */
     .top-action-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 9px;
+      gap: 11px;
     }
     .metal-btn {
       position: relative;
-      height: 40px;
+      height: 44px;
       padding: 0 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(226, 198, 146, 0.42);
+      border-radius: 13px;
+      border: 1.15px solid transparent;
       background:
-        radial-gradient(65% 75% at 50% 115%, rgba(226, 198, 146, 0.11) 0%, rgba(14, 18, 27, 0) 70%),
-        linear-gradient(180deg, rgba(24, 30, 42, 0.88) 0%, rgba(14, 18, 27, 0.96) 100%);
+        radial-gradient(58% 60% at 50% 112%, rgba(226, 196, 148, 0.14) 0%, rgba(20, 25, 34, 0) 72%) padding-box,
+        linear-gradient(180deg, #252C36 0%, #1A2029 52%, #151A22 100%) padding-box,
+        linear-gradient(180deg, rgba(224, 210, 188, 0.66) 0%, rgba(154, 140, 120, 0.40) 52%, rgba(214, 186, 142, 0.66) 100%) border-box;
       box-shadow:
-        inset 0 1px 0 rgba(255, 248, 232, 0.14),
-        0 5px 14px rgba(0, 0, 0, 0.36);
-      color: #F5F1E8;
-      font-size: 13.5px;
-      font-weight: 600;
+        inset 0 0 0 2.5px #12161E,
+        0 6px 14px rgba(0, 0, 0, 0.40);
+      color: #F4F1EA;
+      font-size: 14.5px;
+      font-weight: 500;
       letter-spacing: -0.01em;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 8px;
       cursor: pointer;
       overflow: hidden;
-      transition: transform 0.08s ease, border-color 0.15s ease, filter 0.14s ease;
+      transition: transform 0.08s ease, filter 0.14s ease;
+    }
+    .metal-btn::after {
+      content: "";
+      position: absolute;
+      inset: 2.5px;
+      border-radius: 10px;
+      border: 1px solid rgba(220, 204, 180, 0.20);
+      pointer-events: none;
     }
     .metal-btn:active { transform: scale(0.975); filter: brightness(1.08); }
     .metal-btn svg {
-      width: 14.5px;
-      height: 14.5px;
-      stroke: #E4CFA3;
-      stroke-width: 1.9;
+      position: relative;
+      z-index: 2;
+      width: 15.5px;
+      height: 15.5px;
+      stroke: #DDD2C0;
+      stroke-width: 1.75;
       fill: none;
       stroke-linecap: round;
       stroke-linejoin: round;
-      flex: 0 0 14.5px;
+      flex: 0 0 15.5px;
+    }
+    .metal-btn span { position: relative; z-index: 2; }
+
+    /* Subtelna kreska oddzielająca górę od sekcji statusów (jak na IMG_2725) */
+    .header-hairline {
+      height: 1px;
+      margin: 2px 0 1px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(214, 198, 172, 0.12) 20%, rgba(214, 198, 172, 0.12) 80%, rgba(255, 255, 255, 0) 100%);
     }
 
-    /* Pasek 3 statusów ze świecącymi kropkami LED (kolory zmieniają się z motywem!) */
+    /* ===== 3 ZAOKRĄGLONE PIGUŁKI STATUSÓW (DOKŁADNIE JAK W IMG_2725: BEZ LICZB, ŚWIECĄCA KROPKA LED) ===== */
     .status-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 7px;
+      gap: 9px;
     }
     .st-chip {
-      height: 31px;
-      border: 1px solid rgba(226, 198, 146, 0.22);
-      background: linear-gradient(180deg, rgba(22, 27, 38, 0.86) 0%, rgba(14, 18, 26, 0.94) 100%);
-      border-radius: 999px;
+      height: 36px;
+      border: 1px solid rgba(196, 188, 178, 0.26);
+      background: linear-gradient(180deg, #1E242F 0%, #151A23 100%);
+      border-radius: 11px;
       padding: 0 8px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 6px;
       cursor: pointer;
-      box-shadow: inset 0 1px 0 rgba(255, 248, 232, 0.08), 0 3px 8px rgba(0, 0, 0, 0.28);
-      transition: transform 0.08s ease, background 0.16s ease, border-color 0.16s ease;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 250, 240, 0.10),
+        0 4px 10px rgba(0, 0, 0, 0.32);
+      transition: transform 0.08s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
     .st-chip:active { transform: scale(0.96); }
-    .st-chip-cnt {
-      font-size: 11px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      color: #EAE6DC;
-      opacity: 0.78;
-    }
     .st-chip-lbl {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: #DCD8CE;
+      font-size: 12px;
+      font-weight: 500;
+      color: #EAE7E0;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .st-dot {
-      width: 6.5px;
-      height: 6.5px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      flex: 0 0 6.5px;
+      flex: 0 0 7px;
       transition: background 0.18s ease, box-shadow 0.18s ease;
     }
-    .st-dot--to_init   { background: var(--st-init); box-shadow: 0 0 7px var(--st-init-glow); }
-    .st-dot--to_read   { background: var(--st-read); box-shadow: 0 0 7px var(--st-read-glow); }
-    .st-dot--read_done { background: var(--st-done); box-shadow: 0 0 7px var(--st-done-glow); }
+    .st-dot--to_init   { background: var(--st-init); box-shadow: 0 0 8px var(--st-init-glow), 0 0 2px #FFF4D4; }
+    .st-dot--to_read   { background: var(--st-read); box-shadow: 0 0 8px var(--st-read-glow), 0 0 2px #E0F6FF; }
+    .st-dot--read_done { background: var(--st-done); box-shadow: 0 0 8px var(--st-done-glow), 0 0 2px #D1FAE5; }
 
     .st-chip.is-filter-on[data-filter="to_init"] {
       background: var(--st-init-bg);
       border-color: var(--st-init-bd);
+      box-shadow: 0 0 12px -2px var(--st-init-glow);
     }
     .st-chip.is-filter-on[data-filter="to_read"] {
       background: var(--st-read-bg);
       border-color: var(--st-read-bd);
+      box-shadow: 0 0 12px -2px var(--st-read-glow);
     }
     .st-chip.is-filter-on[data-filter="read_done"] {
       background: var(--st-done-bg);
       border-color: var(--st-done-bd);
+      box-shadow: 0 0 12px -2px var(--st-done-glow);
     }
-    .st-chip.is-filter-on .st-chip-lbl,
-    .st-chip.is-filter-on .st-chip-cnt { color: #FFFFFF; opacity: 1; }
+    .st-chip.is-filter-on .st-chip-lbl { color: #FFFFFF; font-weight: 600; }
 
-    /* Rozwijany panel ustawień + wybór wszystkich 7 wersji kolorystycznych */
+    /* Rozwijany panel ustawień pod ⚙ (7 motywów kolorystycznych + układ kart + akcje) */
     .pref-drawer {
       flex: 0 0 auto;
-      padding: 10px 13px 12px;
-      background: linear-gradient(180deg, #111622 0%, #0C1018 100%);
-      border-bottom: 1px solid rgba(226, 198, 146, 0.20);
+      margin: 0 16px 6px;
+      padding: 11px 12px 12px;
+      border-radius: 15px;
+      background: linear-gradient(180deg, #171D28 0%, #10141D 100%);
+      border: 1px solid rgba(214, 192, 158, 0.34);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.56);
       display: flex;
       flex-direction: column;
       gap: 9px;
-      z-index: 22;
+      z-index: 26;
       max-height: 55dvh;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
@@ -588,7 +610,7 @@
     .theme-opt-btn {
       padding: 7px 9px;
       border-radius: 10px;
-      border: 1px solid rgba(226, 198, 146, 0.16);
+      border: 1px solid rgba(214, 192, 158, 0.18);
       background: rgba(16, 21, 32, 0.85);
       color: #D5D0C5;
       display: flex;
@@ -601,8 +623,8 @@
     }
     .theme-opt-btn:active { transform: scale(0.97); }
     .theme-opt-btn.is-on {
-      border-color: var(--gold-mid);
-      background: rgba(226, 198, 146, 0.12);
+      border-color: var(--gold-hi);
+      background: rgba(214, 192, 158, 0.14);
       color: #FFFDF8;
       box-shadow: inset 0 1px 0 rgba(255, 248, 232, 0.16);
     }
@@ -629,8 +651,8 @@
       display: grid;
       grid-auto-flow: column;
       grid-auto-columns: 1fr;
-      background: #070A0F;
-      border: 1px solid rgba(226, 198, 146, 0.16);
+      background: #090C12;
+      border: 1px solid rgba(214, 192, 158, 0.20);
       border-radius: 10px;
       padding: 2px;
       gap: 2px;
@@ -648,8 +670,8 @@
       white-space: nowrap;
     }
     .seg button.is-on {
-      background: linear-gradient(180deg, rgba(226, 198, 146, 0.18) 0%, rgba(164, 134, 82, 0.14) 100%);
-      border-color: rgba(226, 198, 146, 0.48);
+      background: linear-gradient(180deg, rgba(214, 192, 158, 0.20) 0%, rgba(154, 130, 88, 0.14) 100%);
+      border-color: rgba(214, 192, 158, 0.50);
       color: #FAF2E1;
     }
     .drawer-actions {
@@ -661,8 +683,8 @@
     .drawer-act-btn {
       height: 34px;
       border-radius: 9px;
-      border: 1px solid rgba(226, 198, 146, 0.22);
-      background: linear-gradient(180deg, #1B2130 0%, #121722 100%);
+      border: 1px solid rgba(214, 192, 158, 0.24);
+      background: linear-gradient(180deg, #1E2532 0%, #141923 100%);
       color: #E5E0D5;
       font-size: 11.5px;
       font-weight: 700;
@@ -670,8 +692,8 @@
     }
     .drawer-act-btn:active { transform: scale(0.97); }
     .drawer-act-btn--sky {
-      border-color: rgba(226, 198, 146, 0.46);
-      background: linear-gradient(180deg, rgba(226, 198, 146, 0.16) 0%, rgba(20, 24, 34, 0.90) 100%);
+      border-color: rgba(214, 192, 158, 0.48);
+      background: linear-gradient(180deg, rgba(214, 192, 158, 0.16) 0%, rgba(20, 24, 34, 0.90) 100%);
       color: #F6E6C3;
     }
 
@@ -679,32 +701,25 @@
       flex: 1 1 auto;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 10px 13px 16px;
+      padding: 4px 16px 14px;
     }
 
     .step-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 8px;
-      margin: 0 2px 9px;
+      margin: 0 2px 10px;
     }
     .step-kicker {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: #8E8C86;
-    }
-    .theme-badge-mini {
-      font-size: 10px;
-      font-weight: 700;
-      color: #DFC088;
-      opacity: 0.85;
-      white-space: nowrap;
+      color: #93959E;
     }
 
-    /* ===== IPHONOWSKIE OKNA MODALNE (LEKKIE ZŁOTO SZAMPAŃSKIE) ===== */
+    /* ===== IPHONOWSKIE OKNA MODALNE (W TYM SAMYM ZŁOTO-TYTANOWYM STYLU) ===== */
     .ios-sheet-backdrop {
       position: fixed;
       inset: 0;
@@ -726,10 +741,10 @@
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       border-radius: 22px;
-      border: 1px solid rgba(226, 198, 146, 0.42);
+      border: 1px solid rgba(214, 192, 158, 0.46);
       background:
-        radial-gradient(110% 60% at 50% -18%, rgba(226, 198, 146, 0.12) 0%, rgba(16, 20, 29, 0) 64%),
-        linear-gradient(180deg, #161B27 0%, #0D1119 100%);
+        radial-gradient(110% 60% at 50% -18%, rgba(214, 192, 158, 0.12) 0%, rgba(16, 20, 29, 0) 64%),
+        linear-gradient(180deg, #1A202B 0%, #0F131C 100%);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 248, 232, 0.16);
       padding: 12px 14px 15px;
     }
@@ -737,7 +752,7 @@
       width: 38px;
       height: 4px;
       border-radius: 999px;
-      background: rgba(226, 198, 146, 0.34);
+      background: rgba(214, 192, 158, 0.36);
       margin: 0 auto 10px;
     }
     .sheet-head {
@@ -750,7 +765,7 @@
     .sheet-title {
       margin: 0;
       font-size: 17px;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: -0.02em;
       color: #FAF6ED;
     }
@@ -758,7 +773,7 @@
       width: 30px;
       height: 30px;
       border-radius: 999px;
-      border: 1px solid rgba(226, 198, 146, 0.28);
+      border: 1px solid rgba(214, 192, 158, 0.30);
       background: rgba(255, 255, 255, 0.05);
       color: #E5D4B0;
       font-size: 14px;
@@ -796,8 +811,8 @@
       height: 42px;
       padding: 0 12px;
       border-radius: 12px;
-      border: 1px solid rgba(226, 198, 146, 0.22);
-      background: #080B10;
+      border: 1px solid rgba(214, 192, 158, 0.24);
+      background: #090C12;
       color: #FAF6ED;
       font-family: inherit;
       font-size: 15px;
@@ -809,7 +824,7 @@
     .sheet-input:focus,
     .sheet-select:focus {
       border-color: var(--gold-mid);
-      box-shadow: 0 0 0 2px rgba(223, 192, 136, 0.22);
+      box-shadow: 0 0 0 2px rgba(214, 192, 158, 0.24);
     }
     .sheet-row-2 {
       display: grid;
@@ -820,8 +835,8 @@
       font-size: 11.5px;
       font-weight: 600;
       color: #E8D5AF;
-      background: rgba(223, 192, 136, 0.10);
-      border: 1px solid rgba(226, 198, 146, 0.26);
+      background: rgba(214, 192, 158, 0.10);
+      border: 1px solid rgba(214, 192, 158, 0.28);
       border-radius: 10px;
       padding: 7px 10px;
       margin-bottom: 10px;
@@ -836,8 +851,8 @@
       width: 100%;
       padding: 10px 12px;
       border-radius: 13px;
-      border: 1px solid rgba(226, 198, 146, 0.18);
-      background: linear-gradient(180deg, #19202F 0%, #111622 100%);
+      border: 1px solid rgba(214, 192, 158, 0.20);
+      background: linear-gradient(180deg, #1C2330 0%, #131822 100%);
       color: #FAF6ED;
       display: flex;
       align-items: center;
@@ -848,17 +863,17 @@
     }
     .pt-item.is-active {
       border-color: rgba(226, 198, 146, 0.72);
-      background: linear-gradient(180deg, rgba(226, 198, 146, 0.14) 0%, #131823 100%);
-      box-shadow: 0 0 16px rgba(223, 192, 136, 0.16);
+      background: linear-gradient(180deg, rgba(226, 198, 146, 0.14) 0%, #141923 100%);
+      box-shadow: 0 0 16px rgba(214, 192, 158, 0.16);
     }
     .pt-item-name {
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 700;
       color: #FAF6ED;
     }
     .pt-item-meta {
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 500;
       color: #9A9891;
       margin-top: 2px;
     }
@@ -902,136 +917,147 @@
     }
     .sheet-divider {
       height: 1px;
-      background: rgba(226, 198, 146, 0.12);
+      background: rgba(214, 192, 158, 0.14);
       margin: 12px 0;
     }
 
-    /* ===== SIATKA 2 KOLUMNY — CZYSTE KAFELKI ZE ZŁOTYM RANTEM I ŚWIECĄCĄ LAMPKĄ LED W PRAWYM GÓRNYM ROGU ===== */
+    /* ===== SIATKA 2 KOLUMNY — 100% KAFELKI Z IMG_2725 (PODWÓJNA RAMKA 3px + ŚWIECĄCE LAMPKI LED) ===== */
     .machine-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 11px;
       margin-bottom: 12px;
     }
     .machine-tile {
       position: relative;
       text-align: left;
-      padding: 13px 13px 12px;
+      padding: 15px 14px 14px;
       border-radius: 15px;
-      border: 1px solid rgba(226, 198, 146, 0.36);
-      background: linear-gradient(180deg, rgba(22, 28, 40, 0.90) 0%, rgba(13, 17, 25, 0.96) 100%);
+      border: 1.2px solid transparent;
+      background:
+        linear-gradient(180deg, #242B34 0%, #1B212A 54%, #151A22 100%) padding-box,
+        linear-gradient(180deg, rgba(218, 204, 184, 0.62) 0%, rgba(148, 138, 124, 0.40) 50%, rgba(214, 188, 150, 0.62) 100%) border-box;
       box-shadow:
-        inset 0 1px 0 rgba(255, 248, 232, 0.10),
-        0 5px 14px rgba(0, 0, 0, 0.36);
+        inset 0 0 0 3px #12161E,
+        0 6px 16px rgba(0, 0, 0, 0.40);
       color: var(--text);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       gap: 3px;
-      min-height: 78px;
+      min-height: 86px;
       overflow: hidden;
-      transition: transform 0.09s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      transition: transform 0.09s ease, box-shadow 0.18s ease, filter 0.14s ease;
     }
-    /* Ultra-cienka druga linia wewnątrz kafelka (jubilerska lekkość ze wzoru) */
+    /* Wewnętrzna precyzyjna linia dokładnie 3px w głąb kafelka (identycznie jak w IMG_2725) */
     .machine-tile::after {
       content: "";
       position: absolute;
-      inset: 2.5px;
-      border-radius: 12px;
-      border: 1px solid rgba(226, 198, 146, 0.10);
+      inset: 3px;
+      border-radius: 11.5px;
+      border: 1px solid rgba(220, 206, 184, 0.22);
+      border-top-color: rgba(232, 222, 206, 0.28);
       pointer-events: none;
       z-index: 1;
     }
     .machine-tile:active { transform: scale(0.975); }
 
-    /* Subtelna poświata przy lampce dla statusu Do odczytu oraz Odczyt ✓ */
-    .machine-tile.st-to_read {
-      background:
-        radial-gradient(48% 55% at 88% 14%, var(--st-read-bg) 0%, rgba(15, 19, 28, 0) 76%),
-        linear-gradient(180deg, rgba(22, 28, 40, 0.90) 0%, rgba(13, 17, 25, 0.96) 100%);
-    }
+    /* Subtelna poświata przy lampce statusu Odczyt ✓ (jak na Sky Carnival!) */
     .machine-tile.st-read_done {
       background:
-        radial-gradient(54% 58% at 86% 14%, var(--st-done-bg) 0%, rgba(15, 19, 28, 0) 78%),
-        linear-gradient(180deg, rgba(21, 28, 38, 0.90) 0%, rgba(13, 18, 25, 0.96) 100%);
+        radial-gradient(56% 52% at 83% 18%, var(--st-done-bg) 0%, rgba(22, 28, 36, 0) 76%) padding-box,
+        linear-gradient(180deg, #232B34 0%, #1A212A 54%, #151A22 100%) padding-box,
+        linear-gradient(180deg, rgba(218, 204, 184, 0.62) 0%, rgba(148, 138, 124, 0.40) 50%, rgba(214, 188, 150, 0.62) 100%) border-box;
+    }
+    .machine-tile.st-to_read {
+      background:
+        radial-gradient(48% 48% at 86% 18%, var(--st-read-bg) 0%, rgba(22, 28, 36, 0) 74%) padding-box,
+        linear-gradient(180deg, #242B34 0%, #1B212A 54%, #151A22 100%) padding-box,
+        linear-gradient(180deg, rgba(218, 204, 184, 0.62) 0%, rgba(148, 138, 124, 0.40) 50%, rgba(214, 188, 150, 0.62) 100%) border-box;
     }
 
-    /* Lampka LED statusu w prawym górnym rogu (kropka lub świetlny pasek dla Odczyt ✓ jak na Sky Carnival!) */
+    /* Lampki LED statusu w prawym górnym rogu */
     .mt-lamp {
       position: absolute;
-      top: 11px;
-      right: 12px;
+      top: 13px;
+      right: 14px;
       z-index: 3;
       pointer-events: none;
-      transition: background 0.18s ease, box-shadow 0.18s ease, width 0.18s ease;
+      transition: background 0.18s ease, box-shadow 0.18s ease, width 0.18s ease, opacity 0.18s ease;
     }
     .mt-lamp--to_init {
+      width: 5.5px;
+      height: 5.5px;
+      border-radius: 50%;
+      background: var(--st-init);
+      opacity: 0.46;
+      box-shadow: 0 0 5px var(--st-init-glow);
+    }
+    .mt-lamp--to_read {
       width: 6.5px;
       height: 6.5px;
       border-radius: 50%;
-      background: var(--st-init);
-      opacity: 0.72;
-      box-shadow: 0 0 6px var(--st-init-glow);
-    }
-    .mt-lamp--to_read {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
       background: var(--st-read);
+      opacity: 0.92;
       box-shadow: 0 0 8px var(--st-read-glow), 0 0 2px #FFFFFF;
     }
     .mt-lamp--read_done {
-      width: 19px;
+      width: 22px;
       height: 3.5px;
-      top: 12px;
+      top: 14px;
+      right: 14px;
       border-radius: 999px;
-      background: var(--st-done);
-      box-shadow: 0 0 10px var(--st-done-glow), 0 0 3px #D1FAE5;
+      background: linear-gradient(90deg, var(--st-done) 0%, #C8FCE0 50%, var(--st-done) 100%);
+      box-shadow: 0 0 11px var(--st-done-glow), 0 0 4px #D1FAE5;
     }
 
-    /* ===== ZAZNACZONY KAFELEK — ŚWIETLNA POŚWIATA I LAMPKA LED (JAK WINNER TIME NA WZORZE!) ===== */
+    /* ===== ZAZNACZONY KAFELEK — 100% WINNER TIME Z IMG_2725 (PODWÓJNA RUBINOWA RAMKA + POŚWIATA + DIODA) ===== */
     .machine-tile.is-selected {
-      border: 1.5px solid var(--sel-border) !important;
+      border: 1.5px solid transparent !important;
       background:
-        radial-gradient(78% 72% at 18% 55%, var(--sel-bg-a) 0%, rgba(15, 19, 28, 0) 72%),
-        radial-gradient(58% 60% at 88% 16%, var(--sel-bg-a) 0%, rgba(15, 19, 28, 0) 72%),
-        radial-gradient(75% 42% at 50% 105%, var(--sel-glow) 0%, rgba(15, 19, 28, 0) 72%),
-        linear-gradient(180deg, #1A1A26 0%, #11131D 100%) !important;
+        radial-gradient(76% 80% at 8% 54%, var(--sel-bg-a) 0%, rgba(30, 22, 32, 0) 70%) padding-box,
+        radial-gradient(58% 60% at 86% 18%, var(--sel-bg-a) 0%, rgba(30, 22, 32, 0) 72%) padding-box,
+        radial-gradient(75% 50% at 50% 106%, var(--sel-glow) 0%, rgba(22, 18, 28, 0) 72%) padding-box,
+        linear-gradient(180deg, #32212E 0%, #241924 55%, #1B151E 100%) padding-box,
+        linear-gradient(180deg, var(--sel-border-hi) 0%, var(--sel-border) 35%, var(--sel-color) 65%, var(--sel-border-hi) 100%) border-box !important;
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        inset 0 0 14px var(--sel-bg-b),
-        0 0 18px -3px var(--sel-glow),
-        0 8px 20px rgba(0, 0, 0, 0.55) !important;
+        inset 0 0 0 2.5px rgba(36, 18, 28, 0.85),
+        inset 0 0 18px var(--sel-bg-b),
+        0 0 22px -2px var(--sel-glow),
+        0 0 7px rgba(255, 160, 185, 0.24),
+        0 8px 22px rgba(0, 0, 0, 0.60) !important;
     }
     .machine-tile.is-selected::after {
-      border-color: rgba(255, 255, 255, 0.16);
+      border-color: var(--sel-inner-bd);
     }
-    /* Jeśli zaznaczony automat nie jest jeszcze oznaczony zielonym paskiem Odczyt ✓, jego lampka świeci jasno w kolorze zaznaczenia */
-    .machine-tile.is-selected .mt-lamp--to_init {
-      width: 8px;
-      height: 8px;
+    .machine-tile.is-selected .mt-lamp--to_init,
+    .machine-tile.is-selected .mt-lamp--to_read {
+      width: 9px;
+      height: 9px;
+      top: 12px;
+      right: 13px;
       opacity: 1;
-      background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, var(--sel-bright) 35%, var(--sel-color) 100%);
-      box-shadow: 0 0 11px var(--sel-color), 0 0 4px #FFFFFF;
+      background: radial-gradient(circle at 38% 34%, #FFFFFF 0%, var(--sel-bright) 34%, var(--sel-color) 100%);
+      box-shadow: 0 0 12px var(--sel-color), 0 0 5px #FFFFFF;
     }
     .machine-tile.is-selected .mt-name {
       color: #FFFFFF;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
     }
     .machine-tile.is-selected .mt-sn {
-      color: rgba(255, 245, 235, 0.78);
+      color: rgba(255, 240, 242, 0.78);
     }
 
     .mt-name {
       position: relative;
       z-index: 2;
-      font-size: 14.5px;
-      font-weight: 700;
+      font-size: 15.5px;
+      font-weight: 600;
       line-height: 1.2;
       color: #F6F3EC;
       letter-spacing: -0.015em;
-      padding-right: 20px;
+      padding-right: 18px;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -1040,30 +1066,13 @@
     .mt-sn {
       position: relative;
       z-index: 2;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 500;
-      color: #9A9892;
-      letter-spacing: 0.015em;
+      color: #9A9B9F;
+      letter-spacing: 0.01em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    /* Kolorowe pigułki statusu w dolnym pasku sel-bar */
-    .mt-badge--to_init {
-      background: var(--st-init-bg);
-      border: 1px solid var(--st-init-bd);
-      color: var(--st-init);
-    }
-    .mt-badge--to_read {
-      background: var(--st-read-bg);
-      border: 1px solid var(--st-read-bd);
-      color: var(--st-read);
-    }
-    .mt-badge--read_done {
-      background: var(--st-done-bg);
-      border: 1px solid var(--st-done-bd);
-      color: var(--st-done);
     }
 
     .grid-empty-note {
@@ -1072,8 +1081,8 @@
       padding: 22px 12px;
       font-size: 12.5px;
       color: var(--muted);
-      background: linear-gradient(180deg, #141925 0%, #0E121B 100%);
-      border: 1px dashed rgba(226, 198, 146, 0.24);
+      background: linear-gradient(180deg, #171D27 0%, #10141D 100%);
+      border: 1px dashed rgba(214, 192, 158, 0.26);
       border-radius: 14px;
     }
 
@@ -1081,112 +1090,45 @@
       margin-top: 6px;
       padding: 8px 10px;
       border-radius: 11px;
-      background: rgba(223, 192, 136, 0.08);
-      border: 1px solid rgba(226, 198, 146, 0.22);
-      color: #E2CFA8;
+      background: rgba(214, 192, 158, 0.08);
+      border: 1px solid rgba(214, 192, 158, 0.22);
+      color: #DFC9A4;
       font-size: 11px;
       line-height: 1.35;
     }
 
-    /* ===== STAŁY DOLNY DOCK — BARWIONE SZKŁO Z CIENKĄ KRAWĘDZIĄ (JAK NA WZORZE!) ===== */
+    /* ===== STAŁY DOLNY DOCK — 100% IMG_2725 (ZAOKRĄGLONA SZKLANA TACKA + 3 BARWIONE PRZYCISKI) ===== */
     .select-dock-footer {
       flex: 0 0 auto;
-      background: linear-gradient(180deg, rgba(16, 20, 30, 0.96) 0%, rgba(9, 12, 18, 0.99) 100%);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border-top: 1px solid rgba(226, 198, 146, 0.18);
-      padding: 7px 11px max(10px, calc(env(safe-area-inset-bottom, 0px) - 10px));
-      box-shadow: inset 0 1px 0 rgba(255, 248, 232, 0.08), 0 -10px 28px rgba(0, 0, 0, 0.58);
+      background:
+        radial-gradient(60% 35% at 50% 0%, rgba(226, 206, 174, 0.12) 0%, rgba(16, 20, 28, 0) 100%),
+        linear-gradient(180deg, rgba(24, 29, 40, 0.94) 0%, rgba(13, 16, 23, 0.99) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-top: 1px solid rgba(216, 200, 176, 0.22);
+      border-radius: 24px 24px 0 0;
+      padding: 13px 14px max(14px, calc(env(safe-area-inset-bottom, 0px) - 6px));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 248, 236, 0.14),
+        0 -10px 30px rgba(0, 0, 0, 0.62);
       z-index: 30;
     }
 
-    .sel-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 9px;
-      padding: 2px 3px 8px;
-    }
-    .sel-bar-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-      flex: 1 1 auto;
-    }
-    .sel-mini-frame {
-      position: relative;
-      width: 36px;
-      height: 36px;
-      flex: 0 0 36px;
-      clip-path: inset(6.69% round 9.33%);
-      overflow: hidden;
-      background: #10141F;
-    }
-    .sel-mini-frame.hidden { display: none; }
-    .sel-mini-frame::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: url("./ramka.png?v=1") center / contain no-repeat;
-      pointer-events: none;
-      z-index: 2;
-    }
-    .sel-mini-frame img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: fill;
-      transform-origin: 0 0;
-    }
-    .sel-bar-text { min-width: 0; }
-    .sel-bar-name {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #FAF6ED;
-      letter-spacing: -0.015em;
-      line-height: 1.15;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .sel-bar-meta {
-      font-size: 10.5px;
-      font-weight: 500;
-      color: #9A9891;
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .sel-bar-status {
-      flex: 0 0 auto;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 3.5px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    /* 3 lekkie, barwione szklane przyciski trybów — dokładnie w stylistyce ze zdjęcia */
     .lc-mode-dock {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      padding: 0;
-      background: transparent;
-      border: none;
+      gap: 9px;
     }
     .lc-mode-btn {
       position: relative;
-      height: 60px;
-      padding: 7px 5px;
+      height: 64px;
+      padding: 8px 4px;
       border-radius: 13px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 5px;
       cursor: pointer;
       overflow: hidden;
       transition: transform 0.09s ease, filter 0.14s ease, border-color 0.18s ease, background 0.18s ease;
@@ -1197,14 +1139,14 @@
       position: absolute;
       inset: 2px;
       border-radius: 10.5px;
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       pointer-events: none;
       z-index: 2;
     }
     .lc-mode-btn svg {
-      width: 18px;
-      height: 18px;
-      stroke-width: 1.9;
+      width: 19px;
+      height: 19px;
+      stroke-width: 1.75;
       fill: none;
       stroke-linecap: round;
       stroke-linejoin: round;
@@ -1214,42 +1156,49 @@
     .lc-mode-btn .lbl {
       position: relative;
       z-index: 3;
-      font-size: 10.5px;
-      font-weight: 700;
-      line-height: 1.14;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.1;
       text-align: center;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
     }
 
     .lc-mode-btn.green {
       background:
         radial-gradient(85% 65% at 50% 0%, var(--dock1-glow) 0%, transparent 72%),
         linear-gradient(180deg, var(--dock1-top) 0%, var(--dock1-bot) 100%);
-      border: 1px solid var(--dock1-bd);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 16px -8px var(--dock1-glow);
+      border: 1.15px solid var(--dock1-bd);
+      box-shadow:
+        inset 0 1px 0 rgba(230, 255, 244, 0.28),
+        0 6px 18px -6px var(--dock1-glow);
       color: var(--dock1-txt);
     }
-    .lc-mode-btn.green svg { stroke: var(--dock1-txt); filter: drop-shadow(0 0 5px var(--dock1-glow)); }
+    .lc-mode-btn.green svg { stroke: var(--dock1-txt); filter: drop-shadow(0 0 6px var(--dock1-glow)); }
 
     .lc-mode-btn.amber {
       background:
         radial-gradient(85% 65% at 50% 0%, var(--dock2-glow) 0%, transparent 72%),
         linear-gradient(180deg, var(--dock2-top) 0%, var(--dock2-bot) 100%);
-      border: 1px solid var(--dock2-bd);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 16px -8px var(--dock2-glow);
+      border: 1.15px solid var(--dock2-bd);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 245, 224, 0.28),
+        0 6px 18px -6px var(--dock2-glow);
       color: var(--dock2-txt);
     }
-    .lc-mode-btn.amber svg { stroke: var(--dock2-txt); filter: drop-shadow(0 0 5px var(--dock2-glow)); }
+    .lc-mode-btn.amber svg { stroke: var(--dock2-txt); filter: drop-shadow(0 0 6px var(--dock2-glow)); }
 
     .lc-mode-btn.blue {
       background:
         radial-gradient(85% 65% at 50% 0%, var(--dock3-glow) 0%, transparent 72%),
         linear-gradient(180deg, var(--dock3-top) 0%, var(--dock3-bot) 100%);
-      border: 1px solid var(--dock3-bd);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 16px -8px var(--dock3-glow);
+      border: 1.15px solid var(--dock3-bd);
+      box-shadow:
+        inset 0 1px 0 rgba(230, 242, 255, 0.26),
+        0 6px 18px -6px var(--dock3-glow);
       color: var(--dock3-txt);
     }
-    .lc-mode-btn.blue svg { stroke: var(--dock3-txt); filter: drop-shadow(0 0 5px var(--dock3-glow)); }
+    .lc-mode-btn.blue svg { stroke: var(--dock3-txt); filter: drop-shadow(0 0 6px var(--dock3-glow)); }
 
     /* =========================================================================
        EKRAN 2: CZYSTE OKNO AUTOMATU — NA STAŁE TYLKO NAZWA AUTOMATU
@@ -2378,11 +2327,11 @@
 
   <div class="app-frame">
     <!-- ===================================================================
-         EKRAN 1: METALICZNE GÓRNE MENU (APPLE TITANIUM + BLUE GLOW) + 3 STATUSY
+         EKRAN 1: 100% UKŁAD I PODWÓJNE ZŁOTE RAMKI Z IMG_2725
          =================================================================== -->
     <section class="screen screen--select" id="screenSelect">
       <header class="select-header">
-        <!-- Wiersz 1: Lucky Cash + metaliczny Dźwięk: WŁ + ustawienia -->
+        <!-- Wiersz 1: LUCKY CASH + [● Dźwięk: WŁ] + [⚙] -->
         <div class="brand-row">
           <h1 class="brand-title">Lucky Cash</h1>
           <div class="header-actions">
@@ -2390,10 +2339,7 @@
               <span class="snd-dot" aria-hidden="true"></span>
               <span id="headerSoundTxt">Dźwięk: WŁ</span>
             </button>
-            <button type="button" class="hdr-icon-btn" id="cycleThemeBtn" aria-label="Zmień wersję kolorystyczną" title="Zmień kolory">
-              <span class="theme-cycle-dot" aria-hidden="true"></span>
-            </button>
-            <button type="button" class="hdr-icon-btn" id="togglePrefsBtn" aria-label="Ustawienia widoku">
+            <button type="button" class="hdr-icon-btn" id="togglePrefsBtn" aria-label="Ustawienia i kolory">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="3"></circle>
                 <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -2402,7 +2348,7 @@
           </div>
         </div>
 
-        <!-- Wiersz 2: Metaliczna karta punktu z niebieską poświatą (Kino Kołobrzeg · Data · 100% ▾) -->
+        <!-- Wiersz 2: Karta punktu z podwójną złotą ramką (Kino Kołobrzeg · Data · [100%]) -->
         <button type="button" class="point-hero-btn" id="pointSelectorBtn" aria-label="Wybierz punkt i datę">
           <div class="ph-left">
             <span class="ph-name" id="heroPointName">Kino Kołobrzeg</span>
@@ -2410,18 +2356,14 @@
           </div>
           <div class="ph-right">
             <span class="ph-share-pill" id="heroPointShare">100%</span>
-            <svg class="ph-chev" viewBox="0 0 24 24" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
           </div>
         </button>
 
-        <!-- Wiersz 3: Metaliczne iPhonowskie przyciski Edytuj | + Automat -->
+        <!-- Wiersz 3: Przyciski Edytuj | + Automat z podwójną złotą ramką -->
         <div class="top-action-row">
           <button type="button" class="metal-btn" id="openEditMachineBtn">
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
             </svg>
             <span>Edytuj</span>
           </button>
@@ -2434,27 +2376,26 @@
           </button>
         </div>
 
-        <!-- Wiersz 4: 3 spokojne statusy (kliknięcie filtruje; drugie kliknięcie pokazuje wszystko) -->
+        <div class="header-hairline" aria-hidden="true"></div>
+
+        <!-- Wiersz 4: 3 czyste pigułki statusów ze świecącą kropką LED -->
         <div class="status-strip" id="statusStrip">
           <button type="button" class="st-chip" data-filter="to_init">
             <span class="st-dot st-dot--to_init"></span>
-            <span class="st-chip-cnt" id="cntToInit">0</span>
             <span class="st-chip-lbl">Do spisania</span>
           </button>
           <button type="button" class="st-chip" data-filter="to_read">
             <span class="st-dot st-dot--to_read"></span>
-            <span class="st-chip-cnt" id="cntToRead">0</span>
             <span class="st-chip-lbl">Do odczytu</span>
           </button>
           <button type="button" class="st-chip" data-filter="read_done">
             <span class="st-dot st-dot--read_done"></span>
-            <span class="st-chip-cnt" id="cntReadDone">0</span>
             <span class="st-chip-lbl">Odczyt ✓</span>
           </button>
         </div>
       </header>
 
-      <!-- Ustawienia rozwijane pod ikoną koła zębatego -->
+      <!-- Ustawienia i 7 motywów kolorystycznych rozwijane pod ⚙ -->
       <div class="pref-drawer hidden" id="prefDrawer">
         <div class="pref-lbl">Wersja kolorystyczna (złota podstawa · 7 motywów)</div>
         <div class="theme-picker-grid" id="themePickerGrid"></div>
@@ -2474,8 +2415,7 @@
 
       <div class="select-scroll">
         <div class="step-row">
-          <span class="step-kicker" id="gridKicker">Kino Kołobrzeg · 19 automatów</span>
-          <span class="theme-badge-mini" id="activeThemeBadge">1/7 Rubin</span>
+          <span class="step-kicker" id="gridKicker">KINO KOŁOBRZEG • 19 AUTOMATÓW</span>
         </div>
         <div class="machine-grid" id="machineGrid"></div>
 
@@ -2484,43 +2424,31 @@
         </div>
       </div>
 
-      <!-- Stały dolny dock: wybrany automat + 3 tryby (zawsze pod kciukiem bez przewijania!) -->
+      <!-- Stały dolny dock — zaokrąglona szklana tacka z 3 barwionymi przyciskami (100% IMG_2725) -->
       <footer class="select-dock-footer">
-        <div class="sel-bar">
-          <div class="sel-bar-left">
-            <div class="sel-mini-frame hidden" id="selMediaWrap">
-              <img id="selMediaImg" alt="">
-            </div>
-            <div class="sel-bar-text">
-              <div class="sel-bar-name" id="selBarName">1. Winner Time</div>
-              <div class="sel-bar-meta" id="selBarMeta">SN: WT-01 · 5 nagród</div>
-            </div>
-          </div>
-          <span class="sel-bar-status mt-badge--to_init" id="selBarStatus">Do spisania</span>
-        </div>
-
         <div class="lc-mode-dock">
           <button type="button" class="lc-mode-btn green" id="launchStartBtn">
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="4"></circle>
-              <line x1="12" y1="2" x2="12" y2="4"></line>
-              <line x1="12" y1="20" x2="12" y2="22"></line>
-              <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
-              <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
-              <line x1="2" y1="12" x2="4" y2="12"></line>
-              <line x1="20" y1="12" x2="22" y2="12"></line>
-              <line x1="6.34" y1="17.66" x2="4.93" y2="19.07"></line>
-              <line x1="19.07" y1="4.93" x2="17.66" y2="6.34"></line>
+              <rect x="3" y="4.5" width="18" height="16" rx="2.5"></rect>
+              <line x1="16" y1="2.5" x2="16" y2="6.5"></line>
+              <line x1="8" y1="2.5" x2="8" y2="6.5"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+              <circle cx="8.5" cy="14" r="0.9" fill="currentColor" stroke="none"></circle>
+              <circle cx="12" cy="14" r="0.9" fill="currentColor" stroke="none"></circle>
+              <circle cx="15.5" cy="14" r="0.9" fill="currentColor" stroke="none"></circle>
+              <circle cx="8.5" cy="17.2" r="0.9" fill="currentColor" stroke="none"></circle>
+              <circle cx="12" cy="17.2" r="0.9" fill="currentColor" stroke="none"></circle>
             </svg>
-            <span class="lbl">Początek<br>sezonu</span>
+            <span class="lbl">Początek sezonu</span>
           </button>
 
           <button type="button" class="lc-mode-btn amber" id="launchEndBtn">
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 14l4-4"></path>
-              <path d="M3.34 19a10 10 0 1 1 17.32 0"></path>
+              <rect x="2.5" y="5" width="19" height="14" rx="2.5"></rect>
+              <line x1="2.5" y1="10" x2="21.5" y2="10"></line>
+              <line x1="6.5" y1="14.5" x2="11" y2="14.5"></line>
             </svg>
-            <span class="lbl">Odczyt<br>liczników</span>
+            <span class="lbl">Odczyt liczników</span>
           </button>
 
           <button type="button" class="lc-mode-btn blue" id="launchServiceBtn">
@@ -2530,7 +2458,7 @@
               <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
               <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
             </svg>
-            <span class="lbl">Nagrody i<br>serwis</span>
+            <span class="lbl">Nagrody i serwis</span>
           </button>
         </div>
       </footer>
@@ -2847,12 +2775,14 @@
         defList.forEach(function (entry) {
           var sp = MACHINE_SPECS[entry.model];
           if (!sp) return;
-          for (var unit = 1; unit <= entry.count; unit++) {
+          var startNum = entry.snStart || 1;
+          for (var u = 0; u < entry.count; u++) {
+            var unit = startNum + u;
             var idx = list.length;
             var snNum = (unit < 10 ? "0" : "") + unit;
             var inst = createMachineInstance(entry.model, {
               sn: sp.prefix + snNum,
-              showSnInTitle: entry.count > 1,
+              showSnInTitle: entry.count > 1 || startNum > 1,
               status: (demoStatuses && demoStatuses[idx]) ? demoStatuses[idx] : "to_init"
             });
             if (inst) list.push(inst);
@@ -2861,18 +2791,21 @@
         return list;
       }
 
-      // Startowe 2 punkty: Kino Kołobrzeg (100% El Dorado) oraz Pobierowo (50/50)
+      // Startowe 2 punkty: Kino Kołobrzeg (100% El Dorado, 19 automatów) oraz Pobierowo (50/50)
+      // Pierwsze 6 pozycji dokładnie jak na IMG_2725: Winner Time, Spin Win, Lucky Star, Sky Carnival, Teddy2Go, Cymbergaj
       var KOLOBRZEG_DEFAULT_FLEET = [
         { model: "Winner Time",       count: 1 },
         { model: "Spin Win",          count: 1 },
         { model: "Lucky Star",        count: 1 },
         { model: "Sky Carnival",      count: 1 },
+        { model: "Teddy2Go",          count: 1 },
+        { model: "Cymbergaj",         count: 1 },
+        { model: "Teddy2Go",          count: 1, snStart: 2 },
+        { model: "Cymbergaj",         count: 3, snStart: 2 },
         { model: "Treasure Alliance", count: 1 },
         { model: "Hello Kitty łapka", count: 1 },
         { model: "Super Shop",        count: 1 },
         { model: "Lucky 7",           count: 1 },
-        { model: "Teddy2Go",          count: 2 },
-        { model: "Cymbergaj",         count: 4 },
         { model: "Cymbergaj mały",    count: 1 },
         { model: "Bujak",             count: 4 }
       ];
@@ -2889,7 +2822,7 @@
           id: "kolobrzeg",
           name: "Kino Kołobrzeg",
           share: 100,
-          machines: buildFleetFromDef(KOLOBRZEG_DEFAULT_FLEET, { 1: "to_read", 2: "to_read", 3: "read_done", 4: "to_read", 8: "read_done", 10: "to_read" })
+          machines: buildFleetFromDef(KOLOBRZEG_DEFAULT_FLEET, { 1: "to_read", 2: "to_read", 3: "read_done", 8: "read_done", 10: "to_read" })
         },
         {
           id: "pobierowo",
@@ -2945,118 +2878,118 @@
         return pref + (next < 10 ? "0" : "") + next;
       }
 
-      // 7 wersji kolorystycznych na bazie szampańskiego złota (bursztyn, zieleń butelkowa, żółty, magenta, delikatny róż, odcienie niebieskiego)
+      // 7 wersji kolorystycznych na bazie szampańskiego złota (1. dokładnie 100% IMG_2725)
       var COLOR_THEMES = [
         {
           id: "rubin_wzor",
           short: "1/7 Rubin",
           name: "1. Rubin & Złoto (Wzór)",
-          swatches: ["#F44374", "#F59E0B", "#38BDF8", "#22C55E"],
+          swatches: ["#E83E6F", "#E5A035", "#4CB4EB", "#3AD87A"],
           vars: {
-            "--sel-color": "#F44374", "--sel-bright": "#FF7BA0", "--sel-border": "rgba(251, 98, 142, 0.88)",
-            "--sel-glow": "rgba(244, 67, 116, 0.36)", "--sel-bg-a": "rgba(244, 67, 116, 0.21)", "--sel-bg-b": "rgba(168, 32, 74, 0.08)", "--sel-dot": "#FF5C8A",
-            "--st-init": "#F59E0B", "--st-init-glow": "rgba(245, 158, 11, 0.65)", "--st-init-bg": "rgba(245, 158, 11, 0.14)", "--st-init-bd": "rgba(245, 158, 11, 0.44)",
-            "--st-read": "#38BDF8", "--st-read-glow": "rgba(56, 189, 248, 0.65)", "--st-read-bg": "rgba(56, 189, 248, 0.14)", "--st-read-bd": "rgba(56, 189, 248, 0.44)",
-            "--st-done": "#22C55E", "--st-done-glow": "rgba(34, 197, 94, 0.72)", "--st-done-bg": "rgba(22, 163, 106, 0.16)", "--st-done-bd": "rgba(52, 211, 153, 0.44)",
-            "--dock1-top": "rgba(16, 118, 82, 0.34)", "--dock1-bot": "rgba(10, 48, 36, 0.54)", "--dock1-bd": "rgba(52, 211, 153, 0.46)", "--dock1-glow": "rgba(16, 185, 129, 0.28)", "--dock1-txt": "#A7F3D0",
-            "--dock2-top": "rgba(186, 122, 34, 0.34)", "--dock2-bot": "rgba(56, 36, 14, 0.56)", "--dock2-bd": "rgba(245, 182, 78, 0.50)", "--dock2-glow": "rgba(245, 158, 11, 0.28)", "--dock2-txt": "#FDE6B8",
-            "--dock3-top": "rgba(32, 96, 186, 0.34)", "--dock3-bot": "rgba(14, 34, 68, 0.56)", "--dock3-bd": "rgba(96, 165, 250, 0.48)", "--dock3-glow": "rgba(59, 130, 246, 0.28)", "--dock3-txt": "#BFDBFE"
+            "--sel-color": "#E83E6F", "--sel-bright": "#FF94B2", "--sel-border": "#E87492", "--sel-border-hi": "#FFC4D2", "--sel-inner-bd": "rgba(255, 168, 192, 0.36)",
+            "--sel-glow": "rgba(236, 68, 114, 0.44)", "--sel-bg-a": "rgba(196, 54, 96, 0.34)", "--sel-bg-b": "rgba(128, 30, 62, 0.22)", "--sel-dot": "#FF5584",
+            "--st-init": "#E5A035", "--st-init-glow": "rgba(229, 160, 53, 0.72)", "--st-init-bg": "rgba(229, 160, 53, 0.14)", "--st-init-bd": "rgba(229, 160, 53, 0.46)",
+            "--st-read": "#4CB4EB", "--st-read-glow": "rgba(76, 180, 235, 0.72)", "--st-read-bg": "rgba(76, 180, 235, 0.14)", "--st-read-bd": "rgba(76, 180, 235, 0.46)",
+            "--st-done": "#3AD87A", "--st-done-glow": "rgba(58, 216, 122, 0.85)", "--st-done-bg": "rgba(34, 197, 94, 0.18)", "--st-done-bd": "rgba(74, 222, 128, 0.46)",
+            "--dock1-top": "#2F6952", "--dock1-bot": "#172B26", "--dock1-bd": "rgba(102, 194, 148, 0.62)", "--dock1-glow": "rgba(76, 188, 134, 0.38)", "--dock1-txt": "#B8E6D0",
+            "--dock2-top": "#6B5537", "--dock2-bot": "#272018", "--dock2-bd": "rgba(208, 174, 116, 0.62)", "--dock2-glow": "rgba(206, 164, 92, 0.36)", "--dock2-txt": "#E8D2AA",
+            "--dock3-top": "#374B6B", "--dock3-bot": "#161F30", "--dock3-bd": "rgba(114, 148, 202, 0.58)", "--dock3-glow": "rgba(94, 138, 208, 0.34)", "--dock3-txt": "#B8CBE8"
           }
         },
         {
           id: "roz_szafir",
           short: "2/7 Róż",
           name: "2. Delikatny Róż & Błękit",
-          swatches: ["#F4A6C1", "#FACC15", "#60A5FA", "#16A36E"],
+          swatches: ["#F4A6C1", "#FACC15", "#7DD3FC", "#2EC47A"],
           vars: {
-            "--sel-color": "#F29CB8", "--sel-bright": "#FFD1E1", "--sel-border": "rgba(249, 178, 202, 0.86)",
-            "--sel-glow": "rgba(242, 156, 184, 0.34)", "--sel-bg-a": "rgba(242, 156, 184, 0.19)", "--sel-bg-b": "rgba(180, 96, 128, 0.08)", "--sel-dot": "#FFB8D0",
-            "--st-init": "#FACC15", "--st-init-glow": "rgba(250, 204, 21, 0.62)", "--st-init-bg": "rgba(250, 204, 21, 0.13)", "--st-init-bd": "rgba(250, 204, 21, 0.42)",
-            "--st-read": "#7DD3FC", "--st-read-glow": "rgba(125, 211, 252, 0.66)", "--st-read-bg": "rgba(125, 211, 252, 0.14)", "--st-read-bd": "rgba(125, 211, 252, 0.44)",
-            "--st-done": "#16A36E", "--st-done-glow": "rgba(22, 163, 110, 0.72)", "--st-done-bg": "rgba(15, 118, 82, 0.18)", "--st-done-bd": "rgba(52, 211, 153, 0.44)",
-            "--dock1-top": "rgba(15, 112, 78, 0.36)", "--dock1-bot": "rgba(8, 42, 32, 0.56)", "--dock1-bd": "rgba(52, 211, 153, 0.44)", "--dock1-glow": "rgba(16, 185, 129, 0.26)", "--dock1-txt": "#A7F3D0",
-            "--dock2-top": "rgba(205, 112, 146, 0.32)", "--dock2-bot": "rgba(62, 26, 40, 0.56)", "--dock2-bd": "rgba(249, 178, 202, 0.52)", "--dock2-glow": "rgba(242, 156, 184, 0.28)", "--dock2-txt": "#FCE7F3",
-            "--dock3-top": "rgba(56, 142, 214, 0.32)", "--dock3-bot": "rgba(14, 42, 74, 0.56)", "--dock3-bd": "rgba(125, 211, 252, 0.48)", "--dock3-glow": "rgba(56, 189, 248, 0.26)", "--dock3-txt": "#E0F2FE"
+            "--sel-color": "#F29CB8", "--sel-bright": "#FFD6E5", "--sel-border": "#F4A9C2", "--sel-border-hi": "#FFE3EE", "--sel-inner-bd": "rgba(255, 204, 222, 0.38)",
+            "--sel-glow": "rgba(242, 156, 184, 0.40)", "--sel-bg-a": "rgba(218, 122, 156, 0.28)", "--sel-bg-b": "rgba(150, 72, 102, 0.18)", "--sel-dot": "#FFB8D0",
+            "--st-init": "#FACC15", "--st-init-glow": "rgba(250, 204, 21, 0.68)", "--st-init-bg": "rgba(250, 204, 21, 0.14)", "--st-init-bd": "rgba(250, 204, 21, 0.44)",
+            "--st-read": "#7DD3FC", "--st-read-glow": "rgba(125, 211, 252, 0.72)", "--st-read-bg": "rgba(125, 211, 252, 0.14)", "--st-read-bd": "rgba(125, 211, 252, 0.46)",
+            "--st-done": "#2EC47A", "--st-done-glow": "rgba(46, 196, 122, 0.80)", "--st-done-bg": "rgba(22, 163, 106, 0.18)", "--st-done-bd": "rgba(74, 222, 128, 0.46)",
+            "--dock1-top": "#28664E", "--dock1-bot": "#142923", "--dock1-bd": "rgba(96, 192, 146, 0.58)", "--dock1-glow": "rgba(64, 186, 130, 0.34)", "--dock1-txt": "#B8E6D0",
+            "--dock2-top": "#76485C", "--dock2-bot": "#2B1B24", "--dock2-bd": "rgba(244, 166, 193, 0.62)", "--dock2-glow": "rgba(242, 156, 184, 0.34)", "--dock2-txt": "#FCE4EE",
+            "--dock3-top": "#355B7E", "--dock3-bot": "#162434", "--dock3-bd": "rgba(125, 211, 252, 0.58)", "--dock3-glow": "rgba(86, 186, 240, 0.34)", "--dock3-txt": "#D8F0FE"
           }
         },
         {
           id: "bursztyn_butelkowa",
           short: "3/7 Bursztyn",
           name: "3. Bursztyn & Butelkowa",
-          swatches: ["#F59E0B", "#FBBF24", "#0EA5E9", "#158056"],
+          swatches: ["#F59E0B", "#FDE047", "#38BDF8", "#1FB878"],
           vars: {
-            "--sel-color": "#F59E0B", "--sel-bright": "#FCD34D", "--sel-border": "rgba(251, 191, 36, 0.88)",
-            "--sel-glow": "rgba(245, 158, 11, 0.36)", "--sel-bg-a": "rgba(245, 158, 11, 0.20)", "--sel-bg-b": "rgba(180, 96, 8, 0.08)", "--sel-dot": "#FBBF24",
-            "--st-init": "#FDE047", "--st-init-glow": "rgba(253, 224, 71, 0.60)", "--st-init-bg": "rgba(253, 224, 71, 0.13)", "--st-init-bd": "rgba(253, 224, 71, 0.40)",
-            "--st-read": "#0EA5E9", "--st-read-glow": "rgba(14, 165, 233, 0.66)", "--st-read-bg": "rgba(14, 165, 233, 0.14)", "--st-read-bd": "rgba(56, 189, 248, 0.44)",
-            "--st-done": "#1FB878", "--st-done-glow": "rgba(21, 128, 86, 0.80)", "--st-done-bg": "rgba(14, 96, 64, 0.22)", "--st-done-bd": "rgba(31, 184, 120, 0.48)",
-            "--dock1-top": "rgba(14, 102, 68, 0.42)", "--dock1-bot": "rgba(7, 38, 27, 0.60)", "--dock1-bd": "rgba(45, 196, 134, 0.48)", "--dock1-glow": "rgba(16, 155, 102, 0.28)", "--dock1-txt": "#A7F3D0",
-            "--dock2-top": "rgba(204, 122, 16, 0.38)", "--dock2-bot": "rgba(62, 34, 8, 0.58)", "--dock2-bd": "rgba(251, 191, 36, 0.54)", "--dock2-glow": "rgba(245, 158, 11, 0.30)", "--dock2-txt": "#FEF3C7",
-            "--dock3-top": "rgba(22, 106, 174, 0.34)", "--dock3-bot": "rgba(10, 36, 62, 0.56)", "--dock3-bd": "rgba(56, 189, 248, 0.48)", "--dock3-glow": "rgba(14, 165, 233, 0.26)", "--dock3-txt": "#BAE6FD"
+            "--sel-color": "#E59418", "--sel-bright": "#FDD476", "--sel-border": "#EAB04A", "--sel-border-hi": "#FFE7AE", "--sel-inner-bd": "rgba(253, 212, 118, 0.36)",
+            "--sel-glow": "rgba(235, 154, 24, 0.42)", "--sel-bg-a": "rgba(206, 128, 22, 0.30)", "--sel-bg-b": "rgba(132, 74, 12, 0.20)", "--sel-dot": "#FBBF24",
+            "--st-init": "#FDE047", "--st-init-glow": "rgba(253, 224, 71, 0.66)", "--st-init-bg": "rgba(253, 224, 71, 0.14)", "--st-init-bd": "rgba(253, 224, 71, 0.42)",
+            "--st-read": "#38BDF8", "--st-read-glow": "rgba(56, 189, 248, 0.72)", "--st-read-bg": "rgba(56, 189, 248, 0.14)", "--st-read-bd": "rgba(56, 189, 248, 0.46)",
+            "--st-done": "#1FB878", "--st-done-glow": "rgba(31, 184, 120, 0.82)", "--st-done-bg": "rgba(16, 128, 82, 0.22)", "--st-done-bd": "rgba(45, 196, 134, 0.48)",
+            "--dock1-top": "#235E46", "--dock1-bot": "#12261F", "--dock1-bd": "rgba(74, 190, 138, 0.60)", "--dock1-glow": "rgba(31, 184, 120, 0.34)", "--dock1-txt": "#B4E8CE",
+            "--dock2-top": "#7D5922", "--dock2-bot": "#2C2012", "--dock2-bd": "rgba(244, 188, 76, 0.64)", "--dock2-glow": "rgba(245, 158, 11, 0.38)", "--dock2-txt": "#FDE9BE",
+            "--dock3-top": "#2B567C", "--dock3-bot": "#132232", "--dock3-bd": "rgba(96, 178, 232, 0.58)", "--dock3-glow": "rgba(56, 189, 248, 0.32)", "--dock3-txt": "#C8E6FA"
           }
         },
         {
           id: "magenta_kobalt",
           short: "4/7 Magenta",
           name: "4. Magenta & Kobalt",
-          swatches: ["#E11D8F", "#FACC15", "#3B82F6", "#10B981"],
+          swatches: ["#E11D8F", "#FACC15", "#4E8CF6", "#34D399"],
           vars: {
-            "--sel-color": "#E11D8F", "--sel-bright": "#F472B6", "--sel-border": "rgba(236, 72, 153, 0.90)",
-            "--sel-glow": "rgba(225, 29, 143, 0.38)", "--sel-bg-a": "rgba(225, 29, 143, 0.22)", "--sel-bg-b": "rgba(157, 23, 98, 0.09)", "--sel-dot": "#F472B6",
-            "--st-init": "#FACC15", "--st-init-glow": "rgba(250, 204, 21, 0.64)", "--st-init-bg": "rgba(250, 204, 21, 0.13)", "--st-init-bd": "rgba(250, 204, 21, 0.42)",
-            "--st-read": "#3B82F6", "--st-read-glow": "rgba(59, 130, 246, 0.72)", "--st-read-bg": "rgba(59, 130, 246, 0.16)", "--st-read-bd": "rgba(96, 165, 250, 0.48)",
-            "--st-done": "#10B981", "--st-done-glow": "rgba(16, 185, 129, 0.72)", "--st-done-bg": "rgba(16, 185, 129, 0.16)", "--st-done-bd": "rgba(52, 211, 153, 0.44)",
-            "--dock1-top": "rgba(16, 118, 82, 0.36)", "--dock1-bot": "rgba(9, 44, 34, 0.56)", "--dock1-bd": "rgba(52, 211, 153, 0.46)", "--dock1-glow": "rgba(16, 185, 129, 0.26)", "--dock1-txt": "#A7F3D0",
-            "--dock2-top": "rgba(190, 28, 122, 0.36)", "--dock2-bot": "rgba(58, 12, 40, 0.58)", "--dock2-bd": "rgba(244, 114, 182, 0.52)", "--dock2-glow": "rgba(225, 29, 143, 0.30)", "--dock2-txt": "#FCE7F3",
-            "--dock3-top": "rgba(37, 99, 235, 0.36)", "--dock3-bot": "rgba(16, 34, 82, 0.58)", "--dock3-bd": "rgba(96, 165, 250, 0.52)", "--dock3-glow": "rgba(59, 130, 246, 0.30)", "--dock3-txt": "#DBEAFE"
+            "--sel-color": "#E11D8F", "--sel-bright": "#FF80C6", "--sel-border": "#EE5AA8", "--sel-border-hi": "#FFC2E4", "--sel-inner-bd": "rgba(255, 146, 206, 0.38)",
+            "--sel-glow": "rgba(225, 29, 143, 0.46)", "--sel-bg-a": "rgba(202, 26, 128, 0.32)", "--sel-bg-b": "rgba(130, 16, 82, 0.20)", "--sel-dot": "#F472B6",
+            "--st-init": "#FACC15", "--st-init-glow": "rgba(250, 204, 21, 0.68)", "--st-init-bg": "rgba(250, 204, 21, 0.14)", "--st-init-bd": "rgba(250, 204, 21, 0.44)",
+            "--st-read": "#4E8CF6", "--st-read-glow": "rgba(78, 140, 246, 0.76)", "--st-read-bg": "rgba(78, 140, 246, 0.16)", "--st-read-bd": "rgba(116, 168, 250, 0.48)",
+            "--st-done": "#34D399", "--st-done-glow": "rgba(52, 211, 153, 0.82)", "--st-done-bg": "rgba(16, 185, 129, 0.18)", "--st-done-bd": "rgba(52, 211, 153, 0.46)",
+            "--dock1-top": "#27644E", "--dock1-bot": "#132922", "--dock1-bd": "rgba(86, 198, 152, 0.58)", "--dock1-glow": "rgba(52, 211, 153, 0.34)", "--dock1-txt": "#B8F0D8",
+            "--dock2-top": "#78285A", "--dock2-bot": "#2B1224", "--dock2-bd": "rgba(244, 114, 182, 0.62)", "--dock2-glow": "rgba(225, 29, 143, 0.38)", "--dock2-txt": "#FCD8EC",
+            "--dock3-top": "#2F4E8A", "--dock3-bot": "#141F3B", "--dock3-bd": "rgba(112, 160, 246, 0.60)", "--dock3-glow": "rgba(78, 140, 246, 0.36)", "--dock3-txt": "#D0E2FE"
           }
         },
         {
           id: "zolty_lazur",
           short: "5/7 Żółty",
           name: "5. Żółty & Lazur",
-          swatches: ["#FDE047", "#F48FB1", "#38BDF8", "#16A36B"],
+          swatches: ["#FACC15", "#F48FB1", "#38BDF8", "#2EC47A"],
           vars: {
-            "--sel-color": "#FACC15", "--sel-bright": "#FEF08A", "--sel-border": "rgba(253, 224, 71, 0.88)",
-            "--sel-glow": "rgba(250, 204, 21, 0.34)", "--sel-bg-a": "rgba(250, 204, 21, 0.18)", "--sel-bg-b": "rgba(161, 98, 7, 0.08)", "--sel-dot": "#FEF08A",
-            "--st-init": "#F48FB1", "--st-init-glow": "rgba(244, 143, 177, 0.64)", "--st-init-bg": "rgba(244, 143, 177, 0.14)", "--st-init-bd": "rgba(244, 143, 177, 0.44)",
-            "--st-read": "#38BDF8", "--st-read-glow": "rgba(56, 189, 248, 0.70)", "--st-read-bg": "rgba(56, 189, 248, 0.15)", "--st-read-bd": "rgba(125, 211, 252, 0.48)",
-            "--st-done": "#16A36B", "--st-done-glow": "rgba(22, 163, 107, 0.72)", "--st-done-bg": "rgba(16, 128, 84, 0.18)", "--st-done-bd": "rgba(52, 211, 153, 0.46)",
-            "--dock1-top": "rgba(15, 116, 78, 0.36)", "--dock1-bot": "rgba(8, 44, 32, 0.56)", "--dock1-bd": "rgba(52, 211, 153, 0.46)", "--dock1-glow": "rgba(16, 185, 129, 0.26)", "--dock1-txt": "#A7F3D0",
-            "--dock2-top": "rgba(202, 164, 24, 0.36)", "--dock2-bot": "rgba(56, 46, 10, 0.58)", "--dock2-bd": "rgba(253, 224, 71, 0.54)", "--dock2-glow": "rgba(250, 204, 21, 0.28)", "--dock2-txt": "#FEF9C3",
-            "--dock3-top": "rgba(14, 148, 218, 0.34)", "--dock3-bot": "rgba(10, 44, 70, 0.56)", "--dock3-bd": "rgba(125, 211, 252, 0.50)", "--dock3-glow": "rgba(56, 189, 248, 0.28)", "--dock3-txt": "#E0F2FE"
+            "--sel-color": "#EAB308", "--sel-bright": "#FEF08A", "--sel-border": "#F2CB42", "--sel-border-hi": "#FFF7B8", "--sel-inner-bd": "rgba(254, 240, 138, 0.36)",
+            "--sel-glow": "rgba(234, 179, 8, 0.40)", "--sel-bg-a": "rgba(202, 156, 16, 0.28)", "--sel-bg-b": "rgba(128, 96, 10, 0.18)", "--sel-dot": "#FEF08A",
+            "--st-init": "#F48FB1", "--st-init-glow": "rgba(244, 143, 177, 0.70)", "--st-init-bg": "rgba(244, 143, 177, 0.15)", "--st-init-bd": "rgba(244, 143, 177, 0.46)",
+            "--st-read": "#38BDF8", "--st-read-glow": "rgba(56, 189, 248, 0.74)", "--st-read-bg": "rgba(56, 189, 248, 0.15)", "--st-read-bd": "rgba(125, 211, 252, 0.48)",
+            "--st-done": "#2EC47A", "--st-done-glow": "rgba(46, 196, 122, 0.80)", "--st-done-bg": "rgba(22, 163, 106, 0.18)", "--st-done-bd": "rgba(74, 222, 128, 0.46)",
+            "--dock1-top": "#28664E", "--dock1-bot": "#142923", "--dock1-bd": "rgba(96, 192, 146, 0.58)", "--dock1-glow": "rgba(64, 186, 130, 0.34)", "--dock1-txt": "#B8E6D0",
+            "--dock2-top": "#7A6824", "--dock2-bot": "#2B2512", "--dock2-bd": "rgba(250, 218, 86, 0.62)", "--dock2-glow": "rgba(234, 179, 8, 0.36)", "--dock2-txt": "#FEF5BE",
+            "--dock3-top": "#286082", "--dock3-bot": "#122636", "--dock3-bd": "rgba(112, 198, 244, 0.58)", "--dock3-glow": "rgba(56, 189, 248, 0.34)", "--dock3-txt": "#D2F0FE"
           }
         },
         {
           id: "szafir_roz",
           short: "6/7 Szafir",
           name: "6. Szafir & Róż",
-          swatches: ["#3B82F6", "#F59E0B", "#F48FB1", "#10B981"],
+          swatches: ["#3B82F6", "#E5A035", "#F48FB1", "#3AD87A"],
           vars: {
-            "--sel-color": "#3B82F6", "--sel-bright": "#93C5FD", "--sel-border": "rgba(96, 165, 250, 0.90)",
-            "--sel-glow": "rgba(59, 130, 246, 0.38)", "--sel-bg-a": "rgba(59, 130, 246, 0.22)", "--sel-bg-b": "rgba(29, 78, 216, 0.09)", "--sel-dot": "#93C5FD",
-            "--st-init": "#F59E0B", "--st-init-glow": "rgba(245, 158, 11, 0.64)", "--st-init-bg": "rgba(245, 158, 11, 0.14)", "--st-init-bd": "rgba(245, 158, 11, 0.44)",
-            "--st-read": "#F48FB1", "--st-read-glow": "rgba(244, 143, 177, 0.66)", "--st-read-bg": "rgba(244, 143, 177, 0.15)", "--st-read-bd": "rgba(249, 168, 212, 0.46)",
-            "--st-done": "#10B981", "--st-done-glow": "rgba(16, 185, 129, 0.72)", "--st-done-bg": "rgba(16, 185, 129, 0.16)", "--st-done-bd": "rgba(52, 211, 153, 0.44)",
-            "--dock1-top": "rgba(16, 118, 82, 0.36)", "--dock1-bot": "rgba(9, 44, 34, 0.56)", "--dock1-bd": "rgba(52, 211, 153, 0.46)", "--dock1-glow": "rgba(16, 185, 129, 0.26)", "--dock1-txt": "#A7F3D0",
-            "--dock2-top": "rgba(200, 108, 142, 0.34)", "--dock2-bot": "rgba(60, 24, 38, 0.56)", "--dock2-bd": "rgba(249, 168, 212, 0.50)", "--dock2-glow": "rgba(244, 143, 177, 0.28)", "--dock2-txt": "#FCE7F3",
-            "--dock3-top": "rgba(37, 99, 235, 0.38)", "--dock3-bot": "rgba(15, 34, 82, 0.58)", "--dock3-bd": "rgba(96, 165, 250, 0.54)", "--dock3-glow": "rgba(59, 130, 246, 0.32)", "--dock3-txt": "#DBEAFE"
+            "--sel-color": "#3B82F6", "--sel-bright": "#93C5FD", "--sel-border": "#68A4FC", "--sel-border-hi": "#CFE3FF", "--sel-inner-bd": "rgba(147, 197, 253, 0.36)",
+            "--sel-glow": "rgba(59, 130, 246, 0.44)", "--sel-bg-a": "rgba(48, 112, 224, 0.32)", "--sel-bg-b": "rgba(28, 66, 152, 0.22)", "--sel-dot": "#93C5FD",
+            "--st-init": "#E5A035", "--st-init-glow": "rgba(229, 160, 53, 0.72)", "--st-init-bg": "rgba(229, 160, 53, 0.14)", "--st-init-bd": "rgba(229, 160, 53, 0.46)",
+            "--st-read": "#F48FB1", "--st-read-glow": "rgba(244, 143, 177, 0.72)", "--st-read-bg": "rgba(244, 143, 177, 0.15)", "--st-read-bd": "rgba(249, 168, 212, 0.48)",
+            "--st-done": "#3AD87A", "--st-done-glow": "rgba(58, 216, 122, 0.85)", "--st-done-bg": "rgba(34, 197, 94, 0.18)", "--st-done-bd": "rgba(74, 222, 128, 0.46)",
+            "--dock1-top": "#2F6952", "--dock1-bot": "#172B26", "--dock1-bd": "rgba(102, 194, 148, 0.62)", "--dock1-glow": "rgba(76, 188, 134, 0.36)", "--dock1-txt": "#B8E6D0",
+            "--dock2-top": "#76465C", "--dock2-bot": "#2B1A24", "--dock2-bd": "rgba(244, 162, 194, 0.60)", "--dock2-glow": "rgba(244, 143, 177, 0.34)", "--dock2-txt": "#FCE4EE",
+            "--dock3-top": "#31548E", "--dock3-bot": "#14213B", "--dock3-bd": "rgba(116, 166, 248, 0.62)", "--dock3-glow": "rgba(59, 130, 246, 0.38)", "--dock3-txt": "#D2E4FE"
           }
         },
         {
           id: "butelkowa_bursztyn",
           short: "7/7 Butelkowa",
           name: "7. Butelkowa & Stalowy",
-          swatches: ["#10B981", "#FBBF24", "#67E8F9", "#22C55E"],
+          swatches: ["#26C47E", "#FBBF24", "#67E8F9", "#3AD87A"],
           vars: {
-            "--sel-color": "#10B981", "--sel-bright": "#6EE7B7", "--sel-border": "rgba(52, 211, 153, 0.88)",
-            "--sel-glow": "rgba(16, 185, 129, 0.36)", "--sel-bg-a": "rgba(16, 185, 129, 0.20)", "--sel-bg-b": "rgba(6, 95, 70, 0.09)", "--sel-dot": "#6EE7B7",
-            "--st-init": "#FBBF24", "--st-init-glow": "rgba(251, 191, 36, 0.64)", "--st-init-bg": "rgba(251, 191, 36, 0.14)", "--st-init-bd": "rgba(251, 191, 36, 0.44)",
-            "--st-read": "#67E8F9", "--st-read-glow": "rgba(103, 232, 249, 0.66)", "--st-read-bg": "rgba(103, 232, 249, 0.14)", "--st-read-bd": "rgba(103, 232, 249, 0.46)",
-            "--st-done": "#22C55E", "--st-done-glow": "rgba(34, 197, 94, 0.74)", "--st-done-bg": "rgba(22, 163, 106, 0.18)", "--st-done-bd": "rgba(52, 211, 153, 0.48)",
-            "--dock1-top": "rgba(14, 114, 78, 0.42)", "--dock1-bot": "rgba(7, 42, 30, 0.60)", "--dock1-bd": "rgba(52, 211, 153, 0.52)", "--dock1-glow": "rgba(16, 185, 129, 0.30)", "--dock1-txt": "#D1FAE5",
-            "--dock2-top": "rgba(196, 130, 26, 0.36)", "--dock2-bot": "rgba(58, 36, 10, 0.56)", "--dock2-bd": "rgba(251, 191, 36, 0.52)", "--dock2-glow": "rgba(245, 158, 11, 0.28)", "--dock2-txt": "#FEF3C7",
-            "--dock3-top": "rgba(24, 128, 168, 0.36)", "--dock3-bot": "rgba(10, 40, 56, 0.58)", "--dock3-bd": "rgba(103, 232, 249, 0.48)", "--dock3-glow": "rgba(34, 211, 238, 0.26)", "--dock3-txt": "#CFFAFE"
+            "--sel-color": "#26C47E", "--sel-bright": "#86F0BE", "--sel-border": "#52D89C", "--sel-border-hi": "#C8FBE2", "--sel-inner-bd": "rgba(134, 240, 190, 0.36)",
+            "--sel-glow": "rgba(38, 196, 126, 0.42)", "--sel-bg-a": "rgba(26, 152, 98, 0.30)", "--sel-bg-b": "rgba(14, 92, 60, 0.20)", "--sel-dot": "#6EE7B7",
+            "--st-init": "#FBBF24", "--st-init-glow": "rgba(251, 191, 36, 0.70)", "--st-init-bg": "rgba(251, 191, 36, 0.14)", "--st-init-bd": "rgba(251, 191, 36, 0.46)",
+            "--st-read": "#67E8F9", "--st-read-glow": "rgba(103, 232, 249, 0.72)", "--st-read-bg": "rgba(103, 232, 249, 0.14)", "--st-read-bd": "rgba(103, 232, 249, 0.48)",
+            "--st-done": "#3AD87A", "--st-done-glow": "rgba(58, 216, 122, 0.85)", "--st-done-bg": "rgba(34, 197, 94, 0.18)", "--st-done-bd": "rgba(74, 222, 128, 0.48)",
+            "--dock1-top": "#23684E", "--dock1-bot": "#112922", "--dock1-bd": "rgba(86, 212, 156, 0.64)", "--dock1-glow": "rgba(38, 196, 126, 0.38)", "--dock1-txt": "#C8F7E2",
+            "--dock2-top": "#72582F", "--dock2-bot": "#282015", "--dock2-bd": "rgba(232, 188, 102, 0.60)", "--dock2-glow": "rgba(245, 158, 11, 0.34)", "--dock2-txt": "#F7E2B8",
+            "--dock3-top": "#2A5E76", "--dock3-bot": "#122532", "--dock3-bd": "rgba(116, 206, 232, 0.58)", "--dock3-glow": "rgba(56, 189, 248, 0.32)", "--dock3-txt": "#CEF4FC"
           }
         }
       ];
@@ -3445,12 +3378,11 @@
         img.src = "./" + list[0] + ".png";
       }
 
-      /* ===== EKRAN 1 (METALICZNE MENU + SIATKA 2-KOLUMNOWA + 3 STATUSY) ===== */
+      /* ===== EKRAN 1 (100% UKŁAD IMG_2725 + PODWÓJNE ZŁOTE RAMKI + 7 MOTYWÓW POD ⚙) ===== */
       function renderSelectScreen() {
         syncActivePointFleet();
         var pt = getActivePoint();
 
-        // Metaliczna góra: Punkt, Data, Układ, Dźwięk
         document.getElementById("heroPointName").textContent = pt.name;
         document.getElementById("heroEntryDate").textContent = formatDatePl(state.entryDate);
         document.getElementById("heroPointShare").textContent = pt.share === 100 ? "100%" : "50/50";
@@ -3460,16 +3392,9 @@
         if (sndBtn) sndBtn.classList.toggle("is-off", !state.sound);
         if (sndTxt) sndTxt.textContent = state.sound ? "Dźwięk: WŁ" : "Dźwięk: WYŁ";
 
-        var counts = { to_init: 0, to_read: 0, read_done: 0 };
         MACHINES.forEach(function (m) {
-          var st = m.status === "read_done" ? "read_done" : (m.status === "to_read" ? "to_read" : "to_init");
-          m.status = st;
-          counts[st] = (counts[st] || 0) + 1;
+          m.status = m.status === "read_done" ? "read_done" : (m.status === "to_read" ? "to_read" : "to_init");
         });
-
-        document.getElementById("cntToInit").textContent = String(counts.to_init);
-        document.getElementById("cntToRead").textContent = String(counts.to_read);
-        document.getElementById("cntReadDone").textContent = String(counts.read_done);
 
         document.querySelectorAll("#statusStrip .st-chip").forEach(function (chip) {
           chip.classList.toggle("is-filter-on", chip.getAttribute("data-filter") === state.statusFilter);
@@ -3485,9 +3410,9 @@
         var kickerEl = document.getElementById("gridKicker");
         if (kickerEl) {
           if (state.statusFilter && STATUS_META[state.statusFilter]) {
-            kickerEl.textContent = STATUS_META[state.statusFilter].full + " (" + filtered.length + ") · dotknij filtr, aby pokazać wszystkie";
+            kickerEl.textContent = STATUS_META[state.statusFilter].full.toUpperCase() + " • " + filtered.length + " Z " + MACHINES.length;
           } else {
-            kickerEl.textContent = pt.name + " · " + MACHINES.length + (MACHINES.length === 1 ? " automat" : " automatów");
+            kickerEl.textContent = pt.name.toUpperCase() + " • " + MACHINES.length + (MACHINES.length === 1 ? " AUTOMAT" : " AUTOMATÓW");
           }
         }
 
@@ -3516,33 +3441,6 @@
             renderSelectScreen();
           });
         });
-
-        // Aktualizacja paska wybranego automatu w stałym dolnym docku
-        var selM = MACHINES[state.machineIdx];
-        if (selM) {
-          var selSt = selM.status || "to_init";
-          var selSm = STATUS_META[selSt] || STATUS_META.to_init;
-          var metaTxt = selM.prizes.length > 0
-            ? "SN: " + selM.sn + " · " + (selM.stations.length > 1 ? selM.stations.length + " stan. · " : "") + selM.prizes.length + (selM.prizes.length === 1 ? " nagroda" : " nagród")
-            : "SN: " + selM.sn + " · bez nagród";
-          document.getElementById("selBarName").textContent = selM.name;
-          document.getElementById("selBarMeta").textContent = metaTxt;
-          var selStatusEl = document.getElementById("selBarStatus");
-          selStatusEl.textContent = selSm.full;
-          selStatusEl.className = "sel-bar-status mt-badge--" + selSt;
-          updateSelectedMachinePhoto(selM);
-        } else {
-          document.getElementById("selBarName").textContent = "Brak automatów";
-          document.getElementById("selBarMeta").textContent = "Dodaj automat przyciskiem + Automat";
-          var selStatusEmpty = document.getElementById("selBarStatus");
-          selStatusEmpty.textContent = "—";
-          selStatusEmpty.className = "sel-bar-status mt-badge--to_init";
-          document.getElementById("selMediaWrap").classList.add("hidden");
-        }
-
-        var curTheme = COLOR_THEMES[state.themeIdx] || COLOR_THEMES[0];
-        var themeBadgeEl = document.getElementById("activeThemeBadge");
-        if (themeBadgeEl) themeBadgeEl.textContent = curTheme.short;
 
         var tpGrid = document.getElementById("themePickerGrid");
         if (tpGrid) {
@@ -4724,13 +4622,6 @@
           playClick(205);
         }
         renderSelectScreen();
-      });
-
-      document.getElementById("cycleThemeBtn").addEventListener("click", function () {
-        playClick(210);
-        applyColorTheme(state.themeIdx + 1);
-        renderSelectScreen();
-        showToast(COLOR_THEMES[state.themeIdx].name);
       });
 
       document.getElementById("togglePrefsBtn").addEventListener("click", function () {
