@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#090A0D">
+  <meta name="theme-color" content="#090C12">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Lucky Cash">
   <title>Lucky Cash</title>
@@ -59,18 +59,66 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #090A0D;
-      --surface: #14161B;
-      --surface-2: #1B1E25;
-      --field-bg: #07080B;
-      --border: rgba(226, 222, 212, 0.10);
-      --hairline: rgba(226, 222, 212, 0.07);
-      --text: #F7F6F2;
-      --muted: #9A9EA8;
-      --dim: #6B707B;
-      --gold-hi: #F5E6C4;
-      --gold-mid: #D4B272;
-      --gold-deep: #8A6E3B;
+      --bg: #090C12;
+      --surface: #121721;
+      --surface-2: #181E2B;
+      --field-bg: #070A0F;
+      --border: rgba(226, 198, 146, 0.16);
+      --hairline: rgba(226, 198, 146, 0.09);
+      --text: #F7F4EC;
+      --muted: #9A9CA6;
+      --dim: #6E727F;
+
+      /* Złota podstawa (jak na wzorze: lekkie, jubilerskie linie szampańskiego złota) */
+      --gold-hi: #F7E8C8;
+      --gold-mid: #DFC088;
+      --gold-line: rgba(226, 198, 146, 0.44);
+      --gold-line-soft: rgba(226, 198, 146, 0.22);
+      --gold-inner: rgba(226, 198, 146, 0.13);
+      --gold-glow: rgba(223, 192, 136, 0.24);
+
+      /* Dynamiczne zmienne motywu kolorystycznego (domyślnie: 1. Rubin & Złoto — Wzór) */
+      --sel-color: #F44374;
+      --sel-bright: #FF7BA0;
+      --sel-border: rgba(251, 98, 142, 0.88);
+      --sel-glow: rgba(244, 67, 116, 0.34);
+      --sel-bg-a: rgba(244, 67, 116, 0.20);
+      --sel-bg-b: rgba(168, 32, 74, 0.08);
+      --sel-dot: #FF5C8A;
+
+      --st-init: #F59E0B;
+      --st-init-glow: rgba(245, 158, 11, 0.65);
+      --st-init-bg: rgba(245, 158, 11, 0.14);
+      --st-init-bd: rgba(245, 158, 11, 0.42);
+
+      --st-read: #38BDF8;
+      --st-read-glow: rgba(56, 189, 248, 0.65);
+      --st-read-bg: rgba(56, 189, 248, 0.14);
+      --st-read-bd: rgba(56, 189, 248, 0.44);
+
+      --st-done: #22C55E;
+      --st-done-glow: rgba(34, 197, 94, 0.72);
+      --st-done-bg: rgba(22, 163, 106, 0.16);
+      --st-done-bd: rgba(52, 211, 153, 0.44);
+
+      /* Dolny dock (3 szklane przyciski barwione w stylu wzoru) */
+      --dock1-top: rgba(16, 118, 82, 0.34);
+      --dock1-bot: rgba(10, 48, 36, 0.52);
+      --dock1-bd: rgba(52, 211, 153, 0.46);
+      --dock1-glow: rgba(16, 185, 129, 0.26);
+      --dock1-txt: #A7F3D0;
+
+      --dock2-top: rgba(186, 122, 34, 0.34);
+      --dock2-bot: rgba(56, 36, 14, 0.54);
+      --dock2-bd: rgba(245, 182, 78, 0.50);
+      --dock2-glow: rgba(245, 158, 11, 0.26);
+      --dock2-txt: #FDE6B8;
+
+      --dock3-top: rgba(32, 96, 186, 0.34);
+      --dock3-bot: rgba(14, 34, 68, 0.54);
+      --dock3-bd: rgba(96, 165, 250, 0.48);
+      --dock3-glow: rgba(59, 130, 246, 0.26);
+      --dock3-txt: #BFDBFE;
 
       /* Akcenty trybu — domyślnie Odczyt liczników (bursztyn/pomarańcz) */
       --mode-accent: #F59E0B;
@@ -171,19 +219,19 @@
     }
 
     /* =========================================================================
-       EKRAN 1: SZCZOTKOWANY TYTAN 3D + ZŁOTO SZAMPAŃSKIE (LUXURY WATCH / iPHONE PRO)
+       EKRAN 1: LEKKIE ZŁOTO SZAMPAŃSKIE + ŚWIECĄCE LAMPKI LED (WZÓR IMG_2720)
        ========================================================================= */
     .select-header {
       flex: 0 0 auto;
-      padding: calc(env(safe-area-inset-top, 0px) + 10px) 12px 10px;
-      border-bottom: 1px solid rgba(212, 178, 114, 0.16);
+      padding: calc(env(safe-area-inset-top, 0px) + 10px) 13px 10px;
+      border-bottom: 1px solid rgba(226, 198, 146, 0.11);
       background:
-        radial-gradient(125% 85% at 50% -28%, rgba(218, 190, 136, 0.11) 0%, rgba(9, 10, 13, 0) 68%),
-        linear-gradient(180deg, #121419 0%, #0A0B0E 100%);
+        radial-gradient(120% 85% at 50% -25%, rgba(223, 192, 136, 0.08) 0%, rgba(9, 12, 18, 0) 68%),
+        linear-gradient(180deg, #0D1119 0%, #090C12 100%);
       z-index: 25;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
     }
 
     .brand-row {
@@ -195,35 +243,37 @@
     }
     .brand-title {
       margin: 0;
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      background: linear-gradient(180deg, #FFFDF8 0%, #E7DCC4 58%, #B5A486 100%);
+      font-family: "Iowan Old Style", "New York", Georgia, "Times New Roman", serif;
+      font-size: 20.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #FCF3DC 0%, #E3C68D 56%, #B6955A 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      white-space: nowrap;
     }
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
 
-    /* Frezowany tytanowo-złoty przycisk Dźwięk: WŁ / WYŁ */
+    /* Lekka, cienka pigułka Dźwięk: WŁ ze świecącą kropką motywu */
     .sound-pill {
       position: relative;
-      height: 31px;
-      padding: 0 11px;
+      height: 30px;
+      padding: 0 10px;
       border-radius: 999px;
-      border: 1.5px solid transparent;
+      border: 1px solid var(--gold-line);
       background:
-        linear-gradient(180deg, #252830 0%, #17191F 52%, #111318 100%) padding-box,
-        linear-gradient(145deg, rgba(245, 230, 196, 0.56) 0%, rgba(145, 148, 158, 0.30) 38%, rgba(44, 47, 54, 0.80) 68%, rgba(212, 178, 114, 0.52) 100%) border-box;
+        radial-gradient(85% 90% at 18% 50%, var(--sel-bg-a) 0%, rgba(16, 20, 29, 0) 65%),
+        linear-gradient(180deg, rgba(25, 30, 42, 0.90) 0%, rgba(14, 18, 26, 0.96) 100%);
       box-shadow:
-        inset 0 1px 0 rgba(255, 250, 238, 0.20),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.60),
-        0 4px 12px rgba(0, 0, 0, 0.45);
-      color: #F2ECE0;
-      font-size: 11.5px;
+        inset 0 1px 0 rgba(255, 248, 232, 0.16),
+        0 4px 12px rgba(0, 0, 0, 0.35);
+      color: #F4EFE4;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: -0.01em;
       display: inline-flex;
@@ -231,86 +281,93 @@
       gap: 6px;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.08s ease, filter 0.14s ease;
+      transition: transform 0.08s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    .sound-pill:active { transform: translateY(1px) scale(0.96); filter: brightness(0.95); }
+    .sound-pill:active { transform: scale(0.95); }
     .sound-pill .snd-dot {
       width: 6.5px;
       height: 6.5px;
       border-radius: 50%;
-      background: linear-gradient(180deg, #FAF0D7 0%, #D4B272 100%);
-      box-shadow: 0 0 8px rgba(212, 178, 114, 0.85);
+      background: var(--sel-dot);
+      box-shadow: 0 0 8px var(--sel-color), 0 0 3px #FFFFFF;
       flex: 0 0 6.5px;
-      transition: background 0.15s ease, box-shadow 0.15s ease;
+      transition: background 0.16s ease, box-shadow 0.16s ease;
     }
     .sound-pill.is-off {
-      background:
-        linear-gradient(180deg, #191B21 0%, #111317 100%) padding-box,
-        linear-gradient(145deg, rgba(160, 165, 175, 0.24) 0%, rgba(45, 48, 56, 0.65) 100%) border-box;
-      color: #7D828E;
+      border-color: rgba(160, 165, 178, 0.22);
+      background: linear-gradient(180deg, rgba(22, 26, 35, 0.85) 0%, rgba(14, 17, 24, 0.94) 100%);
+      color: #7D8391;
     }
     .sound-pill.is-off .snd-dot {
-      background: #4E535E;
+      background: #4E5563;
       box-shadow: none;
     }
 
-    /* Frezowany tytanowy przycisk ustawień ⚙ */
-    .gear-btn {
-      width: 31px;
-      height: 31px;
-      border-radius: 10px;
-      border: 1.5px solid transparent;
-      background:
-        linear-gradient(180deg, #252830 0%, #17191F 54%, #111318 100%) padding-box,
-        linear-gradient(145deg, rgba(245, 230, 196, 0.48) 0%, rgba(132, 136, 146, 0.28) 42%, rgba(42, 45, 52, 0.80) 72%, rgba(212, 178, 114, 0.40) 100%) border-box;
+    /* Okrągłe lekkie przyciski w złotym cienkim rancie: Zmiana koloru + Ustawienia ⚙ */
+    .hdr-icon-btn {
+      position: relative;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-line);
+      background: linear-gradient(180deg, rgba(26, 31, 44, 0.90) 0%, rgba(14, 18, 26, 0.96) 100%);
       box-shadow:
-        inset 0 1px 0 rgba(255, 250, 238, 0.18),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.58),
-        0 4px 12px rgba(0, 0, 0, 0.42);
-      color: #D9D5CC;
+        inset 0 1px 0 rgba(255, 248, 232, 0.16),
+        0 4px 12px rgba(0, 0, 0, 0.34);
+      color: #E8D5AE;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.08s ease, filter 0.14s ease, color 0.14s ease;
+      transition: transform 0.08s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    .gear-btn:active { transform: translateY(1px) scale(0.95); }
-    .gear-btn.is-open {
-      background:
-        linear-gradient(180deg, #2E2920 0%, #1E1B16 100%) padding-box,
-        linear-gradient(145deg, #FAF0D7 0%, #C8A464 52%, #6E5831 100%) border-box;
-      color: #FAF0D7;
-      box-shadow: 0 0 14px rgba(212, 178, 114, 0.26), inset 0 1px 0 rgba(255, 248, 228, 0.24);
+    .hdr-icon-btn::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border-radius: 50%;
+      border: 1px solid rgba(226, 198, 146, 0.15);
+      pointer-events: none;
     }
-    .gear-btn svg {
-      width: 15px;
-      height: 15px;
+    .hdr-icon-btn:active { transform: scale(0.93); }
+    .hdr-icon-btn.is-open {
+      border-color: var(--gold-hi);
+      box-shadow: 0 0 14px var(--gold-glow), inset 0 1px 0 rgba(255, 248, 232, 0.25);
+      color: #FFFDF8;
+    }
+    .hdr-icon-btn svg {
+      width: 14.5px;
+      height: 14.5px;
       stroke: currentColor;
-      stroke-width: 1.9;
+      stroke-width: 1.85;
       fill: none;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
+    .theme-cycle-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, var(--sel-bright) 32%, var(--sel-color) 100%);
+      box-shadow: 0 0 9px var(--sel-color);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
 
-    /* Górna karta punktu — 3D sfazowana ramka ze szczotkowanego tytanu + szampański akcent (jak ramka plakatów / iPhone Pro) */
+    /* Górna karta punktu — lekka, podwójna złota linia (dokładnie jak na zdjęciu wzorcu) */
     .point-hero-btn {
       position: relative;
       width: 100%;
       padding: 12px 15px;
-      border-radius: 16px;
-      border: 1.75px solid transparent;
+      border-radius: 15px;
+      border: 1px solid rgba(226, 198, 146, 0.48);
       background:
-        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.014) 0px, rgba(255, 255, 255, 0.014) 1px, transparent 1px, transparent 3px) padding-box,
-        linear-gradient(135deg, rgba(255, 248, 232, 0.07) 0%, rgba(255, 255, 255, 0) 36%, rgba(212, 178, 114, 0.055) 70%, rgba(255, 255, 255, 0.025) 100%) padding-box,
-        linear-gradient(180deg, #23262E 0%, #16181E 48%, #0F1116 100%) padding-box,
-        linear-gradient(145deg, #EAE5DA 0%, #989DA8 22%, #3D414A 48%, #22252C 66%, #C9A96E 86%, #7C6846 100%) border-box;
+        radial-gradient(62% 70% at 50% 108%, rgba(226, 198, 146, 0.13) 0%, rgba(15, 20, 30, 0) 70%),
+        linear-gradient(180deg, rgba(24, 30, 43, 0.90) 0%, rgba(14, 18, 27, 0.96) 100%);
       box-shadow:
-        inset 0 1.5px 0 rgba(255, 250, 238, 0.22),
-        inset 0 -1.5px 0 rgba(0, 0, 0, 0.72),
-        inset 1px 0 0 rgba(255, 255, 255, 0.08),
-        inset -1px 0 0 rgba(0, 0, 0, 0.42),
-        0 10px 24px rgba(0, 0, 0, 0.60),
-        0 1px 0 rgba(255, 248, 230, 0.06);
+        inset 0 1px 0 rgba(255, 248, 232, 0.14),
+        0 8px 22px -12px rgba(226, 198, 146, 0.34),
+        0 6px 18px rgba(0, 0, 0, 0.44);
       color: var(--text);
       display: flex;
       align-items: center;
@@ -319,26 +376,19 @@
       text-align: left;
       cursor: pointer;
       overflow: hidden;
-      transition: transform 0.08s ease, filter 0.14s ease, box-shadow 0.14s ease;
+      transition: transform 0.08s ease, border-color 0.15s ease, filter 0.14s ease;
     }
-    /* Wewnętrzne przetłoczenie 3D (druga sfazowana krawędź jak w obudowie zegarka / ramce plakatów) */
     .point-hero-btn::after {
       content: "";
       position: absolute;
-      inset: 2.5px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 248, 234, 0.10);
-      border-bottom-color: rgba(0, 0, 0, 0.45);
-      border-right-color: rgba(0, 0, 0, 0.30);
+      inset: 3px;
+      border-radius: 11.5px;
+      border: 1px solid var(--gold-inner);
       pointer-events: none;
     }
     .point-hero-btn:active {
-      transform: translateY(1px) scale(0.988);
-      filter: brightness(1.05);
-      box-shadow:
-        inset 0 2px 5px rgba(0, 0, 0, 0.65),
-        inset 0 -1px 0 rgba(255, 248, 234, 0.12),
-        0 4px 10px rgba(0, 0, 0, 0.50);
+      transform: scale(0.988);
+      filter: brightness(1.06);
     }
     .ph-left {
       position: relative;
@@ -346,23 +396,22 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
     }
     .ph-name {
       font-size: 16.5px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #FAF8F4;
-      line-height: 1.18;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #FAF6ED;
+      line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
     }
     .ph-date {
       font-size: 11.5px;
-      font-weight: 600;
-      color: #9A9891;
+      font-weight: 500;
+      color: #9A9892;
       font-variant-numeric: tabular-nums;
     }
     .ph-right {
@@ -370,34 +419,36 @@
       z-index: 2;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex: 0 0 auto;
     }
     .ph-share-pill {
-      padding: 3.5px 10px;
-      border-radius: 999px;
-      border: 1px solid transparent;
+      padding: 4.5px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(226, 198, 146, 0.62);
       background:
-        linear-gradient(180deg, rgba(212, 178, 114, 0.22) 0%, rgba(138, 110, 59, 0.16) 100%) padding-box,
-        linear-gradient(145deg, rgba(248, 234, 200, 0.72) 0%, rgba(186, 152, 88, 0.50) 55%, rgba(92, 74, 42, 0.72) 100%) border-box;
-      box-shadow: inset 0 1px 0 rgba(255, 250, 235, 0.25), 0 2px 8px rgba(0, 0, 0, 0.35);
-      color: #F3E0B8;
-      font-size: 11.5px;
-      font-weight: 800;
+        radial-gradient(90% 90% at 50% 0%, rgba(245, 224, 178, 0.16) 0%, rgba(18, 22, 31, 0) 72%),
+        rgba(20, 24, 34, 0.85);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 248, 230, 0.22),
+        0 0 12px rgba(223, 192, 136, 0.18);
+      color: #F6E6C3;
+      font-size: 12.5px;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
     }
     .ph-chev {
-      width: 15px;
-      height: 15px;
-      stroke: #B5AE9E;
-      stroke-width: 2.1;
+      width: 14px;
+      height: 14px;
+      stroke: rgba(226, 198, 146, 0.65);
+      stroke-width: 2;
       fill: none;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
-    /* Przyciski Edytuj | + Automat — 3D sfazowany szczotkowany tytan + subtelny szampański refleks */
+    /* Lekkie, czyste przyciski Edytuj | + Automat z cieniutkim złotym obramowaniem */
     .top-action-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -405,23 +456,19 @@
     }
     .metal-btn {
       position: relative;
-      height: 42px;
+      height: 40px;
       padding: 0 12px;
-      border-radius: 13px;
-      border: 1.5px solid transparent;
+      border-radius: 12px;
+      border: 1px solid rgba(226, 198, 146, 0.42);
       background:
-        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.013) 0px, rgba(255, 255, 255, 0.013) 1px, transparent 1px, transparent 3px) padding-box,
-        linear-gradient(140deg, rgba(255, 250, 238, 0.07) 0%, rgba(255, 255, 255, 0) 42%, rgba(212, 178, 114, 0.06) 100%) padding-box,
-        linear-gradient(180deg, #252830 0%, #17191F 52%, #101217 100%) padding-box,
-        linear-gradient(145deg, rgba(238, 233, 222, 0.62) 0%, rgba(145, 150, 160, 0.36) 28%, rgba(44, 47, 54, 0.85) 58%, rgba(206, 175, 118, 0.56) 90%, rgba(92, 78, 54, 0.70) 100%) border-box;
+        radial-gradient(65% 75% at 50% 115%, rgba(226, 198, 146, 0.11) 0%, rgba(14, 18, 27, 0) 70%),
+        linear-gradient(180deg, rgba(24, 30, 42, 0.88) 0%, rgba(14, 18, 27, 0.96) 100%);
       box-shadow:
-        inset 0 1.5px 0 rgba(255, 250, 238, 0.22),
-        inset 0 -1.5px 0 rgba(0, 0, 0, 0.70),
-        0 6px 14px rgba(0, 0, 0, 0.48),
-        0 1px 0 rgba(255, 248, 230, 0.05);
-      color: #F4F1EA;
+        inset 0 1px 0 rgba(255, 248, 232, 0.14),
+        0 5px 14px rgba(0, 0, 0, 0.36);
+      color: #F5F1E8;
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: -0.01em;
       display: inline-flex;
       align-items: center;
@@ -429,75 +476,52 @@
       gap: 7px;
       cursor: pointer;
       overflow: hidden;
-      transition: transform 0.08s ease, filter 0.14s ease, box-shadow 0.12s ease;
+      transition: transform 0.08s ease, border-color 0.15s ease, filter 0.14s ease;
     }
-    .metal-btn::after {
-      content: "";
-      position: absolute;
-      inset: 2px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 250, 238, 0.08);
-      border-bottom-color: rgba(0, 0, 0, 0.38);
-      pointer-events: none;
-    }
-    .metal-btn:active {
-      transform: translateY(1px) scale(0.975);
-      filter: brightness(1.06);
-      box-shadow:
-        inset 0 2px 5px rgba(0, 0, 0, 0.68),
-        inset 0 -1px 0 rgba(255, 248, 234, 0.12),
-        0 2px 6px rgba(0, 0, 0, 0.42);
-    }
+    .metal-btn:active { transform: scale(0.975); filter: brightness(1.08); }
     .metal-btn svg {
-      position: relative;
-      z-index: 2;
-      width: 15px;
-      height: 15px;
+      width: 14.5px;
+      height: 14.5px;
       stroke: #E4CFA3;
-      stroke-width: 2;
+      stroke-width: 1.9;
       fill: none;
       stroke-linecap: round;
       stroke-linejoin: round;
-      flex: 0 0 15px;
-    }
-    .metal-btn span {
-      position: relative;
-      z-index: 2;
+      flex: 0 0 14.5px;
     }
 
-    /* Kompaktowy, tytanowy pasek 3 statusów (Do spisania · Do odczytu · Odczyt ✓) */
+    /* Pasek 3 statusów ze świecącymi kropkami LED (kolory zmieniają się z motywem!) */
     .status-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
+      gap: 7px;
     }
     .st-chip {
-      height: 30px;
-      border: 1px solid rgba(215, 210, 200, 0.14);
-      border-top-color: rgba(255, 250, 238, 0.18);
-      border-bottom-color: rgba(0, 0, 0, 0.55);
-      background: linear-gradient(180deg, #1B1D23 0%, #121419 100%);
-      border-radius: 10px;
-      padding: 0 7px;
+      height: 31px;
+      border: 1px solid rgba(226, 198, 146, 0.22);
+      background: linear-gradient(180deg, rgba(22, 27, 38, 0.86) 0%, rgba(14, 18, 26, 0.94) 100%);
+      border-radius: 999px;
+      padding: 0 8px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
       cursor: pointer;
-      box-shadow: inset 0 1px 0 rgba(255, 250, 238, 0.08), 0 2px 6px rgba(0, 0, 0, 0.32);
-      transition: transform 0.08s ease, background 0.14s ease, border-color 0.14s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 248, 232, 0.08), 0 3px 8px rgba(0, 0, 0, 0.28);
+      transition: transform 0.08s ease, background 0.16s ease, border-color 0.16s ease;
     }
     .st-chip:active { transform: scale(0.96); }
     .st-chip-cnt {
-      font-size: 11.5px;
-      font-weight: 800;
+      font-size: 11px;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
-      color: #F7F5F0;
+      color: #EAE6DC;
+      opacity: 0.78;
     }
     .st-chip-lbl {
       font-size: 10.5px;
-      font-weight: 700;
-      color: #9397A1;
+      font-weight: 600;
+      color: #DCD8CE;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -507,35 +531,40 @@
       height: 6.5px;
       border-radius: 50%;
       flex: 0 0 6.5px;
+      transition: background 0.18s ease, box-shadow 0.18s ease;
     }
-    .st-dot--to_init   { background: #717682; }
-    .st-dot--to_read   { background: #5FA8D3; box-shadow: 0 0 6px rgba(95, 168, 211, 0.72); }
-    .st-dot--read_done { background: #10B981; box-shadow: 0 0 6px rgba(16, 185, 129, 0.75); }
+    .st-dot--to_init   { background: var(--st-init); box-shadow: 0 0 7px var(--st-init-glow); }
+    .st-dot--to_read   { background: var(--st-read); box-shadow: 0 0 7px var(--st-read-glow); }
+    .st-dot--read_done { background: var(--st-done); box-shadow: 0 0 7px var(--st-done-glow); }
 
     .st-chip.is-filter-on[data-filter="to_init"] {
-      background: linear-gradient(180deg, #2A2D35 0%, #1B1D24 100%);
-      border-color: rgba(212, 206, 195, 0.55);
+      background: var(--st-init-bg);
+      border-color: var(--st-init-bd);
     }
     .st-chip.is-filter-on[data-filter="to_read"] {
-      background: linear-gradient(180deg, rgba(95, 168, 211, 0.24) 0%, rgba(30, 58, 78, 0.22) 100%);
-      border-color: rgba(125, 196, 236, 0.65);
+      background: var(--st-read-bg);
+      border-color: var(--st-read-bd);
     }
     .st-chip.is-filter-on[data-filter="read_done"] {
-      background: linear-gradient(180deg, rgba(16, 185, 129, 0.22) 0%, rgba(5, 150, 105, 0.16) 100%);
-      border-color: rgba(52, 211, 153, 0.65);
+      background: var(--st-done-bg);
+      border-color: var(--st-done-bd);
     }
-    .st-chip.is-filter-on .st-chip-lbl { color: #FFFFFF; }
+    .st-chip.is-filter-on .st-chip-lbl,
+    .st-chip.is-filter-on .st-chip-cnt { color: #FFFFFF; opacity: 1; }
 
-    /* Rozwijany panel ustawień pod ikoną koła zębatego */
+    /* Rozwijany panel ustawień + wybór wszystkich 7 wersji kolorystycznych */
     .pref-drawer {
       flex: 0 0 auto;
-      padding: 10px 12px;
-      background: linear-gradient(180deg, #13151B 0%, #0D0F14 100%);
-      border-bottom: 1px solid rgba(212, 178, 114, 0.16);
+      padding: 10px 13px 12px;
+      background: linear-gradient(180deg, #111622 0%, #0C1018 100%);
+      border-bottom: 1px solid rgba(226, 198, 146, 0.20);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
       z-index: 22;
+      max-height: 55dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .pref-drawer.hidden { display: none; }
     .pref-row {
@@ -545,17 +574,63 @@
       gap: 10px;
     }
     .pref-lbl {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      color: var(--muted);
+      letter-spacing: 0.02em;
+      color: #B4AE9E;
       white-space: nowrap;
     }
+    .theme-picker-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .theme-opt-btn {
+      padding: 7px 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(226, 198, 146, 0.16);
+      background: rgba(16, 21, 32, 0.85);
+      color: #D5D0C5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.08s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .theme-opt-btn:active { transform: scale(0.97); }
+    .theme-opt-btn.is-on {
+      border-color: var(--gold-mid);
+      background: rgba(226, 198, 146, 0.12);
+      color: #FFFDF8;
+      box-shadow: inset 0 1px 0 rgba(255, 248, 232, 0.16);
+    }
+    .theme-opt-name {
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .theme-swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex: 0 0 auto;
+    }
+    .theme-sw {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
     .seg {
       display: grid;
       grid-auto-flow: column;
       grid-auto-columns: 1fr;
-      background: #07080B;
-      border: 1px solid rgba(215, 210, 200, 0.14);
+      background: #070A0F;
+      border: 1px solid rgba(226, 198, 146, 0.16);
       border-radius: 10px;
       padding: 2px;
       gap: 2px;
@@ -573,40 +648,38 @@
       white-space: nowrap;
     }
     .seg button.is-on {
-      background: linear-gradient(180deg, #2A2823 0%, #1B1916 100%);
-      border-color: rgba(212, 178, 114, 0.52);
-      color: #F8EFE0;
-      box-shadow: inset 0 1px 0 rgba(255, 248, 232, 0.18);
+      background: linear-gradient(180deg, rgba(226, 198, 146, 0.18) 0%, rgba(164, 134, 82, 0.14) 100%);
+      border-color: rgba(226, 198, 146, 0.48);
+      color: #FAF2E1;
     }
     .drawer-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 7px;
-      margin-top: 2px;
+      margin-top: 1px;
     }
     .drawer-act-btn {
       height: 34px;
       border-radius: 9px;
-      border: 1px solid rgba(215, 210, 200, 0.18);
-      background: linear-gradient(180deg, #21242B 0%, #14161B 100%);
-      box-shadow: inset 0 1px 0 rgba(255, 250, 238, 0.12);
-      color: #E5E2DA;
+      border: 1px solid rgba(226, 198, 146, 0.22);
+      background: linear-gradient(180deg, #1B2130 0%, #121722 100%);
+      color: #E5E0D5;
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
     .drawer-act-btn:active { transform: scale(0.97); }
     .drawer-act-btn--sky {
-      border-color: rgba(212, 178, 114, 0.44);
-      background: linear-gradient(180deg, #2A251C 0%, #191611 100%);
-      color: #F3E0B8;
+      border-color: rgba(226, 198, 146, 0.46);
+      background: linear-gradient(180deg, rgba(226, 198, 146, 0.16) 0%, rgba(20, 24, 34, 0.90) 100%);
+      color: #F6E6C3;
     }
 
     .select-scroll {
       flex: 1 1 auto;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 9px 10px 14px;
+      padding: 10px 13px 16px;
     }
 
     .step-row {
@@ -614,21 +687,28 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin: 0 2px 7px;
+      margin: 0 2px 9px;
     }
     .step-kicker {
       font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #7D7A72;
+      color: #8E8C86;
+    }
+    .theme-badge-mini {
+      font-size: 10px;
+      font-weight: 700;
+      color: #DFC088;
+      opacity: 0.85;
+      white-space: nowrap;
     }
 
-    /* ===== IPHONOWSKIE OKNA MODALNE (TYTAN + ZŁOTO SZAMPAŃSKIE) ===== */
+    /* ===== IPHONOWSKIE OKNA MODALNE (LEKKIE ZŁOTO SZAMPAŃSKIE) ===== */
     .ios-sheet-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 4, 7, 0.76);
+      background: rgba(4, 6, 10, 0.76);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       z-index: 80;
@@ -646,19 +726,18 @@
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       border-radius: 22px;
-      border: 1.5px solid transparent;
+      border: 1px solid rgba(226, 198, 146, 0.42);
       background:
-        radial-gradient(110% 60% at 50% -18%, rgba(212, 178, 114, 0.14) 0%, rgba(18, 20, 26, 0) 64%) padding-box,
-        linear-gradient(180deg, #1B1E25 0%, #101217 100%) padding-box,
-        linear-gradient(145deg, rgba(245, 230, 196, 0.52) 0%, rgba(130, 134, 144, 0.28) 38%, rgba(42, 44, 52, 0.85) 72%, rgba(212, 178, 114, 0.44) 100%) border-box;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 250, 238, 0.18);
+        radial-gradient(110% 60% at 50% -18%, rgba(226, 198, 146, 0.12) 0%, rgba(16, 20, 29, 0) 64%),
+        linear-gradient(180deg, #161B27 0%, #0D1119 100%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 248, 232, 0.16);
       padding: 12px 14px 15px;
     }
     .sheet-handle {
       width: 38px;
       height: 4px;
       border-radius: 999px;
-      background: rgba(212, 195, 162, 0.34);
+      background: rgba(226, 198, 146, 0.34);
       margin: 0 auto 10px;
     }
     .sheet-head {
@@ -673,16 +752,16 @@
       font-size: 17px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      color: #FAF8F4;
+      color: #FAF6ED;
     }
     .sheet-close {
       width: 30px;
       height: 30px;
       border-radius: 999px;
-      border: 1px solid rgba(215, 210, 200, 0.20);
-      background: linear-gradient(180deg, #242730 0%, #16181E 100%);
-      color: #D9D4C8;
-      font-size: 15px;
+      border: 1px solid rgba(226, 198, 146, 0.28);
+      background: rgba(255, 255, 255, 0.05);
+      color: #E5D4B0;
+      font-size: 14px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -695,7 +774,7 @@
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #8A867C;
+      color: #8A877E;
       margin: 10px 2px 6px;
     }
     .sheet-sec-lbl:first-of-type { margin-top: 2px; }
@@ -717,9 +796,9 @@
       height: 42px;
       padding: 0 12px;
       border-radius: 12px;
-      border: 1px solid rgba(215, 210, 200, 0.20);
-      background: #08090C;
-      color: #FAF8F4;
+      border: 1px solid rgba(226, 198, 146, 0.22);
+      background: #080B10;
+      color: #FAF6ED;
       font-family: inherit;
       font-size: 15px;
       font-weight: 600;
@@ -729,8 +808,8 @@
     }
     .sheet-input:focus,
     .sheet-select:focus {
-      border-color: #D4B272;
-      box-shadow: 0 0 0 2px rgba(212, 178, 114, 0.24);
+      border-color: var(--gold-mid);
+      box-shadow: 0 0 0 2px rgba(223, 192, 136, 0.22);
     }
     .sheet-row-2 {
       display: grid;
@@ -741,8 +820,8 @@
       font-size: 11.5px;
       font-weight: 600;
       color: #E8D5AF;
-      background: rgba(212, 178, 114, 0.10);
-      border: 1px solid rgba(212, 178, 114, 0.28);
+      background: rgba(223, 192, 136, 0.10);
+      border: 1px solid rgba(226, 198, 146, 0.26);
       border-radius: 10px;
       padding: 7px 10px;
       margin-bottom: 10px;
@@ -757,9 +836,9 @@
       width: 100%;
       padding: 10px 12px;
       border-radius: 13px;
-      border: 1px solid rgba(215, 210, 200, 0.16);
-      background: linear-gradient(180deg, #1E2128 0%, #13151B 100%);
-      color: #FAF8F4;
+      border: 1px solid rgba(226, 198, 146, 0.18);
+      background: linear-gradient(180deg, #19202F 0%, #111622 100%);
+      color: #FAF6ED;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -768,16 +847,14 @@
       text-align: left;
     }
     .pt-item.is-active {
-      border: 1.5px solid transparent;
-      background:
-        linear-gradient(180deg, #27231C 0%, #171512 100%) padding-box,
-        linear-gradient(145deg, #F5E6C4 0%, #C8A464 52%, #6E5831 100%) border-box;
-      box-shadow: 0 0 16px rgba(212, 178, 114, 0.18), inset 0 1px 0 rgba(255, 248, 228, 0.18);
+      border-color: rgba(226, 198, 146, 0.72);
+      background: linear-gradient(180deg, rgba(226, 198, 146, 0.14) 0%, #131823 100%);
+      box-shadow: 0 0 16px rgba(223, 192, 136, 0.16);
     }
     .pt-item-name {
       font-size: 14px;
       font-weight: 800;
-      color: #FAF8F4;
+      color: #FAF6ED;
     }
     .pt-item-meta {
       font-size: 11px;
@@ -797,11 +874,9 @@
     .sheet-btn-primary {
       height: 46px;
       border-radius: 13px;
-      border: 1.5px solid transparent;
-      background:
-        linear-gradient(180deg, #E8CE97 0%, #C6A05A 52%, #9B783B 100%) padding-box,
-        linear-gradient(145deg, #FFF5DC 0%, #C9A45E 50%, #6E5426 100%) border-box;
-      box-shadow: inset 0 1.5px 0 rgba(255, 252, 242, 0.55), 0 8px 20px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(250, 236, 200, 0.62);
+      background: linear-gradient(180deg, #E8CE97 0%, #C6A05A 55%, #9B783B 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 252, 242, 0.45), 0 8px 20px rgba(0, 0, 0, 0.42);
       color: #161108;
       font-size: 14.5px;
       font-weight: 800;
@@ -827,191 +902,168 @@
     }
     .sheet-divider {
       height: 1px;
-      background: rgba(215, 210, 200, 0.09);
+      background: rgba(226, 198, 146, 0.12);
       margin: 12px 0;
     }
 
-    /* ===== SIATKA 2 KOLUMNY — SZCZOTKOWANY TYTAN + SUBTELNY LEWY PASEK + 3D PRZETŁOCZENIE PRZY WYBORZE ===== */
+    /* ===== SIATKA 2 KOLUMNY — CZYSTE KAFELKI ZE ZŁOTYM RANTEM I ŚWIECĄCĄ LAMPKĄ LED W PRAWYM GÓRNYM ROGU ===== */
     .machine-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 9px;
+      gap: 10px;
       margin-bottom: 12px;
     }
     .machine-tile {
       position: relative;
       text-align: left;
-      padding: 10px 11px 9px 14px;
-      border-radius: 14px;
-      border: 1.25px solid transparent;
-      background:
-        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.011) 0px, rgba(255, 255, 255, 0.011) 1px, transparent 1px, transparent 3px) padding-box,
-        linear-gradient(180deg, #1A1D24 0%, #12141A 56%, #0D0F14 100%) padding-box,
-        linear-gradient(145deg, rgba(226, 224, 218, 0.24) 0%, rgba(110, 114, 124, 0.16) 44%, rgba(32, 35, 42, 0.72) 100%) border-box;
+      padding: 13px 13px 12px;
+      border-radius: 15px;
+      border: 1px solid rgba(226, 198, 146, 0.36);
+      background: linear-gradient(180deg, rgba(22, 28, 40, 0.90) 0%, rgba(13, 17, 25, 0.96) 100%);
       box-shadow:
-        inset 0 1px 0 rgba(255, 252, 244, 0.12),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.58),
-        0 4px 12px rgba(0, 0, 0, 0.38);
+        inset 0 1px 0 rgba(255, 248, 232, 0.10),
+        0 5px 14px rgba(0, 0, 0, 0.36);
       color: var(--text);
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 9px;
-      min-height: 70px;
+      justify-content: flex-end;
+      gap: 3px;
+      min-height: 78px;
       overflow: hidden;
-      transition: transform 0.09s ease, box-shadow 0.16s ease, filter 0.14s ease;
+      transition: transform 0.09s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
     }
-    /* Subtelny pionowy pasek statusu z lewej strony */
-    .machine-tile::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 9px;
-      bottom: 9px;
-      width: 3px;
-      border-radius: 0 3px 3px 0;
-      background: #525763;
-      z-index: 3;
-    }
-    .machine-tile:active { transform: translateY(1px) scale(0.975); }
-
-    /* Status 1: DO SPISANIA — surowy, matowy tytan */
-    .machine-tile.st-to_init::before {
-      background: linear-gradient(180deg, #747A86 0%, #4A4E58 100%);
-      opacity: 0.72;
-    }
-
-    /* Status 2: DO ODCZYTU — tytan + stonowany stalowo-szafirowy pasek z lewej */
-    .machine-tile.st-to_read {
-      background:
-        radial-gradient(58% 110% at 0% 50%, rgba(95, 168, 211, 0.12) 0%, rgba(18, 20, 26, 0) 74%) padding-box,
-        linear-gradient(180deg, #1A1E26 0%, #12151C 56%, #0D1016 100%) padding-box,
-        linear-gradient(145deg, rgba(186, 214, 232, 0.28) 0%, rgba(95, 168, 211, 0.20) 45%, rgba(30, 38, 48, 0.76) 100%) border-box;
-    }
-    .machine-tile.st-to_read::before {
-      background: linear-gradient(180deg, #8CCBF0 0%, #4A95C7 100%);
-      box-shadow: 0 0 9px rgba(95, 168, 211, 0.48);
-    }
-
-    /* Status 3: ODCZYT ✓ — tytan + szmaragdowy pasek z lewej */
-    .machine-tile.st-read_done {
-      background:
-        radial-gradient(58% 110% at 0% 50%, rgba(16, 185, 129, 0.14) 0%, rgba(18, 20, 26, 0) 74%) padding-box,
-        linear-gradient(180deg, #16211F 0%, #0F1716 56%, #0B1110 100%) padding-box,
-        linear-gradient(145deg, rgba(167, 243, 208, 0.30) 0%, rgba(16, 185, 129, 0.22) 45%, rgba(22, 40, 34, 0.78) 100%) border-box;
-    }
-    .machine-tile.st-read_done::before {
-      background: linear-gradient(180deg, #6EE7B7 0%, #10B981 100%);
-      box-shadow: 0 0 9px rgba(16, 185, 129, 0.50);
-    }
-
-    /* ===== ZAZNACZONY KAFELEK — 3D PRZETŁOCZONA, SFAZOWANA RAMKA ZŁOTO-TYTANOWA (JAK KRAWĘDŹ iPHONE PRO / ZEGARKA) ===== */
-    .machine-tile.is-selected {
-      border: 2px solid transparent !important;
-      background:
-        repeating-linear-gradient(0deg, rgba(255, 250, 238, 0.016) 0px, rgba(255, 250, 238, 0.016) 1px, transparent 1px, transparent 3px) padding-box,
-        linear-gradient(135deg, rgba(250, 240, 215, 0.11) 0%, rgba(212, 178, 114, 0.04) 42%, rgba(0, 0, 0, 0) 72%, rgba(245, 230, 196, 0.05) 100%) padding-box,
-        linear-gradient(180deg, #242320 0%, #171718 52%, #101113 100%) padding-box,
-        linear-gradient(138deg, #FFF4D8 0%, #DEC086 18%, #8F7444 40%, #433928 56%, #BFA77A 76%, #F3E2BC 92%, #6E5B3B 100%) border-box !important;
-      box-shadow:
-        inset 0 1.5px 0 rgba(255, 250, 236, 0.34),
-        inset 0 -1.5px 0 rgba(0, 0, 0, 0.80),
-        inset 1px 0 0 rgba(255, 246, 224, 0.14),
-        inset -1px 0 0 rgba(0, 0, 0, 0.45),
-        0 10px 26px rgba(0, 0, 0, 0.72),
-        0 0 18px -6px rgba(212, 178, 114, 0.38) !important;
-      transform: translateY(-0.5px);
-    }
-    /* Wewnętrzne frezowane przetłoczenie 3D wewnątrz zaznaczonego kafelka */
-    .machine-tile.is-selected::after {
+    /* Ultra-cienka druga linia wewnątrz kafelka (jubilerska lekkość ze wzoru) */
+    .machine-tile::after {
       content: "";
       position: absolute;
       inset: 2.5px;
-      border-radius: 9.5px;
-      border: 1px solid rgba(250, 236, 204, 0.22);
-      border-bottom-color: rgba(0, 0, 0, 0.62);
-      border-right-color: rgba(0, 0, 0, 0.44);
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55), inset 0 -1px 1px rgba(250, 236, 204, 0.10);
+      border-radius: 12px;
+      border: 1px solid rgba(226, 198, 146, 0.10);
       pointer-events: none;
-      z-index: 2;
+      z-index: 1;
     }
-    .machine-tile.is-selected::before {
-      left: 2px;
-      top: 10px;
-      bottom: 10px;
+    .machine-tile:active { transform: scale(0.975); }
+
+    /* Subtelna poświata przy lampce dla statusu Do odczytu oraz Odczyt ✓ */
+    .machine-tile.st-to_read {
+      background:
+        radial-gradient(48% 55% at 88% 14%, var(--st-read-bg) 0%, rgba(15, 19, 28, 0) 76%),
+        linear-gradient(180deg, rgba(22, 28, 40, 0.90) 0%, rgba(13, 17, 25, 0.96) 100%);
     }
-    .machine-tile.is-selected .mt-name {
-      color: #FFFDF8;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
-    }
-    .machine-tile.is-selected .mt-sn {
-      color: #E5CE9E;
+    .machine-tile.st-read_done {
+      background:
+        radial-gradient(54% 58% at 86% 14%, var(--st-done-bg) 0%, rgba(15, 19, 28, 0) 78%),
+        linear-gradient(180deg, rgba(21, 28, 38, 0.90) 0%, rgba(13, 18, 25, 0.96) 100%);
     }
 
-    .mt-top {
-      position: relative;
+    /* Lampka LED statusu w prawym górnym rogu (kropka lub świetlny pasek dla Odczyt ✓ jak na Sky Carnival!) */
+    .mt-lamp {
+      position: absolute;
+      top: 11px;
+      right: 12px;
       z-index: 3;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 6px;
+      pointer-events: none;
+      transition: background 0.18s ease, box-shadow 0.18s ease, width 0.18s ease;
     }
+    .mt-lamp--to_init {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background: var(--st-init);
+      opacity: 0.72;
+      box-shadow: 0 0 6px var(--st-init-glow);
+    }
+    .mt-lamp--to_read {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--st-read);
+      box-shadow: 0 0 8px var(--st-read-glow), 0 0 2px #FFFFFF;
+    }
+    .mt-lamp--read_done {
+      width: 19px;
+      height: 3.5px;
+      top: 12px;
+      border-radius: 999px;
+      background: var(--st-done);
+      box-shadow: 0 0 10px var(--st-done-glow), 0 0 3px #D1FAE5;
+    }
+
+    /* ===== ZAZNACZONY KAFELEK — ŚWIETLNA POŚWIATA I LAMPKA LED (JAK WINNER TIME NA WZORZE!) ===== */
+    .machine-tile.is-selected {
+      border: 1.5px solid var(--sel-border) !important;
+      background:
+        radial-gradient(78% 72% at 18% 55%, var(--sel-bg-a) 0%, rgba(15, 19, 28, 0) 72%),
+        radial-gradient(58% 60% at 88% 16%, var(--sel-bg-a) 0%, rgba(15, 19, 28, 0) 72%),
+        radial-gradient(75% 42% at 50% 105%, var(--sel-glow) 0%, rgba(15, 19, 28, 0) 72%),
+        linear-gradient(180deg, #1A1A26 0%, #11131D 100%) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 0 14px var(--sel-bg-b),
+        0 0 18px -3px var(--sel-glow),
+        0 8px 20px rgba(0, 0, 0, 0.55) !important;
+    }
+    .machine-tile.is-selected::after {
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    /* Jeśli zaznaczony automat nie jest jeszcze oznaczony zielonym paskiem Odczyt ✓, jego lampka świeci jasno w kolorze zaznaczenia */
+    .machine-tile.is-selected .mt-lamp--to_init {
+      width: 8px;
+      height: 8px;
+      opacity: 1;
+      background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, var(--sel-bright) 35%, var(--sel-color) 100%);
+      box-shadow: 0 0 11px var(--sel-color), 0 0 4px #FFFFFF;
+    }
+    .machine-tile.is-selected .mt-name {
+      color: #FFFFFF;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+    }
+    .machine-tile.is-selected .mt-sn {
+      color: rgba(255, 245, 235, 0.78);
+    }
+
     .mt-name {
-      font-size: 13.5px;
-      font-weight: 800;
+      position: relative;
+      z-index: 2;
+      font-size: 14.5px;
+      font-weight: 700;
       line-height: 1.2;
-      color: #F4F2EC;
+      color: #F6F3EC;
       letter-spacing: -0.015em;
-      min-width: 0;
-      flex: 1 1 auto;
+      padding-right: 20px;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
     .mt-sn {
-      font-size: 10px;
-      font-weight: 700;
-      color: #A2A5AE;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
-      flex: 0 0 auto;
-      padding-top: 2px;
-    }
-    .mt-bottom {
       position: relative;
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-    }
-    .mt-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2.5px 8px;
-      border-radius: 999px;
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
+      z-index: 2;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #9A9892;
+      letter-spacing: 0.015em;
       white-space: nowrap;
-      flex: 0 0 auto;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
+
+    /* Kolorowe pigułki statusu w dolnym pasku sel-bar */
     .mt-badge--to_init {
-      background: rgba(148, 152, 162, 0.11);
-      border: 1px solid rgba(160, 165, 175, 0.20);
-      color: #9CA0AA;
+      background: var(--st-init-bg);
+      border: 1px solid var(--st-init-bd);
+      color: var(--st-init);
     }
     .mt-badge--to_read {
-      background: rgba(95, 168, 211, 0.13);
-      border: 1px solid rgba(125, 196, 236, 0.30);
-      color: #9DD5F5;
+      background: var(--st-read-bg);
+      border: 1px solid var(--st-read-bd);
+      color: var(--st-read);
     }
     .mt-badge--read_done {
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid rgba(52, 211, 153, 0.32);
-      color: #6EE7B7;
+      background: var(--st-done-bg);
+      border: 1px solid var(--st-done-bd);
+      color: var(--st-done);
     }
 
     .grid-empty-note {
@@ -1020,8 +1072,8 @@
       padding: 22px 12px;
       font-size: 12.5px;
       color: var(--muted);
-      background: linear-gradient(180deg, #16181E 0%, #101216 100%);
-      border: 1px dashed rgba(212, 195, 162, 0.22);
+      background: linear-gradient(180deg, #141925 0%, #0E121B 100%);
+      border: 1px dashed rgba(226, 198, 146, 0.24);
       border-radius: 14px;
     }
 
@@ -1029,22 +1081,22 @@
       margin-top: 6px;
       padding: 8px 10px;
       border-radius: 11px;
-      background: rgba(212, 178, 114, 0.08);
-      border: 1px solid rgba(212, 178, 114, 0.22);
+      background: rgba(223, 192, 136, 0.08);
+      border: 1px solid rgba(226, 198, 146, 0.22);
       color: #E2CFA8;
       font-size: 11px;
       line-height: 1.35;
     }
 
-    /* ===== STAŁY DOLNY DOCK (TYTANOWO-ZŁOTA PODSTAWA + 3 PRZYCISKI TRYBÓW) ===== */
+    /* ===== STAŁY DOLNY DOCK — BARWIONE SZKŁO Z CIENKĄ KRAWĘDZIĄ (JAK NA WZORZE!) ===== */
     .select-dock-footer {
       flex: 0 0 auto;
-      background: linear-gradient(180deg, rgba(19, 21, 27, 0.97) 0%, rgba(10, 11, 14, 0.99) 100%);
+      background: linear-gradient(180deg, rgba(16, 20, 30, 0.96) 0%, rgba(9, 12, 18, 0.99) 100%);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      border-top: 1px solid rgba(212, 178, 114, 0.20);
-      padding: 8px 10px max(10px, calc(env(safe-area-inset-bottom, 0px) - 10px));
-      box-shadow: inset 0 1px 0 rgba(255, 248, 232, 0.10), 0 -10px 28px rgba(0, 0, 0, 0.62);
+      border-top: 1px solid rgba(226, 198, 146, 0.18);
+      padding: 7px 11px max(10px, calc(env(safe-area-inset-bottom, 0px) - 10px));
+      box-shadow: inset 0 1px 0 rgba(255, 248, 232, 0.08), 0 -10px 28px rgba(0, 0, 0, 0.58);
       z-index: 30;
     }
 
@@ -1053,7 +1105,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 9px;
-      padding: 3px 4px 8px;
+      padding: 2px 3px 8px;
     }
     .sel-bar-left {
       display: flex;
@@ -1064,12 +1116,12 @@
     }
     .sel-mini-frame {
       position: relative;
-      width: 38px;
-      height: 38px;
-      flex: 0 0 38px;
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
       clip-path: inset(6.69% round 9.33%);
       overflow: hidden;
-      background: #101217;
+      background: #10141F;
     }
     .sel-mini-frame.hidden { display: none; }
     .sel-mini-frame::after {
@@ -1089,9 +1141,9 @@
     }
     .sel-bar-text { min-width: 0; }
     .sel-bar-name {
-      font-size: 14px;
-      font-weight: 800;
-      color: #FAF8F4;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #FAF6ED;
       letter-spacing: -0.015em;
       line-height: 1.15;
       white-space: nowrap;
@@ -1099,8 +1151,8 @@
       text-overflow: ellipsis;
     }
     .sel-bar-meta {
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 10.5px;
+      font-weight: 500;
       color: #9A9891;
       margin-top: 2px;
       white-space: nowrap;
@@ -1110,30 +1162,26 @@
     .sel-bar-status {
       flex: 0 0 auto;
       font-size: 10px;
-      font-weight: 800;
-      padding: 4px 9px;
+      font-weight: 700;
+      padding: 3.5px 9px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
-    /* 3 przyciski trybów w frezowanej tytanowej oprawie docka */
+    /* 3 lekkie, barwione szklane przyciski trybów — dokładnie w stylistyce ze zdjęcia */
     .lc-mode-dock {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      padding: 6px;
-      border: 1.25px solid transparent;
-      background:
-        linear-gradient(180deg, #171920 0%, #0E1015 100%) padding-box,
-        linear-gradient(145deg, rgba(235, 226, 206, 0.28) 0%, rgba(92, 96, 106, 0.22) 48%, rgba(212, 178, 114, 0.28) 100%) border-box;
-      box-shadow: inset 0 1px 0 rgba(255, 250, 238, 0.10), inset 0 -1px 0 rgba(0, 0, 0, 0.60);
-      border-radius: 17px;
+      gap: 8px;
+      padding: 0;
+      background: transparent;
+      border: none;
     }
     .lc-mode-btn {
       position: relative;
-      height: 62px;
-      padding: 6px 5px;
-      border-radius: 12px;
+      height: 60px;
+      padding: 7px 5px;
+      border-radius: 13px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1141,59 +1189,67 @@
       gap: 4px;
       cursor: pointer;
       overflow: hidden;
-      transition: transform 0.10s ease, filter 0.14s ease;
+      transition: transform 0.09s ease, filter 0.14s ease, border-color 0.18s ease, background 0.18s ease;
     }
-    .lc-mode-btn:active { transform: scale(0.96); filter: brightness(0.94); }
+    .lc-mode-btn:active { transform: scale(0.96); filter: brightness(1.12); }
     .lc-mode-btn::after {
       content: "";
       position: absolute;
       inset: 2px;
-      border-radius: 9.5px;
+      border-radius: 10.5px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
       pointer-events: none;
       z-index: 2;
     }
     .lc-mode-btn svg {
-      width: 19px;
-      height: 19px;
-      stroke: #FFFFFF;
-      stroke-width: 2.1;
+      width: 18px;
+      height: 18px;
+      stroke-width: 1.9;
       fill: none;
       stroke-linecap: round;
       stroke-linejoin: round;
       position: relative;
       z-index: 3;
-      filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35));
     }
     .lc-mode-btn .lbl {
       position: relative;
       z-index: 3;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      line-height: 1.12;
+      line-height: 1.14;
       text-align: center;
-      color: #FFFFFF;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.42);
+      letter-spacing: -0.01em;
     }
+
     .lc-mode-btn.green {
-      background: linear-gradient(180deg, #34C78B 0%, #148F60 52%, #0B6342 100%);
-      border: 1.5px solid #258760;
-      box-shadow: 0 0 12px rgba(20, 143, 96, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      background:
+        radial-gradient(85% 65% at 50% 0%, var(--dock1-glow) 0%, transparent 72%),
+        linear-gradient(180deg, var(--dock1-top) 0%, var(--dock1-bot) 100%);
+      border: 1px solid var(--dock1-bd);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 16px -8px var(--dock1-glow);
+      color: var(--dock1-txt);
     }
-    .lc-mode-btn.green::after { border: 1px solid rgba(158, 240, 204, 0.78); }
+    .lc-mode-btn.green svg { stroke: var(--dock1-txt); filter: drop-shadow(0 0 5px var(--dock1-glow)); }
 
     .lc-mode-btn.amber {
-      background: linear-gradient(180deg, #F5B027 0%, #C97A0C 52%, #965304 100%);
-      border: 1.5px solid #A86408;
-      box-shadow: 0 0 12px rgba(201, 122, 12, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      background:
+        radial-gradient(85% 65% at 50% 0%, var(--dock2-glow) 0%, transparent 72%),
+        linear-gradient(180deg, var(--dock2-top) 0%, var(--dock2-bot) 100%);
+      border: 1px solid var(--dock2-bd);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 16px -8px var(--dock2-glow);
+      color: var(--dock2-txt);
     }
-    .lc-mode-btn.amber::after { border: 1px solid rgba(253, 224, 150, 0.78); }
+    .lc-mode-btn.amber svg { stroke: var(--dock2-txt); filter: drop-shadow(0 0 5px var(--dock2-glow)); }
 
     .lc-mode-btn.blue {
-      background: linear-gradient(180deg, #4AB3F4 0%, #1F7CC1 52%, #12568D 100%);
-      border: 1.5px solid #1B6CA8;
-      box-shadow: 0 0 12px rgba(31, 124, 193, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      background:
+        radial-gradient(85% 65% at 50% 0%, var(--dock3-glow) 0%, transparent 72%),
+        linear-gradient(180deg, var(--dock3-top) 0%, var(--dock3-bot) 100%);
+      border: 1px solid var(--dock3-bd);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 16px -8px var(--dock3-glow);
+      color: var(--dock3-txt);
     }
-    .lc-mode-btn.blue::after { border: 1px solid rgba(168, 224, 255, 0.78); }
+    .lc-mode-btn.blue svg { stroke: var(--dock3-txt); filter: drop-shadow(0 0 5px var(--dock3-glow)); }
 
     /* =========================================================================
        EKRAN 2: CZYSTE OKNO AUTOMATU — NA STAŁE TYLKO NAZWA AUTOMATU
@@ -1337,13 +1393,12 @@
 
     /* ===== KARTY APPLE TITANIUM ===== */
     .ti-card {
-      background: linear-gradient(180deg, #181A20 0%, #111318 100%);
-      border: 1px solid rgba(226, 220, 208, 0.13);
-      border-top-color: rgba(245, 238, 224, 0.22);
+      background: linear-gradient(180deg, rgba(22, 27, 38, 0.94) 0%, rgba(13, 17, 25, 0.98) 100%);
+      border: 1px solid rgba(226, 198, 146, 0.24);
       border-radius: 16px;
       overflow: hidden;
       margin-bottom: 11px;
-      box-shadow: inset 0 1px 0 rgba(255, 250, 238, 0.09), 0 8px 22px rgba(0, 0, 0, 0.40);
+      box-shadow: inset 0 1px 0 rgba(255, 248, 232, 0.09), 0 8px 22px rgba(0, 0, 0, 0.40);
     }
 
     .ti-card-head {
@@ -2335,7 +2390,10 @@
               <span class="snd-dot" aria-hidden="true"></span>
               <span id="headerSoundTxt">Dźwięk: WŁ</span>
             </button>
-            <button type="button" class="gear-btn" id="togglePrefsBtn" aria-label="Ustawienia widoku">
+            <button type="button" class="hdr-icon-btn" id="cycleThemeBtn" aria-label="Zmień wersję kolorystyczną" title="Zmień kolory">
+              <span class="theme-cycle-dot" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="hdr-icon-btn" id="togglePrefsBtn" aria-label="Ustawienia widoku">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="3"></circle>
                 <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -2398,6 +2456,8 @@
 
       <!-- Ustawienia rozwijane pod ikoną koła zębatego -->
       <div class="pref-drawer hidden" id="prefDrawer">
+        <div class="pref-lbl">Wersja kolorystyczna (złota podstawa · 7 motywów)</div>
+        <div class="theme-picker-grid" id="themePickerGrid"></div>
         <div class="pref-row">
           <span class="pref-lbl">Układ kart</span>
           <div class="seg" id="segViews">
@@ -2415,6 +2475,7 @@
       <div class="select-scroll">
         <div class="step-row">
           <span class="step-kicker" id="gridKicker">Kino Kołobrzeg · 19 automatów</span>
+          <span class="theme-badge-mini" id="activeThemeBadge">1/7 Rubin</span>
         </div>
         <div class="machine-grid" id="machineGrid"></div>
 
@@ -2884,11 +2945,148 @@
         return pref + (next < 10 ? "0" : "") + next;
       }
 
+      // 7 wersji kolorystycznych na bazie szampańskiego złota (bursztyn, zieleń butelkowa, żółty, magenta, delikatny róż, odcienie niebieskiego)
+      var COLOR_THEMES = [
+        {
+          id: "rubin_wzor",
+          short: "1/7 Rubin",
+          name: "1. Rubin & Złoto (Wzór)",
+          swatches: ["#F44374", "#F59E0B", "#38BDF8", "#22C55E"],
+          vars: {
+            "--sel-color": "#F44374", "--sel-bright": "#FF7BA0", "--sel-border": "rgba(251, 98, 142, 0.88)",
+            "--sel-glow": "rgba(244, 67, 116, 0.36)", "--sel-bg-a": "rgba(244, 67, 116, 0.21)", "--sel-bg-b": "rgba(168, 32, 74, 0.08)", "--sel-dot": "#FF5C8A",
+            "--st-init": "#F59E0B", "--st-init-glow": "rgba(245, 158, 11, 0.65)", "--st-init-bg": "rgba(245, 158, 11, 0.14)", "--st-init-bd": "rgba(245, 158, 11, 0.44)",
+            "--st-read": "#38BDF8", "--st-read-glow": "rgba(56, 189, 248, 0.65)", "--st-read-bg": "rgba(56, 189, 248, 0.14)", "--st-read-bd": "rgba(56, 189, 248, 0.44)",
+            "--st-done": "#22C55E", "--st-done-glow": "rgba(34, 197, 94, 0.72)", "--st-done-bg": "rgba(22, 163, 106, 0.16)", "--st-done-bd": "rgba(52, 211, 153, 0.44)",
+            "--dock1-top": "rgba(16, 118, 82, 0.34)", "--dock1-bot": "rgba(10, 48, 36, 0.54)", "--dock1-bd": "rgba(52, 211, 153, 0.46)", "--dock1-glow": "rgba(16, 185, 129, 0.28)", "--dock1-txt": "#A7F3D0",
+            "--dock2-top": "rgba(186, 122, 34, 0.34)", "--dock2-bot": "rgba(56, 36, 14, 0.56)", "--dock2-bd": "rgba(245, 182, 78, 0.50)", "--dock2-glow": "rgba(245, 158, 11, 0.28)", "--dock2-txt": "#FDE6B8",
+            "--dock3-top": "rgba(32, 96, 186, 0.34)", "--dock3-bot": "rgba(14, 34, 68, 0.56)", "--dock3-bd": "rgba(96, 165, 250, 0.48)", "--dock3-glow": "rgba(59, 130, 246, 0.28)", "--dock3-txt": "#BFDBFE"
+          }
+        },
+        {
+          id: "roz_szafir",
+          short: "2/7 Róż",
+          name: "2. Delikatny Róż & Błękit",
+          swatches: ["#F4A6C1", "#FACC15", "#60A5FA", "#16A36E"],
+          vars: {
+            "--sel-color": "#F29CB8", "--sel-bright": "#FFD1E1", "--sel-border": "rgba(249, 178, 202, 0.86)",
+            "--sel-glow": "rgba(242, 156, 184, 0.34)", "--sel-bg-a": "rgba(242, 156, 184, 0.19)", "--sel-bg-b": "rgba(180, 96, 128, 0.08)", "--sel-dot": "#FFB8D0",
+            "--st-init": "#FACC15", "--st-init-glow": "rgba(250, 204, 21, 0.62)", "--st-init-bg": "rgba(250, 204, 21, 0.13)", "--st-init-bd": "rgba(250, 204, 21, 0.42)",
+            "--st-read": "#7DD3FC", "--st-read-glow": "rgba(125, 211, 252, 0.66)", "--st-read-bg": "rgba(125, 211, 252, 0.14)", "--st-read-bd": "rgba(125, 211, 252, 0.44)",
+            "--st-done": "#16A36E", "--st-done-glow": "rgba(22, 163, 110, 0.72)", "--st-done-bg": "rgba(15, 118, 82, 0.18)", "--st-done-bd": "rgba(52, 211, 153, 0.44)",
+            "--dock1-top": "rgba(15, 112, 78, 0.36)", "--dock1-bot": "rgba(8, 42, 32, 0.56)", "--dock1-bd": "rgba(52, 211, 153, 0.44)", "--dock1-glow": "rgba(16, 185, 129, 0.26)", "--dock1-txt": "#A7F3D0",
+            "--dock2-top": "rgba(205, 112, 146, 0.32)", "--dock2-bot": "rgba(62, 26, 40, 0.56)", "--dock2-bd": "rgba(249, 178, 202, 0.52)", "--dock2-glow": "rgba(242, 156, 184, 0.28)", "--dock2-txt": "#FCE7F3",
+            "--dock3-top": "rgba(56, 142, 214, 0.32)", "--dock3-bot": "rgba(14, 42, 74, 0.56)", "--dock3-bd": "rgba(125, 211, 252, 0.48)", "--dock3-glow": "rgba(56, 189, 248, 0.26)", "--dock3-txt": "#E0F2FE"
+          }
+        },
+        {
+          id: "bursztyn_butelkowa",
+          short: "3/7 Bursztyn",
+          name: "3. Bursztyn & Butelkowa",
+          swatches: ["#F59E0B", "#FBBF24", "#0EA5E9", "#158056"],
+          vars: {
+            "--sel-color": "#F59E0B", "--sel-bright": "#FCD34D", "--sel-border": "rgba(251, 191, 36, 0.88)",
+            "--sel-glow": "rgba(245, 158, 11, 0.36)", "--sel-bg-a": "rgba(245, 158, 11, 0.20)", "--sel-bg-b": "rgba(180, 96, 8, 0.08)", "--sel-dot": "#FBBF24",
+            "--st-init": "#FDE047", "--st-init-glow": "rgba(253, 224, 71, 0.60)", "--st-init-bg": "rgba(253, 224, 71, 0.13)", "--st-init-bd": "rgba(253, 224, 71, 0.40)",
+            "--st-read": "#0EA5E9", "--st-read-glow": "rgba(14, 165, 233, 0.66)", "--st-read-bg": "rgba(14, 165, 233, 0.14)", "--st-read-bd": "rgba(56, 189, 248, 0.44)",
+            "--st-done": "#1FB878", "--st-done-glow": "rgba(21, 128, 86, 0.80)", "--st-done-bg": "rgba(14, 96, 64, 0.22)", "--st-done-bd": "rgba(31, 184, 120, 0.48)",
+            "--dock1-top": "rgba(14, 102, 68, 0.42)", "--dock1-bot": "rgba(7, 38, 27, 0.60)", "--dock1-bd": "rgba(45, 196, 134, 0.48)", "--dock1-glow": "rgba(16, 155, 102, 0.28)", "--dock1-txt": "#A7F3D0",
+            "--dock2-top": "rgba(204, 122, 16, 0.38)", "--dock2-bot": "rgba(62, 34, 8, 0.58)", "--dock2-bd": "rgba(251, 191, 36, 0.54)", "--dock2-glow": "rgba(245, 158, 11, 0.30)", "--dock2-txt": "#FEF3C7",
+            "--dock3-top": "rgba(22, 106, 174, 0.34)", "--dock3-bot": "rgba(10, 36, 62, 0.56)", "--dock3-bd": "rgba(56, 189, 248, 0.48)", "--dock3-glow": "rgba(14, 165, 233, 0.26)", "--dock3-txt": "#BAE6FD"
+          }
+        },
+        {
+          id: "magenta_kobalt",
+          short: "4/7 Magenta",
+          name: "4. Magenta & Kobalt",
+          swatches: ["#E11D8F", "#FACC15", "#3B82F6", "#10B981"],
+          vars: {
+            "--sel-color": "#E11D8F", "--sel-bright": "#F472B6", "--sel-border": "rgba(236, 72, 153, 0.90)",
+            "--sel-glow": "rgba(225, 29, 143, 0.38)", "--sel-bg-a": "rgba(225, 29, 143, 0.22)", "--sel-bg-b": "rgba(157, 23, 98, 0.09)", "--sel-dot": "#F472B6",
+            "--st-init": "#FACC15", "--st-init-glow": "rgba(250, 204, 21, 0.64)", "--st-init-bg": "rgba(250, 204, 21, 0.13)", "--st-init-bd": "rgba(250, 204, 21, 0.42)",
+            "--st-read": "#3B82F6", "--st-read-glow": "rgba(59, 130, 246, 0.72)", "--st-read-bg": "rgba(59, 130, 246, 0.16)", "--st-read-bd": "rgba(96, 165, 250, 0.48)",
+            "--st-done": "#10B981", "--st-done-glow": "rgba(16, 185, 129, 0.72)", "--st-done-bg": "rgba(16, 185, 129, 0.16)", "--st-done-bd": "rgba(52, 211, 153, 0.44)",
+            "--dock1-top": "rgba(16, 118, 82, 0.36)", "--dock1-bot": "rgba(9, 44, 34, 0.56)", "--dock1-bd": "rgba(52, 211, 153, 0.46)", "--dock1-glow": "rgba(16, 185, 129, 0.26)", "--dock1-txt": "#A7F3D0",
+            "--dock2-top": "rgba(190, 28, 122, 0.36)", "--dock2-bot": "rgba(58, 12, 40, 0.58)", "--dock2-bd": "rgba(244, 114, 182, 0.52)", "--dock2-glow": "rgba(225, 29, 143, 0.30)", "--dock2-txt": "#FCE7F3",
+            "--dock3-top": "rgba(37, 99, 235, 0.36)", "--dock3-bot": "rgba(16, 34, 82, 0.58)", "--dock3-bd": "rgba(96, 165, 250, 0.52)", "--dock3-glow": "rgba(59, 130, 246, 0.30)", "--dock3-txt": "#DBEAFE"
+          }
+        },
+        {
+          id: "zolty_lazur",
+          short: "5/7 Żółty",
+          name: "5. Żółty & Lazur",
+          swatches: ["#FDE047", "#F48FB1", "#38BDF8", "#16A36B"],
+          vars: {
+            "--sel-color": "#FACC15", "--sel-bright": "#FEF08A", "--sel-border": "rgba(253, 224, 71, 0.88)",
+            "--sel-glow": "rgba(250, 204, 21, 0.34)", "--sel-bg-a": "rgba(250, 204, 21, 0.18)", "--sel-bg-b": "rgba(161, 98, 7, 0.08)", "--sel-dot": "#FEF08A",
+            "--st-init": "#F48FB1", "--st-init-glow": "rgba(244, 143, 177, 0.64)", "--st-init-bg": "rgba(244, 143, 177, 0.14)", "--st-init-bd": "rgba(244, 143, 177, 0.44)",
+            "--st-read": "#38BDF8", "--st-read-glow": "rgba(56, 189, 248, 0.70)", "--st-read-bg": "rgba(56, 189, 248, 0.15)", "--st-read-bd": "rgba(125, 211, 252, 0.48)",
+            "--st-done": "#16A36B", "--st-done-glow": "rgba(22, 163, 107, 0.72)", "--st-done-bg": "rgba(16, 128, 84, 0.18)", "--st-done-bd": "rgba(52, 211, 153, 0.46)",
+            "--dock1-top": "rgba(15, 116, 78, 0.36)", "--dock1-bot": "rgba(8, 44, 32, 0.56)", "--dock1-bd": "rgba(52, 211, 153, 0.46)", "--dock1-glow": "rgba(16, 185, 129, 0.26)", "--dock1-txt": "#A7F3D0",
+            "--dock2-top": "rgba(202, 164, 24, 0.36)", "--dock2-bot": "rgba(56, 46, 10, 0.58)", "--dock2-bd": "rgba(253, 224, 71, 0.54)", "--dock2-glow": "rgba(250, 204, 21, 0.28)", "--dock2-txt": "#FEF9C3",
+            "--dock3-top": "rgba(14, 148, 218, 0.34)", "--dock3-bot": "rgba(10, 44, 70, 0.56)", "--dock3-bd": "rgba(125, 211, 252, 0.50)", "--dock3-glow": "rgba(56, 189, 248, 0.28)", "--dock3-txt": "#E0F2FE"
+          }
+        },
+        {
+          id: "szafir_roz",
+          short: "6/7 Szafir",
+          name: "6. Szafir & Róż",
+          swatches: ["#3B82F6", "#F59E0B", "#F48FB1", "#10B981"],
+          vars: {
+            "--sel-color": "#3B82F6", "--sel-bright": "#93C5FD", "--sel-border": "rgba(96, 165, 250, 0.90)",
+            "--sel-glow": "rgba(59, 130, 246, 0.38)", "--sel-bg-a": "rgba(59, 130, 246, 0.22)", "--sel-bg-b": "rgba(29, 78, 216, 0.09)", "--sel-dot": "#93C5FD",
+            "--st-init": "#F59E0B", "--st-init-glow": "rgba(245, 158, 11, 0.64)", "--st-init-bg": "rgba(245, 158, 11, 0.14)", "--st-init-bd": "rgba(245, 158, 11, 0.44)",
+            "--st-read": "#F48FB1", "--st-read-glow": "rgba(244, 143, 177, 0.66)", "--st-read-bg": "rgba(244, 143, 177, 0.15)", "--st-read-bd": "rgba(249, 168, 212, 0.46)",
+            "--st-done": "#10B981", "--st-done-glow": "rgba(16, 185, 129, 0.72)", "--st-done-bg": "rgba(16, 185, 129, 0.16)", "--st-done-bd": "rgba(52, 211, 153, 0.44)",
+            "--dock1-top": "rgba(16, 118, 82, 0.36)", "--dock1-bot": "rgba(9, 44, 34, 0.56)", "--dock1-bd": "rgba(52, 211, 153, 0.46)", "--dock1-glow": "rgba(16, 185, 129, 0.26)", "--dock1-txt": "#A7F3D0",
+            "--dock2-top": "rgba(200, 108, 142, 0.34)", "--dock2-bot": "rgba(60, 24, 38, 0.56)", "--dock2-bd": "rgba(249, 168, 212, 0.50)", "--dock2-glow": "rgba(244, 143, 177, 0.28)", "--dock2-txt": "#FCE7F3",
+            "--dock3-top": "rgba(37, 99, 235, 0.38)", "--dock3-bot": "rgba(15, 34, 82, 0.58)", "--dock3-bd": "rgba(96, 165, 250, 0.54)", "--dock3-glow": "rgba(59, 130, 246, 0.32)", "--dock3-txt": "#DBEAFE"
+          }
+        },
+        {
+          id: "butelkowa_bursztyn",
+          short: "7/7 Butelkowa",
+          name: "7. Butelkowa & Stalowy",
+          swatches: ["#10B981", "#FBBF24", "#67E8F9", "#22C55E"],
+          vars: {
+            "--sel-color": "#10B981", "--sel-bright": "#6EE7B7", "--sel-border": "rgba(52, 211, 153, 0.88)",
+            "--sel-glow": "rgba(16, 185, 129, 0.36)", "--sel-bg-a": "rgba(16, 185, 129, 0.20)", "--sel-bg-b": "rgba(6, 95, 70, 0.09)", "--sel-dot": "#6EE7B7",
+            "--st-init": "#FBBF24", "--st-init-glow": "rgba(251, 191, 36, 0.64)", "--st-init-bg": "rgba(251, 191, 36, 0.14)", "--st-init-bd": "rgba(251, 191, 36, 0.44)",
+            "--st-read": "#67E8F9", "--st-read-glow": "rgba(103, 232, 249, 0.66)", "--st-read-bg": "rgba(103, 232, 249, 0.14)", "--st-read-bd": "rgba(103, 232, 249, 0.46)",
+            "--st-done": "#22C55E", "--st-done-glow": "rgba(34, 197, 94, 0.74)", "--st-done-bg": "rgba(22, 163, 106, 0.18)", "--st-done-bd": "rgba(52, 211, 153, 0.48)",
+            "--dock1-top": "rgba(14, 114, 78, 0.42)", "--dock1-bot": "rgba(7, 42, 30, 0.60)", "--dock1-bd": "rgba(52, 211, 153, 0.52)", "--dock1-glow": "rgba(16, 185, 129, 0.30)", "--dock1-txt": "#D1FAE5",
+            "--dock2-top": "rgba(196, 130, 26, 0.36)", "--dock2-bot": "rgba(58, 36, 10, 0.56)", "--dock2-bd": "rgba(251, 191, 36, 0.52)", "--dock2-glow": "rgba(245, 158, 11, 0.28)", "--dock2-txt": "#FEF3C7",
+            "--dock3-top": "rgba(24, 128, 168, 0.36)", "--dock3-bot": "rgba(10, 40, 56, 0.58)", "--dock3-bd": "rgba(103, 232, 249, 0.48)", "--dock3-glow": "rgba(34, 211, 238, 0.26)", "--dock3-txt": "#CFFAFE"
+          }
+        }
+      ];
+
+      function loadSavedThemeIdx() {
+        try {
+          var saved = localStorage.getItem("lc_color_theme_idx");
+          var n = Number(saved);
+          if (Number.isInteger(n) && n >= 0 && n < COLOR_THEMES.length) return n;
+        } catch (e) {}
+        return 0;
+      }
+
+      function applyColorTheme(idx) {
+        var safeIdx = ((idx % COLOR_THEMES.length) + COLOR_THEMES.length) % COLOR_THEMES.length;
+        state.themeIdx = safeIdx;
+        var t = COLOR_THEMES[safeIdx];
+        var rootStyle = document.documentElement.style;
+        Object.keys(t.vars).forEach(function (k) {
+          rootStyle.setProperty(k, t.vars[k]);
+        });
+        try { localStorage.setItem("lc_color_theme_idx", String(safeIdx)); } catch (e) {}
+      }
+
       var _todayIso = getTodayIso();
       var state = {
         screen: "select",  // "select" | "entry"
         mode: "end",       // "start" | "end" | "service"
         view: "grouped",   // "grouped" | "list" | "split"
+        themeIdx: loadSavedThemeIdx(),
         pointIdx: 0,
         entryYear: _todayIso.slice(0, 4),
         entryDate: _todayIso,
@@ -3303,15 +3501,10 @@
             var m = item.m;
             var idx = item.idx;
             var st = m.status || "to_init";
-            var sm = STATUS_META[st] || STATUS_META.to_init;
             return '<button type="button" class="machine-tile st-' + st + (idx === state.machineIdx ? " is-selected" : "") + '" data-midx="' + idx + '">' +
-              '<div class="mt-top">' +
-                '<span class="mt-name">' + esc(m.name) + '</span>' +
-                '<span class="mt-sn">' + esc(m.sn) + '</span>' +
-              '</div>' +
-              '<div class="mt-bottom">' +
-                '<span class="mt-badge mt-badge--' + st + '">' + esc(sm.short) + '</span>' +
-              '</div>' +
+              '<span class="mt-lamp mt-lamp--' + st + '" aria-hidden="true"></span>' +
+              '<span class="mt-name">' + esc(m.name) + '</span>' +
+              '<span class="mt-sn">' + esc(m.sn) + '</span>' +
             '</button>';
           }).join("");
         }
@@ -3345,6 +3538,31 @@
           selStatusEmpty.textContent = "—";
           selStatusEmpty.className = "sel-bar-status mt-badge--to_init";
           document.getElementById("selMediaWrap").classList.add("hidden");
+        }
+
+        var curTheme = COLOR_THEMES[state.themeIdx] || COLOR_THEMES[0];
+        var themeBadgeEl = document.getElementById("activeThemeBadge");
+        if (themeBadgeEl) themeBadgeEl.textContent = curTheme.short;
+
+        var tpGrid = document.getElementById("themePickerGrid");
+        if (tpGrid) {
+          tpGrid.innerHTML = COLOR_THEMES.map(function (th, tIdx) {
+            var dots = th.swatches.map(function (c) {
+              return '<span class="theme-sw" style="background:' + c + ';box-shadow:0 0 5px ' + c + ';"></span>';
+            }).join("");
+            return '<button type="button" class="theme-opt-btn' + (tIdx === state.themeIdx ? " is-on" : "") + '" data-theme-idx="' + tIdx + '">' +
+              '<span class="theme-opt-name">' + esc(th.name) + '</span>' +
+              '<span class="theme-swatches">' + dots + '</span>' +
+            '</button>';
+          }).join("");
+          tpGrid.querySelectorAll(".theme-opt-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              playClick(205);
+              applyColorTheme(Number(btn.getAttribute("data-theme-idx")));
+              renderSelectScreen();
+              showToast(COLOR_THEMES[state.themeIdx].name);
+            });
+          });
         }
 
         document.getElementById("prefDrawer").classList.toggle("hidden", !state.prefsOpen);
@@ -4508,6 +4726,13 @@
         renderSelectScreen();
       });
 
+      document.getElementById("cycleThemeBtn").addEventListener("click", function () {
+        playClick(210);
+        applyColorTheme(state.themeIdx + 1);
+        renderSelectScreen();
+        showToast(COLOR_THEMES[state.themeIdx].name);
+      });
+
       document.getElementById("togglePrefsBtn").addEventListener("click", function () {
         playClick(180);
         state.prefsOpen = !state.prefsOpen;
@@ -4832,6 +5057,7 @@
         else if (ev.key === "Escape") { ev.preventDefault(); closeKeypad(); }
       });
 
+      applyColorTheme(state.themeIdx);
       renderSelectScreen();
     })();
   </script>
