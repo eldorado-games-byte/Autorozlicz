@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#0C0F16">
+  <meta name="theme-color" content="#0A0B0F">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Lucky Cash">
   <title>Lucky Cash</title>
@@ -59,73 +59,85 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0C0F16;
-      --surface: #171E28;
-      --surface-2: #1E2733;
-      --field-bg: #080B10;
-      --border: rgba(214, 196, 168, 0.24);
-      --hairline: rgba(214, 196, 168, 0.11);
-      --text: #F5F3EE;
-      --muted: #969CA8;
-      --dim: #6C727F;
+      --bg: #0A0B0F;
+      --surface: #1B1E24;
+      --surface-2: #242830;
+      --field-bg: #08090D;
+      --border: rgba(212, 208, 200, 0.22);
+      --hairline: rgba(212, 208, 200, 0.11);
+      --text: #F6F5F1;
+      --muted: #9DA1AA;
+      --dim: #6E737E;
 
-      /* Jednolite złote ramki (wartości nadpisywane precyzyjnie z JS -> 100% pewne na iOS Safari) */
-      --gold-hi: #EFE0C4;
-      --gold-mid: #CDB896;
-      --gold-outer: rgba(216, 198, 170, 0.70);
-      --gold-inner: rgba(216, 198, 170, 0.26);
-      --gold-tile-inner: rgba(154, 164, 178, 0.30);
+      /* Naturalny szczotkowany tytan (zaokrąglone ramki 3D jak w IMG_2736, bez ostrych ścięć) */
+      --ti-bezel-top: rgba(224, 220, 212, 0.72);
+      --ti-bezel-mid: rgba(138, 136, 132, 0.44);
+      --ti-bezel-bot: rgba(196, 192, 184, 0.62);
+      --ti-inner-line: rgba(255, 252, 245, 0.14);
+      --ti-tile-border: rgba(190, 188, 182, 0.48);
 
-      /* Lampki statusów (wartości obliczane w JS: 0% poświaty = dokładnie none!) */
-      --lamp-init-bg: linear-gradient(90deg, #BACCE0 0%, #EEF6FF 50%, #BACCE0 100%);
-      --lamp-init-op: 0.78;
-      --lamp-init-shadow: none;
+      /* Jednolite kolory pionowych diod LED (zero białego prześwietlenia w środku!) + realna poświata */
+      --lamp-init-bg: linear-gradient(180deg, #8DA0B5 0%, #B4C5D8 50%, #8DA0B5 100%);
+      --lamp-init-op: 0.85;
+      --lamp-init-shadow: 0 0 6px rgba(168, 185, 204, 0.35);
       --lamp-init-disp: block;
-      --chip-init-bg: rgba(186, 204, 224, 0.14);
-      --chip-init-bd: rgba(186, 204, 224, 0.55);
+      --glow-init-bg: radial-gradient(ellipse 100% 75% at 0% 50%, rgba(168, 185, 204, 0.22) 0%, rgba(168, 185, 204, 0) 72%);
+      --glow-init-op: 0.15;
+      --chip-init-dot: #A8B9CC;
+      --chip-init-bg: rgba(168, 185, 204, 0.15);
+      --chip-init-bd: rgba(168, 185, 204, 0.56);
 
-      --lamp-read-bg: linear-gradient(90deg, #FACC15 0%, #FEF9C3 50%, #FACC15 100%);
-      --lamp-read-op: 0.90;
-      --lamp-read-shadow: 0 0 4px rgba(250, 204, 21, 0.30);
+      --lamp-read-bg: linear-gradient(180deg, #D9A908 0%, #F7CE24 50%, #D9A908 100%);
+      --lamp-read-op: 0.92;
+      --lamp-read-shadow: 0 0 8px rgba(250, 204, 21, 0.50);
       --lamp-read-disp: block;
-      --chip-read-bg: rgba(250, 204, 21, 0.14);
-      --chip-read-bd: rgba(250, 204, 21, 0.55);
+      --glow-read-bg: radial-gradient(ellipse 100% 75% at 0% 50%, rgba(250, 204, 21, 0.30) 0%, rgba(250, 204, 21, 0) 74%);
+      --glow-read-op: 0.35;
+      --chip-read-dot: #FACC15;
+      --chip-read-bg: rgba(250, 204, 21, 0.15);
+      --chip-read-bd: rgba(250, 204, 21, 0.58);
 
-      --lamp-done-bg: linear-gradient(90deg, #34D399 0%, #D1FAE5 50%, #34D399 100%);
+      --lamp-done-bg: linear-gradient(180deg, #169C48 0%, #2BD46A 50%, #169C48 100%);
       --lamp-done-op: 0.95;
-      --lamp-done-shadow: 0 0 5px rgba(52, 211, 153, 0.38);
+      --lamp-done-shadow: 0 0 9px rgba(34, 197, 94, 0.55);
       --lamp-done-disp: block;
-      --chip-done-bg: rgba(52, 211, 153, 0.14);
-      --chip-done-bd: rgba(52, 211, 153, 0.55);
+      --glow-done-bg: radial-gradient(ellipse 100% 75% at 0% 50%, rgba(34, 197, 94, 0.32) 0%, rgba(34, 197, 94, 0) 74%);
+      --glow-done-op: 0.40;
+      --chip-done-dot: #22C55E;
+      --chip-done-bg: rgba(34, 197, 94, 0.15);
+      --chip-done-bd: rgba(34, 197, 94, 0.58);
 
-      /* Zaznaczony kafelek — 3 niezależne warstwy (ramka, poświata ramki, poświata wnętrza) */
-      --sel-border-css: rgba(232, 66, 114, 0.80);
-      --sel-inner-bd-css: rgba(232, 66, 114, 0.26);
-      --sel-bg-css: linear-gradient(180deg, #212A34 0%, #19212B 55%, #141B24 100%);
-      --sel-shadow-css: inset 0 0 0 3.5px #11151D, 0 0 8px rgba(232, 66, 114, 0.22), 0 6px 16px rgba(0, 0, 0, 0.44);
+      /* Zaznaczony kafelek (domyślnie: Szampańskie Złoto 3D jak Winner Time w IMG_2736) */
+      --sel-border-grad: linear-gradient(155deg, rgba(240, 216, 166, 0.95) 0%, rgba(196, 164, 108, 0.72) 50%, rgba(232, 204, 148, 0.92) 100%);
+      --sel-inner-bd-css: rgba(224, 194, 134, 0.36);
+      --sel-bg-css: linear-gradient(180deg, #2D2A24 0%, #22201C 54%, #1A1916 100%);
+      --sel-shadow-css: inset 0 0 0 2.5px #141311, 0 0 14px -2px rgba(224, 194, 134, 0.40), 0 8px 20px rgba(0, 0, 0, 0.56);
 
       /* Mała kropka w przycisku Dźwięk: WŁ */
-      --snd-dot-bg: #E84272;
-      --snd-dot-shadow: 0 0 5px rgba(232, 66, 114, 0.35);
-      --snd-pill-bg: linear-gradient(180deg, #212834 0%, #151A23 100%);
+      --snd-dot-bg: #DFC184;
+      --snd-dot-shadow: 0 0 6px rgba(223, 193, 132, 0.50);
+      --snd-pill-bg: linear-gradient(180deg, #2B2E34 0%, #1B1E23 100%);
 
-      /* Dolny dock — 3 szklane przyciski z niezależną regulacją poświaty */
-      --dock1-bg: linear-gradient(180deg, #2B624C 0%, #142722 100%);
-      --dock1-bd: rgba(108, 198, 152, 0.62);
-      --dock1-shadow: inset 0 1px 0 rgba(235, 255, 245, 0.22), 0 4px 12px rgba(0, 0, 0, 0.34);
-      --dock1-txt: #B8E6D0;
+      /* Dolna tacka ze szczotkowanego tytanu + 3 szklane przyciski */
+      --dock-plate-bg: linear-gradient(180deg, #8B867E 0%, #6A665F 32%, #47443F 100%);
+      --dock-plate-top-bd: rgba(232, 228, 220, 0.62);
+
+      --dock1-bg: linear-gradient(180deg, #355D4B 0%, #1B3328 100%);
+      --dock1-bd: rgba(132, 206, 166, 0.66);
+      --dock1-shadow: inset 0 1px 0 rgba(235, 255, 245, 0.28), 0 6px 14px rgba(0, 0, 0, 0.42);
+      --dock1-txt: #EAF7F0;
       --dock1-ico-glow: none;
 
-      --dock2-bg: linear-gradient(180deg, #6A5434 0%, #251E16 100%);
-      --dock2-bd: rgba(224, 188, 128, 0.64);
-      --dock2-shadow: inset 0 1px 0 rgba(255, 246, 224, 0.22), 0 4px 12px rgba(0, 0, 0, 0.34);
-      --dock2-txt: #EBD6AE;
+      --dock2-bg: linear-gradient(180deg, #6E5D40 0%, #372D1D 100%);
+      --dock2-bd: rgba(228, 200, 146, 0.68);
+      --dock2-shadow: inset 0 1px 0 rgba(255, 248, 228, 0.28), 0 6px 14px rgba(0, 0, 0, 0.42);
+      --dock2-txt: #FAF2E0;
       --dock2-ico-glow: none;
 
-      --dock3-bg: linear-gradient(180deg, #344D70 0%, #151F31 100%);
-      --dock3-bd: rgba(118, 156, 212, 0.60);
-      --dock3-shadow: inset 0 1px 0 rgba(232, 244, 255, 0.20), 0 4px 12px rgba(0, 0, 0, 0.34);
-      --dock3-txt: #BCD0EE;
+      --dock3-bg: linear-gradient(180deg, #324A6B 0%, #19263B 100%);
+      --dock3-bd: rgba(142, 178, 226, 0.66);
+      --dock3-shadow: inset 0 1px 0 rgba(232, 244, 255, 0.26), 0 6px 14px rgba(0, 0, 0, 0.42);
+      --dock3-txt: #EAF2FC;
       --dock3-ico-glow: none;
 
       /* Akcenty trybu — domyślnie Odczyt liczników (bursztyn/pomarańcz) */
@@ -227,20 +239,20 @@
     }
 
     /* =========================================================================
-       EKRAN 1: 100% IMG_2722 — CZYSTE DIODY BEZ ROZLANEJ POŚWIATY + STUDIO POD ⚙
+       EKRAN 1: NATURALNY SZCZOTKOWANY TYTAN (ZAOKRĄGLONY IMG_2736) + LEWE DIODY LED
        ========================================================================= */
     .screen--select {
-      background: #0C0F16;
+      background: #0A0B0F;
     }
 
     .select-header {
       flex: 0 0 auto;
-      padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px 8px;
-      background: #0C0F16;
+      padding: calc(env(safe-area-inset-top, 0px) + 11px) 15px 8px;
+      background: #0A0B0F;
       z-index: 25;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     }
 
     .brand-row {
@@ -248,17 +260,16 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 0 1px 1px;
+      padding: 0 2px 1px;
     }
     .brand-title {
       margin: 0;
-      font-family: "Iowan Old Style", "New York", "Palatino Linotype", Georgia, serif;
-      font-size: 23px;
-      font-weight: 500;
-      letter-spacing: 0.045em;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: #E7D6B8;
-      background: linear-gradient(180deg, #F6E9CE 0%, #DFCA9F 64%, #C2A97E 100%);
+      background: linear-gradient(180deg, #FFFFFF 0%, #DCD9D2 58%, #B2AEA6 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       white-space: nowrap;
@@ -266,30 +277,33 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
     }
 
-    /* Pigułka Dźwięk: WŁ — czysta złota linia + sterowana poświata małej kropki */
+    /* Zaokrąglona tytanowa pigułka Dźwięk: WŁ */
     .sound-pill {
       position: relative;
-      height: 34px;
-      padding: 0 14px 0 12px;
+      height: 33px;
+      padding: 0 13px 0 11px;
       border-radius: 999px;
-      border: 1.15px solid var(--gold-outer);
-      background: var(--snd-pill-bg);
+      border: 1.4px solid transparent;
+      background:
+        var(--snd-pill-bg) padding-box,
+        linear-gradient(160deg, var(--ti-bezel-top) 0%, var(--ti-bezel-mid) 50%, var(--ti-bezel-bot) 100%) border-box;
       box-shadow:
-        inset 0 1px 0 rgba(255, 248, 232, 0.12),
-        0 4px 12px rgba(0, 0, 0, 0.38);
-      color: #F4F1EA;
-      font-size: 13px;
-      font-weight: 500;
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.50),
+        0 4px 12px rgba(0, 0, 0, 0.45);
+      color: #F4F2EC;
+      font-size: 12.5px;
+      font-weight: 600;
       letter-spacing: -0.01em;
       display: inline-flex;
       align-items: center;
       gap: 7px;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.08s ease, border-color 0.14s ease;
+      transition: transform 0.08s ease;
     }
     .sound-pill:active { transform: scale(0.96); }
     .sound-pill .snd-dot {
@@ -301,68 +315,80 @@
       flex: 0 0 7px;
     }
     .sound-pill.is-off {
-      border-color: rgba(154, 162, 176, 0.28);
-      background: linear-gradient(180deg, #1A1F29 0%, #12161E 100%);
-      color: #7E8594;
+      background:
+        linear-gradient(180deg, #1E2026 0%, #14161B 100%) padding-box,
+        linear-gradient(160deg, rgba(160, 162, 168, 0.32) 0%, rgba(72, 74, 80, 0.30) 100%) border-box;
+      color: #7D818B;
     }
     .sound-pill.is-off .snd-dot {
-      background: #4E5563;
+      background: #4E535D;
       box-shadow: none;
     }
 
-    /* Okrągły przycisk ⚙ z podwójnym koncentrycznym złotym pierścieniem */
+    /* Okrągły tytanowy przycisk ustawień ⚙ */
     .hdr-icon-btn {
       position: relative;
-      width: 34px;
-      height: 34px;
+      width: 33px;
+      height: 33px;
       border-radius: 50%;
-      border: 1.15px solid var(--gold-outer);
-      background: linear-gradient(180deg, #212834 0%, #151A23 100%);
+      border: 1.4px solid transparent;
+      background:
+        linear-gradient(180deg, #2D3036 0%, #1B1E23 100%) padding-box,
+        linear-gradient(160deg, var(--ti-bezel-top) 0%, var(--ti-bezel-mid) 50%, var(--ti-bezel-bot) 100%) border-box;
       box-shadow:
-        inset 0 1px 0 rgba(255, 248, 232, 0.12),
-        0 4px 12px rgba(0, 0, 0, 0.38);
-      color: #DDD0BA;
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.50),
+        0 4px 12px rgba(0, 0, 0, 0.45);
+      color: #E0DDD6;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.08s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      transition: transform 0.08s ease, box-shadow 0.14s ease;
     }
     .hdr-icon-btn::after {
       content: "";
       position: absolute;
-      inset: 3px;
+      inset: 2.5px;
       border-radius: 50%;
-      border: 1px solid var(--gold-inner);
+      border: 1px solid rgba(255, 255, 255, 0.10);
       pointer-events: none;
     }
     .hdr-icon-btn:active { transform: scale(0.93); }
     .hdr-icon-btn.is-open {
-      border-color: #F4E2BE;
-      box-shadow: 0 0 10px rgba(224, 194, 140, 0.26), inset 0 1px 0 rgba(255, 248, 232, 0.24);
+      background:
+        linear-gradient(180deg, #3A362E 0%, #24221D 100%) padding-box,
+        linear-gradient(155deg, #F4E2BE 0%, #C6A870 100%) border-box;
+      box-shadow: 0 0 12px rgba(224, 194, 134, 0.30), inset 0 1px 0 rgba(255, 248, 232, 0.28);
       color: #FFFDF8;
     }
     .hdr-icon-btn svg {
-      width: 16.5px;
-      height: 16.5px;
+      width: 16px;
+      height: 16px;
       stroke: currentColor;
-      stroke-width: 1.65;
+      stroke-width: 1.75;
       fill: none;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
-    /* ===== GÓRNA KARTA PUNKTU — 100% JEDNOLITA PODWÓJNA ZŁOTA RAMKA NA CAŁYM OBWODZIE ===== */
+    /* ===== GÓRNA KARTA PUNKTU — SZCZOTKOWANY TYTAN 3D Z ZAOKRĄGLONYMI KĄTAMI I JEDNOLITYM TŁEM (BEZ CIACHNIĘCIA NA PÓŁ!) ===== */
     .point-hero-btn {
       position: relative;
       width: 100%;
       padding: 15px 17px;
-      border-radius: 16px;
-      border: 1.2px solid var(--gold-outer);
-      background: linear-gradient(180deg, #222B35 0%, #1B232D 52%, #151C26 100%);
+      border-radius: 18px;
+      border: 1.8px solid transparent;
+      background:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 1px, transparent 1px, transparent 3px) padding-box,
+        radial-gradient(90% 100% at 28% 0%, rgba(255, 252, 244, 0.075) 0%, rgba(40, 44, 50, 0) 65%) padding-box,
+        linear-gradient(180deg, #33363C 0%, #26292F 50%, #1D2025 100%) padding-box,
+        linear-gradient(160deg, var(--ti-bezel-top) 0%, var(--ti-bezel-mid) 44%, var(--ti-bezel-bot) 100%) border-box;
       box-shadow:
-        inset 0 0 0 3.5px #11151D,
-        0 8px 20px rgba(0, 0, 0, 0.46);
+        inset 0 0 0 2.5px #181A1F,
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.60),
+        0 9px 22px rgba(0, 0, 0, 0.56);
       color: var(--text);
       display: flex;
       align-items: center;
@@ -373,12 +399,14 @@
       overflow: hidden;
       transition: transform 0.08s ease, filter 0.14s ease;
     }
+    /* Wewnętrzne zaokrąglone przetłoczenie tytanowe */
     .point-hero-btn::after {
       content: "";
       position: absolute;
-      inset: 3.5px;
-      border-radius: 12px;
-      border: 1px solid var(--gold-inner);
+      inset: 3px;
+      border-radius: 14px;
+      border: 1px solid var(--ti-inner-line);
+      border-bottom-color: rgba(0, 0, 0, 0.40);
       pointer-events: none;
       z-index: 1;
     }
@@ -396,18 +424,19 @@
     }
     .ph-name {
       font-size: 19px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      color: #F6F4EE;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #F7F5F0;
       line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
     }
     .ph-date {
-      font-size: 13px;
-      font-weight: 400;
-      color: #9A9EA8;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #A5A8B0;
       font-variant-numeric: tabular-nums;
     }
     .ph-right {
@@ -417,38 +446,49 @@
       align-items: center;
       flex: 0 0 auto;
     }
+    /* Zaokrąglona tytanowa tabliczka 100% po prawej */
     .ph-share-pill {
       padding: 6px 13px;
-      border-radius: 10px;
-      border: 1.15px solid var(--gold-outer);
-      background: linear-gradient(180deg, rgba(64, 52, 34, 0.40) 0%, rgba(26, 22, 18, 0.68) 100%);
-      box-shadow: inset 0 1px 0 rgba(255, 245, 222, 0.16);
-      color: #F2E4C8;
-      font-size: 14.5px;
-      font-weight: 500;
+      border-radius: 11px;
+      border: 1.4px solid transparent;
+      background:
+        linear-gradient(180deg, #3B3D42 0%, #26282D 55%, #1E2025 100%) padding-box,
+        linear-gradient(155deg, var(--ti-bezel-top) 0%, var(--ti-bezel-mid) 50%, var(--ti-bezel-bot) 100%) border-box;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+        0 3px 8px rgba(0, 0, 0, 0.36);
+      color: #F4F1EA;
+      font-size: 14px;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.01em;
     }
 
-    /* ===== PRZYCISKI EDYTUJ | + AUTOMAT — POJEDYNCZA CZYSTA ZŁOTA RAMKA ===== */
+    /* ===== PRZYCISKI EDYTUJ | + AUTOMAT — SZCZOTKOWANY TYTAN Z ZAOKRĄGLONYMI KĄTAMI ===== */
     .top-action-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 11px;
+      gap: 10px;
     }
     .metal-btn {
       position: relative;
       height: 43px;
       padding: 0 12px;
-      border-radius: 12px;
-      border: 1.15px solid var(--gold-outer);
-      background: linear-gradient(180deg, #242C36 0%, #19202A 54%, #151B24 100%);
+      border-radius: 13px;
+      border: 1.5px solid transparent;
+      background:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.012) 0px, rgba(255, 255, 255, 0.012) 1px, transparent 1px, transparent 3px) padding-box,
+        radial-gradient(85% 95% at 50% 0%, rgba(255, 255, 255, 0.06) 0%, transparent 65%) padding-box,
+        linear-gradient(180deg, #2D3036 0%, #21242A 54%, #191C21 100%) padding-box,
+        linear-gradient(160deg, var(--ti-bezel-top) 0%, var(--ti-bezel-mid) 48%, var(--ti-bezel-bot) 100%) border-box;
       box-shadow:
-        inset 0 1px 0 rgba(255, 246, 230, 0.12),
-        0 5px 14px rgba(0, 0, 0, 0.36);
-      color: #F4F1EA;
-      font-size: 15px;
-      font-weight: 500;
+        inset 0 0 0 2px #16181D,
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 5px 14px rgba(0, 0, 0, 0.42);
+      color: #F4F2EC;
+      font-size: 14.5px;
+      font-weight: 600;
       letter-spacing: -0.01em;
       display: inline-flex;
       align-items: center;
@@ -457,34 +497,39 @@
       cursor: pointer;
       transition: transform 0.08s ease, filter 0.14s ease;
     }
+    .metal-btn::after {
+      content: "";
+      position: absolute;
+      inset: 2.5px;
+      border-radius: 9.5px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      pointer-events: none;
+    }
     .metal-btn:active { transform: scale(0.975); filter: brightness(1.08); }
     .metal-btn svg {
+      position: relative;
+      z-index: 2;
       width: 15.5px;
       height: 15.5px;
-      stroke: #DDD2C0;
-      stroke-width: 1.75;
+      stroke: #DDDAD2;
+      stroke-width: 1.85;
       fill: none;
       stroke-linecap: round;
       stroke-linejoin: round;
       flex: 0 0 15.5px;
     }
+    .metal-btn span { position: relative; z-index: 2; }
 
-    .header-hairline {
-      height: 1px;
-      margin: 1px 0 0;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(196, 192, 184, 0.14) 16%, rgba(196, 192, 184, 0.14) 84%, rgba(255, 255, 255, 0) 100%);
-    }
-
-    /* ===== 3 PIGUŁKI STATUSÓW Z POZIOMYMI DIODAMI ===== */
+    /* ===== 3 PIGUŁKI STATUSÓW (STYL IMG_2736) ===== */
     .status-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 9px;
+      gap: 8px;
     }
     .st-chip {
-      height: 35px;
-      border: 1px solid rgba(110, 122, 140, 0.42);
-      background: linear-gradient(180deg, #1B232E 0%, #151C25 100%);
+      height: 34px;
+      border: 1px solid rgba(168, 172, 180, 0.24);
+      background: linear-gradient(180deg, #1F2229 0%, #15181E 100%);
       border-radius: 11px;
       padding: 0 7px;
       display: inline-flex;
@@ -493,37 +538,37 @@
       gap: 6px;
       cursor: pointer;
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.07),
-        0 4px 10px rgba(0, 0, 0, 0.28);
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 4px 10px rgba(0, 0, 0, 0.30);
       transition: transform 0.08s ease, background 0.14s ease, border-color 0.14s ease;
     }
     .st-chip:active { transform: scale(0.96); }
     .st-chip-lbl {
-      font-size: 12px;
-      font-weight: 500;
-      color: #EAE7E0;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #E2E0DA;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .st-bar {
-      width: 12px;
-      height: 3.5px;
-      border-radius: 999px;
-      flex: 0 0 12px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex: 0 0 8px;
     }
     .st-bar--to_init {
-      background: var(--lamp-init-bg);
+      background: var(--chip-init-dot);
       opacity: var(--lamp-init-op);
       box-shadow: var(--lamp-init-shadow);
     }
     .st-bar--to_read {
-      background: var(--lamp-read-bg);
+      background: var(--chip-read-dot);
       opacity: var(--lamp-read-op);
       box-shadow: var(--lamp-read-shadow);
     }
     .st-bar--read_done {
-      background: var(--lamp-done-bg);
+      background: var(--chip-done-dot);
       opacity: var(--lamp-done-op);
       box-shadow: var(--lamp-done-shadow);
     }
@@ -540,21 +585,24 @@
       background: var(--chip-done-bg);
       border-color: var(--chip-done-bd);
     }
-    .st-chip.is-filter-on .st-chip-lbl { color: #FFFFFF; font-weight: 600; }
+    .st-chip.is-filter-on .st-chip-lbl { color: #FFFFFF; }
 
-    /* ===== ROZBUDOWANE, KOMPAKTOWE STUDIO PERSONALIZACJI POD ⚙ (4 ZAKŁADKI, PODGLĄD KAFELKÓW NA ŻYWO) ===== */
+    /* ===== ROZBUDOWANE, KOMPAKTOWE STUDIO PERSONALIZACJI POD ⚙ (4 ZAKŁADKI, 24 KOLORY, PODGLĄD NA ŻYWO) ===== */
     .pref-drawer {
       flex: 0 0 auto;
       margin: 0 14px 6px;
       padding: 9px 11px 10px;
-      border-radius: 15px;
-      background: linear-gradient(180deg, #161D28 0%, #0F141D 100%);
-      border: 1px solid rgba(216, 198, 170, 0.38);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.60);
+      border-radius: 16px;
+      background: linear-gradient(180deg, #1E2128 0%, #13161C 100%);
+      border: 1px solid rgba(208, 204, 196, 0.34);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.62);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       z-index: 26;
+      max-height: 46dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .pref-drawer.hidden { display: none; }
 
@@ -564,15 +612,15 @@
       gap: 3px;
       padding: 2px;
       border-radius: 10px;
-      background: #090C12;
-      border: 1px solid rgba(216, 198, 170, 0.18);
+      background: #0B0D12;
+      border: 1px solid rgba(212, 208, 200, 0.16);
     }
     .drawer-tabs button {
       height: 27px;
       border: 1px solid transparent;
       border-radius: 8px;
       background: transparent;
-      color: #8E95A3;
+      color: #90949E;
       font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
@@ -580,15 +628,14 @@
       padding: 0 2px;
     }
     .drawer-tabs button.is-on {
-      background: linear-gradient(180deg, rgba(216, 198, 170, 0.22) 0%, rgba(160, 136, 94, 0.14) 100%);
-      border-color: rgba(216, 198, 170, 0.48);
-      color: #FAF2E1;
+      background: linear-gradient(180deg, rgba(224, 218, 206, 0.18) 0%, rgba(160, 152, 138, 0.12) 100%);
+      border-color: rgba(224, 214, 194, 0.46);
+      color: #FFFDF8;
     }
 
     .drawer-pane { display: flex; flex-direction: column; gap: 7px; }
     .drawer-pane.hidden { display: none; }
 
-    /* Wybór, którą z 3 lampek edytujemy + szybkie WŁ/WYŁ tej diody */
     .st-edit-bar {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -599,8 +646,8 @@
       display: grid;
       grid-auto-flow: column;
       grid-auto-columns: 1fr;
-      background: #090C12;
-      border: 1px solid rgba(216, 198, 170, 0.18);
+      background: #0B0D12;
+      border: 1px solid rgba(212, 208, 200, 0.16);
       border-radius: 9px;
       padding: 2px;
       gap: 2px;
@@ -610,7 +657,7 @@
       border: 1px solid transparent;
       border-radius: 7px;
       background: transparent;
-      color: #939AA8;
+      color: #9498A2;
       font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
@@ -618,8 +665,8 @@
       padding: 0 4px;
     }
     .mini-seg button.is-on {
-      background: rgba(216, 198, 170, 0.18);
-      border-color: rgba(216, 198, 170, 0.45);
+      background: rgba(224, 214, 194, 0.16);
+      border-color: rgba(224, 214, 194, 0.44);
       color: #FFFDF8;
     }
 
@@ -627,7 +674,7 @@
       height: 30px;
       padding: 0 10px;
       border-radius: 9px;
-      border: 1px solid rgba(52, 211, 153, 0.48);
+      border: 1px solid rgba(52, 211, 153, 0.50);
       background: rgba(16, 185, 129, 0.16);
       color: #A7F3D0;
       font-size: 10.5px;
@@ -641,19 +688,18 @@
       color: #7E8594;
     }
 
-    /* Rząd 12 klikalnych kółek kolorów */
+    /* 24 kolory: 3 rzędy po 8 dużych, wygodnych kółek (8 żółtych/złotych, 8 zielonych, 8 stal/niebieski/rubin) */
     .swatch-strip {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px 5px;
       align-items: center;
-      padding: 2px 0;
+      padding: 2px 1px;
     }
     .sw-dot-btn {
       position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      max-width: 24px;
+      width: 24px;
+      height: 24px;
       margin: 0 auto;
       border-radius: 50%;
       border: 1.5px solid rgba(255, 255, 255, 0.22);
@@ -663,9 +709,9 @@
     }
     .sw-dot-btn:active { transform: scale(0.90); }
     .sw-dot-btn.is-on {
-      border: 2px solid #FFFFFF;
+      border: 2.2px solid #FFFFFF;
       transform: scale(1.16);
-      box-shadow: 0 0 0 2px rgba(216, 198, 170, 0.45);
+      box-shadow: 0 0 0 2px rgba(224, 212, 188, 0.52);
     }
 
     .sw-caption-row {
@@ -673,12 +719,11 @@
       justify-content: space-between;
       align-items: center;
       font-size: 10.5px;
-      color: #A8A69E;
-      margin-top: -3px;
+      color: #A2A5AE;
+      margin-top: -2px;
     }
     .sw-caption-row strong { color: #F5E8CC; font-weight: 700; }
 
-    /* Suwaki precyzyjne (0%–100%) */
     .br-row {
       display: grid;
       grid-template-columns: 112px 1fr 36px;
@@ -688,7 +733,7 @@
     .br-lbl {
       font-size: 11px;
       font-weight: 600;
-      color: #DCD8CE;
+      color: #DDDAD2;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -699,7 +744,7 @@
       width: 100%;
       height: 5px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.14);
       outline: none;
       margin: 0;
     }
@@ -709,8 +754,8 @@
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: linear-gradient(180deg, #F6E9CE 0%, #CBB389 100%);
-      border: 1.5px solid #131822;
+      background: linear-gradient(180deg, #F6F3EC 0%, #C6C0B4 100%);
+      border: 1.5px solid #16181E;
       box-shadow: 0 2px 7px rgba(0, 0, 0, 0.55);
       cursor: pointer;
     }
@@ -718,7 +763,7 @@
       font-size: 11px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
-      color: #DFCBA4;
+      color: #E5D5B4;
       text-align: right;
     }
 
@@ -730,8 +775,8 @@
     .dp-btn {
       height: 28px;
       border-radius: 8px;
-      border: 1px solid rgba(216, 198, 170, 0.20);
-      background: #0D121B;
+      border: 1px solid rgba(212, 208, 200, 0.20);
+      background: #0E1016;
       color: #BDB8AC;
       font-size: 10px;
       font-weight: 700;
@@ -744,7 +789,7 @@
     }
     .dp-btn.is-on {
       border-color: #EFE0C4;
-      background: rgba(216, 198, 170, 0.16);
+      background: rgba(216, 204, 180, 0.16);
       color: #FFFFFF;
     }
     .dp-mini { width: 6px; height: 6px; border-radius: 50%; }
@@ -758,15 +803,15 @@
     .pref-lbl {
       font-size: 11px;
       font-weight: 700;
-      color: #B4AE9E;
+      color: #B4B0A6;
       white-space: nowrap;
     }
     .seg {
       display: grid;
       grid-auto-flow: column;
       grid-auto-columns: 1fr;
-      background: #090C12;
-      border: 1px solid rgba(216, 198, 170, 0.20);
+      background: #0B0D12;
+      border: 1px solid rgba(212, 208, 200, 0.18);
       border-radius: 10px;
       padding: 2px;
       gap: 2px;
@@ -784,9 +829,9 @@
       white-space: nowrap;
     }
     .seg button.is-on {
-      background: linear-gradient(180deg, rgba(216, 198, 170, 0.20) 0%, rgba(154, 130, 88, 0.14) 100%);
-      border-color: rgba(216, 198, 170, 0.50);
-      color: #FAF2E1;
+      background: linear-gradient(180deg, rgba(224, 216, 200, 0.18) 0%, rgba(154, 146, 132, 0.12) 100%);
+      border-color: rgba(224, 212, 188, 0.46);
+      color: #FAF6ED;
     }
     .drawer-actions {
       display: grid;
@@ -796,25 +841,25 @@
     .drawer-act-btn {
       height: 31px;
       border-radius: 9px;
-      border: 1px solid rgba(216, 198, 170, 0.24);
-      background: linear-gradient(180deg, #1E2532 0%, #141923 100%);
-      color: #E5E0D5;
+      border: 1px solid rgba(212, 208, 200, 0.24);
+      background: linear-gradient(180deg, #252830 0%, #171A20 100%);
+      color: #E8E5DE;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
     }
     .drawer-act-btn:active { transform: scale(0.97); }
     .drawer-act-btn--sky {
-      border-color: rgba(216, 198, 170, 0.48);
-      background: linear-gradient(180deg, rgba(216, 198, 170, 0.16) 0%, rgba(20, 24, 34, 0.90) 100%);
-      color: #F6E6C3;
+      border-color: rgba(224, 202, 158, 0.46);
+      background: linear-gradient(180deg, rgba(224, 202, 158, 0.16) 0%, rgba(24, 26, 32, 0.92) 100%);
+      color: #F6E8CA;
     }
 
     .select-scroll {
       flex: 1 1 auto;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 4px 16px 14px;
+      padding: 5px 15px 14px;
     }
 
     .step-row {
@@ -822,21 +867,21 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin: 0 2px 10px;
+      margin: 0 2px 9px;
     }
     .step-kicker {
-      font-size: 11.5px;
-      font-weight: 500;
-      letter-spacing: 0.045em;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: #8E94A0;
+      color: #848892;
     }
 
-    /* ===== IPHONOWSKIE OKNA MODALNE ===== */
+    /* ===== IPHONOWSKIE OKNA MODALNE (SZCZOTKOWANY TYTAN) ===== */
     .ios-sheet-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(4, 6, 10, 0.76);
+      background: rgba(4, 5, 8, 0.78);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       z-index: 80;
@@ -854,18 +899,16 @@
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       border-radius: 22px;
-      border: 1px solid rgba(216, 198, 170, 0.48);
-      background:
-        radial-gradient(110% 60% at 50% -18%, rgba(216, 198, 170, 0.10) 0%, rgba(16, 20, 29, 0) 64%),
-        linear-gradient(180deg, #1A202B 0%, #0F131C 100%);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 248, 232, 0.16);
+      border: 1.5px solid rgba(212, 208, 200, 0.42);
+      background: linear-gradient(180deg, #23262D 0%, #14161B 100%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.80), inset 0 1px 0 rgba(255, 255, 255, 0.16);
       padding: 12px 14px 15px;
     }
     .sheet-handle {
       width: 38px;
       height: 4px;
       border-radius: 999px;
-      background: rgba(216, 198, 170, 0.36);
+      background: rgba(216, 212, 204, 0.36);
       margin: 0 auto 10px;
     }
     .sheet-head {
@@ -880,15 +923,15 @@
       font-size: 17px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: #FAF6ED;
+      color: #FAF8F4;
     }
     .sheet-close {
       width: 30px;
       height: 30px;
       border-radius: 999px;
-      border: 1px solid rgba(216, 198, 170, 0.30);
-      background: rgba(255, 255, 255, 0.05);
-      color: #E5D4B0;
+      border: 1px solid rgba(216, 212, 204, 0.30);
+      background: rgba(255, 255, 255, 0.06);
+      color: #E2DED6;
       font-size: 14px;
       font-weight: 700;
       display: inline-flex;
@@ -902,7 +945,7 @@
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #8A877E;
+      color: #8E9098;
       margin: 10px 2px 6px;
     }
     .sheet-sec-lbl:first-of-type { margin-top: 2px; }
@@ -915,7 +958,7 @@
     .sheet-field label {
       font-size: 11.5px;
       font-weight: 700;
-      color: #D2CFC7;
+      color: #D6D4CE;
       padding-left: 2px;
     }
     .sheet-input,
@@ -924,9 +967,9 @@
       height: 42px;
       padding: 0 12px;
       border-radius: 12px;
-      border: 1px solid rgba(216, 198, 170, 0.24);
-      background: #090C12;
-      color: #FAF6ED;
+      border: 1px solid rgba(212, 208, 200, 0.24);
+      background: #0C0E12;
+      color: #FAF8F4;
       font-family: inherit;
       font-size: 15px;
       font-weight: 600;
@@ -936,8 +979,8 @@
     }
     .sheet-input:focus,
     .sheet-select:focus {
-      border-color: var(--gold-mid);
-      box-shadow: 0 0 0 2px rgba(216, 198, 170, 0.24);
+      border-color: #DFC184;
+      box-shadow: 0 0 0 2px rgba(223, 193, 132, 0.24);
     }
     .sheet-row-2 {
       display: grid;
@@ -947,9 +990,9 @@
     .sheet-spec-note {
       font-size: 11.5px;
       font-weight: 600;
-      color: #E8D5AF;
-      background: rgba(216, 198, 170, 0.10);
-      border: 1px solid rgba(216, 198, 170, 0.28);
+      color: #E8D9BC;
+      background: rgba(223, 193, 132, 0.10);
+      border: 1px solid rgba(223, 193, 132, 0.28);
       border-radius: 10px;
       padding: 7px 10px;
       margin-bottom: 10px;
@@ -964,9 +1007,9 @@
       width: 100%;
       padding: 10px 12px;
       border-radius: 13px;
-      border: 1px solid rgba(216, 198, 170, 0.20);
-      background: linear-gradient(180deg, #1C2330 0%, #131822 100%);
-      color: #FAF6ED;
+      border: 1px solid rgba(212, 208, 200, 0.20);
+      background: linear-gradient(180deg, #24272E 0%, #171A20 100%);
+      color: #FAF8F4;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -976,18 +1019,18 @@
     }
     .pt-item.is-active {
       border-color: rgba(226, 198, 146, 0.72);
-      background: linear-gradient(180deg, rgba(226, 198, 146, 0.14) 0%, #141923 100%);
-      box-shadow: 0 0 16px rgba(216, 198, 170, 0.16);
+      background: linear-gradient(180deg, rgba(226, 198, 146, 0.14) 0%, #191B20 100%);
+      box-shadow: 0 0 14px rgba(216, 198, 170, 0.16);
     }
     .pt-item-name {
       font-size: 14px;
       font-weight: 700;
-      color: #FAF6ED;
+      color: #FAF8F4;
     }
     .pt-item-meta {
       font-size: 11px;
       font-weight: 500;
-      color: #9A9891;
+      color: #9A9CA4;
       margin-top: 2px;
     }
     .sheet-actions {
@@ -1030,11 +1073,11 @@
     }
     .sheet-divider {
       height: 1px;
-      background: rgba(216, 198, 170, 0.14);
+      background: rgba(212, 208, 200, 0.14);
       margin: 12px 0;
     }
 
-    /* ===== SIATKA 2 KOLUMNY — CZYSTE KAFELKI BEZ ZALEWAJĄCEJ POŚWIATY ===== */
+    /* ===== SIATKA 2 KOLUMNY — JEDNOLITY TYTANOWO-STALOWO-SZARY + ZAOKRĄGLONE KĄTY + PIONOWA LEWA DIODA LED ===== */
     .machine-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1044,43 +1087,75 @@
     .machine-tile {
       position: relative;
       text-align: left;
-      padding: 15px 15px 14px;
-      border-radius: 15px;
-      border: 1.2px solid var(--gold-outer);
-      background: linear-gradient(180deg, #212A34 0%, #19212B 55%, #141B24 100%);
+      padding: 15px 13px 14px 19px;
+      border-radius: 16px;
+      border: 1.4px solid transparent;
+      /* Jednolite tło tytanowo-stalowo-szare z bardzo subtelnym refleksem (bez ostrego ciachnięcia na pół!) */
+      background:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.010) 0px, rgba(255, 255, 255, 0.010) 1px, transparent 1px, transparent 3px) padding-box,
+        radial-gradient(95% 85% at 50% 0%, rgba(255, 255, 255, 0.045) 0%, rgba(30, 33, 39, 0) 62%) padding-box,
+        linear-gradient(180deg, #272A30 0%, #1E2127 54%, #171A1F 100%) padding-box,
+        linear-gradient(160deg, var(--ti-tile-border) 0%, rgba(114, 118, 126, 0.34) 48%, rgba(176, 174, 168, 0.44) 100%) border-box;
       box-shadow:
-        inset 0 0 0 3.5px #11151D,
-        0 6px 16px rgba(0, 0, 0, 0.40);
+        inset 0 0 0 2.5px #14161B,
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 6px 15px rgba(0, 0, 0, 0.44);
       color: var(--text);
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
+      justify-content: center;
       gap: 4px;
-      min-height: 92px;
+      min-height: 86px;
       overflow: hidden;
       transition: transform 0.08s ease;
     }
     .machine-tile::after {
       content: "";
       position: absolute;
-      inset: 3.5px;
-      border-radius: 11px;
-      border: 1px solid var(--gold-tile-inner);
+      inset: 3px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
       pointer-events: none;
-      z-index: 1;
+      z-index: 2;
     }
     .machine-tile:active { transform: scale(0.975); }
 
-    /* ===== TYLKO CZYSTE POZIOME DIODY LED (ZERO ROZŚWIETLANIA CAŁEGO KAFELKA!) ===== */
+    /* Realna, płynnie regulowana warstwa poświaty (0% = całkowicie niewidoczna, 100% = wyraźny miękki blask z lewej diody!) */
+    .mt-glow {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 58%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .mt-glow--to_init {
+      display: var(--lamp-init-disp);
+      background: var(--glow-init-bg);
+      opacity: var(--glow-init-op);
+    }
+    .mt-glow--to_read {
+      display: var(--lamp-read-disp);
+      background: var(--glow-read-bg);
+      opacity: var(--glow-read-op);
+    }
+    .mt-glow--read_done {
+      display: var(--lamp-done-disp);
+      background: var(--glow-done-bg);
+      opacity: var(--glow-done-op);
+    }
+
+    /* ===== PIONOWA DIODA LED Z LEWEJ STRONY (JAK W IMG_2736, JEDNOLITY KOLOR BEZ BIAŁEGO PRZEŚWITU!) ===== */
     .mt-lamp {
       position: absolute;
+      left: 6px;
       top: 15px;
-      right: 16px;
-      width: 24px;
-      height: 3.5px;
+      bottom: 15px;
+      width: 4.5px;
       border-radius: 999px;
-      z-index: 3;
+      z-index: 4;
       pointer-events: none;
     }
     .mt-lamp--to_init {
@@ -1102,10 +1177,12 @@
       box-shadow: var(--lamp-done-shadow);
     }
 
-    /* ===== ZAZNACZONY KAFELEK — W PEŁNI REGULOWANY (RAMKA · POŚWIATA RAMKI · POŚWIATA WNĘTRZA) ===== */
+    /* ===== ZAZNACZONY KAFELEK — ZAOKRĄGLONA 3D RAMKA (DOMYŚLNIE ZŁOTO SZAMPAŃSKIE JAK WINNER TIME W IMG_2736) ===== */
     .machine-tile.is-selected {
-      border: 1.5px solid var(--sel-border-css) !important;
-      background: var(--sel-bg-css) !important;
+      border: 1.8px solid transparent !important;
+      background:
+        var(--sel-bg-css) padding-box,
+        var(--sel-border-grad) border-box !important;
       box-shadow: var(--sel-shadow-css) !important;
     }
     .machine-tile.is-selected::after {
@@ -1113,18 +1190,19 @@
     }
     .machine-tile.is-selected .mt-name {
       color: #FFFFFF;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.50);
     }
     .machine-tile.is-selected .mt-sn {
-      color: rgba(245, 243, 238, 0.80);
+      color: rgba(245, 240, 228, 0.84);
     }
 
     .mt-name {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       font-size: 16px;
-      font-weight: 500;
+      font-weight: 700;
       line-height: 1.2;
-      color: #F5F3EE;
+      color: #F6F5F1;
       letter-spacing: -0.015em;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -1133,10 +1211,10 @@
     }
     .mt-sn {
       position: relative;
-      z-index: 2;
-      font-size: 12.5px;
-      font-weight: 400;
-      color: #9AA0AC;
+      z-index: 3;
+      font-size: 12px;
+      font-weight: 500;
+      color: #A2A6B0;
       letter-spacing: 0.01em;
       white-space: nowrap;
       overflow: hidden;
@@ -1149,34 +1227,34 @@
       padding: 22px 12px;
       font-size: 12.5px;
       color: var(--muted);
-      background: linear-gradient(180deg, #171D27 0%, #10141D 100%);
-      border: 1px dashed rgba(216, 198, 170, 0.26);
-      border-radius: 14px;
+      background: linear-gradient(180deg, #1E2127 0%, #14161B 100%);
+      border: 1px dashed rgba(212, 208, 200, 0.24);
+      border-radius: 15px;
     }
 
     .pwa-hint {
       margin-top: 6px;
       padding: 8px 10px;
       border-radius: 11px;
-      background: rgba(216, 198, 170, 0.08);
-      border: 1px solid rgba(216, 198, 170, 0.22);
-      color: #DFC9A4;
+      background: rgba(212, 204, 188, 0.08);
+      border: 1px solid rgba(212, 204, 188, 0.22);
+      color: #DFD2B8;
       font-size: 11px;
       line-height: 1.35;
     }
 
-    /* ===== STAŁY DOLNY DOCK — CZYSTE SZKLANE PRZYCISKI ZE STEROWANĄ POŚWIATĄ ===== */
+    /* ===== STAŁY DOLNY DOCK — SZCZOTKOWANY TYTAN Z ZAOKRĄGLONĄ GÓRĄ + 3 SZKLANE PRZYCISKI (IMG_2736) ===== */
     .select-dock-footer {
       flex: 0 0 auto;
-      background: linear-gradient(180deg, rgba(26, 30, 39, 0.96) 0%, rgba(14, 17, 24, 0.99) 100%);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border-top: 1px solid rgba(212, 218, 230, 0.16);
+      background:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.016) 0px, rgba(255, 255, 255, 0.016) 1px, transparent 1px, transparent 3px),
+        var(--dock-plate-bg);
+      border-top: 1.5px solid var(--dock-plate-top-bd);
       border-radius: 24px 24px 0 0;
       padding: 13px 14px max(15px, calc(env(safe-area-inset-bottom, 0px) - 5px));
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.10),
-        0 -10px 28px rgba(0, 0, 0, 0.60);
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.34),
+        0 -10px 28px rgba(0, 0, 0, 0.68);
       z-index: 30;
     }
 
@@ -1187,14 +1265,14 @@
     }
     .lc-mode-btn {
       position: relative;
-      height: 66px;
-      padding: 8px 4px;
-      border-radius: 13px;
+      height: 68px;
+      padding: 8px 5px;
+      border-radius: 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       cursor: pointer;
       overflow: hidden;
       transition: transform 0.09s ease, filter 0.14s ease;
@@ -1204,15 +1282,15 @@
       content: "";
       position: absolute;
       inset: 2px;
-      border-radius: 10.5px;
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
       pointer-events: none;
       z-index: 2;
     }
     .lc-mode-btn svg {
       width: 20px;
       height: 20px;
-      stroke-width: 1.75;
+      stroke-width: 1.8;
       fill: none;
       stroke-linecap: round;
       stroke-linejoin: round;
@@ -1223,16 +1301,16 @@
       position: relative;
       z-index: 3;
       font-size: 11px;
-      font-weight: 500;
-      line-height: 1.1;
+      font-weight: 600;
+      line-height: 1.12;
       text-align: center;
       letter-spacing: -0.015em;
-      white-space: nowrap;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.42);
     }
 
     .lc-mode-btn.green {
       background: var(--dock1-bg);
-      border: 1.2px solid var(--dock1-bd);
+      border: 1.35px solid var(--dock1-bd);
       box-shadow: var(--dock1-shadow);
       color: var(--dock1-txt);
     }
@@ -1240,7 +1318,7 @@
 
     .lc-mode-btn.amber {
       background: var(--dock2-bg);
-      border: 1.2px solid var(--dock2-bd);
+      border: 1.35px solid var(--dock2-bd);
       box-shadow: var(--dock2-shadow);
       color: var(--dock2-txt);
     }
@@ -1248,7 +1326,7 @@
 
     .lc-mode-btn.blue {
       background: var(--dock3-bg);
-      border: 1.2px solid var(--dock3-bd);
+      border: 1.35px solid var(--dock3-bd);
       box-shadow: var(--dock3-shadow);
       color: var(--dock3-txt);
     }
@@ -1396,12 +1474,12 @@
 
     /* ===== KARTY APPLE TITANIUM ===== */
     .ti-card {
-      background: linear-gradient(180deg, rgba(22, 27, 38, 0.94) 0%, rgba(13, 17, 25, 0.98) 100%);
-      border: 1px solid rgba(226, 198, 146, 0.24);
+      background: linear-gradient(180deg, #21242B 0%, #15181D 100%);
+      border: 1px solid rgba(208, 204, 196, 0.22);
       border-radius: 16px;
       overflow: hidden;
       margin-bottom: 11px;
-      box-shadow: inset 0 1px 0 rgba(255, 248, 232, 0.09), 0 8px 22px rgba(0, 0, 0, 0.40);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 8px 22px rgba(0, 0, 0, 0.42);
     }
 
     .ti-card-head {
@@ -2430,9 +2508,7 @@
           </button>
         </div>
 
-        <div class="header-hairline" aria-hidden="true"></div>
-
-        <!-- Wiersz 4: 3 pigułki statusów z poziomą lampką LED (Stalowy · Żółty · Zielony) -->
+        <!-- Wiersz 4: 3 zaokrąglone pigułki statusów (Do spisania · Do odczytu · Odczyt ✓) -->
         <div class="status-strip" id="statusStrip">
           <button type="button" class="st-chip" data-filter="to_init">
             <span class="st-bar st-bar--to_init"></span>
@@ -2449,7 +2525,7 @@
         </div>
       </header>
 
-      <!-- Rozbudowane, kompaktowe studio personalizacji pod ⚙ (4 zakładki — kafelki widać na żywo poniżej!) -->
+      <!-- Studio personalizacji pod ⚙ (24 kolory: 8 żółtych/złotych, 8 zielonych, 8 stal/nieb/rubin + realna poświata) -->
       <div class="pref-drawer hidden" id="prefDrawer">
         <div class="drawer-tabs" id="drawerTabs">
           <button type="button" data-dtab="lamps" class="is-on">Lampki</button>
@@ -2458,7 +2534,7 @@
           <button type="button" data-dtab="layout">Układ</button>
         </div>
 
-        <!-- Zakładka 1: 3 poziome diody statusu (wybór statusu, WŁ/WYŁ, 12 kolorów, osobna jasność diody i poświata 0-100%) -->
+        <!-- Zakładka 1: 3 pionowe diody statusu (24 kolory, WŁ/WYŁ, jednolita jasność + realna poświata 0–100%) -->
         <div class="drawer-pane" id="paneLamps">
           <div class="st-edit-bar">
             <div class="mini-seg" id="lampEditSeg">
@@ -2471,63 +2547,68 @@
 
           <div class="swatch-strip" id="lampColorSwatches"></div>
           <div class="sw-caption-row">
-            <span>Kolor diody: <strong id="lampColorName">Stalowy</strong></span>
-            <span>Poświata 0% = czysta dioda</span>
+            <span>Kolor: <strong id="lampColorName">Stalowy Chłodny</strong></span>
+            <span>Jednolity rdzeń · 24 kolory</span>
           </div>
 
           <div class="br-row">
             <span class="br-lbl">Jasność diody</span>
-            <input type="range" class="br-slider" id="slLampLed" min="15" max="100" step="5" value="80">
-            <span class="br-val" id="valLampLed">80%</span>
+            <input type="range" class="br-slider" id="slLampLed" min="15" max="100" step="5" value="85">
+            <span class="br-val" id="valLampLed">85%</span>
           </div>
           <div class="br-row">
             <span class="br-lbl">Poświata diody</span>
-            <input type="range" class="br-slider" id="slLampGlow" min="0" max="100" step="5" value="0">
-            <span class="br-val" id="valLampGlow">0%</span>
+            <input type="range" class="br-slider" id="slLampGlow" min="0" max="100" step="5" value="35">
+            <span class="br-val" id="valLampGlow">35%</span>
           </div>
         </div>
 
-        <!-- Zakładka 2: Podświetlenie wybranego pola (12 kolorów w tym Stalowy neutralny + osobne suwaki ramki i poświat) -->
+        <!-- Zakładka 2: Wybrane pole (24 kolory w tym Szampańskie Złoto i Stalowy + 3 niezależne suwaki) -->
         <div class="drawer-pane hidden" id="paneSel">
           <div class="swatch-strip" id="selColorSwatches"></div>
           <div class="sw-caption-row">
-            <span>Kolor zaznaczenia: <strong id="selColorName">Rubin</strong></span>
-            <span>Wnętrze 0% = brak różu</span>
+            <span>Zaznaczenie: <strong id="selColorName">Szampańskie Złoto</strong></span>
+            <span>Wnętrze 0% = czysty tytan</span>
           </div>
 
           <div class="br-row">
             <span class="br-lbl">Jasność ramki</span>
-            <input type="range" class="br-slider" id="slSelBorder" min="15" max="100" step="5" value="80">
-            <span class="br-val" id="valSelBorder">80%</span>
+            <input type="range" class="br-slider" id="slSelBorder" min="20" max="100" step="5" value="85">
+            <span class="br-val" id="valSelBorder">85%</span>
           </div>
           <div class="br-row">
             <span class="br-lbl">Poświata ramki</span>
-            <input type="range" class="br-slider" id="slSelGlow" min="0" max="100" step="5" value="15">
-            <span class="br-val" id="valSelGlow">15%</span>
+            <input type="range" class="br-slider" id="slSelGlow" min="0" max="100" step="5" value="35">
+            <span class="br-val" id="valSelGlow">35%</span>
           </div>
           <div class="br-row">
             <span class="br-lbl">Poświata wnętrza</span>
-            <input type="range" class="br-slider" id="slSelFill" min="0" max="100" step="5" value="0">
-            <span class="br-val" id="valSelFill">0%</span>
+            <input type="range" class="br-slider" id="slSelFill" min="0" max="100" step="5" value="20">
+            <span class="br-val" id="valSelFill">20%</span>
           </div>
         </div>
 
-        <!-- Zakładka 3: Mała ikonka Dźwięk, jednolite złote ramki i dolny dock -->
+        <!-- Zakładka 3: Kropka Dźwięk, ramki tytanowe, jasność dolnej tacki i kolory dolnych przycisków -->
         <div class="drawer-pane hidden" id="paneChrome">
           <div class="br-row">
             <span class="br-lbl">Poświata „Dźwięk”</span>
-            <input type="range" class="br-slider" id="slSoundGlow" min="0" max="100" step="5" value="15">
-            <span class="br-val" id="valSoundGlow">15%</span>
+            <input type="range" class="br-slider" id="slSoundGlow" min="0" max="100" step="5" value="25">
+            <span class="br-val" id="valSoundGlow">25%</span>
           </div>
           <div class="br-row">
             <span class="br-lbl">Poświata dolnych</span>
-            <input type="range" class="br-slider" id="slDockGlow" min="0" max="100" step="5" value="20">
-            <span class="br-val" id="valDockGlow">20%</span>
+            <input type="range" class="br-slider" id="slDockGlow" min="0" max="100" step="5" value="25">
+            <span class="br-val" id="valDockGlow">25%</span>
           </div>
           <div class="br-row">
-            <span class="br-lbl">Złote ramki</span>
-            <input type="range" class="br-slider" id="slGoldBorder" min="25" max="100" step="5" value="70">
-            <span class="br-val" id="valGoldBorder">70%</span>
+            <span class="br-lbl">Tytan ramek</span>
+            <input type="range" class="br-slider" id="slGoldBorder" min="25" max="100" step="5" value="75">
+            <span class="br-val" id="valGoldBorder">75%</span>
+          </div>
+          <div class="br-row">
+            <span class="br-lbl">Jasność tacki</span>
+            <input type="range" class="br-slider" id="slDockPlate" min="0" max="100" step="5" value="75">
+            <span class="br-val" id="valDockPlate">75%</span>
           </div>
           <div class="pref-row" style="gap:7px;">
             <span class="pref-lbl">Dolne ikony</span>
@@ -2537,15 +2618,15 @@
             <span class="pref-lbl">Kropka Dźwięk</span>
             <div class="mini-seg" id="soundColorSeg" style="flex:1 1 auto;">
               <button type="button" data-sc="sel">Zazn.</button>
-              <button type="button" data-sc="steel">Stal</button>
-              <button type="button" data-sc="gold">Złoto</button>
-              <button type="button" data-sc="green">Ziel.</button>
+              <button type="button" data-sc="steel_light">Stal</button>
+              <button type="button" data-sc="gold_champ">Złoto</button>
+              <button type="button" data-sc="green_em">Ziel.</button>
               <button type="button" data-sc="ruby">Rubin</button>
             </div>
           </div>
         </div>
 
-        <!-- Zakładka 4: Układ kart ekranu 2, test statusu, reset i kopiowanie ustawień -->
+        <!-- Zakładka 4: Układ kart, akcje okresu, reset i kopiowanie ustawień -->
         <div class="drawer-pane hidden" id="paneLayout">
           <div class="pref-row">
             <span class="pref-lbl">Układ kart</span>
@@ -2592,16 +2673,19 @@
               <circle cx="8.5" cy="17.2" r="0.9" fill="currentColor" stroke="none"></circle>
               <circle cx="12" cy="17.2" r="0.9" fill="currentColor" stroke="none"></circle>
             </svg>
-            <span class="lbl">Początek sezonu</span>
+            <span class="lbl">Początek<br>sezonu</span>
           </button>
 
           <button type="button" class="lc-mode-btn amber" id="launchEndBtn">
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="2.5" y="5" width="19" height="14" rx="2.5"></rect>
-              <line x1="2.5" y1="10" x2="21.5" y2="10"></line>
-              <line x1="6.5" y1="14.5" x2="11" y2="14.5"></line>
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 12l3.8-3.8"></path>
+              <circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"></circle>
+              <line x1="12" y1="5.5" x2="12" y2="7"></line>
+              <line x1="6.5" y1="12" x2="8" y2="12"></line>
+              <line x1="16" y1="12" x2="17.5" y2="12"></line>
             </svg>
-            <span class="lbl">Odczyt liczników</span>
+            <span class="lbl">Odczyt<br>liczników</span>
           </button>
 
           <button type="button" class="lc-mode-btn blue" id="launchServiceBtn">
@@ -2611,7 +2695,7 @@
               <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
               <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
             </svg>
-            <span class="lbl">Nagrody i serwis</span>
+            <span class="lbl">Nagrody<br>i serwis</span>
           </button>
         </div>
       </footer>
@@ -3031,62 +3115,80 @@
         return pref + (next < 10 ? "0" : "") + next;
       }
 
-      // Paleta 12 szlachetnych kolorów (dla lampek statusu, zaznaczonego pola i kropki Dźwięk)
+      // Rozszerzona paleta 24 kolorów (8 żółtych/złotych · 8 zielonych · 8 stalowych/niebieskich/rubinowych)
+      // Każdy kolor ma jednolity, nasycony środek (mid) — BEZ białego prześwietlania diody nawet na niskiej jasności!
       var LED_PALETTE = [
-        { id: "steel",    name: "Stalowy",        rgb: [186, 204, 224], hex: "#BACCE0", core: "#EEF6FF" },
-        { id: "platinum", name: "Platyna",        rgb: [228, 234, 242], hex: "#E4EAF2", core: "#FFFFFF" },
-        { id: "gold",     name: "Złoty",          rgb: [224, 194, 134], hex: "#E0C286", core: "#FFF5DC" },
-        { id: "yellow",   name: "Żółty",          rgb: [250, 204, 21],  hex: "#FACC15", core: "#FEF9C3" },
-        { id: "amber",    name: "Bursztyn",       rgb: [245, 158, 11],  hex: "#F59E0B", core: "#FDE68A" },
-        { id: "green",    name: "Zielony",        rgb: [52, 211, 153],  hex: "#34D399", core: "#D1FAE5" },
-        { id: "bottle",   name: "Butelkowa",      rgb: [26, 168, 108],  hex: "#1AA86C", core: "#A7F3D0" },
-        { id: "sky",      name: "Błękit",         rgb: [76, 180, 235],  hex: "#4CB4EB", core: "#E0F4FF" },
-        { id: "sapphire", name: "Szafir",         rgb: [59, 130, 246],  hex: "#3B82F6", core: "#DBEAFE" },
-        { id: "pink",     name: "Delikatny Róż",  rgb: [244, 166, 193], hex: "#F4A6C1", core: "#FFE4EE" },
-        { id: "ruby",     name: "Rubin",          rgb: [232, 66, 114],  hex: "#E84272", core: "#FFC4D4" },
-        { id: "magenta",  name: "Magenta",        rgb: [225, 29, 143],  hex: "#E11D8F", core: "#FBCFE8" }
+        // Rząd 1: 8 odcieni żółtego, złota i bursztynu
+        { id: "yel_lemon",  name: "Cytrynowy Żółty",  rgb: [245, 230, 56],  hex: "#E6D62E", mid: "#F5E642", edge: "#B8AA1B" },
+        { id: "yel_canary", name: "Kanarkowy Żółty",  rgb: [250, 204, 21],  hex: "#E8BA10", mid: "#FACC15", edge: "#B89008" },
+        { id: "yel_sun",    name: "Słoneczny Żółty",  rgb: [251, 191, 36],  hex: "#E8AB1E", mid: "#FBBF24", edge: "#B88410" },
+        { id: "yel_honey",  name: "Miodowy Złoty",    rgb: [234, 179, 8],   hex: "#D4A008", mid: "#EAB308", edge: "#A47B06" },
+        { id: "gold_champ", name: "Szampańskie Złoto",rgb: [223, 193, 132], hex: "#C9AA6C", mid: "#DFC184", edge: "#987E4A" },
+        { id: "amber_warm", name: "Ciepły Bursztyn",  rgb: [245, 158, 11],  hex: "#DC8B08", mid: "#F59E0B", edge: "#AB6A05" },
+        { id: "amber_deep", name: "Głęboki Bursztyn", rgb: [234, 132, 20],  hex: "#CC7010", mid: "#EA8414", edge: "#9B520A" },
+        { id: "yel_cream",  name: "Kremowy Żółty",    rgb: [246, 220, 122], hex: "#DEC060", mid: "#F6DC7A", edge: "#B39744" },
+
+        // Rząd 2: 8 odcieni zielonego (od neonowej limonki po głęboką butelkową)
+        { id: "green_lime", name: "Neon Limonka",     rgb: [132, 204, 22],  hex: "#73B812", mid: "#8BD41E", edge: "#548A0B" },
+        { id: "green_juicy",name: "Soczysta Zieleń",  rgb: [74, 222, 128],  hex: "#32C76A", mid: "#52DF86", edge: "#20994E" },
+        { id: "green_em",   name: "Szmaragdowa",      rgb: [34, 197, 94],   hex: "#1CA84E", mid: "#2ED068", edge: "#137D38" },
+        { id: "green_mint", name: "Miętowy Szmaragd", rgb: [52, 211, 153],  hex: "#26BA84", mid: "#42D8A0", edge: "#1A8C62" },
+        { id: "green_b1",   name: "Jasna Butelkowa",  rgb: [16, 185, 129],  hex: "#109E6F", mid: "#1BBF88", edge: "#0B7552" },
+        { id: "green_b2",   name: "Zieleń Butelkowa", rgb: [15, 157, 104],  hex: "#0D8759", mid: "#15A670", edge: "#096340" },
+        { id: "green_b3",   name: "Głęboka Butelkowa",rgb: [12, 128, 84],   hex: "#0A6F48", mid: "#128C5C", edge: "#075034" },
+        { id: "green_teal", name: "Morski Turkus",    rgb: [20, 184, 166],  hex: "#119E8F", mid: "#1EC4B2", edge: "#0C766A" },
+
+        // Rząd 3: 8 odcieni stalowych, niebieskich i róż/rubin/magenta
+        { id: "steel_cool", name: "Stalowy Chłodny",  rgb: [156, 174, 194], hex: "#8FA3B8", mid: "#AABCCF", edge: "#6D7F92" },
+        { id: "steel_light",name: "Jasna Stal",       rgb: [194, 210, 226], hex: "#B0C2D4", mid: "#C8D8E8", edge: "#8A9CAD" },
+        { id: "platinum",   name: "Platyna",          rgb: [218, 224, 232], hex: "#C8CFD8", mid: "#DCE2EA", edge: "#9EA6B0" },
+        { id: "sky_ice",    name: "Lodowy Błękit",    rgb: [90, 200, 250],  hex: "#42B2E8", mid: "#66CCFA", edge: "#2B88B5" },
+        { id: "sapphire",   name: "Szafir",           rgb: [59, 130, 246],  hex: "#2F72DE", mid: "#4E8CF6", edge: "#2054AB" },
+        { id: "pink_soft",  name: "Delikatny Róż",    rgb: [244, 166, 193], hex: "#DF8EAB", mid: "#F4A8C3", edge: "#B56D87" },
+        { id: "ruby",       name: "Rubin",            rgb: [232, 66, 114],  hex: "#D13462", mid: "#EC4E7B", edge: "#9E2246" },
+        { id: "magenta",    name: "Magenta",          rgb: [225, 29, 143],  hex: "#C9187E", mid: "#E82C98", edge: "#96105D" }
       ];
 
       var DOCK_PRESETS = [
         {
           id: "classic",
-          name: "Klasyk (Ziel / Burszt / Nieb)",
-          dots: ["#34D399", "#E5B460", "#6096DC"],
-          d1: { top: "#2B624C", bot: "#142722", rgb: [82, 192, 142], txt: "#B8E6D0" },
-          d2: { top: "#6A5434", bot: "#251E16", rgb: [218, 178, 112], txt: "#EBD6AE" },
-          d3: { top: "#344D70", bot: "#151F31", rgb: [104, 150, 214], txt: "#BCD0EE" }
+          name: "Klasyk IMG (Butelk / Złoto / Granat)",
+          dots: ["#34A878", "#C8A464", "#4E78B4"],
+          d1: { top: "#355D4B", bot: "#1B3328", rgb: [92, 190, 144], txt: "#EAF7F0" },
+          d2: { top: "#6E5D40", bot: "#372D1D", rgb: [224, 192, 134], txt: "#FAF2E0" },
+          d3: { top: "#324A6B", bot: "#19263B", rgb: [118, 162, 222], txt: "#EAF2FC" }
         },
         {
           id: "bottle_pink",
           name: "Butelkowa / Róż / Błękit",
-          dots: ["#1FA86F", "#F4A6C1", "#68C4F2"],
-          d1: { top: "#1E5B42", bot: "#0F241D", rgb: [48, 184, 128], txt: "#B4E8CE" },
-          d2: { top: "#72455A", bot: "#281822", rgb: [244, 166, 193], txt: "#FCE4EE" },
-          d3: { top: "#2D597E", bot: "#132232", rgb: [108, 198, 244], txt: "#D4EEFE" }
+          dots: ["#1FA86F", "#F4A6C1", "#5AC8FA"],
+          d1: { top: "#1F5B42", bot: "#10271E", rgb: [48, 184, 128], txt: "#DCF5E8" },
+          d2: { top: "#72475C", bot: "#2E1C26", rgb: [244, 166, 193], txt: "#FCEBF2" },
+          d3: { top: "#2D597E", bot: "#152738", rgb: [108, 198, 244], txt: "#E2F4FE" }
         },
         {
           id: "bottle_yellow",
           name: "Butelkowa / Żółty / Lazur",
           dots: ["#1FA86F", "#FACC15", "#38BDF8"],
-          d1: { top: "#1E5B42", bot: "#0F241D", rgb: [48, 184, 128], txt: "#B4E8CE" },
-          d2: { top: "#756320", bot: "#282210", rgb: [250, 204, 21], txt: "#FEF4BE" },
-          d3: { top: "#245C80", bot: "#112333", rgb: [56, 189, 248], txt: "#CEF0FE" }
+          d1: { top: "#1F5B42", bot: "#10271E", rgb: [48, 184, 128], txt: "#DCF5E8" },
+          d2: { top: "#756322", bot: "#2F2710", rgb: [250, 204, 21], txt: "#FEF6CE" },
+          d3: { top: "#245C80", bot: "#122738", rgb: [56, 189, 248], txt: "#DCF4FE" }
         },
         {
           id: "bottle_magenta",
           name: "Butelkowa / Magenta / Kobalt",
           dots: ["#24B47E", "#E11D8F", "#3B82F6"],
-          d1: { top: "#215E48", bot: "#10251E", rgb: [52, 204, 146], txt: "#B8F0D8" },
-          d2: { top: "#742456", bot: "#281020", rgb: [232, 66, 156], txt: "#FCD8EC" },
-          d3: { top: "#2B4C8A", bot: "#121D38", rgb: [86, 142, 246], txt: "#D0E2FE" }
+          d1: { top: "#215E48", bot: "#112820", rgb: [52, 204, 146], txt: "#DCF7EB" },
+          d2: { top: "#742456", bot: "#2E1124", rgb: [232, 66, 156], txt: "#FDE2F0" },
+          d3: { top: "#2B4C8A", bot: "#14213E", rgb: [86, 142, 246], txt: "#DCE9FE" }
         },
         {
-          id: "gold_stealth",
-          name: "Tytan & Złoto (Minimal)",
-          dots: ["#C9B48C", "#BACCE0", "#C9B48C"],
-          d1: { top: "#2B323C", bot: "#151A22", rgb: [212, 192, 156], txt: "#E8DEC8" },
-          d2: { top: "#38332A", bot: "#191714", rgb: [224, 194, 134], txt: "#F4E4C4" },
-          d3: { top: "#2B323C", bot: "#151A22", rgb: [186, 204, 224], txt: "#DCE6F2" }
+          id: "titanium_mono",
+          name: "Tytan & Złoto (Monochrom)",
+          dots: ["#C6C0B4", "#DFC184", "#A8B9CC"],
+          d1: { top: "#35383E", bot: "#1D2026", rgb: [204, 200, 192], txt: "#F0EEE8" },
+          d2: { top: "#484134", bot: "#242019", rgb: [223, 193, 132], txt: "#F7ECD4" },
+          d3: { top: "#323842", bot: "#1B2028", rgb: [176, 194, 214], txt: "#E8EFF7" }
         }
       ];
 
@@ -3107,28 +3209,29 @@
       function defaultVisualConfig() {
         return {
           lamps: {
-            init: { on: true, color: "steel",  led: 75, glow: 0  },
-            read: { on: true, color: "yellow", led: 90, glow: 10 },
-            done: { on: true, color: "green",  led: 95, glow: 15 }
+            init: { on: true, color: "steel_cool", led: 80, glow: 15 },
+            read: { on: true, color: "yel_canary", led: 90, glow: 35 },
+            done: { on: true, color: "green_em",   led: 92, glow: 40 }
           },
           sel: {
-            color: "ruby",
-            border: 80,
-            glow: 15,
-            fill: 0
+            color: "gold_champ",
+            border: 85,
+            glow: 35,
+            fill: 20
           },
           soundColor: "sel",
-          soundGlow: 15,
+          soundGlow: 25,
           dockPreset: "classic",
-          dockGlow: 20,
-          goldBorder: 70
+          dockGlow: 25,
+          dockPlate: 75,
+          goldBorder: 75
         };
       }
 
       function loadVisualConfig() {
         var def = defaultVisualConfig();
         try {
-          var raw = localStorage.getItem("lc_visual_studio_v2");
+          var raw = localStorage.getItem("lc_visual_studio_v3");
           if (!raw) return def;
           var p = JSON.parse(raw);
           if (p && p.lamps) {
@@ -3143,7 +3246,7 @@
           }
           if (p && p.sel) {
             if (typeof p.sel.color === "string") def.sel.color = p.sel.color;
-            if (Number.isFinite(Number(p.sel.border))) def.sel.border = Math.max(15, Math.min(100, Number(p.sel.border)));
+            if (Number.isFinite(Number(p.sel.border))) def.sel.border = Math.max(20, Math.min(100, Number(p.sel.border)));
             if (Number.isFinite(Number(p.sel.glow))) def.sel.glow = Math.max(0, Math.min(100, Number(p.sel.glow)));
             if (Number.isFinite(Number(p.sel.fill))) def.sel.fill = Math.max(0, Math.min(100, Number(p.sel.fill)));
           }
@@ -3151,6 +3254,7 @@
           if (Number.isFinite(Number(p.soundGlow))) def.soundGlow = Math.max(0, Math.min(100, Number(p.soundGlow)));
           if (typeof p.dockPreset === "string") def.dockPreset = p.dockPreset;
           if (Number.isFinite(Number(p.dockGlow))) def.dockGlow = Math.max(0, Math.min(100, Number(p.dockGlow)));
+          if (Number.isFinite(Number(p.dockPlate))) def.dockPlate = Math.max(0, Math.min(100, Number(p.dockPlate)));
           if (Number.isFinite(Number(p.goldBorder))) def.goldBorder = Math.max(25, Math.min(100, Number(p.goldBorder)));
         } catch (e) {}
         return def;
@@ -3161,18 +3265,24 @@
         return "rgba(" + rgb[0] + ", " + rgb[1] + ", " + rgb[2] + ", " + cl.toFixed(3) + ")";
       }
 
-      // 100% precyzyjne wyliczanie stylów w JS (zero błędów Safari z calc/min w rgba; 0% poświaty = dokładnie brak poświaty!)
+      function lerp(a, b, t) {
+        return Math.round(a + (b - a) * t);
+      }
+
+      // Precyzyjny silnik wizualny (100% Safari-safe, jednolity kolor diody bez białego prześwitu + realna poświata .mt-glow!)
       function applyVisualStudio() {
         var v = state.vis;
         var rs = document.documentElement.style;
 
-        // 1. Złote ramki (jednolita obwódka na całym obwodzie)
+        // 1. Tytanowe ramki (góra, przyciski, kafelki)
         var g = v.goldBorder / 100;
-        rs.setProperty("--gold-outer", "rgba(216, 198, 170, " + (0.25 + 0.65 * g).toFixed(3) + ")");
-        rs.setProperty("--gold-inner", "rgba(216, 198, 170, " + (0.10 + 0.24 * g).toFixed(3) + ")");
-        rs.setProperty("--gold-tile-inner", "rgba(154, 164, 178, " + (0.14 + 0.24 * g).toFixed(3) + ")");
+        rs.setProperty("--ti-bezel-top",   "rgba(232, 228, 220, " + (0.26 + 0.62 * g).toFixed(3) + ")");
+        rs.setProperty("--ti-bezel-mid",   "rgba(138, 136, 132, " + (0.18 + 0.36 * g).toFixed(3) + ")");
+        rs.setProperty("--ti-bezel-bot",   "rgba(202, 198, 190, " + (0.22 + 0.54 * g).toFixed(3) + ")");
+        rs.setProperty("--ti-inner-line",  "rgba(255, 252, 245, " + (0.06 + 0.14 * g).toFixed(3) + ")");
+        rs.setProperty("--ti-tile-border", "rgba(198, 195, 188, " + (0.20 + 0.44 * g).toFixed(3) + ")");
 
-        // 2. 3 poziome diody statusów (zero zalewania tła kafelka!)
+        // 2. 3 pionowe diody LED (jednolity nasycony kolor od krawędzi do środka + wyraźna, płynnie regulowana poświata!)
         ["init", "read", "done"].forEach(function (k) {
           var cfg = v.lamps[k];
           var pal = getPaletteItem(cfg.color);
@@ -3180,68 +3290,88 @@
           var gl = cfg.on ? (cfg.glow / 100) : 0;
 
           rs.setProperty("--lamp-" + k + "-disp", cfg.on ? "block" : "none");
-          rs.setProperty("--lamp-" + k + "-bg", "linear-gradient(90deg, " + pal.hex + " 0%, " + pal.core + " 50%, " + pal.hex + " 100%)");
+          // Jednolity pionowy gradient w tym samym kolorze (bez białego środka!)
+          rs.setProperty("--lamp-" + k + "-bg", "linear-gradient(180deg, " + pal.edge + " 0%, " + pal.hex + " 22%, " + pal.mid + " 50%, " + pal.hex + " 78%, " + pal.edge + " 100%)");
           rs.setProperty("--lamp-" + k + "-op", op.toFixed(2));
+          rs.setProperty("--chip-" + k + "-dot", pal.mid);
 
           if (gl <= 0.005 || !cfg.on) {
             rs.setProperty("--lamp-" + k + "-shadow", "none");
+            rs.setProperty("--glow-" + k + "-op", "0");
+            rs.setProperty("--glow-" + k + "-bg", "none");
           } else {
-            // Bardzo skupiona, elegancka poświata tylko przy samej diodzie (max 11px nawet przy 100%!)
-            var r1 = (1.5 + 3.0 * gl).toFixed(1);
-            var r2 = (3.5 + 7.5 * gl).toFixed(1);
-            var sh = "0 0 " + r1 + "px " + rgbaStr(pal.rgb, 0.72 * gl) + ", 0 0 " + r2 + "px " + rgbaStr(pal.rgb, 0.44 * gl);
+            // Wyraźna, czysta poświata bezpośrednio na pasku LED + miękka poświata na warstwie .mt-glow wewnątrz kafelka
+            var r1 = (2 + 6 * gl).toFixed(1);
+            var r2 = (5 + 14 * gl).toFixed(1);
+            var sh = "0 0 " + r1 + "px " + rgbaStr(pal.rgb, 0.85 * gl) + ", 0 0 " + r2 + "px " + rgbaStr(pal.rgb, 0.55 * gl);
             rs.setProperty("--lamp-" + k + "-shadow", sh);
+
+            var spread = Math.round(42 + 44 * gl);
+            var gBg = "radial-gradient(ellipse " + spread + "% 74% at 4% 50%, " + rgbaStr(pal.rgb, 0.42 * gl) + " 0%, " + rgbaStr(pal.rgb, 0.14 * gl) + " 46%, rgba(24, 27, 33, 0) 82%)";
+            rs.setProperty("--glow-" + k + "-bg", gBg);
+            rs.setProperty("--glow-" + k + "-op", "1");
           }
 
-          rs.setProperty("--chip-" + k + "-bg", rgbaStr(pal.rgb, 0.14));
-          rs.setProperty("--chip-" + k + "-bd", rgbaStr(pal.rgb, 0.56));
+          rs.setProperty("--chip-" + k + "-bg", rgbaStr(pal.rgb, 0.15));
+          rs.setProperty("--chip-" + k + "-bd", rgbaStr(pal.rgb, 0.58));
         });
 
-        // 3. Zaznaczony kafelek — osobno: jasność ramki, poświata ramki, poświata wnętrza
+        // 3. Zaznaczony kafelek — 3D zaokrąglona ramka + osobne suwaki ramki, poświaty ramki i poświaty wnętrza
         var selPal = getPaletteItem(v.sel.color);
         var sb = v.sel.border / 100;
         var sg = v.sel.glow / 100;
         var sf = v.sel.fill / 100;
 
-        rs.setProperty("--sel-border-css", rgbaStr(selPal.rgb, 0.22 + 0.76 * sb));
-        rs.setProperty("--sel-inner-bd-css", rgbaStr(selPal.rgb, 0.12 + 0.34 * sb));
+        var selGrad = "linear-gradient(155deg, " +
+          rgbaStr(selPal.rgb, 0.30 + 0.70 * sb) + " 0%, " +
+          rgbaStr(selPal.rgb, 0.18 + 0.46 * sb) + " 48%, " +
+          rgbaStr(selPal.rgb, 0.28 + 0.66 * sb) + " 100%)";
+        rs.setProperty("--sel-border-grad", selGrad);
+        rs.setProperty("--sel-inner-bd-css", rgbaStr(selPal.rgb, 0.14 + 0.36 * sb));
 
-        var baseTileGrad = "linear-gradient(180deg, #212A34 0%, #19212B 55%, #141B24 100%)";
+        var baseTileGrad = "linear-gradient(180deg, #272A30 0%, #1E2127 54%, #171A1F 100%)";
         if (sf <= 0.005) {
           rs.setProperty("--sel-bg-css", baseTileGrad);
         } else {
-          // Delikatne, kulturalne przyciemnione podbarwienie wnętrza (maks. 24% nawet na 100% suwaka)
           var selBg =
-            "radial-gradient(75% 75% at 12% 55%, " + rgbaStr(selPal.rgb, 0.24 * sf) + " 0%, rgba(20, 26, 35, 0) 72%), " +
-            "radial-gradient(75% 55% at 50% 105%, " + rgbaStr(selPal.rgb, 0.22 * sf) + " 0%, rgba(20, 26, 35, 0) 74%), " +
+            "radial-gradient(85% 90% at 14% 50%, " + rgbaStr(selPal.rgb, 0.28 * sf) + " 0%, rgba(26, 28, 34, 0) 72%), " +
+            "radial-gradient(85% 70% at 50% 100%, " + rgbaStr(selPal.rgb, 0.24 * sf) + " 0%, rgba(26, 28, 34, 0) 76%), " +
             baseTileGrad;
           rs.setProperty("--sel-bg-css", selBg);
         }
 
-        var selShadows = ["inset 0 0 0 3.5px #11151D"];
+        var selShadows = ["inset 0 0 0 2.5px #14161B"];
         if (sf > 0.005) {
-          selShadows.push("inset 0 0 " + (6 + 10 * sf).toFixed(1) + "px " + rgbaStr(selPal.rgb, 0.16 * sf));
+          selShadows.push("inset 0 0 " + (6 + 14 * sf).toFixed(1) + "px " + rgbaStr(selPal.rgb, 0.24 * sf));
         }
         if (sg > 0.005) {
-          selShadows.push("0 0 " + (2 + 5 * sg).toFixed(1) + "px " + rgbaStr(selPal.rgb, 0.34 * sg));
-          selShadows.push("0 0 " + (6 + 11 * sg).toFixed(1) + "px -2px " + rgbaStr(selPal.rgb, 0.42 * sg));
+          selShadows.push("0 0 " + (3 + 7 * sg).toFixed(1) + "px " + rgbaStr(selPal.rgb, 0.50 * sg));
+          selShadows.push("0 0 " + (8 + 18 * sg).toFixed(1) + "px -2px " + rgbaStr(selPal.rgb, 0.56 * sg));
         }
-        selShadows.push("0 6px 16px rgba(0, 0, 0, 0.46)");
+        selShadows.push("0 8px 20px rgba(0, 0, 0, 0.54)");
         rs.setProperty("--sel-shadow-css", selShadows.join(", "));
 
-        // 4. Mała ikonka/kropka w przycisku „Dźwięk: WŁ”
+        // 4. Kropka w przycisku „Dźwięk: WŁ”
         var sndPal = getPaletteItem(v.soundColor === "sel" ? v.sel.color : v.soundColor);
         var sndG = v.soundGlow / 100;
-        rs.setProperty("--snd-dot-bg", sndPal.hex);
+        rs.setProperty("--snd-dot-bg", sndPal.mid);
         if (sndG <= 0.005) {
           rs.setProperty("--snd-dot-shadow", "none");
-          rs.setProperty("--snd-pill-bg", "linear-gradient(180deg, #212834 0%, #151A23 100%)");
+          rs.setProperty("--snd-pill-bg", "linear-gradient(180deg, #2B2E34 0%, #1B1E23 100%)");
         } else {
-          rs.setProperty("--snd-dot-shadow", "0 0 " + (3 + 7 * sndG).toFixed(1) + "px " + rgbaStr(sndPal.rgb, 0.85 * sndG));
-          rs.setProperty("--snd-pill-bg", "radial-gradient(45% 110% at 17% 50%, " + rgbaStr(sndPal.rgb, 0.20 * sndG) + " 0%, rgba(22, 27, 36, 0) 70%), linear-gradient(180deg, #212834 0%, #151A23 100%)");
+          rs.setProperty("--snd-dot-shadow", "0 0 " + (3 + 8 * sndG).toFixed(1) + "px " + rgbaStr(sndPal.rgb, 0.90 * sndG));
+          rs.setProperty("--snd-pill-bg", "radial-gradient(48% 120% at 17% 50%, " + rgbaStr(sndPal.rgb, 0.26 * sndG) + " 0%, rgba(28, 31, 37, 0) 70%), linear-gradient(180deg, #2B2E34 0%, #1B1E23 100%)");
         }
 
-        // 5. Dolny dock (3 szklane przyciski)
+        // 5. Dolna tacka ze szczotkowanego tytanu (suwak Jasność tacki: od ciemnego grafitu po jasny naturalny tytan z IMG_2736)
+        var pt = v.dockPlate / 100;
+        var topR = lerp(34, 152, pt), topG = lerp(37, 146, pt), topB = lerp(44, 138, pt);
+        var midR = lerp(24, 114, pt), midG = lerp(27, 110, pt), midB = lerp(33, 102, pt);
+        var botR = lerp(16, 76,  pt), botG = lerp(18, 72,  pt), botB = lerp(23, 66,  pt);
+        rs.setProperty("--dock-plate-bg", "linear-gradient(180deg, rgb(" + topR + "," + topG + "," + topB + ") 0%, rgb(" + midR + "," + midG + "," + midB + ") 38%, rgb(" + botR + "," + botG + "," + botB + ") 100%)");
+        rs.setProperty("--dock-plate-top-bd", "rgba(235, 232, 224, " + (0.18 + 0.56 * pt).toFixed(3) + ")");
+
+        // 6. 3 dolne szklane przyciski
         var dp = getDockPreset(v.dockPreset);
         var dg = v.dockGlow / 100;
         [
@@ -3251,23 +3381,23 @@
         ].forEach(function (pair) {
           var num = pair[0], d = pair[1];
           rs.setProperty("--dock" + num + "-txt", d.txt);
-          rs.setProperty("--dock" + num + "-bd", rgbaStr(d.rgb, 0.36 + 0.36 * dg));
+          rs.setProperty("--dock" + num + "-bd", rgbaStr(d.rgb, 0.42 + 0.42 * dg));
           if (dg <= 0.005) {
             rs.setProperty("--dock" + num + "-bg", "linear-gradient(180deg, " + d.top + " 0%, " + d.bot + " 100%)");
-            rs.setProperty("--dock" + num + "-shadow", "inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 4px 10px rgba(0, 0, 0, 0.36)");
+            rs.setProperty("--dock" + num + "-shadow", "inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 5px 12px rgba(0, 0, 0, 0.40)");
             rs.setProperty("--dock" + num + "-ico-glow", "none");
           } else {
             var dBg =
-              "radial-gradient(80% 60% at 50% 0%, " + rgbaStr(d.rgb, 0.32 * dg) + " 0%, transparent 72%), " +
-              "radial-gradient(75% 40% at 50% 105%, " + rgbaStr(d.rgb, 0.24 * dg) + " 0%, transparent 72%), " +
+              "radial-gradient(85% 65% at 50% 0%, " + rgbaStr(d.rgb, 0.40 * dg) + " 0%, transparent 74%), " +
+              "radial-gradient(80% 45% at 50% 105%, " + rgbaStr(d.rgb, 0.30 * dg) + " 0%, transparent 74%), " +
               "linear-gradient(180deg, " + d.top + " 0%, " + d.bot + " 100%)";
             rs.setProperty("--dock" + num + "-bg", dBg);
-            rs.setProperty("--dock" + num + "-shadow", "inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 0 " + (6 + 12 * dg).toFixed(1) + "px -4px " + rgbaStr(d.rgb, 0.45 * dg));
-            rs.setProperty("--dock" + num + "-ico-glow", "drop-shadow(0 0 " + (2 + 4 * dg).toFixed(1) + "px " + rgbaStr(d.rgb, 0.55 * dg) + ")");
+            rs.setProperty("--dock" + num + "-shadow", "inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 0 " + (6 + 16 * dg).toFixed(1) + "px -2px " + rgbaStr(d.rgb, 0.56 * dg) + ", 0 5px 12px rgba(0, 0, 0, 0.38)");
+            rs.setProperty("--dock" + num + "-ico-glow", "drop-shadow(0 0 " + (2 + 5 * dg).toFixed(1) + "px " + rgbaStr(d.rgb, 0.65 * dg) + ")");
           }
         });
 
-        try { localStorage.setItem("lc_visual_studio_v2", JSON.stringify(v)); } catch (e) {}
+        try { localStorage.setItem("lc_visual_studio_v3", JSON.stringify(v)); } catch (e) {}
       }
 
       var _todayIso = getTodayIso();
@@ -3277,7 +3407,7 @@
         view: "grouped",    // "grouped" | "list" | "split"
         vis: loadVisualConfig(),
         drawerTab: "lamps", // "lamps" | "sel" | "chrome" | "layout"
-        editLampKey: "init",// "init" | "read" | "done"
+        editLampKey: "read",// "init" | "read" | "done" (startowo na żółtym Do odczytu, żeby od razu widzieć podgląd!)
         pointIdx: 0,
         entryYear: _todayIso.slice(0, 4),
         entryDate: _todayIso,
@@ -3685,9 +3815,10 @@
             var idx = item.idx;
             var st = m.status || "to_init";
             return '<button type="button" class="machine-tile st-' + st + (idx === state.machineIdx ? " is-selected" : "") + '" data-midx="' + idx + '">' +
+              '<span class="mt-glow mt-glow--' + st + '" aria-hidden="true"></span>' +
               '<span class="mt-lamp mt-lamp--' + st + '" aria-hidden="true"></span>' +
               '<span class="mt-name">' + esc(m.name) + '</span>' +
-              '<span class="mt-sn">' + esc(m.sn) + '</span>' +
+              '<span class="mt-sn">SN: ' + esc(m.sn) + '</span>' +
             '</button>';
           }).join("");
         }
@@ -3725,7 +3856,7 @@
         var lampSw = document.getElementById("lampColorSwatches");
         if (lampSw) {
           lampSw.innerHTML = LED_PALETTE.map(function (c) {
-            return '<button type="button" class="sw-dot-btn' + (c.id === lCfg.color ? " is-on" : "") + '" data-lamp-c="' + c.id + '" title="' + esc(c.name) + '" style="background:' + c.hex + ';"></button>';
+            return '<button type="button" class="sw-dot-btn' + (c.id === lCfg.color ? " is-on" : "") + '" data-lamp-c="' + c.id + '" title="' + esc(c.name) + '" style="background:' + c.mid + ';"></button>';
           }).join("");
           lampSw.querySelectorAll(".sw-dot-btn").forEach(function (btn) {
             btn.addEventListener("click", function () {
@@ -3751,7 +3882,7 @@
         var selSw = document.getElementById("selColorSwatches");
         if (selSw) {
           selSw.innerHTML = LED_PALETTE.map(function (c) {
-            return '<button type="button" class="sw-dot-btn' + (c.id === sCfg.color ? " is-on" : "") + '" data-sel-c="' + c.id + '" title="' + esc(c.name) + '" style="background:' + c.hex + ';"></button>';
+            return '<button type="button" class="sw-dot-btn' + (c.id === sCfg.color ? " is-on" : "") + '" data-sel-c="' + c.id + '" title="' + esc(c.name) + '" style="background:' + c.mid + ';"></button>';
           }).join("");
           selSw.querySelectorAll(".sw-dot-btn").forEach(function (btn) {
             btn.addEventListener("click", function () {
@@ -3778,12 +3909,15 @@
         var slSnd = document.getElementById("slSoundGlow"), vlSnd = document.getElementById("valSoundGlow");
         var slDk  = document.getElementById("slDockGlow"),  vlDk  = document.getElementById("valDockGlow");
         var slGd  = document.getElementById("slGoldBorder"),vlGd  = document.getElementById("valGoldBorder");
+        var slDp  = document.getElementById("slDockPlate"), vlDp  = document.getElementById("valDockPlate");
         if (slSnd) slSnd.value = String(state.vis.soundGlow);
         if (vlSnd) vlSnd.textContent = state.vis.soundGlow + "%";
         if (slDk)  slDk.value  = String(state.vis.dockGlow);
         if (vlDk)  vlDk.textContent  = state.vis.dockGlow + "%";
         if (slGd)  slGd.value  = String(state.vis.goldBorder);
         if (vlGd)  vlGd.textContent  = state.vis.goldBorder + "%";
+        if (slDp)  slDp.value  = String(state.vis.dockPlate);
+        if (vlDp)  vlDp.textContent  = state.vis.dockPlate + "%";
 
         var dpRow = document.getElementById("dockPresetRow");
         if (dpRow) {
@@ -5036,6 +5170,13 @@
         applyVisualStudio();
       });
 
+      document.getElementById("slDockPlate").addEventListener("input", function (ev) {
+        var v = Number(ev.target.value);
+        state.vis.dockPlate = v;
+        document.getElementById("valDockPlate").textContent = v + "%";
+        applyVisualStudio();
+      });
+
       document.querySelectorAll("#soundColorSeg button").forEach(function (b) {
         b.addEventListener("click", function () {
           playClick(185);
@@ -5064,7 +5205,7 @@
           "Zaznaczenie: " + getPaletteItem(v.sel.color).name + " (ramka " + v.sel.border + "%, poświata ramki " + v.sel.glow + "%, wnętrze " + v.sel.fill + "%)\n" +
           "Dźwięk: " + (v.soundColor === "sel" ? "jak zaznaczenie" : getPaletteItem(v.soundColor).name) + " (poświata " + v.soundGlow + "%)\n" +
           "Dolne ikony: " + getDockPreset(v.dockPreset).name + " (poświata " + v.dockGlow + "%)\n" +
-          "Złote ramki: " + v.goldBorder + "%";
+          "Tytan ramek: " + v.goldBorder + "% · Jasność tacki: " + v.dockPlate + "%";
         if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(txt).then(function () {
             showToast("✓ Skopiowano ustawienia do schowka");
