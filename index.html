@@ -503,7 +503,7 @@
       z-index: 10;
     }
     body.kbd-open .entry-scroll {
-      padding-bottom: 14px;
+      padding-bottom: 24px;
     }
 
     .section-head {
@@ -741,7 +741,33 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 7px;
+      margin-bottom: 9px;
+    }
+    .start-info-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.11);
+      border: 1px solid rgba(192, 132, 252, 0.24);
+      font-size: 11px;
+      font-weight: 600;
+      color: #CBD5E1;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .start-info-pill strong {
+      color: #E9D5FF;
+      font-weight: 800;
+    }
+    .start-info-pill--bn {
+      background: rgba(16, 185, 129, 0.11);
+      border-color: rgba(52, 211, 153, 0.26);
+    }
+    .start-info-pill--bn strong {
+      color: #A7F3D0;
     }
     .prize-fields-grid {
       display: grid;
@@ -760,15 +786,8 @@
     .pf-col {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 7px;
       min-width: 0;
-    }
-    .pf-lbl-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 4px;
-      padding: 0 2px;
     }
     .pf-lbl {
       font-size: 11px;
@@ -777,20 +796,10 @@
       padding-left: 2px;
       white-space: nowrap;
     }
-    .pf-lbl-row .pf-lbl { padding-left: 0; }
-    .pf-start-tag {
-      font-size: 11px;
-      font-weight: 800;
-      color: #C4B5FD;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-    .pf-start-tag--bn { color: #6EE7B7; }
     .pf-col.is-active-col .pf-lbl {
       color: var(--prize-soft);
-      font-weight: 800;
+      font-weight: 700;
     }
-    .pf-col.is-active-col .pf-start-tag { color: #EDE9FE; }
     .pf-col .val-field { width: 100%; }
 
     /* Okrągłe kółeczko/pigułka „wyd.” pośrodku między Ceną a Zostało (podświetlane po wpisaniu) */
@@ -848,7 +857,7 @@
       box-shadow: 0 0 14px rgba(239, 68, 68, 0.42);
     }
 
-    /* Banknoty w trybie odczytu (Start nad okienkiem + kółko wyd. pośrodku) */
+    /* Banknoty w trybie odczytu (Stan początkowy wyżej w nagłówku + kółko wyd. pośrodku) */
     .bn-end-wrap {
       position: relative;
       padding: 10px 13px 11px;
@@ -865,6 +874,12 @@
       background: var(--bn-accent);
     }
     .bn-end-wrap.is-active-row { background: rgba(255, 255, 255, 0.025); }
+    .bn-start-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      margin-bottom: 6px;
+    }
     .bn-end-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.15fr);
@@ -872,8 +887,8 @@
       align-items: end;
     }
     .bn-end-grid .row-left {
-      align-self: center;
-      padding-top: 10px;
+      align-self: end;
+      height: 44px;
     }
     .bn-end-grid .val-field {
       width: 100%;
@@ -1228,42 +1243,42 @@
     @keyframes ringPulse {
       0%, 100% {
         border-color: var(--ring-color);
-        box-shadow: 0 0 0 2px var(--ring-soft), 0 0 8px var(--ring-soft);
+        box-shadow: 0 0 0 1px var(--ring-soft), 0 0 4px var(--ring-soft);
       }
       50% {
         border-color: var(--ring-bright);
-        box-shadow: 0 0 0 3.5px var(--ring-strong), 0 0 20px var(--ring-strong);
+        box-shadow: 0 0 0 2px var(--ring-strong), 0 0 10px var(--ring-strong);
       }
     }
 
     .val-field.is-focused {
-      border-width: 2px;
+      border-width: 1.5px;
       background: #05080E;
-      animation: ringPulse 1.25s ease-in-out infinite;
+      animation: ringPulse 2.8s ease-in-out infinite;
     }
     .val-field.is-focused.val-field--cash {
-      --ring-color: var(--mode-accent);
-      --ring-bright: var(--mode-soft);
-      --ring-soft: color-mix(in srgb, var(--mode-accent) 28%, transparent);
-      --ring-strong: color-mix(in srgb, var(--mode-accent) 62%, transparent);
+      --ring-color: color-mix(in srgb, var(--mode-accent) 46%, transparent);
+      --ring-bright: color-mix(in srgb, var(--mode-soft) 80%, transparent);
+      --ring-soft: color-mix(in srgb, var(--mode-accent) 8%, transparent);
+      --ring-strong: color-mix(in srgb, var(--mode-accent) 22%, transparent);
     }
     .val-field.is-focused.val-field--prize {
-      --ring-color: #9333EA;
-      --ring-bright: #C084FC;
-      --ring-soft: rgba(168, 85, 247, 0.28);
-      --ring-strong: rgba(168, 85, 247, 0.65);
+      --ring-color: rgba(168, 85, 247, 0.44);
+      --ring-bright: rgba(192, 132, 252, 0.78);
+      --ring-soft: rgba(168, 85, 247, 0.08);
+      --ring-strong: rgba(168, 85, 247, 0.22);
     }
     .val-field.is-focused.val-field--bn {
-      --ring-color: #10B981;
-      --ring-bright: #6EE7B7;
-      --ring-soft: rgba(16, 185, 129, 0.28);
-      --ring-strong: rgba(16, 185, 129, 0.65);
+      --ring-color: rgba(16, 185, 129, 0.44);
+      --ring-bright: rgba(110, 231, 183, 0.78);
+      --ring-soft: rgba(16, 185, 129, 0.08);
+      --ring-strong: rgba(16, 185, 129, 0.22);
     }
     .val-field.is-focused.val-field--sky {
-      --ring-color: #2695DB;
-      --ring-bright: #7DD3FC;
-      --ring-soft: rgba(56, 189, 248, 0.28);
-      --ring-strong: rgba(56, 189, 248, 0.65);
+      --ring-color: rgba(56, 189, 248, 0.44);
+      --ring-bright: rgba(125, 211, 252, 0.78);
+      --ring-soft: rgba(56, 189, 248, 0.08);
+      --ring-strong: rgba(56, 189, 248, 0.22);
     }
     .val-field.is-error {
       border: 2px solid #EF4444 !important;
@@ -1347,14 +1362,30 @@
       align-items: center;
     }
 
-    /* ===== PRZYCISK ZAPISU NA DOLE LISTY (WIDOCZNY RÓWNIEŻ PRZY OTWARTEJ KLAWIATURZE) ===== */
-    .entry-save-wrap {
-      margin-top: 12px;
-      padding: 2px 0 4px;
+    /* ===== PASEK ZAPISU (NAD KLAWIATURĄ TYLKO NA OSTATNIEJ POZYCJI DO WPISANIA, LUB GDY KLAWIATURA SCHOWANA) ===== */
+    @keyframes saveBarReveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .entry-save-bar {
+      flex: 0 0 auto;
+      background: rgba(11, 14, 20, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--hairline);
+      padding: 9px 13px calc(env(safe-area-inset-bottom, 0px) + 10px);
+      z-index: 35;
+    }
+    body.mode-service .entry-save-bar { display: none; }
+    body.kbd-open:not(.on-last-field) .entry-save-bar { display: none; }
+    body.kbd-open.on-last-field .entry-save-bar {
+      display: block;
+      padding: 8px 13px 8px;
+      animation: saveBarReveal 0.16s ease-out;
     }
     .cta-btn {
       width: 100%;
-      height: 52px;
+      height: 50px;
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 14px;
       background: var(--cta-grad);
@@ -1560,6 +1591,11 @@
       <main class="entry-scroll" id="entryScroll">
         <div id="entryRoot"></div>
       </main>
+
+      <!-- Pasek zapisu: chowa się przy wpisywaniu wcześniejszych pól; wyskakuje nad klawiaturą dopiero na ostatniej pozycji -->
+      <footer class="entry-save-bar" id="entrySaveBar">
+        <button type="button" class="cta-btn" id="saveBtn">Zapisz odczyt i następny</button>
+      </footer>
 
       <!-- KLAWIATURA BANKOWA 3x4: CZYSTA GÓRA · LEWO: SCHOWAJ ⌄ · ŚRODEK: 0 · PRAWO: KASUJ ⌫ -->
       <section class="custom-kbd" id="customKbd" aria-label="Klawiatura numeryczna">
@@ -2155,9 +2191,9 @@
             '</div>';
           }
 
-          var qtyHeaderHtml = isStart
-            ? '<span class="pf-lbl">' + qtyLabel + '</span>'
-            : '<div class="pf-lbl-row"><span class="pf-lbl">' + qtyLabel + '</span><span class="pf-start-tag">Start: ' + fmtNum(sVal) + '</span></div>';
+          var startBadgeHtml = isStart
+            ? ""
+            : '<span class="start-info-pill">Stan początkowy: <strong>' + fmtNum(sVal) + '</strong></span>';
 
           html += '<div class="prize-item">' +
             '<div class="prize-top">' +
@@ -2167,6 +2203,7 @@
                   '<div class="row-sub">' + esc(p.desc) + '</div>' +
                 '</div>' +
               '</div>' +
+              startBadgeHtml +
             '</div>' +
             '<div class="prize-fields-grid' + (isStart ? "" : " is-end") + '">' +
               '<div class="pf-col" data-col-bind="' + valBind + '">' +
@@ -2175,7 +2212,7 @@
               '</div>' +
               midPillHtml +
               '<div class="pf-col" data-col-bind="' + qtyBind + '">' +
-                qtyHeaderHtml +
+                '<span class="pf-lbl">' + qtyLabel + '</span>' +
                 buildValField({ cls: "val-field--prize", bind: qtyBind, suffix: "szt.", value: isStart ? p.start : p.left }) +
               '</div>' +
             '</div>' +
@@ -2204,6 +2241,9 @@
           } else {
             var bCls = !bnHasTyped ? "is-idle" : (bnSpent < 0 ? "is-err" : (bnSpent > 0 ? "is-lit-bn" : "is-ok"));
             html += '<div class="bn-end-wrap" data-row-bind="' + bnBind + '">' +
+              '<div class="bn-start-row">' +
+                '<span class="start-info-pill start-info-pill--bn">Stan początkowy: <strong>' + fmtNum(bnS) + ' zł</strong></span>' +
+              '</div>' +
               '<div class="bn-end-grid">' +
                 '<div class="row-left">' + iconHtml("banknot") +
                   '<div class="row-text">' +
@@ -2216,7 +2256,7 @@
                   '<span class="pmp-cost" data-bndiff-val="1">' + fmtNum(bnSpent) + ' zł</span>' +
                 '</div>' +
                 '<div class="pf-col" data-col-bind="' + bnBind + '">' +
-                  '<div class="pf-lbl-row"><span class="pf-lbl">Zostało</span><span class="pf-start-tag pf-start-tag--bn">Start: ' + fmtNum(bnS) + '</span></div>' +
+                  '<span class="pf-lbl">Zostało</span>' +
                   buildValField({ cls: "val-field--bn", bind: bnBind, decimal: true, suffix: "zł", value: m.bnLeft }) +
                 '</div>' +
               '</div>' +
@@ -2482,7 +2522,29 @@
         setT("sumHalf", fmtPln(half));
       }
 
+      // Ostatnia główna pozycja do wpisania w danym automacie (np. w Winner Time: Banknoty; bez banknotów: ostatnia nagroda; bez nagród: ostatni licznik)
+      function getLastEntryBind(m) {
+        if (!m || state.mode === "service") return null;
+        var isStart = state.mode === "start";
+        if (m.hasBanknotes) {
+          return "bn:" + (isStart ? "bnStart" : "bnLeft");
+        }
+        if (m.prizes.length > 0) {
+          return "pr:" + (m.prizes.length - 1) + ":" + (isStart ? "start" : "left");
+        }
+        if (m.stations.length > 0) {
+          var lastS = m.stations.length - 1;
+          var hasPrC = m.hasPrizeCounter && m.prizes.length > 0;
+          var prop = hasPrC
+            ? (isStart ? "elecPrizeStart" : "elecPrizeEnd")
+            : (isStart ? "elecCashStart" : "elecCashEnd");
+          return "st:" + lastS + ":" + prop;
+        }
+        return null;
+      }
+
       function syncActiveFieldVisual() {
+        var m = MACHINES[state.machineIdx];
         var fields = Array.from(document.querySelectorAll("#entryRoot .val-field"));
         var activeEl = null;
 
@@ -2511,7 +2573,11 @@
           }
         });
 
+        var lastBind = getLastEntryBind(m);
+        var isOnLast = Boolean(activeEl && lastBind && state.activeBind === lastBind);
+
         document.body.classList.toggle("kbd-open", !!activeEl);
+        document.body.classList.toggle("on-last-field", isOnLast);
         var kbdEl = document.getElementById("customKbd");
         if (kbdEl) {
           kbdEl.classList.toggle("is-decimal", Boolean(activeEl && activeEl.getAttribute("data-decimal") === "1"));
@@ -2522,41 +2588,24 @@
         if (!el) return;
         var scroller = document.getElementById("entryScroll");
         if (!scroller) return;
+        var m = MACHINES[state.machineIdx];
+        var lastBind = getLastEntryBind(m);
+        var isLastField = Boolean(lastBind && el.getAttribute("data-bind") === lastBind);
+
         requestAnimationFrame(function () {
           requestAnimationFrame(function () {
             var box = el.closest(".ti-row, .prize-item, .bn-end-wrap, .split-half, .lcm-card") || el;
             var sRect = scroller.getBoundingClientRect();
             var bRect = box.getBoundingClientRect();
 
-            // Gdy wchodzimy w ostatnią pozycję listy -> podnieś lekko widok i odsłoń przycisk Zapisz nad klawiaturą
-            var fields = Array.from(document.querySelectorAll("#entryRoot .val-field"));
-            var idx = fields.indexOf(el);
-            var saveWrap = document.getElementById("inlineSaveWrap");
-            var isLastSection = false;
-            if (saveWrap && idx >= 0) {
-              var lastField = fields[fields.length - 1];
-              var lastBox = lastField ? (lastField.closest(".ti-row, .prize-item, .bn-end-wrap, .split-half, .lcm-card") || lastField) : null;
-              if (idx === fields.length - 1 || (lastBox && box === lastBox)) {
-                isLastSection = true;
-              }
-            }
-
-            if (isLastSection && saveWrap) {
-              var svRect = saveWrap.getBoundingClientRect();
-              var span = svRect.bottom - bRect.top;
-              var padBottom = 10;
-              if (span <= sRect.height - 16) {
-                var needed = (svRect.bottom + padBottom) - sRect.bottom;
-                if (needed > 2) {
-                  scroller.scrollBy({ top: needed, behavior: "smooth" });
-                } else if (bRect.top < sRect.top + 8) {
-                  scroller.scrollBy({ top: bRect.top - (sRect.top + 10), behavior: "smooth" });
-                }
-              } else {
-                var topDelta = bRect.top - (sRect.top + 10);
-                if (Math.abs(topDelta) > 12) {
-                  scroller.scrollBy({ top: topDelta, behavior: "smooth" });
-                }
+            if (isLastField) {
+              // Podnieś ostatnią pozycję lekko nad przycisk Zapisz, żeby była w pełni widoczna z odstępem
+              var desiredBottom = sRect.bottom - 16;
+              var needed = bRect.bottom - desiredBottom;
+              if (needed > 2) {
+                scroller.scrollBy({ top: needed, behavior: "smooth" });
+              } else if (bRect.top < sRect.top + 8) {
+                scroller.scrollBy({ top: bRect.top - (sRect.top + 10), behavior: "smooth" });
               }
               return;
             }
@@ -2649,9 +2698,12 @@
 
         // Na górze NA STAŁE tylko nazwa automatu
         document.getElementById("entryMachineTitle").textContent = m.name;
-        var saveLabel = isStart
-          ? "Zapisz stan początkowy i następny"
-          : "Zapisz odczyt i następny";
+        var saveBtnEl = document.getElementById("saveBtn");
+        if (saveBtnEl) {
+          saveBtnEl.textContent = isStart
+            ? "Zapisz stan początkowy i następny"
+            : "Zapisz odczyt i następny";
+        }
 
         var html = "";
         if (isSvc) {
@@ -2673,21 +2725,9 @@
           html += renderPhysicalPrizes(m);
           html += renderServiceAndRefunds(m);
           html += renderLiveSummary(m);
-          html += '<div class="entry-save-wrap" id="inlineSaveWrap">' +
-            '<button type="button" class="cta-btn" id="inlineSaveBtn">' + saveLabel + '</button>' +
-          '</div>';
         }
 
         document.getElementById("entryRoot").innerHTML = html;
-
-        var inlineSaveBtn = document.getElementById("inlineSaveBtn");
-        if (inlineSaveBtn) {
-          inlineSaveBtn.addEventListener("click", function (ev) {
-            ev.stopPropagation();
-            playClick(225);
-            saveAndNextMachine();
-          });
-        }
 
         // Podpięcie pól liczbowych
         document.querySelectorAll("#entryRoot .val-field").forEach(function (fld) {
@@ -2828,6 +2868,12 @@
           if (state.sound) playClick(195);
           renderSelectScreen();
         });
+      });
+
+      document.getElementById("saveBtn").addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        playClick(225);
+        saveAndNextMachine();
       });
 
       // Klawiatura: 0 (krótkie = 0, przytrzymanie na polu groszowym = ,), Backspace (przytrzymanie = ciągłe kasowanie), reszta natychmiast
