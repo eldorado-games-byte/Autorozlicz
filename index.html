@@ -168,64 +168,108 @@
     }
 
     /* =========================================================================
-       EKRAN 1: SIATKA 3-KOLUMNOWA + 4 KOLORY STATUSU + STAŁY DOLNY DOCK TRYBÓW
+       EKRAN 1: METALICZNE GÓRNE MENU (APPLE TITANIUM + BLUE GLOW) + 3 STATUSY
        ========================================================================= */
     .select-header {
       flex: 0 0 auto;
-      padding: calc(env(safe-area-inset-top, 0px) + 10px) 12px 9px;
-      border-bottom: 1px solid var(--hairline);
-      background: linear-gradient(180deg, rgba(38, 149, 219, 0.10) 0%, rgba(11, 14, 20, 0) 100%);
+      padding: calc(env(safe-area-inset-top, 0px) + 10px) 12px 10px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+      background:
+        radial-gradient(120% 90% at 50% -20%, rgba(14, 165, 233, 0.18) 0%, rgba(11, 14, 20, 0) 70%),
+        linear-gradient(180deg, #0E1420 0%, #0B0E14 100%);
       z-index: 25;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
     }
+
     .brand-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      padding: 0 1px;
     }
     .brand-title {
       margin: 0;
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 800;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.03em;
+      background: linear-gradient(180deg, #FFFFFF 0%, #D8E4F5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
     .header-actions {
       display: flex;
       align-items: center;
       gap: 7px;
     }
-    .point-pill {
-      font-size: 11px;
-      font-weight: 700;
-      color: #7DD3FC;
-      background: rgba(38, 149, 219, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      padding: 4px 10px;
+
+    /* Metaliczny iPhonowski przycisk Dźwięk: WŁ / WYŁ */
+    .sound-pill {
+      height: 31px;
+      padding: 0 11px;
       border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-bottom-color: rgba(56, 189, 248, 0.44);
+      background: linear-gradient(180deg, #1B2538 0%, #111827 68%, #102038 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 3px 10px rgba(0, 0, 0, 0.35);
+      color: #E2E8F0;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
       white-space: nowrap;
+      transition: transform 0.09s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
+    .sound-pill:active { transform: scale(0.95); }
+    .sound-pill .snd-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38BDF8;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.90);
+      flex: 0 0 7px;
+      transition: background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .sound-pill.is-off {
+      border-bottom-color: rgba(148, 163, 184, 0.20);
+      background: linear-gradient(180deg, #161C29 0%, #10141F 100%);
+      color: #94A3B8;
+    }
+    .sound-pill.is-off .snd-dot {
+      background: #64748B;
+      box-shadow: none;
+    }
+
     .gear-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.05);
+      width: 31px;
+      height: 31px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-bottom-color: rgba(56, 189, 248, 0.36);
+      background: linear-gradient(180deg, #1B2538 0%, #111827 72%, #101E34 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 3px 10px rgba(0, 0, 0, 0.30);
       color: #CBD5E1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      transition: transform 0.09s ease, background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     }
     .gear-btn:active { transform: scale(0.94); }
     .gear-btn.is-open {
-      background: rgba(56, 189, 248, 0.18);
-      border-color: rgba(56, 189, 248, 0.45);
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.30) 0%, rgba(12, 74, 110, 0.35) 100%);
+      border-color: rgba(56, 189, 248, 0.65);
       color: #FFFFFF;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
     .gear-btn svg {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       stroke: currentColor;
       stroke-width: 2;
       fill: none;
@@ -233,44 +277,158 @@
       stroke-linejoin: round;
     }
 
-    /* Pasek 4 statusów (legenda + filtr jednym kliknięciem) */
-    .status-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 5px;
-      margin-top: 9px;
+    /* Metaliczna karta wyboru punktu z niebieską poświatą na dolnej krawędzi (styl iPhone) */
+    .point-hero-btn {
+      position: relative;
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 15px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-bottom: 1.5px solid rgba(56, 189, 248, 0.78);
+      background:
+        radial-gradient(85% 95% at 50% 118%, rgba(14, 165, 233, 0.24) 0%, rgba(15, 23, 42, 0) 68%),
+        linear-gradient(180deg, #172133 0%, #101726 70%, #0E1B30 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 -1px 5px rgba(56, 189, 248, 0.18),
+        0 8px 20px -10px rgba(14, 165, 233, 0.55);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.09s ease, filter 0.14s ease, border-color 0.15s ease;
     }
-    .st-chip {
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      background: rgba(255, 255, 255, 0.03);
-      border-radius: 10px;
-      padding: 5px 4px;
+    .point-hero-btn:active { transform: scale(0.985); filter: brightness(1.06); }
+    .ph-left {
+      min-width: 0;
       display: flex;
       flex-direction: column;
+      gap: 2px;
+    }
+    .ph-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      line-height: 1.18;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ph-date {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #94A3B8;
+      font-variant-numeric: tabular-nums;
+    }
+    .ph-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+    .ph-share-pill {
+      padding: 3.5px 10px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.22) 0%, rgba(2, 132, 199, 0.14) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.60);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      color: #7DD3FC;
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.01em;
+    }
+    .ph-chev {
+      width: 15px;
+      height: 15px;
+      stroke: #94A3B8;
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Dwa metaliczne iPhonowskie przyciski akcji: Edytuj | + Automat */
+    .top-action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .metal-btn {
+      position: relative;
+      height: 41px;
+      padding: 0 12px;
+      border-radius: 13px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-bottom: 1.5px solid rgba(56, 189, 248, 0.52);
+      background:
+        radial-gradient(90% 100% at 50% 120%, rgba(56, 189, 248, 0.18) 0%, rgba(17, 24, 39, 0) 68%),
+        linear-gradient(180deg, #1B2537 0%, #111827 72%, #102036 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 -1px 4px rgba(56, 189, 248, 0.14),
+        0 5px 14px -6px rgba(14, 165, 233, 0.35);
+      color: #F8FAFC;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 7px;
       cursor: pointer;
+      transition: transform 0.09s ease, filter 0.14s ease, border-color 0.14s ease;
+    }
+    .metal-btn:active { transform: scale(0.97); filter: brightness(1.08); }
+    .metal-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: #BAE6FD;
+      stroke-width: 2.1;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: 0 0 15px;
+    }
+
+    /* Kompaktowy, metaliczny pasek 3 statusów (Do spisania · Do odczytu · Odczyt ✓) */
+    .status-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .st-chip {
+      height: 31px;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.018) 100%);
+      border-radius: 10px;
+      padding: 0 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
       transition: transform 0.08s ease, background 0.14s ease, border-color 0.14s ease;
     }
     .st-chip:active { transform: scale(0.96); }
-    .st-chip-top {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 12px;
+    .st-chip-cnt {
+      font-size: 11.5px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       color: #F8FAFC;
     }
     .st-chip-lbl {
-      font-size: 9.5px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 100%;
     }
     .st-dot {
       width: 7px;
@@ -278,22 +436,30 @@
       border-radius: 50%;
       flex: 0 0 7px;
     }
-    .st-dot--to_init  { background: #64748B; }
-    .st-dot--init_done { background: #38BDF8; box-shadow: 0 0 6px rgba(56, 189, 248, 0.7); }
-    .st-dot--to_read  { background: #F59E0B; box-shadow: 0 0 6px rgba(245, 158, 11, 0.75); }
-    .st-dot--read_done { background: #10B981; box-shadow: 0 0 6px rgba(16, 185, 129, 0.75); }
+    .st-dot--to_init   { background: #64748B; }
+    .st-dot--to_read   { background: #38BDF8; box-shadow: 0 0 7px rgba(56, 189, 248, 0.8); }
+    .st-dot--read_done { background: #10B981; box-shadow: 0 0 7px rgba(16, 185, 129, 0.8); }
 
-    .st-chip.is-filter-on[data-filter="to_init"]  { background: rgba(100, 116, 139, 0.24); border-color: #94A3B8; }
-    .st-chip.is-filter-on[data-filter="init_done"] { background: rgba(56, 189, 248, 0.20); border-color: #38BDF8; }
-    .st-chip.is-filter-on[data-filter="to_read"]  { background: rgba(245, 158, 11, 0.20); border-color: #F59E0B; }
-    .st-chip.is-filter-on[data-filter="read_done"] { background: rgba(16, 185, 129, 0.20); border-color: #10B981; }
+    .st-chip.is-filter-on[data-filter="to_init"] {
+      background: rgba(100, 116, 139, 0.24);
+      border-color: #94A3B8;
+    }
+    .st-chip.is-filter-on[data-filter="to_read"] {
+      background: rgba(56, 189, 248, 0.20);
+      border-color: #38BDF8;
+    }
+    .st-chip.is-filter-on[data-filter="read_done"] {
+      background: rgba(16, 185, 129, 0.20);
+      border-color: #10B981;
+    }
+    .st-chip.is-filter-on .st-chip-lbl { color: #FFFFFF; }
 
-    /* Rozwijany panel ustawień pod nagłówkiem */
+    /* Rozwijany panel ustawień pod ikoną koła zębatego */
     .pref-drawer {
       flex: 0 0 auto;
       padding: 10px 12px;
-      background: #0F141F;
-      border-bottom: 1px solid var(--hairline);
+      background: #0F1522;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.16);
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -335,8 +501,8 @@
       white-space: nowrap;
     }
     .seg button.is-on {
-      background: rgba(255, 255, 255, 0.11);
-      border-color: rgba(255, 255, 255, 0.16);
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.36);
       color: #F8FAFC;
     }
     .drawer-actions {
@@ -348,25 +514,25 @@
     .drawer-act-btn {
       height: 34px;
       border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: #172033;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: linear-gradient(180deg, #1A2334 0%, #121826 100%);
       color: #E2E8F0;
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
     .drawer-act-btn:active { transform: scale(0.97); }
-    .drawer-act-btn--amber {
-      background: rgba(245, 158, 11, 0.16);
-      border-color: rgba(251, 191, 36, 0.42);
-      color: #FDE68A;
+    .drawer-act-btn--sky {
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.22) 0%, rgba(12, 74, 110, 0.28) 100%);
+      border-color: rgba(56, 189, 248, 0.44);
+      color: #BAE6FD;
     }
 
     .select-scroll {
       flex: 1 1 auto;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 10px 10px 14px;
+      padding: 9px 10px 14px;
     }
 
     .step-row {
@@ -374,7 +540,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin: 0 2px 8px;
+      margin: 0 2px 7px;
     }
     .step-kicker {
       font-size: 10.5px;
@@ -383,6 +549,209 @@
       text-transform: uppercase;
       color: var(--dim);
     }
+
+    /* ===== IPHONOWSKIE OKNA MODALNE (PUNKT / EDYTUJ AUTOMAT / DODAJ AUTOMAT) ===== */
+    .ios-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 13, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 80;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 10px;
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+    }
+    .ios-sheet-backdrop.hidden { display: none !important; }
+    .ios-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 22px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-top-color: rgba(125, 211, 252, 0.42);
+      background:
+        radial-gradient(120% 70% at 50% -15%, rgba(14, 165, 233, 0.16) 0%, rgba(15, 21, 34, 0) 62%),
+        linear-gradient(180deg, #131B2B 0%, #0D121D 100%);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      padding: 12px 14px 15px;
+    }
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.32);
+      margin: 0 auto 10px;
+    }
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .sheet-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+    .sheet-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+      color: #CBD5E1;
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .sheet-close:active { transform: scale(0.92); }
+    .sheet-sec-lbl {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin: 10px 2px 6px;
+    }
+    .sheet-sec-lbl:first-of-type { margin-top: 2px; }
+    .sheet-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .sheet-field label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #CBD5E1;
+      padding-left: 2px;
+    }
+    .sheet-input,
+    .sheet-select {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: #080C14;
+      color: #F8FAFC;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .sheet-input:focus,
+    .sheet-select:focus {
+      border-color: #38BDF8;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22);
+    }
+    .sheet-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .sheet-spec-note {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #7DD3FC;
+      background: rgba(14, 165, 233, 0.10);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 10px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+    }
+    .pt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 11px;
+    }
+    .pt-item {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: linear-gradient(180deg, #161F30 0%, #101624 100%);
+      color: #F8FAFC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .pt-item.is-active {
+      border-color: rgba(56, 189, 248, 0.72);
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.22) 0%, #101C30 100%);
+      box-shadow: 0 0 14px rgba(14, 165, 233, 0.20);
+    }
+    .pt-item-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .pt-item-meta {
+      font-size: 11px;
+      font-weight: 600;
+      color: #94A3B8;
+      margin-top: 2px;
+    }
+    .sheet-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .sheet-actions--2 {
+      grid-template-columns: 1fr 1fr;
+    }
+    .sheet-btn-primary {
+      height: 46px;
+      border-radius: 13px;
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      background: linear-gradient(180deg, #38BDF8 0%, #0284C7 62%, #0369A1 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 8px 20px rgba(2, 132, 199, 0.34);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .sheet-btn-primary:active { transform: scale(0.98); }
+    .sheet-btn-danger {
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid rgba(248, 113, 113, 0.38);
+      background: linear-gradient(180deg, rgba(153, 27, 27, 0.42) 0%, rgba(127, 29, 29, 0.34) 100%);
+      color: #FCA5A5;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sheet-btn-danger:active { transform: scale(0.98); }
+    .sheet-btn-danger.is-confirm {
+      background: linear-gradient(180deg, #DC2626 0%, #991B1B 100%);
+      border-color: #FCA5A5;
+      color: #FFFFFF;
+    }
+    .sheet-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      margin: 12px 0;
+    }
+
     /* ===== SIATKA 2 KOLUMNY OBOK SIEBIE (SPOKOJNY, CZYTELNY UKŁAD) + 4 KOLORY STATUSÓW ===== */
     .machine-grid {
       display: grid;
@@ -425,21 +794,14 @@
     }
     .machine-tile.st-to_init::before { background: #475569; }
 
-    /* Status 2: SPISANY START (błękitny / Crystal Sky) */
-    .machine-tile.st-init_done {
-      border-color: rgba(56, 189, 248, 0.40);
+    /* Status 2: DO ODCZYTU (spisany start, gotowy do zbiórki — spokojny błękit) */
+    .machine-tile.st-to_read {
+      border-color: rgba(56, 189, 248, 0.42);
       background: linear-gradient(180deg, rgba(14, 165, 233, 0.16) 0%, #101929 100%);
     }
-    .machine-tile.st-init_done::before { background: linear-gradient(90deg, #38BDF8, #0EA5E9); }
+    .machine-tile.st-to_read::before { background: linear-gradient(90deg, #38BDF8, #0EA5E9); }
 
-    /* Status 3: DO ODCZYTU (bursztynowy / pomarańczowy — wyraźnie zwraca uwagę) */
-    .machine-tile.st-to_read {
-      border-color: rgba(245, 158, 11, 0.50);
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.18) 0%, #1B1710 100%);
-    }
-    .machine-tile.st-to_read::before { background: linear-gradient(90deg, #FBBF24, #F59E0B); }
-
-    /* Status 4: ODCZYTANY (szmaragdowo-zielony — załatwiony ✓) */
+    /* Status 3: ODCZYT ✓ (spisany w bieżącej zbiórce — szmaragdowa zieleń) */
     .machine-tile.st-read_done {
       border-color: rgba(16, 185, 129, 0.46);
       background: linear-gradient(180deg, rgba(16, 185, 129, 0.17) 0%, #0D1C17 100%);
@@ -501,13 +863,9 @@
       background: rgba(100, 116, 139, 0.16);
       color: #94A3B8;
     }
-    .mt-badge--init_done {
+    .mt-badge--to_read {
       background: rgba(56, 189, 248, 0.18);
       color: #7DD3FC;
-    }
-    .mt-badge--to_read {
-      background: rgba(245, 158, 11, 0.22);
-      color: #FCD34D;
     }
     .mt-badge--read_done {
       background: rgba(16, 185, 129, 0.22);
@@ -1818,14 +2176,18 @@
 
   <div class="app-frame">
     <!-- ===================================================================
-         EKRAN 1: SIATKA 3-KOLUMNOWA + 4 STATUSY + STAŁY DOLNY DOCK TRYBÓW
+         EKRAN 1: METALICZNE GÓRNE MENU (APPLE TITANIUM + BLUE GLOW) + 3 STATUSY
          =================================================================== -->
     <section class="screen screen--select" id="screenSelect">
       <header class="select-header">
+        <!-- Wiersz 1: Lucky Cash + metaliczny Dźwięk: WŁ + ustawienia -->
         <div class="brand-row">
           <h1 class="brand-title">Lucky Cash</h1>
           <div class="header-actions">
-            <span class="point-pill">Kino Kołobrzeg</span>
+            <button type="button" class="sound-pill" id="headerSoundBtn" aria-label="Przełącz dźwięk">
+              <span class="snd-dot" aria-hidden="true"></span>
+              <span id="headerSoundTxt">Dźwięk: WŁ</span>
+            </button>
             <button type="button" class="gear-btn" id="togglePrefsBtn" aria-label="Ustawienia widoku">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="3"></circle>
@@ -1835,22 +2197,53 @@
           </div>
         </div>
 
-        <!-- 4 statusy kolorystyczne (kliknięcie filtruje siatkę; drugie kliknięcie pokazuje wszystko) -->
+        <!-- Wiersz 2: Metaliczna karta punktu z niebieską poświatą (Kino Kołobrzeg · Data · 100% ▾) -->
+        <button type="button" class="point-hero-btn" id="pointSelectorBtn" aria-label="Wybierz punkt i datę">
+          <div class="ph-left">
+            <span class="ph-name" id="heroPointName">Kino Kołobrzeg</span>
+            <span class="ph-date" id="heroEntryDate">12 gru 2026</span>
+          </div>
+          <div class="ph-right">
+            <span class="ph-share-pill" id="heroPointShare">100%</span>
+            <svg class="ph-chev" viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </button>
+
+        <!-- Wiersz 3: Metaliczne iPhonowskie przyciski Edytuj | + Automat -->
+        <div class="top-action-row">
+          <button type="button" class="metal-btn" id="openEditMachineBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+            <span>Edytuj</span>
+          </button>
+          <button type="button" class="metal-btn" id="openAddMachineBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Automat</span>
+          </button>
+        </div>
+
+        <!-- Wiersz 4: 3 spokojne statusy (kliknięcie filtruje; drugie kliknięcie pokazuje wszystko) -->
         <div class="status-strip" id="statusStrip">
           <button type="button" class="st-chip" data-filter="to_init">
-            <span class="st-chip-top"><span class="st-dot st-dot--to_init"></span><span id="cntToInit">0</span></span>
+            <span class="st-dot st-dot--to_init"></span>
+            <span class="st-chip-cnt" id="cntToInit">0</span>
             <span class="st-chip-lbl">Do spisania</span>
           </button>
-          <button type="button" class="st-chip" data-filter="init_done">
-            <span class="st-chip-top"><span class="st-dot st-dot--init_done"></span><span id="cntInitDone">0</span></span>
-            <span class="st-chip-lbl">Start OK</span>
-          </button>
           <button type="button" class="st-chip" data-filter="to_read">
-            <span class="st-chip-top"><span class="st-dot st-dot--to_read"></span><span id="cntToRead">0</span></span>
+            <span class="st-dot st-dot--to_read"></span>
+            <span class="st-chip-cnt" id="cntToRead">0</span>
             <span class="st-chip-lbl">Do odczytu</span>
           </button>
           <button type="button" class="st-chip" data-filter="read_done">
-            <span class="st-chip-top"><span class="st-dot st-dot--read_done"></span><span id="cntReadDone">0</span></span>
+            <span class="st-dot st-dot--read_done"></span>
+            <span class="st-chip-cnt" id="cntReadDone">0</span>
             <span class="st-chip-lbl">Odczyt ✓</span>
           </button>
         </div>
@@ -1866,15 +2259,8 @@
             <button type="button" data-view="split">Dzielone</button>
           </div>
         </div>
-        <div class="pref-row">
-          <span class="pref-lbl">Dźwięk</span>
-          <div class="seg" id="segSound">
-            <button type="button" data-snd="1">Włączony</button>
-            <button type="button" data-snd="0">Wyłączony</button>
-          </div>
-        </div>
         <div class="drawer-actions">
-          <button type="button" class="drawer-act-btn drawer-act-btn--amber" id="startRoundBtn">Rozpocznij odczyt</button>
+          <button type="button" class="drawer-act-btn drawer-act-btn--sky" id="closePeriodBtn">Nowy okres (odczyt)</button>
           <button type="button" class="drawer-act-btn" id="resetStatusesBtn">Resetuj statusy</button>
         </div>
       </div>
@@ -1995,6 +2381,148 @@
         </div>
       </section>
     </section>
+
+    <!-- ===================================================================
+         OKNO MODALNE 1: WYBÓR PUNKTU, DATY I DODAWANIE PUNKTU
+         =================================================================== -->
+    <div class="ios-sheet-backdrop hidden" id="sheetPoint" aria-hidden="true">
+      <div class="ios-sheet" role="dialog" aria-modal="true" aria-label="Wybierz punkt">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <h3 class="sheet-title">Punkt i data rozliczenia</h3>
+          <button type="button" class="sheet-close" data-close-sheet="sheetPoint" aria-label="Zamknij">✕</button>
+        </div>
+
+        <div class="sheet-sec-lbl">Wybierz punkt</div>
+        <div class="pt-list" id="pointListContainer"></div>
+
+        <div class="sheet-row-2">
+          <div class="sheet-field">
+            <label for="entryYearSelect">Rok rozliczenia</label>
+            <select id="entryYearSelect" class="sheet-select">
+              <option value="2025">2025</option>
+              <option value="2026" selected>2026</option>
+              <option value="2027">2027</option>
+            </select>
+          </div>
+          <div class="sheet-field">
+            <label for="entryDateInput">Data wpisu</label>
+            <input type="date" id="entryDateInput" class="sheet-input">
+          </div>
+        </div>
+
+        <div class="sheet-divider"></div>
+        <div class="sheet-sec-lbl">Dodaj nowy punkt</div>
+        <div class="sheet-field">
+          <label for="newPointNameInput">Nazwa punktu</label>
+          <input type="text" id="newPointNameInput" class="sheet-input" placeholder="np. Władysławowo">
+        </div>
+        <div class="sheet-field">
+          <label>Układ rozliczenia</label>
+          <div class="seg" id="newPointShareSeg">
+            <button type="button" data-share="100" class="is-on">100% El Dorado</button>
+            <button type="button" data-share="50">50 / 50</button>
+          </div>
+        </div>
+
+        <div class="sheet-actions sheet-actions--2">
+          <button type="button" class="sheet-btn-primary" id="confirmAddPointBtn">+ Dodaj punkt</button>
+          <button type="button" class="sheet-btn-danger" id="deleteActivePointBtn">Usuń bieżący</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         OKNO MODALNE 2: EDYTUJ ZAZNACZONY AUTOMAT
+         =================================================================== -->
+    <div class="ios-sheet-backdrop hidden" id="sheetEditMachine" aria-hidden="true">
+      <div class="ios-sheet" role="dialog" aria-modal="true" aria-label="Edytuj automat">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <h3 class="sheet-title">Edytuj automat</h3>
+          <button type="button" class="sheet-close" data-close-sheet="sheetEditMachine" aria-label="Zamknij">✕</button>
+        </div>
+
+        <div class="sheet-spec-note" id="editMachineModelNote">Model: Winner Time</div>
+
+        <div class="sheet-field">
+          <label for="editMachineNameInput">Nazwa wyświetlana</label>
+          <input type="text" id="editMachineNameInput" class="sheet-input" placeholder="np. Winner Time">
+        </div>
+
+        <div class="sheet-row-2">
+          <div class="sheet-field">
+            <label for="editMachineSnInput">Numer seryjny (SN)</label>
+            <input type="text" id="editMachineSnInput" class="sheet-input" placeholder="np. WT-01">
+          </div>
+          <div class="sheet-field">
+            <label for="editMachineMultInput">Mnożnik licznika</label>
+            <input type="number" id="editMachineMultInput" class="sheet-input" min="1" max="100" step="1" value="1">
+          </div>
+        </div>
+
+        <div class="sheet-field">
+          <label>Płatność kartą (Nayax)</label>
+          <div class="seg" id="editCardInCounterSeg">
+            <button type="button" data-cic="1">✓ W liczniku</button>
+            <button type="button" data-cic="0">✕ Poza licznikiem</button>
+          </div>
+        </div>
+
+        <div class="sheet-actions">
+          <button type="button" class="sheet-btn-primary" id="saveEditMachineBtn">Zapisz zmiany</button>
+          <button type="button" class="sheet-btn-danger" id="deleteMachineBtn">Usuń automat z punktu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         OKNO MODALNE 3: DODAJ NOWY AUTOMAT DO PUNKTU
+         =================================================================== -->
+    <div class="ios-sheet-backdrop hidden" id="sheetAddMachine" aria-hidden="true">
+      <div class="ios-sheet" role="dialog" aria-modal="true" aria-label="Dodaj automat">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <h3 class="sheet-title">Dodaj automat</h3>
+          <button type="button" class="sheet-close" data-close-sheet="sheetAddMachine" aria-label="Zamknij">✕</button>
+        </div>
+
+        <div class="sheet-field">
+          <label for="addMachineModelSelect">Model automatu (23 wzorce)</label>
+          <select id="addMachineModelSelect" class="sheet-select"></select>
+        </div>
+
+        <div class="sheet-spec-note" id="addMachineSpecNote">Nagrody: 5 · Banknoty: Tak</div>
+
+        <div class="sheet-field">
+          <label for="addMachineNameInput">Nazwa wyświetlana</label>
+          <input type="text" id="addMachineNameInput" class="sheet-input" placeholder="Nazwa automatu">
+        </div>
+
+        <div class="sheet-row-2">
+          <div class="sheet-field">
+            <label for="addMachineSnInput">Numer seryjny (SN)</label>
+            <input type="text" id="addMachineSnInput" class="sheet-input" placeholder="np. WT-02">
+          </div>
+          <div class="sheet-field">
+            <label for="addMachineMultInput">Mnożnik licznika</label>
+            <input type="number" id="addMachineMultInput" class="sheet-input" min="1" max="100" step="1" value="1">
+          </div>
+        </div>
+
+        <div class="sheet-field">
+          <label>Płatność kartą (Nayax)</label>
+          <div class="seg" id="addCardInCounterSeg">
+            <button type="button" data-cic="1">✓ W liczniku</button>
+            <button type="button" data-cic="0">✕ Poza licznikiem</button>
+          </div>
+        </div>
+
+        <div class="sheet-actions">
+          <button type="button" class="sheet-btn-primary" id="confirmAddMachineBtn">+ Dodaj do punktu</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -2048,55 +2576,28 @@
         "duzalapka1": [0.9661, 1.62, 1.67]
       };
 
-      // Domyślna lista automatów przypisana do punktu Kino Kołobrzeg (100% El Dorado): 19 urządzeń (12 modeli)
-      var KOLOBRZEG_DEFAULT_FLEET = [
-        { model: "Winner Time",       count: 1 },
-        { model: "Spin Win",          count: 1 },
-        { model: "Lucky Star",        count: 1 },
-        { model: "Sky Carnival",      count: 1 },
-        { model: "Treasure Alliance", count: 1 },
-        { model: "Hello Kitty łapka", count: 1 },
-        { model: "Super Shop",        count: 1 },
-        { model: "Lucky 7",           count: 1 },
-        { model: "Teddy2Go",          count: 2 },
-        { model: "Cymbergaj",         count: 4 },
-        { model: "Cymbergaj mały",    count: 1 },
-        { model: "Bujak",             count: 4 }
-      ];
-
-      // Przykładowe statusy startowe na podglądzie 4 kolorów (nr 1 Winner Time czysty "Do spisania"; wszystkie liczniki = 0)
-      var DEMO_INIT_STATUS = {
-        1: "init_done",
-        2: "to_read",
-        3: "read_done",
-        4: "to_read",
-        5: "init_done",
-        8: "read_done",
-        10: "to_read"
-      };
+      // 3 czyste, logiczne statusy: Do spisania (grafit) · Do odczytu (niebieski) · Odczyt ✓ (zielony)
       var STATUS_META = {
-        to_init:   { short: "Do spisania", full: "Do spisania",   dot: "○" },
-        init_done: { short: "Start OK",    full: "Spisany start", dot: "●" },
-        to_read:   { short: "Do odczytu",  full: "Do odczytu",    dot: "●" },
-        read_done: { short: "Odczyt ✓",    full: "Odczytany ✓",   dot: "✓" }
+        to_init:   { short: "Do spisania", full: "Do spisania", dot: "○" },
+        to_read:   { short: "Do odczytu",  full: "Do odczytu",  dot: "●" },
+        read_done: { short: "Odczyt ✓",    full: "Odczytany ✓", dot: "✓" }
       };
 
-      var MACHINES = [];
-      KOLOBRZEG_DEFAULT_FLEET.forEach(function (entry) {
-        var name = entry.model;
-        var sp = MACHINE_SPECS[name];
-        if (!sp) return;
+      function createMachineInstance(modelName, opts) {
+        var sp = MACHINE_SPECS[modelName];
+        if (!sp) return null;
+        var o = opts || {};
         var stLabels = Array.isArray(sp.counters) && sp.counters.length ? sp.counters : [null];
-        for (var unit = 1; unit <= entry.count; unit++) {
-          var mIndex = MACHINES.length;
-          var snNum = (unit < 10 ? "0" : "") + unit;
-          MACHINES.push({
-          name: name,
-          displayTitle: entry.count > 1 ? (name + " (" + sp.prefix + snNum + ")") : name,
-          sn: sp.prefix + snNum,
-          status: DEMO_INIT_STATUS[mIndex] || "to_init",
-          mult: sp.mult,
-          cardInCounter: Boolean(sp.cardInCounter),
+        var sn = o.sn || (sp.prefix + "01");
+        var customName = o.name || modelName;
+        return {
+          model: modelName,
+          name: customName,
+          displayTitle: o.showSnInTitle ? (customName + " (" + sn + ")") : customName,
+          sn: sn,
+          status: o.status || "to_init",
+          mult: Number(o.mult) > 0 ? Number(o.mult) : sp.mult,
+          cardInCounter: o.cardInCounter !== undefined ? Boolean(o.cardInCounter) : Boolean(sp.cardInCounter),
           hasPrizeCounter: Boolean(sp.hasPrizeCounter),
           hasBanknotes: Boolean(sp.hasBanknotes),
           cardValue: "",
@@ -2130,46 +2631,347 @@
           bnLeft: "",
           bnAdded: 0,
           bnTopupInput: ""
-          });
-        }
-      });
+        };
+      }
 
+      function buildFleetFromDef(defList, demoStatuses) {
+        var list = [];
+        defList.forEach(function (entry) {
+          var sp = MACHINE_SPECS[entry.model];
+          if (!sp) return;
+          for (var unit = 1; unit <= entry.count; unit++) {
+            var idx = list.length;
+            var snNum = (unit < 10 ? "0" : "") + unit;
+            var inst = createMachineInstance(entry.model, {
+              sn: sp.prefix + snNum,
+              showSnInTitle: entry.count > 1,
+              status: (demoStatuses && demoStatuses[idx]) ? demoStatuses[idx] : "to_init"
+            });
+            if (inst) list.push(inst);
+          }
+        });
+        return list;
+      }
+
+      // Startowe 2 punkty: Kino Kołobrzeg (100% El Dorado) oraz Pobierowo (50/50)
+      var KOLOBRZEG_DEFAULT_FLEET = [
+        { model: "Winner Time",       count: 1 },
+        { model: "Spin Win",          count: 1 },
+        { model: "Lucky Star",        count: 1 },
+        { model: "Sky Carnival",      count: 1 },
+        { model: "Treasure Alliance", count: 1 },
+        { model: "Hello Kitty łapka", count: 1 },
+        { model: "Super Shop",        count: 1 },
+        { model: "Lucky 7",           count: 1 },
+        { model: "Teddy2Go",          count: 2 },
+        { model: "Cymbergaj",         count: 4 },
+        { model: "Cymbergaj mały",    count: 1 },
+        { model: "Bujak",             count: 4 }
+      ];
+      var POBIEROWO_DEFAULT_FLEET = [
+        { model: "Winner Time", count: 1 },
+        { model: "Teddy2Go",    count: 1 },
+        { model: "Lucky Star",  count: 1 },
+        { model: "Cymbergaj",   count: 2 },
+        { model: "Bokser",      count: 1 }
+      ];
+
+      var POINTS = [
+        {
+          id: "kolobrzeg",
+          name: "Kino Kołobrzeg",
+          share: 100,
+          machines: buildFleetFromDef(KOLOBRZEG_DEFAULT_FLEET, { 1: "to_read", 2: "to_read", 3: "read_done", 4: "to_read", 8: "read_done", 10: "to_read" })
+        },
+        {
+          id: "pobierowo",
+          name: "Pobierowo",
+          share: 50,
+          machines: buildFleetFromDef(POBIEROWO_DEFAULT_FLEET, { 1: "to_read", 3: "read_done" })
+        }
+      ];
+
+      var MACHINES = POINTS[0].machines;
+
+      function getTodayIso() {
+        try {
+          var d = new Date();
+          var y = d.getFullYear();
+          var m = String(d.getMonth() + 1).padStart(2, "0");
+          var day = String(d.getDate()).padStart(2, "0");
+          return y + "-" + m + "-" + day;
+        } catch (e) { return "2026-12-12"; }
+      }
+
+      var PL_MONTHS = ["sty", "lut", "mar", "kwi", "maj", "cze", "lip", "sie", "wrz", "paź", "lis", "gru"];
+      function formatDatePl(iso) {
+        if (!iso || iso.length < 10) return "12 gru 2026";
+        var p = iso.split("-");
+        var yr = p[0], mo = Number(p[1]) - 1, dy = Number(p[2]);
+        if (!Number.isFinite(dy) || mo < 0 || mo > 11) return iso;
+        return dy + " " + PL_MONTHS[mo] + " " + yr;
+      }
+
+      function getActivePoint() {
+        return POINTS[state.pointIdx] || POINTS[0];
+      }
+
+      function syncActivePointFleet() {
+        var pt = getActivePoint();
+        MACHINES = pt.machines;
+        if (state.machineIdx >= MACHINES.length) state.machineIdx = Math.max(0, MACHINES.length - 1);
+      }
+
+      function nextSnForModel(modelName) {
+        var sp = MACHINE_SPECS[modelName];
+        if (!sp) return "A-01";
+        var maxN = 0;
+        var pref = sp.prefix;
+        MACHINES.forEach(function (m) {
+          if (m.sn && m.sn.indexOf(pref) === 0) {
+            var num = parseInt(m.sn.slice(pref.length), 10);
+            if (Number.isFinite(num) && num > maxN) maxN = num;
+          }
+        });
+        var next = maxN + 1;
+        return pref + (next < 10 ? "0" : "") + next;
+      }
+
+      var _todayIso = getTodayIso();
       var state = {
         screen: "select",  // "select" | "entry"
         mode: "end",       // "start" | "end" | "service"
         view: "grouped",   // "grouped" | "list" | "split"
+        pointIdx: 0,
+        entryYear: _todayIso.slice(0, 4),
+        entryDate: _todayIso,
         machineIdx: 0,
-        statusFilter: null, // null | "to_init" | "init_done" | "to_read" | "read_done"
+        statusFilter: null, // null | "to_init" | "to_read" | "read_done"
         bnLayout: "top",    // "top" | "center" | "wide"
         prefsOpen: false,
         sound: true,
         activeBind: null
       };
 
-      // Dźwięk „miękki silikon”
+      // Dźwięk „miękki silikon” — zoptymalizowany pod iOS Safari / PWA (wymusza kanał playback również przy trybie cichym)
+      var LC_SILENT_WAV = "data:audio/wav;base64,UklGRpYDAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YXIDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      var LC_CLICK_WAV  = "data:audio/wav;base64,UklGRq4GAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YYoGAAAAAAMCawVXCdQMFA+XD0UOcQvLBz0EugERAcAC2Qb0DDYUcxtRIX4k5CPVHigVSAcu9kPjO9B4v+2yMaucqP2qrrGmu6fHXtSQ4DXrl/Ni+aH8uv1d/Wf8zPtu/A7/LAQBDN8VOiHWLeU6fEeoUoxbcGHWY35icl39VKZJIDw8LdcdxA69AFj0+unV4efbAtjP1eDUt9TZ1NjUXNQu0zvRks5oywnI2cRDwrPAicATwoTF7cpA0k3byOVL8WH9iwlNFTQg2SnvMUM4uzxcP0RApD+/PeI6XTd9M4gvsysnKPgkKCKpH18dIRvDGBcW8hIxD70KjQWo/yH5H/LS6nXjSNyM1YLPYspdxpXDH8IBwjHDmcUUyXXNitIc2PTd3+Ov6UHvePRD+Zv9ggEFBTQIJAvrDaAQVxMdFvwY9BsAHxEiFSXyJ4wqxSx/Lp8vDTC5L5kuqCzuKXcmVyKqHY4YJhOXDQIIiwJQ/Wn46vPh71bsSem45prk4uKD4W3gk9/l3lve692T3VLdKt0k3Ujdot093ibfaOAK4hPkheZf6ZrsLfAK9CH4XfypAPAEHQkaDdUQPRRGF+cZGRzcHTEfHSCoINogvyBiIM0fDB8oHiYdDRzfGp0ZRxjZFlEVqRPeEewPzw2GCxIJcwawA80A1f3P+sj3zPTo8SjvmexE6jXocuYA5ePjHOOp4ofiseIh487jsuTD5frmT+i86Tvryexh7gLwrPFf8xv14/a2+Jf6h/yE/o0AowLBBOIGAgkbCyUNGg/yEKYSLxSIFasWlRdCGLEY4xjYGJQYGhhuF5YWlxV3FDwT6hGIEBgPnw0fDJsKFAmKB/4FcATgAk0Buf8h/oj88PpZ+cb3O/a79Erz7PGl8HvvcO6J7cnsMuzG64brcuuK68vrNOzC7HLtP+4n7ybwN/FY8oXzu/T49Tn3f/jG+Q77WPyi/ez+NQB/AccCDQRQBY0GxAfyCBQKKAssDBwN9Q22DlwP5Q9QEJsQxxDTEL8QjhBAENcPVQ+8DhAOUQ2EDKkLxArWCeAI5AfkBuAF2QTQA8QCuAGrAJ7/kf6F/Xz8d/t3+n75jvio9872A/ZI9Z70CfSI8xzzyPKK8mTyVPJb8njyqfLu8kXzrPMj9Kj0OfXU9Xr2KPfe95r4Xfkl+vH6wvuX/G79SP4k/wAA3AC4AZICaAM6BAUFyQWDBjMH2AdvCPgIcwndCTgKgQq6CuMK+goCC/sK5QrBCo8KUQoICrMJVAnsCHsIAgiBB/kGaQbUBTgFlwTxA0cDmQLoATUBgQDN/xn/aP65/Q79afzK+zP7pPoe+qL5MPnJ+G74Hvja96L3dfdU9z73Mvcx9zv3Tvdr95L3wff59zr4g/jU+Cz5jPnz+WH61fpP+877Uvza/GX98/2D/hP/pP8zAMAATAHUAVgC1wJRA8UDMgSYBPgEUAWgBekFKgZjBpQGvQbeBvcGCQcSBxQHDgcAB+oGzQaoBnsGRwYMBsoFggUzBd4EhAQlBMIDWwPxAoUCFgKnATcBxgBXAOn/ff8S/6r+Rf7j/YX9Kv3U/IP8Nvzu+6v7bfs1+wL71fqv+o76dPpg+lL6S/pL+lL6X/py+oz6rPrS+v76L/tl+6H74Psk/Gv8tvwD/VL9pP33/Uv+oP72/kz/of/2/0kAnADuAD0BiwHXASACZgKpAugCJANcA5ADwAPrAxEEMwRPBGYEeASEBIwEjgSLBIMEdgRkBE4EMwQUBPEDygOfA3EDQAMNA9YCnQJiAiUC5gGmAWUBIwHgAJ0AWQAWANT/kv9R/xH/0/6X/lz+JP7v/bz9jP1g/Tf9Ef3v/NH8tvyf/Iz8ffxy/Gv8Z/xo/Gz8c/x+/I38n/y1/M386fwI/Sn9Tf10/Z39yP31/ST+VP6G/rn+7f4i/1b/jP/B//b/KQBdAI8AwQDxACABTQF4AaEByAHtAQ8CLwJMAmcCfwKUAqcCtwLDAs0C1ALYAtkC1wLSAsoCwAKrApMCeQJeAkACIQIBAt8BvQGZAXYBUQEtAQkB5ADAAJ0AegBZADgAGAD6/9z/wP+m/4z/df9f/0r/OP8n/xj/Cv///vX+7f7m/uH+3v7d/t3+3v7h/uX+6/7x/vn+Af8L/xX/IP8r/zf/Q/9Q/13/af92/4P/j/+c/6j/s/++/8n/0//c/+X/7f/1//v/AAAFAAkADQAPABEAEgATABMAEgAQAA4ACwAIAAQAAAA=";
+
       var audioCtx = null;
+      var clickBuf = null;
+      var silentEl = null;
+      var fallbackPool = [];
+      var fallbackIdx = 0;
+      var audioNeedsUnlock = true;
+      var lastAudioPlayTs = 0;
+
+      function applyAudioSessionMode() {
+        try {
+          if (navigator && navigator.audioSession) {
+            navigator.audioSession.type = state.sound ? "playback" : "ambient";
+          }
+        } catch (e) {}
+      }
+
+      function initHtmlAudioElements() {
+        try {
+          if (!silentEl) {
+            silentEl = new Audio(LC_SILENT_WAV);
+            silentEl.preload = "auto";
+            silentEl.playsInline = true;
+            silentEl.setAttribute("playsinline", "");
+            silentEl.setAttribute("webkit-playsinline", "");
+          }
+          if (!fallbackPool.length) {
+            for (var i = 0; i < 3; i++) {
+              var a = new Audio(LC_CLICK_WAV);
+              a.preload = "auto";
+              a.playsInline = true;
+              a.volume = 0.72;
+              a.setAttribute("playsinline", "");
+              a.setAttribute("webkit-playsinline", "");
+              fallbackPool.push(a);
+            }
+          }
+        } catch (e) {}
+      }
+
+      function buildClickAudioBuffer(ctx) {
+        try {
+          var sr = ctx.sampleRate || 44100;
+          var dur = 0.038;
+          var len = Math.max(1, Math.floor(sr * dur));
+          var buf = ctx.createBuffer(1, len, sr);
+          var data = buf.getChannelData(0);
+          var phaseBody = 0;
+          var phaseTop = 0;
+          var maxAbs = 0;
+          var fadeLen = Math.max(1, Math.floor(sr * 0.004));
+          for (var i = 0; i < len; i++) {
+            var t = i / sr;
+            var fBody = 210 + 310 * Math.exp(-t * 95);
+            phaseBody += (2 * Math.PI * fBody) / sr;
+            var eBody = Math.min(t / 0.0022, 1) * Math.exp(-t * 105);
+
+            var fTop = 820 + 530 * Math.exp(-t * 240);
+            phaseTop += (2 * Math.PI * fTop) / sr;
+            var eTop = Math.min(t / 0.0012, 1) * Math.exp(-t * 280);
+
+            var v = 0.62 * eBody * Math.sin(phaseBody) + 0.34 * eTop * Math.sin(phaseTop);
+            if (i >= len - fadeLen) {
+              v *= (len - i) / fadeLen;
+            }
+            data[i] = v;
+            var av = Math.abs(v);
+            if (av > maxAbs) maxAbs = av;
+          }
+          if (maxAbs > 0) {
+            var scale = 0.78 / maxAbs;
+            for (var j = 0; j < len; j++) data[j] *= scale;
+          }
+          return buf;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function ensureAudioContext(forceRecreate) {
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (forceRecreate && audioCtx) {
+          try { audioCtx.close(); } catch (e) {}
+          audioCtx = null;
+          clickBuf = null;
+        }
+        if (!audioCtx || audioCtx.state === "closed") {
+          audioCtx = new Ctx();
+          clickBuf = buildClickAudioBuffer(audioCtx);
+        } else if (!clickBuf) {
+          clickBuf = buildClickAudioBuffer(audioCtx);
+        }
+        return audioCtx;
+      }
+
+      function playFallbackHtmlAudio() {
+        try {
+          initHtmlAudioElements();
+          if (!fallbackPool.length) return;
+          var el = fallbackPool[fallbackIdx % fallbackPool.length];
+          fallbackIdx++;
+          try { el.currentTime = 0; } catch (e) {}
+          var p = el.play();
+          if (p && p.catch) p.catch(function () {});
+        } catch (e) {}
+      }
+
+      function unlockAudio(forceSilentPing) {
+        if (!state.sound) return;
+        applyAudioSessionMode();
+        initHtmlAudioElements();
+        var nowTs = Date.now();
+        var hasAudioSessionApi = Boolean(navigator && navigator.audioSession);
+        var needSilentPing = forceSilentPing || audioNeedsUnlock || (!hasAudioSessionApi && (nowTs - lastAudioPlayTs) > 8000);
+
+        if (needSilentPing && silentEl) {
+          try {
+            silentEl.currentTime = 0;
+            var sp = silentEl.play();
+            if (sp && sp.catch) sp.catch(function () {});
+          } catch (e) {}
+        }
+
+        try {
+          var ctx = ensureAudioContext(false);
+          if (ctx) {
+            if (ctx.state === "interrupted") {
+              ctx.resume().catch(function () {
+                var fresh = ensureAudioContext(true);
+                if (fresh) fresh.resume().catch(function () {});
+              });
+            } else if (ctx.state !== "running") {
+              ctx.resume().catch(function () {});
+            }
+          }
+        } catch (e) {}
+
+        audioNeedsUnlock = false;
+      }
+
+      function fireBufferClick(ctx, pitch) {
+        if (!ctx || !clickBuf) return false;
+        try {
+          var src = ctx.createBufferSource();
+          src.buffer = clickBuf;
+          var rate = (pitch || 180) / 180;
+          src.playbackRate.value = Math.max(0.72, Math.min(1.38, rate));
+          var gain = ctx.createGain();
+          gain.gain.value = 0.65;
+          src.connect(gain);
+          gain.connect(ctx.destination);
+          src.start(0);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
       function playClick(pitch) {
         if (!state.sound) return;
         try {
-          var Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return;
-          if (!audioCtx || audioCtx.state === "closed") audioCtx = new Ctx();
-          if (audioCtx.state !== "running") audioCtx.resume().catch(function () {});
-          var now = audioCtx.currentTime + 0.002;
-          var osc = audioCtx.createOscillator();
-          var gain = audioCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(pitch || 175, now);
-          osc.frequency.exponentialRampToValueAtTime((pitch || 175) * 0.56, now + 0.042);
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(0.09, now + 0.006);
-          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.045);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 0.05);
-        } catch (e) {}
+          applyAudioSessionMode();
+          var nowTs = Date.now();
+          var hasAudioSessionApi = Boolean(navigator && navigator.audioSession);
+          var ctx = ensureAudioContext(false);
+
+          // Gdy brak navigator.audioSession (starszy iOS) lub po powrocie z tła -> krótki ping kanału playback
+          if (audioNeedsUnlock || (!hasAudioSessionApi && (nowTs - lastAudioPlayTs) > 8000)) {
+            unlockAudio(true);
+            ctx = audioCtx;
+          }
+
+          lastAudioPlayTs = nowTs;
+
+          if (ctx && ctx.state === "running") {
+            if (fireBufferClick(ctx, pitch)) return;
+          }
+
+          // Jeśli AudioContext dopiero się budzi (np. pierwszy dotyk lub stan interrupted po blokadzie ekranu)
+          // -> natychmiast zagraj przez HTML5 Audio (zero gubienia kliknięć) i w tle obudź AudioContext
+          playFallbackHtmlAudio();
+          if (ctx) {
+            if (ctx.state === "interrupted") {
+              ctx.resume().catch(function () {
+                var fresh = ensureAudioContext(true);
+                if (fresh) fresh.resume().catch(function () {});
+              });
+            } else if (ctx.state !== "running") {
+              ctx.resume().catch(function () {});
+            }
+          }
+        } catch (e) {
+          playFallbackHtmlAudio();
+        }
       }
+
+      // Automatyczne odblokowanie audio na gestach iOS + regeneracja po powrocie z tła / blokady ekranu
+      applyAudioSessionMode();
+      ["touchstart", "touchend", "pointerdown", "click"].forEach(function (evtName) {
+        document.addEventListener(evtName, function () {
+          if (state.sound && (audioNeedsUnlock || !audioCtx || audioCtx.state !== "running")) {
+            unlockAudio(false);
+          }
+        }, { capture: true, passive: true });
+      });
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible") {
+          audioNeedsUnlock = true;
+          applyAudioSessionMode();
+        }
+      });
+      window.addEventListener("pageshow", function () {
+        audioNeedsUnlock = true;
+        applyAudioSessionMode();
+      });
 
       var toastTimer = null;
       function showToast(text) {
@@ -2276,7 +3078,7 @@
         var wrap = document.getElementById("selMediaWrap");
         var img = document.getElementById("selMediaImg");
         if (!wrap || !img) return;
-        var raw = MACHINE_PNG[m.name];
+        var raw = MACHINE_PNG[m.model || m.name];
         var list = Array.isArray(raw) ? raw.slice() : (raw ? [raw] : []);
         if (!list.length) { wrap.classList.add("hidden"); return; }
 
@@ -2298,15 +3100,29 @@
         img.src = "./" + list[0] + ".png";
       }
 
-      /* ===== EKRAN 1 (SIATKA 3-KOLUMNOWA + KOLORY STATUSÓW) ===== */
+      /* ===== EKRAN 1 (METALICZNE MENU + SIATKA 2-KOLUMNOWA + 3 STATUSY) ===== */
       function renderSelectScreen() {
-        var counts = { to_init: 0, init_done: 0, to_read: 0, read_done: 0 };
+        syncActivePointFleet();
+        var pt = getActivePoint();
+
+        // Metaliczna góra: Punkt, Data, Układ, Dźwięk
+        document.getElementById("heroPointName").textContent = pt.name;
+        document.getElementById("heroEntryDate").textContent = formatDatePl(state.entryDate);
+        document.getElementById("heroPointShare").textContent = pt.share === 100 ? "100%" : "50/50";
+
+        var sndBtn = document.getElementById("headerSoundBtn");
+        var sndTxt = document.getElementById("headerSoundTxt");
+        if (sndBtn) sndBtn.classList.toggle("is-off", !state.sound);
+        if (sndTxt) sndTxt.textContent = state.sound ? "Dźwięk: WŁ" : "Dźwięk: WYŁ";
+
+        var counts = { to_init: 0, to_read: 0, read_done: 0 };
         MACHINES.forEach(function (m) {
-          counts[m.status] = (counts[m.status] || 0) + 1;
+          var st = m.status === "read_done" ? "read_done" : (m.status === "to_read" ? "to_read" : "to_init");
+          m.status = st;
+          counts[st] = (counts[st] || 0) + 1;
         });
 
         document.getElementById("cntToInit").textContent = String(counts.to_init);
-        document.getElementById("cntInitDone").textContent = String(counts.init_done);
         document.getElementById("cntToRead").textContent = String(counts.to_read);
         document.getElementById("cntReadDone").textContent = String(counts.read_done);
 
@@ -2326,12 +3142,14 @@
           if (state.statusFilter && STATUS_META[state.statusFilter]) {
             kickerEl.textContent = STATUS_META[state.statusFilter].full + " (" + filtered.length + ") · dotknij filtr, aby pokazać wszystkie";
           } else {
-            kickerEl.textContent = "Kino Kołobrzeg · " + MACHINES.length + " automatów";
+            kickerEl.textContent = pt.name + " · " + MACHINES.length + (MACHINES.length === 1 ? " automat" : " automatów");
           }
         }
 
         var grid = document.getElementById("machineGrid");
-        if (!filtered.length) {
+        if (!MACHINES.length) {
+          grid.innerHTML = '<div class="grid-empty-note">Brak automatów w tym punkcie. Dotknij <strong>+ Automat</strong> u góry, aby dodać pierwsze urządzenie.</div>';
+        } else if (!filtered.length) {
           grid.innerHTML = '<div class="grid-empty-note">Brak automatów w tym statusie. Dotknij aktywnego filtra powyżej, aby wrócić do pełnej listy.</div>';
         } else {
           grid.innerHTML = filtered.map(function (item) {
@@ -2361,27 +3179,32 @@
 
         // Aktualizacja paska wybranego automatu w stałym dolnym docku
         var selM = MACHINES[state.machineIdx];
-        var selSt = selM.status || "to_init";
-        var selSm = STATUS_META[selSt] || STATUS_META.to_init;
-        var metaTxt = selM.prizes.length > 0
-          ? "SN: " + selM.sn + " · " + (selM.stations.length > 1 ? selM.stations.length + " stan. · " : "") + selM.prizes.length + (selM.prizes.length === 1 ? " nagroda" : " nagród")
-          : "SN: " + selM.sn + " · bez nagród";
-        document.getElementById("selBarName").textContent = (state.machineIdx + 1) + ". " + selM.name;
-        document.getElementById("selBarMeta").textContent = metaTxt;
-        var selStatusEl = document.getElementById("selBarStatus");
-        selStatusEl.textContent = selSm.full;
-        selStatusEl.className = "sel-bar-status mt-badge--" + selSt;
-
-        updateSelectedMachinePhoto(selM);
+        if (selM) {
+          var selSt = selM.status || "to_init";
+          var selSm = STATUS_META[selSt] || STATUS_META.to_init;
+          var metaTxt = selM.prizes.length > 0
+            ? "SN: " + selM.sn + " · " + (selM.stations.length > 1 ? selM.stations.length + " stan. · " : "") + selM.prizes.length + (selM.prizes.length === 1 ? " nagroda" : " nagród")
+            : "SN: " + selM.sn + " · bez nagród";
+          document.getElementById("selBarName").textContent = selM.name;
+          document.getElementById("selBarMeta").textContent = metaTxt;
+          var selStatusEl = document.getElementById("selBarStatus");
+          selStatusEl.textContent = selSm.full;
+          selStatusEl.className = "sel-bar-status mt-badge--" + selSt;
+          updateSelectedMachinePhoto(selM);
+        } else {
+          document.getElementById("selBarName").textContent = "Brak automatów";
+          document.getElementById("selBarMeta").textContent = "Dodaj automat przyciskiem + Automat";
+          var selStatusEmpty = document.getElementById("selBarStatus");
+          selStatusEmpty.textContent = "—";
+          selStatusEmpty.className = "sel-bar-status mt-badge--to_init";
+          document.getElementById("selMediaWrap").classList.add("hidden");
+        }
 
         document.getElementById("prefDrawer").classList.toggle("hidden", !state.prefsOpen);
         document.getElementById("togglePrefsBtn").classList.toggle("is-open", state.prefsOpen);
 
         document.querySelectorAll("#segViews button").forEach(function (b) {
           b.classList.toggle("is-on", b.getAttribute("data-view") === state.view);
-        });
-        document.querySelectorAll("#segSound button").forEach(function (b) {
-          b.classList.toggle("is-on", (b.getAttribute("data-snd") === "1") === state.sound);
         });
 
         var isStandalone = window.navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
@@ -2872,7 +3695,7 @@
           '<div class="sum-row"><span>Szacowana fizyczna gotówka:</span><strong id="sumCash">0,00 PLN</strong></div>' +
           '<div class="sum-row"><span>Koszt nagród' + (m.hasBanknotes ? " i banknotów" : "") + ':</span><strong id="sumPrizes">0,00 PLN</strong></div>' +
           '<div class="sum-row"><span>Wynik netto (obrót − nagrody):</span><strong id="sumToSplit">0,00 PLN</strong></div>' +
-          '<div class="sum-final"><span>El Dorado (100%):</span><span id="sumHalf">0,00 PLN</span></div>' +
+          '<div class="sum-final"><span>' + (getActivePoint().share === 100 ? "El Dorado (100%):" : "El Dorado (50% do podziału):") + '</span><span id="sumHalf">0,00 PLN</span></div>' +
         '</div>';
       }
 
@@ -3022,7 +3845,8 @@
         var cashExpected = m.cardInCounter ? (meterAmt - cardAmt - srvRef) : (meterAmt - srvRef);
         var turnover = m.cardInCounter ? (meterAmt - srvRef) : (meterAmt + cardAmt - srvRef);
         var toSplit = Math.round((turnover - totalCost) * 100) / 100;
-        var half = toSplit;
+        var ptShare = getActivePoint().share || 100;
+        var half = ptShare === 100 ? toSplit : Math.round((toSplit * (ptShare / 100)) * 100) / 100;
 
         var setT = function (id, txt) { var e = document.getElementById(id); if (e) e.textContent = txt; };
         setT("sumMeter", fmtPln(meterAmt));
@@ -3153,7 +3977,7 @@
       function startNewReadingRound() {
         var changed = 0;
         MACHINES.forEach(function (m) {
-          if (m.status === "init_done" || m.status === "read_done") {
+          if (m.status === "read_done") {
             m.status = "to_read";
             changed++;
           }
@@ -3161,13 +3985,18 @@
         state.statusFilter = null;
         renderSelectScreen();
         if (changed > 0) {
-          showToast("Nowa tura: " + changed + " automatów oznaczono „Do odczytu”");
+          showToast("Nowy okres: " + changed + " automatów gotowych „Do odczytu”");
         } else {
-          showToast("Najpierw spisz stan początkowy (Początek sezonu)");
+          showToast("Wszystkie spisane automaty są już „Do odczytu”");
         }
       }
 
       function openEntryScreen(mode) {
+        syncActivePointFleet();
+        if (!MACHINES.length) {
+          showToast("Najpierw dodaj automat (+ Automat)");
+          return;
+        }
         state.mode = mode;
         state.screen = "entry";
         state.activeBind = null;
@@ -3191,7 +4020,7 @@
       function saveAndNextMachine() {
         var cur = MACHINES[state.machineIdx];
         if (state.mode === "start") {
-          cur.status = "init_done";
+          cur.status = "to_read";
         } else if (state.mode === "end") {
           cur.status = "read_done";
         }
@@ -3199,8 +4028,138 @@
         state.machineIdx = (state.machineIdx + 1) % MACHINES.length;
         renderEntryScreen();
         document.getElementById("entryScroll").scrollTop = 0;
-        var stLbl = state.mode === "start" ? "Start OK" : "Odczyt ✓";
+        var stLbl = state.mode === "start" ? "Do odczytu" : "Odczyt ✓";
         showToast("✓ " + cur.name + " (" + stLbl + ") → " + MACHINES[state.machineIdx].name);
+      }
+
+      /* ===== OBSŁUGA 3 IPHONOWSKICH OKIEN MODALNYCH (PUNKT · EDYTUJ · DODAJ AUTOMAT) ===== */
+      var pendingDeleteMachine = false;
+      var pendingDeletePoint = false;
+      var newPointShare = 100;
+      var editCardInCounter = true;
+      var addCardInCounter = true;
+
+      function openSheet(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove("hidden");
+        el.setAttribute("aria-hidden", "false");
+      }
+
+      function closeSheet(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add("hidden");
+        el.setAttribute("aria-hidden", "true");
+        pendingDeleteMachine = false;
+        pendingDeletePoint = false;
+        var dm = document.getElementById("deleteMachineBtn");
+        if (dm) { dm.classList.remove("is-confirm"); dm.textContent = "Usuń automat z punktu"; }
+        var dp = document.getElementById("deleteActivePointBtn");
+        if (dp) { dp.classList.remove("is-confirm"); dp.textContent = "Usuń bieżący"; }
+      }
+
+      function renderPointSheetList() {
+        var box = document.getElementById("pointListContainer");
+        if (!box) return;
+        box.innerHTML = POINTS.map(function (pt, idx) {
+          var act = idx === state.pointIdx;
+          var sh = pt.share === 100 ? "100%" : "50/50";
+          return '<button type="button" class="pt-item' + (act ? " is-active" : "") + '" data-pt-idx="' + idx + '">' +
+            '<div>' +
+              '<div class="pt-item-name">' + esc(pt.name) + '</div>' +
+              '<div class="pt-item-meta">' + pt.machines.length + ' automatów · układ ' + sh + '</div>' +
+            '</div>' +
+            '<span class="ph-share-pill">' + sh + (act ? ' ✓' : '') + '</span>' +
+          '</button>';
+        }).join("");
+
+        box.querySelectorAll(".pt-item").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            playClick(195);
+            state.pointIdx = Number(btn.getAttribute("data-pt-idx"));
+            state.machineIdx = 0;
+            state.statusFilter = null;
+            syncActivePointFleet();
+            renderSelectScreen();
+            closeSheet("sheetPoint");
+            showToast("Punkt: " + getActivePoint().name);
+          });
+        });
+
+        var yrSel = document.getElementById("entryYearSelect");
+        var dtInp = document.getElementById("entryDateInput");
+        if (yrSel) yrSel.value = state.entryYear;
+        if (dtInp) dtInp.value = state.entryDate;
+
+        var dp = document.getElementById("deleteActivePointBtn");
+        if (dp) dp.disabled = POINTS.length <= 1;
+      }
+
+      function openPointSheet() {
+        state.prefsOpen = false;
+        renderSelectScreen();
+        renderPointSheetList();
+        document.getElementById("newPointNameInput").value = "";
+        newPointShare = 100;
+        document.querySelectorAll("#newPointShareSeg button").forEach(function (b) {
+          b.classList.toggle("is-on", Number(b.getAttribute("data-share")) === newPointShare);
+        });
+        openSheet("sheetPoint");
+      }
+
+      function openEditMachineSheet() {
+        syncActivePointFleet();
+        var m = MACHINES[state.machineIdx];
+        if (!m) { showToast("Brak wybranego automatu"); return; }
+        state.prefsOpen = false;
+        renderSelectScreen();
+        document.getElementById("editMachineModelNote").textContent = "Model bazowy: " + (m.model || m.name) + (m.prizes.length ? (" · " + m.prizes.length + " nagród") : " · bez nagród");
+        document.getElementById("editMachineNameInput").value = m.name;
+        document.getElementById("editMachineSnInput").value = m.sn;
+        document.getElementById("editMachineMultInput").value = String(m.mult || 1);
+        editCardInCounter = Boolean(m.cardInCounter);
+        document.querySelectorAll("#editCardInCounterSeg button").forEach(function (b) {
+          b.classList.toggle("is-on", (b.getAttribute("data-cic") === "1") === editCardInCounter);
+        });
+        pendingDeleteMachine = false;
+        var dm = document.getElementById("deleteMachineBtn");
+        if (dm) { dm.classList.remove("is-confirm"); dm.textContent = "Usuń automat z punktu"; }
+        openSheet("sheetEditMachine");
+      }
+
+      function populateAddModelPreview(modelName) {
+        var sp = MACHINE_SPECS[modelName];
+        if (!sp) return;
+        document.getElementById("addMachineNameInput").value = modelName;
+        document.getElementById("addMachineSnInput").value = nextSnForModel(modelName);
+        document.getElementById("addMachineMultInput").value = String(sp.mult || 1);
+        addCardInCounter = Boolean(sp.cardInCounter);
+        document.querySelectorAll("#addCardInCounterSeg button").forEach(function (b) {
+          b.classList.toggle("is-on", (b.getAttribute("data-cic") === "1") === addCardInCounter);
+        });
+        var stCount = Array.isArray(sp.counters) && sp.counters.length ? sp.counters.length : 1;
+        var note = "Stanowiska: " + stCount + " · Nagrody: " + (sp.prizeDefs ? sp.prizeDefs.length : 0) + " · Banknoty: " + (sp.hasBanknotes ? "Tak" : "Nie");
+        document.getElementById("addMachineSpecNote").textContent = note;
+      }
+
+      function openAddMachineSheet() {
+        state.prefsOpen = false;
+        renderSelectScreen();
+        var sel = document.getElementById("addMachineModelSelect");
+        if (sel && !sel.options.length) {
+          Object.keys(MACHINE_SPECS).forEach(function (modelName) {
+            var opt = document.createElement("option");
+            opt.value = modelName;
+            opt.textContent = modelName;
+            sel.appendChild(opt);
+          });
+        }
+        if (sel) {
+          sel.value = "Winner Time";
+          populateAddModelPreview(sel.value);
+        }
+        openSheet("sheetAddMachine");
       }
 
       function handleKey(key) {
@@ -3392,10 +4351,209 @@
       }
 
       /* ===== ZDARZENIA ===== */
+      document.getElementById("headerSoundBtn").addEventListener("click", function () {
+        state.sound = !state.sound;
+        applyAudioSessionMode();
+        if (state.sound) {
+          unlockAudio(true);
+          playClick(205);
+        }
+        renderSelectScreen();
+      });
+
       document.getElementById("togglePrefsBtn").addEventListener("click", function () {
         playClick(180);
         state.prefsOpen = !state.prefsOpen;
         renderSelectScreen();
+      });
+
+      document.getElementById("pointSelectorBtn").addEventListener("click", function () {
+        playClick(195);
+        openPointSheet();
+      });
+
+      document.getElementById("openEditMachineBtn").addEventListener("click", function () {
+        playClick(195);
+        openEditMachineSheet();
+      });
+
+      document.getElementById("openAddMachineBtn").addEventListener("click", function () {
+        playClick(195);
+        openAddMachineSheet();
+      });
+
+      document.querySelectorAll("[data-close-sheet]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          playClick(155);
+          closeSheet(btn.getAttribute("data-close-sheet"));
+        });
+      });
+      document.querySelectorAll(".ios-sheet-backdrop").forEach(function (bd) {
+        bd.addEventListener("click", function (ev) {
+          if (ev.target === bd) {
+            playClick(150);
+            closeSheet(bd.id);
+          }
+        });
+      });
+
+      // Zdarzenia okna Punkt i data
+      document.getElementById("entryYearSelect").addEventListener("change", function (ev) {
+        state.entryYear = ev.target.value;
+        if (state.entryDate && state.entryDate.length >= 10) {
+          state.entryDate = state.entryYear + state.entryDate.slice(4);
+          document.getElementById("entryDateInput").value = state.entryDate;
+        }
+        renderSelectScreen();
+      });
+      document.getElementById("entryDateInput").addEventListener("change", function (ev) {
+        if (ev.target.value) {
+          state.entryDate = ev.target.value;
+          state.entryYear = ev.target.value.slice(0, 4);
+          var ys = document.getElementById("entryYearSelect");
+          if (ys) ys.value = state.entryYear;
+          renderSelectScreen();
+        }
+      });
+      document.querySelectorAll("#newPointShareSeg button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          playClick(185);
+          newPointShare = Number(b.getAttribute("data-share"));
+          document.querySelectorAll("#newPointShareSeg button").forEach(function (x) {
+            x.classList.toggle("is-on", Number(x.getAttribute("data-share")) === newPointShare);
+          });
+        });
+      });
+      document.getElementById("confirmAddPointBtn").addEventListener("click", function () {
+        var inp = document.getElementById("newPointNameInput");
+        var nm = (inp.value || "").trim();
+        if (!nm) {
+          playClick(135);
+          inp.focus();
+          showToast("Wpisz nazwę nowego punktu");
+          return;
+        }
+        POINTS.push({
+          id: "pt_" + Date.now(),
+          name: nm,
+          share: newPointShare,
+          machines: []
+        });
+        state.pointIdx = POINTS.length - 1;
+        state.machineIdx = 0;
+        state.statusFilter = null;
+        syncActivePointFleet();
+        playClick(220);
+        renderSelectScreen();
+        closeSheet("sheetPoint");
+        showToast("✓ Dodano punkt: " + nm);
+      });
+      document.getElementById("deleteActivePointBtn").addEventListener("click", function () {
+        if (POINTS.length <= 1) {
+          showToast("Musi zostać przynajmniej jeden punkt");
+          return;
+        }
+        var btn = document.getElementById("deleteActivePointBtn");
+        if (!pendingDeletePoint) {
+          pendingDeletePoint = true;
+          btn.classList.add("is-confirm");
+          btn.textContent = "Potwierdź usunięcie";
+          playClick(145);
+          return;
+        }
+        var removed = POINTS.splice(state.pointIdx, 1)[0];
+        state.pointIdx = 0;
+        state.machineIdx = 0;
+        state.statusFilter = null;
+        syncActivePointFleet();
+        playClick(160);
+        renderSelectScreen();
+        closeSheet("sheetPoint");
+        showToast("Usunięto punkt: " + removed.name);
+      });
+
+      // Zdarzenia okna Edytuj automat
+      document.querySelectorAll("#editCardInCounterSeg button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          playClick(185);
+          editCardInCounter = b.getAttribute("data-cic") === "1";
+          document.querySelectorAll("#editCardInCounterSeg button").forEach(function (x) {
+            x.classList.toggle("is-on", (x.getAttribute("data-cic") === "1") === editCardInCounter);
+          });
+        });
+      });
+      document.getElementById("saveEditMachineBtn").addEventListener("click", function () {
+        var m = MACHINES[state.machineIdx];
+        if (!m) return;
+        var nm = (document.getElementById("editMachineNameInput").value || "").trim() || m.model || m.name;
+        var sn = (document.getElementById("editMachineSnInput").value || "").trim() || m.sn;
+        var mult = Number(document.getElementById("editMachineMultInput").value);
+        m.name = nm;
+        m.sn = sn;
+        m.displayTitle = nm + (sn ? (" (" + sn + ")") : "");
+        if (Number.isFinite(mult) && mult >= 1) m.mult = Math.round(mult);
+        m.cardInCounter = editCardInCounter;
+        playClick(220);
+        renderSelectScreen();
+        closeSheet("sheetEditMachine");
+        showToast("✓ Zapisano: " + m.name + " [" + m.sn + "]");
+      });
+      document.getElementById("deleteMachineBtn").addEventListener("click", function () {
+        var m = MACHINES[state.machineIdx];
+        if (!m) return;
+        var btn = document.getElementById("deleteMachineBtn");
+        if (!pendingDeleteMachine) {
+          pendingDeleteMachine = true;
+          btn.classList.add("is-confirm");
+          btn.textContent = "Stuknij ponownie, aby usunąć";
+          playClick(145);
+          return;
+        }
+        MACHINES.splice(state.machineIdx, 1);
+        if (state.machineIdx >= MACHINES.length) state.machineIdx = Math.max(0, MACHINES.length - 1);
+        playClick(160);
+        renderSelectScreen();
+        closeSheet("sheetEditMachine");
+        showToast("Usunięto: " + m.name + " [" + m.sn + "]");
+      });
+
+      // Zdarzenia okna Dodaj automat
+      document.getElementById("addMachineModelSelect").addEventListener("change", function (ev) {
+        playClick(180);
+        populateAddModelPreview(ev.target.value);
+      });
+      document.querySelectorAll("#addCardInCounterSeg button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          playClick(185);
+          addCardInCounter = b.getAttribute("data-cic") === "1";
+          document.querySelectorAll("#addCardInCounterSeg button").forEach(function (x) {
+            x.classList.toggle("is-on", (x.getAttribute("data-cic") === "1") === addCardInCounter);
+          });
+        });
+      });
+      document.getElementById("confirmAddMachineBtn").addEventListener("click", function () {
+        var modelName = document.getElementById("addMachineModelSelect").value;
+        var nm = (document.getElementById("addMachineNameInput").value || "").trim() || modelName;
+        var sn = (document.getElementById("addMachineSnInput").value || "").trim() || nextSnForModel(modelName);
+        var mult = Number(document.getElementById("addMachineMultInput").value);
+        var inst = createMachineInstance(modelName, {
+          name: nm,
+          sn: sn,
+          showSnInTitle: true,
+          mult: (Number.isFinite(mult) && mult >= 1) ? Math.round(mult) : undefined,
+          cardInCounter: addCardInCounter,
+          status: "to_init"
+        });
+        if (!inst) return;
+        MACHINES.push(inst);
+        state.statusFilter = null;
+        state.machineIdx = MACHINES.length - 1;
+        playClick(220);
+        renderSelectScreen();
+        closeSheet("sheetAddMachine");
+        var scroller = document.querySelector(".select-scroll");
+        if (scroller) scroller.scrollTop = scroller.scrollHeight;
+        showToast("✓ Dodano: " + inst.name + " [" + inst.sn + "]");
       });
 
       document.querySelectorAll("#statusStrip .st-chip").forEach(function (chip) {
@@ -3407,7 +4565,7 @@
         });
       });
 
-      document.getElementById("startRoundBtn").addEventListener("click", function () {
+      document.getElementById("closePeriodBtn").addEventListener("click", function () {
         playClick(205);
         state.prefsOpen = false;
         startNewReadingRound();
@@ -3446,14 +4604,6 @@
         b.addEventListener("click", function () {
           playClick(185);
           state.view = b.getAttribute("data-view");
-          renderSelectScreen();
-        });
-      });
-
-      document.querySelectorAll("#segSound button").forEach(function (b) {
-        b.addEventListener("click", function () {
-          state.sound = b.getAttribute("data-snd") === "1";
-          if (state.sound) playClick(195);
           renderSelectScreen();
         });
       });
