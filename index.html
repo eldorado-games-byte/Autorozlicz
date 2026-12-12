@@ -222,12 +222,12 @@
     }
 
     /* =========================================================================
-       EKRAN 1: WEKTOROWE RAMKI 3D (IMG_2747/2750 ZAOKRĄGLONE R) + WNĘTRZA IMG_2749
+       EKRAN 1: SILNIK SVG v4 (RAMKA 3D + WNĘTRZE + ŚWIATŁO LED + PULSOWANIE)
        ========================================================================= */
     .screen--select {
       background:
-        radial-gradient(120% 42% at 50% 0%, rgba(30, 38, 52, 0.42) 0%, rgba(12, 15, 22, 0) 68%),
-        #0C0F16;
+        radial-gradient(125% 44% at 50% 0%, rgba(28, 36, 52, 0.44) 0%, rgba(8, 10, 14, 0) 70%),
+        #080A0E;
     }
 
     .select-header {
@@ -247,7 +247,6 @@
       gap: 10px;
       padding: 0 2px 1px;
     }
-    /* Pogrubiony, szlachetny złoty tytuł LUCKY CASH */
     .brand-title {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
@@ -259,7 +258,7 @@
       background: linear-gradient(180deg, #FFF6DA 0%, #E7CE93 52%, #BC9B5C 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.60));
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.65));
       white-space: nowrap;
     }
     .header-actions {
@@ -268,7 +267,6 @@
       gap: 8px;
     }
 
-    /* Srebrno-tytanowa zaokrąglona pigułka 3D Dźwięk: WŁ z ciemnym wnętrzem IMG_2749 */
     .sound-pill {
       position: relative;
       height: 34px;
@@ -277,11 +275,11 @@
       border: 2px solid transparent;
       background:
         var(--snd-pill-bg) padding-box,
-        linear-gradient(155deg, #E2E1DD 0%, #9E9E9B 38%, #5B5D63 62%, #CBCAC4 100%) border-box;
+        linear-gradient(155deg, #E3E5E0 0%, #969996 42%, #383B3E 68%, #C4C7C2 100%) border-box;
       box-shadow:
-        inset 0 0 0 1.4px #0D1017,
+        inset 0 0 0 1.4px #090C12,
         inset 0 1.5px 0 rgba(255, 255, 255, 0.14),
-        0 4px 12px rgba(0, 0, 0, 0.46);
+        0 4px 12px rgba(0, 0, 0, 0.48);
       color: #F4F5F8;
       font-size: 12.5px;
       font-weight: 600;
@@ -304,7 +302,7 @@
     }
     .sound-pill.is-off {
       background:
-        linear-gradient(180deg, #1A1F28 0%, #12161E 100%) padding-box,
+        linear-gradient(180deg, #181D26 0%, #10141B 100%) padding-box,
         linear-gradient(155deg, rgba(164, 168, 176, 0.34) 0%, rgba(74, 78, 86, 0.34) 100%) border-box;
       color: #7A808E;
     }
@@ -313,7 +311,6 @@
       box-shadow: none;
     }
 
-    /* Okrągły srebrno-tytanowy przycisk ⚙ 3D */
     .hdr-icon-btn {
       position: relative;
       width: 34px;
@@ -321,12 +318,12 @@
       border-radius: 50%;
       border: 2px solid transparent;
       background:
-        linear-gradient(180deg, #212732 0%, #151A22 100%) padding-box,
-        linear-gradient(155deg, #E2E1DD 0%, #9E9E9B 38%, #5B5D63 62%, #CBCAC4 100%) border-box;
+        linear-gradient(180deg, #1F2530 0%, #12161E 100%) padding-box,
+        linear-gradient(155deg, #E3E5E0 0%, #969996 42%, #383B3E 68%, #C4C7C2 100%) border-box;
       box-shadow:
-        inset 0 0 0 1.4px #0D1017,
+        inset 0 0 0 1.4px #090C12,
         inset 0 1.5px 0 rgba(255, 255, 255, 0.16),
-        0 4px 12px rgba(0, 0, 0, 0.46);
+        0 4px 12px rgba(0, 0, 0, 0.48);
       color: #DFE2E8;
       display: inline-flex;
       align-items: center;
@@ -345,9 +342,9 @@
     .hdr-icon-btn:active { transform: scale(0.93); }
     .hdr-icon-btn.is-open {
       background:
-        linear-gradient(180deg, #332E24 0%, #1E1B16 100%) padding-box,
-        linear-gradient(150deg, #FFF3D4 0%, #DFC184 55%, #9B7D48 100%) border-box;
-      box-shadow: 0 0 12px rgba(226, 196, 134, 0.34), inset 0 0 0 1.2px #12100C;
+        linear-gradient(180deg, #332B1D 0%, #1E1912 100%) padding-box,
+        linear-gradient(150deg, #FFF2C6 0%, #CCA052 55%, #543910 100%) border-box;
+      box-shadow: 0 0 12px rgba(204, 160, 82, 0.36), inset 0 0 0 1.2px #12100C;
       color: #FFFDF8;
     }
     .hdr-icon-btn svg {
@@ -360,7 +357,7 @@
       stroke-linejoin: round;
     }
 
-    /* Wspólna warstwa dla precyzyjnych wektorowych ramek SVG */
+    /* Warstwa SVG v4 — overflow: visible pozwala zewnętrznej poświacie swobodnie wychodzić poza obrys */
     .svg-frame-layer {
       position: absolute;
       inset: 0;
@@ -369,18 +366,17 @@
       pointer-events: none;
       z-index: 1;
       display: block;
+      overflow: visible;
     }
 
-    /* ===== GÓRNA KARTA PUNKTU — GRUBA FAZOWANA SREBRNO-TYTANOWA RAMKA 3D (SVG, ZAOKRĄGLONE ROGI R) + WNĘTRZE IMG_2749 ===== */
     .point-hero-btn {
       position: relative;
       width: 100%;
       height: 82px;
       padding: 0 18px;
-      border-radius: 17px;
+      border-radius: 16px;
       border: none;
       background: transparent;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.54);
       color: var(--text);
       display: flex;
       align-items: center;
@@ -388,12 +384,10 @@
       gap: 10px;
       text-align: left;
       cursor: pointer;
+      overflow: visible;
       transition: transform 0.08s ease, filter 0.14s ease;
     }
-    .point-hero-btn:active {
-      transform: scale(0.988);
-      filter: brightness(1.06);
-    }
+    .point-hero-btn:active { transform: scale(0.988); filter: brightness(1.06); }
     .ph-left {
       position: relative;
       z-index: 3;
@@ -401,7 +395,7 @@
       display: flex;
       flex-direction: column;
       gap: 3px;
-      padding-left: 2px;
+      padding-left: 4px;
     }
     .ph-name {
       font-size: 19px;
@@ -412,7 +406,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.50);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.72);
     }
     .ph-date {
       font-size: 12.5px;
@@ -427,7 +421,6 @@
       align-items: center;
       flex: 0 0 auto;
     }
-    /* Zaokrąglona 3D srebrno-tytanowa tabliczka 100% (z ciemnym wnętrzem IMG_2749) */
     .ph-share-pill {
       position: relative;
       display: inline-flex;
@@ -437,22 +430,20 @@
       height: 33px;
       padding: 0 12px;
       border-radius: 10px;
-      border: 2.2px solid transparent;
+      border: 2px solid transparent;
       background:
-        linear-gradient(180deg, #252D38 0%, #1A2029 58%, #141921 100%) padding-box,
-        linear-gradient(150deg, #E8E7E3 0%, #A9A9A5 38%, #63656C 62%, #D4D3CE 100%) border-box;
+        linear-gradient(180deg, #1E2530 0%, #141922 58%, #0E1218 100%) padding-box,
+        linear-gradient(150deg, #E3E5E0 0%, #969996 42%, #383B3E 68%, #C4C7C2 100%) border-box;
       box-shadow:
-        inset 0 0 0 1.3px #0E1118,
-        inset 0 1px 0 rgba(255, 255, 255, 0.16),
-        0 4px 10px rgba(0, 0, 0, 0.44);
+        inset 0 0 0 1.2px #090C12,
+        inset 0 1px 0 rgba(255, 255, 255, 0.15),
+        0 4px 10px rgba(0, 0, 0, 0.46);
       color: #F5F6F8;
       font-size: 14px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
-      letter-spacing: 0.01em;
     }
 
-    /* ===== PRZYCISKI EDYTUJ | + AUTOMAT — GRUBA FAZOWANA SREBRNO-TYTANOWA RAMKA 3D (SVG, ZAOKRĄGLONE ROGI R) ===== */
     .top-action-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -465,7 +456,6 @@
       border-radius: 13px;
       border: none;
       background: transparent;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.46);
       color: #F5F6F8;
       font-size: 14.5px;
       font-weight: 600;
@@ -475,6 +465,7 @@
       justify-content: center;
       gap: 8px;
       cursor: pointer;
+      overflow: visible;
       transition: transform 0.08s ease, filter 0.14s ease;
     }
     .metal-btn:active { transform: scale(0.975); filter: brightness(1.08); }
@@ -492,7 +483,7 @@
     }
     .metal-btn span { position: relative; z-index: 3; }
 
-    /* ===== 3 PIGUŁKI STATUSÓW (STYL IMG_2750) ===== */
+    /* 3 Pigułki statusów */
     .status-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -507,22 +498,20 @@
       justify-content: center;
       gap: 6px;
       cursor: pointer;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.07),
-        0 4px 10px rgba(0, 0, 0, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 4px 10px rgba(0, 0, 0, 0.34);
       transition: transform 0.08s ease, background 0.14s ease, border-color 0.14s ease;
     }
     .st-chip[data-filter="to_init"] {
       border: 1px solid var(--chip-init-bd);
-      background: linear-gradient(180deg, var(--chip-init-bg) 0%, rgba(16, 20, 28, 0.94) 100%);
+      background: linear-gradient(180deg, var(--chip-init-bg) 0%, rgba(12, 16, 23, 0.95) 100%);
     }
     .st-chip[data-filter="to_read"] {
       border: 1px solid var(--chip-read-bd);
-      background: linear-gradient(180deg, var(--chip-read-bg) 0%, rgba(16, 20, 28, 0.94) 100%);
+      background: linear-gradient(180deg, var(--chip-read-bg) 0%, rgba(12, 16, 23, 0.95) 100%);
     }
     .st-chip[data-filter="read_done"] {
       border: 1px solid var(--chip-done-bd);
-      background: linear-gradient(180deg, var(--chip-done-bg) 0%, rgba(16, 20, 28, 0.94) 100%);
+      background: linear-gradient(180deg, var(--chip-done-bg) 0%, rgba(12, 16, 23, 0.95) 100%);
     }
     .st-chip:active { transform: scale(0.96); }
     .st-chip-lbl {
@@ -544,47 +533,28 @@
       border-radius: 50%;
       flex: 0 0 8px;
     }
-    .st-bar--to_init {
-      background: var(--chip-init-dot);
-      box-shadow: var(--chip-init-shadow);
-    }
-    .st-bar--to_read {
-      background: var(--chip-read-dot);
-      box-shadow: var(--chip-read-shadow);
-    }
-    .st-bar--read_done {
-      background: var(--chip-done-dot);
-      box-shadow: var(--chip-done-shadow);
-    }
-
-    .st-chip.is-filter-on[data-filter="to_init"] {
-      background: var(--chip-init-act-bg);
-      border-color: var(--chip-init-act-bd);
-    }
-    .st-chip.is-filter-on[data-filter="to_read"] {
-      background: var(--chip-read-act-bg);
-      border-color: var(--chip-read-act-bd);
-    }
-    .st-chip.is-filter-on[data-filter="read_done"] {
-      background: var(--chip-done-act-bg);
-      border-color: var(--chip-done-act-bd);
-    }
+    .st-bar--to_init { background: var(--chip-init-dot); box-shadow: var(--chip-init-shadow); }
+    .st-bar--to_read { background: var(--chip-read-dot); box-shadow: var(--chip-read-shadow); }
+    .st-bar--read_done { background: var(--chip-done-dot); box-shadow: var(--chip-done-shadow); }
+    .st-chip.is-filter-on[data-filter="to_init"] { background: var(--chip-init-act-bg); border-color: var(--chip-init-act-bd); }
+    .st-chip.is-filter-on[data-filter="to_read"] { background: var(--chip-read-act-bg); border-color: var(--chip-read-act-bd); }
+    .st-chip.is-filter-on[data-filter="read_done"] { background: var(--chip-done-act-bg); border-color: var(--chip-done-act-bd); }
     .st-chip.is-filter-on .st-chip-lbl { color: #FFFFFF; }
 
-    /* ===== WYGODNE, PRZESTRONNE STUDIO PERSONALIZACJI POD ⚙ (DUŻE ODSTĘPY MIĘDZY SUWAKAMI POD KCIUK!) ===== */
+    /* ===== KOMPLETNE STUDIO SVG v4 POD ⚙ (SZEROKIE ODSTĘPY POD KCIUK IPHONE) ===== */
     .pref-drawer {
       flex: 0 0 auto;
       margin: 0 13px 6px;
       padding: 12px 13px 14px;
       border-radius: 18px;
-      background: linear-gradient(180deg, #1B212C 0%, #11151E 100%);
-      border: 1.25px solid rgba(214, 218, 226, 0.30);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.68);
+      background: linear-gradient(180deg, #121722 0%, #0B0E15 100%);
+      border: 1.25px solid rgba(148, 163, 184, 0.28);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.78);
       display: flex;
       flex-direction: column;
       gap: 13px;
       z-index: 26;
-      max-height: 52dvh;
+      max-height: 54dvh;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
     }
@@ -596,34 +566,46 @@
       gap: 4px;
       padding: 3px;
       border-radius: 12px;
-      background: #0A0D13;
-      border: 1px solid rgba(214, 218, 226, 0.16);
+      background: #07090D;
+      border: 1px solid rgba(148, 163, 184, 0.16);
       flex: 0 0 auto;
     }
     .drawer-tabs button {
-      height: 33px;
+      height: 34px;
       border: 1px solid transparent;
       border-radius: 9px;
       background: transparent;
       color: #949BA8;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
       padding: 0 2px;
     }
     .drawer-tabs button.is-on {
-      background: linear-gradient(180deg, rgba(228, 202, 148, 0.22) 0%, rgba(164, 138, 86, 0.14) 100%);
-      border-color: rgba(232, 208, 158, 0.50);
-      color: #FFFDF8;
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.24) 0%, rgba(14, 165, 233, 0.14) 100%);
+      border-color: rgba(56, 189, 248, 0.50);
+      color: #E0F2FE;
     }
 
     .drawer-pane {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
     }
     .drawer-pane.hidden { display: none; }
+
+    .studio-sec-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #7DD3FC;
+      padding-left: 2px;
+      margin-top: 2px;
+    }
+    .studio-sec-tag--amber { color: #FCD34D; }
+    .studio-sec-tag--green { color: #6EE7B7; }
 
     .st-edit-bar {
       display: grid;
@@ -635,33 +617,33 @@
       display: grid;
       grid-auto-flow: column;
       grid-auto-columns: 1fr;
-      background: #0A0D13;
-      border: 1px solid rgba(214, 218, 226, 0.16);
+      background: #07090D;
+      border: 1px solid rgba(148, 163, 184, 0.16);
       border-radius: 10px;
       padding: 3px;
       gap: 3px;
     }
     .mini-seg button {
-      height: 31px;
+      height: 32px;
       border: 1px solid transparent;
       border-radius: 8px;
       background: transparent;
       color: #969CA8;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      padding: 0 4px;
+      padding: 0 3px;
     }
     .mini-seg button.is-on {
-      background: rgba(228, 202, 148, 0.18);
-      border-color: rgba(232, 208, 158, 0.46);
-      color: #FFFDF8;
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.48);
+      color: #FFFFFF;
     }
 
     .onoff-pill {
       height: 36px;
-      padding: 0 12px;
+      padding: 0 11px;
       border-radius: 10px;
       border: 1px solid rgba(52, 211, 153, 0.50);
       background: rgba(16, 185, 129, 0.16);
@@ -677,54 +659,125 @@
       color: #7E8594;
     }
 
-    /* 24 kolory: 3 wygodne rzędy po 8 dużych kółek z odstępami pod palec */
-    .swatch-box {
-      padding: 10px 10px 9px;
-      border-radius: 13px;
-      background: rgba(10, 13, 19, 0.62);
-      border: 1px solid rgba(214, 218, 226, 0.10);
+    /* Siatki presetów v4 (statusy LED, metale ramki, powierzchnie wnętrza) */
+    .v4-preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+    .v4-preset-btn {
+      padding: 9px 10px;
+      border-radius: 11px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: #090C12;
+      color: #CBD5E1;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+    .v4-preset-btn:active { transform: scale(0.97); }
+    .v4-preset-btn.is-on {
+      background: #141E30;
+      border-color: rgba(56, 189, 248, 0.62);
+      color: #FFFFFF;
+    }
+    .v4-preset-btn--gold.is-on {
+      background: #201C14;
+      border-color: rgba(234, 179, 8, 0.65);
+    }
+    .v4-preset-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      flex: 0 0 15px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .v4-preset-sq {
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      flex: 0 0 18px;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+    }
+
+    /* 3 Próbniki kolorów HEX obok siebie */
+    .v4-color-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .v4-color-box {
+      padding: 8px 9px;
+      border-radius: 11px;
+      background: #090C12;
+      border: 1px solid rgba(148, 163, 184, 0.16);
       display: flex;
       flex-direction: column;
-      gap: 9px;
-    }
-    .swatch-strip {
-      display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      gap: 10px 6px;
-      align-items: center;
-    }
-    .sw-dot-btn {
-      position: relative;
-      width: 28px;
-      height: 28px;
-      margin: 0 auto;
-      border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      gap: 6px;
       cursor: pointer;
-      padding: 0;
-      transition: transform 0.08s ease, box-shadow 0.12s ease;
     }
-    .sw-dot-btn:active { transform: scale(0.90); }
-    .sw-dot-btn.is-on {
-      border: 2.5px solid #FFFFFF;
-      transform: scale(1.16);
-      box-shadow: 0 0 0 2.5px rgba(232, 206, 154, 0.56);
+    .v4-color-box span.lbl {
+      font-size: 10px;
+      color: #94A3B8;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .sw-caption-row {
+    .v4-color-in {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: 11px;
-      color: #9CA3B0;
+      gap: 6px;
     }
-    .sw-caption-row strong { color: #F7E7C0; font-weight: 700; }
+    .v4-color-in input[type="color"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 22px;
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      flex: 0 0 26px;
+    }
+    .v4-color-in input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    .v4-color-in input[type="color"]::-webkit-color-swatch {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 6px;
+    }
+    .v4-color-hex {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      color: #E2E8F0;
+      text-transform: uppercase;
+    }
 
-    /* Szeroko rozstawione, wygodne kafelki suwaków — osobny blok na każdy suwak, 0 szans na pomyłkę! */
+    .v4-check-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12px;
+      color: #CBD5E1;
+      padding: 2px 2px;
+      cursor: pointer;
+    }
+    .v4-check-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: #38BDF8;
+    }
+
+    /* Przestronne karty suwaków pod palec (osobna karta na każdy suwak!) */
     .br-card {
       padding: 11px 13px 10px;
       border-radius: 13px;
-      background: rgba(10, 13, 19, 0.62);
-      border: 1px solid rgba(214, 218, 226, 0.11);
+      background: #090C12;
+      border: 1px solid rgba(148, 163, 184, 0.14);
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -741,11 +794,11 @@
       color: #E5E8EE;
     }
     .br-val {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
-      color: #F2DCAA;
-      min-width: 42px;
+      color: #7DD3FC;
+      min-width: 48px;
       text-align: right;
     }
     .br-slider {
@@ -761,7 +814,7 @@
     .br-slider::-webkit-slider-runnable-track {
       height: 7px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
+      background: #1D2534;
     }
     .br-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
@@ -770,10 +823,36 @@
       height: 28px;
       margin-top: -10.5px;
       border-radius: 50%;
-      background: linear-gradient(180deg, #FFF5D8 0%, #DFC389 55%, #B89A60 100%);
-      border: 2px solid #12161E;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.62);
+      background: linear-gradient(180deg, #FFFFFF 0%, #CBD5E1 100%);
+      border: 2px solid #07090D;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.70);
       cursor: pointer;
+    }
+
+    .pulse-target-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .ptg-btn {
+      height: 36px;
+      padding: 0 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.20);
+      background: #090C12;
+      color: #94A3B8;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .ptg-btn.is-on {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.50);
+      color: #A7F3D0;
     }
 
     .dock-preset-row {
@@ -784,8 +863,8 @@
     .dp-btn {
       height: 36px;
       border-radius: 10px;
-      border: 1px solid rgba(214, 218, 226, 0.20);
-      background: #0D1119;
+      border: 1px solid rgba(148, 163, 184, 0.20);
+      background: #090C12;
       color: #C2C6D0;
       font-size: 10.5px;
       font-weight: 700;
@@ -818,8 +897,8 @@
       display: grid;
       grid-auto-flow: column;
       grid-auto-columns: 1fr;
-      background: #0A0D13;
-      border: 1px solid rgba(214, 218, 226, 0.18);
+      background: #07090D;
+      border: 1px solid rgba(148, 163, 184, 0.18);
       border-radius: 11px;
       padding: 3px;
       gap: 3px;
@@ -829,17 +908,17 @@
       border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 0 6px;
+      padding: 0 4px;
       border-radius: 8px;
       cursor: pointer;
       white-space: nowrap;
     }
     .seg button.is-on {
-      background: linear-gradient(180deg, rgba(228, 202, 148, 0.22) 0%, rgba(154, 130, 86, 0.14) 100%);
-      border-color: rgba(232, 208, 158, 0.50);
-      color: #FAF6ED;
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.22) 0%, rgba(14, 165, 233, 0.12) 100%);
+      border-color: rgba(56, 189, 248, 0.48);
+      color: #FFFFFF;
     }
     .drawer-actions {
       display: grid;
@@ -849,25 +928,25 @@
     .drawer-act-btn {
       height: 40px;
       border-radius: 11px;
-      border: 1px solid rgba(214, 218, 226, 0.22);
-      background: linear-gradient(180deg, #222834 0%, #151922 100%);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: linear-gradient(180deg, #1E2534 0%, #131822 100%);
       color: #ECEFF4;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
     .drawer-act-btn:active { transform: scale(0.97); }
     .drawer-act-btn--sky {
-      border-color: rgba(232, 206, 154, 0.48);
-      background: linear-gradient(180deg, rgba(228, 202, 148, 0.18) 0%, rgba(22, 26, 36, 0.94) 100%);
-      color: #F7E8C4;
+      border-color: rgba(56, 189, 248, 0.48);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.20) 0%, rgba(16, 24, 38, 0.94) 100%);
+      color: #E0F2FE;
     }
 
     .select-scroll {
       flex: 1 1 auto;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 4px 15px 14px;
+      padding: 6px 15px 16px;
     }
 
     .step-row {
@@ -875,7 +954,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin: 0 2px 9px;
+      margin: 0 2px 10px;
     }
     .step-kicker {
       font-size: 11px;
@@ -926,171 +1005,67 @@
       gap: 10px;
       margin-bottom: 12px;
     }
-    .sheet-title {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: #F7F8FA;
-    }
+    .sheet-title { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; color: #F7F8FA; }
     .sheet-close {
-      width: 30px;
-      height: 30px;
-      border-radius: 999px;
-      border: 1px solid rgba(214, 218, 226, 0.28);
-      background: rgba(255, 255, 255, 0.06);
-      color: #DCE0E8;
-      font-size: 14px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      width: 30px; height: 30px; border-radius: 999px;
+      border: 1px solid rgba(214, 218, 226, 0.28); background: rgba(255, 255, 255, 0.06);
+      color: #DCE0E8; font-size: 14px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
     }
     .sheet-close:active { transform: scale(0.92); }
-    .sheet-sec-lbl {
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #8890A0;
-      margin: 10px 2px 6px;
-    }
+    .sheet-sec-lbl { font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #8890A0; margin: 10px 2px 6px; }
     .sheet-sec-lbl:first-of-type { margin-top: 2px; }
-    .sheet-field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      margin-bottom: 10px;
+    .sheet-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .sheet-field label { font-size: 11.5px; font-weight: 700; color: #D2D7E0; padding-left: 2px; }
+    .sheet-input, .sheet-select {
+      width: 100%; height: 42px; padding: 0 12px; border-radius: 12px;
+      border: 1px solid rgba(214, 218, 226, 0.22); background: #090C12; color: #F7F8FA;
+      font-family: inherit; font-size: 15px; font-weight: 600; outline: none;
+      -webkit-appearance: none; appearance: none;
     }
-    .sheet-field label {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #D2D7E0;
-      padding-left: 2px;
-    }
-    .sheet-input,
-    .sheet-select {
-      width: 100%;
-      height: 42px;
-      padding: 0 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(214, 218, 226, 0.22);
-      background: #090C12;
-      color: #F7F8FA;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 600;
-      outline: none;
-      -webkit-appearance: none;
-      appearance: none;
-    }
-    .sheet-input:focus,
-    .sheet-select:focus {
-      border-color: #DFC184;
-      box-shadow: 0 0 0 2px rgba(223, 193, 132, 0.24);
-    }
-    .sheet-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-    }
+    .sheet-input:focus, .sheet-select:focus { border-color: #DFC184; box-shadow: 0 0 0 2px rgba(223, 193, 132, 0.24); }
+    .sheet-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .sheet-spec-note {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #EBD8B2;
-      background: rgba(223, 193, 132, 0.10);
-      border: 1px solid rgba(223, 193, 132, 0.28);
-      border-radius: 10px;
-      padding: 7px 10px;
-      margin-bottom: 10px;
+      font-size: 11.5px; font-weight: 600; color: #EBD8B2;
+      background: rgba(223, 193, 132, 0.10); border: 1px solid rgba(223, 193, 132, 0.28);
+      border-radius: 10px; padding: 7px 10px; margin-bottom: 10px;
     }
-    .pt-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      margin-bottom: 11px;
-    }
+    .pt-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 11px; }
     .pt-item {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 13px;
-      border: 1px solid rgba(214, 218, 226, 0.18);
-      background: linear-gradient(180deg, #1E2532 0%, #141923 100%);
-      color: #F7F8FA;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      cursor: pointer;
-      text-align: left;
+      width: 100%; padding: 10px 12px; border-radius: 13px;
+      border: 1px solid rgba(214, 218, 226, 0.18); background: linear-gradient(180deg, #1E2532 0%, #141923 100%);
+      color: #F7F8FA; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: pointer; text-align: left;
     }
     .pt-item.is-active {
       border-color: rgba(232, 204, 148, 0.72);
       background: linear-gradient(180deg, rgba(226, 198, 146, 0.14) 0%, #171D28 100%);
-      box-shadow: 0 0 14px rgba(216, 198, 170, 0.16);
     }
-    .pt-item-name {
-      font-size: 14px;
-      font-weight: 700;
-      color: #F7F8FA;
-    }
-    .pt-item-meta {
-      font-size: 11px;
-      font-weight: 500;
-      color: #969EA8;
-      margin-top: 2px;
-    }
-    .sheet-actions {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .sheet-actions--2 {
-      grid-template-columns: 1fr 1fr;
-    }
+    .pt-item-name { font-size: 14px; font-weight: 700; color: #F7F8FA; }
+    .pt-item-meta { font-size: 11px; font-weight: 500; color: #969EA8; margin-top: 2px; }
+    .sheet-actions { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
+    .sheet-actions--2 { grid-template-columns: 1fr 1fr; }
     .sheet-btn-primary {
-      height: 46px;
-      border-radius: 13px;
-      border: 1px solid rgba(250, 236, 200, 0.62);
+      height: 46px; border-radius: 13px; border: 1px solid rgba(250, 236, 200, 0.62);
       background: linear-gradient(180deg, #E8CE97 0%, #C6A05A 55%, #9B783B 100%);
       box-shadow: inset 0 1px 0 rgba(255, 252, 242, 0.45), 0 8px 20px rgba(0, 0, 0, 0.42);
-      color: #161108;
-      font-size: 14.5px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      cursor: pointer;
+      color: #161108; font-size: 14.5px; font-weight: 800; cursor: pointer;
     }
     .sheet-btn-primary:active { transform: translateY(1px) scale(0.98); }
     .sheet-btn-danger {
-      height: 42px;
-      border-radius: 12px;
-      border: 1px solid rgba(248, 113, 113, 0.36);
+      height: 42px; border-radius: 12px; border: 1px solid rgba(248, 113, 113, 0.36);
       background: linear-gradient(180deg, rgba(145, 28, 28, 0.40) 0%, rgba(112, 24, 24, 0.34) 100%);
-      color: #FCA5A5;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+      color: #FCA5A5; font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    .sheet-btn-danger:active { transform: scale(0.98); }
-    .sheet-btn-danger.is-confirm {
-      background: linear-gradient(180deg, #DC2626 0%, #991B1B 100%);
-      border-color: #FCA5A5;
-      color: #FFFFFF;
-    }
-    .sheet-divider {
-      height: 1px;
-      background: rgba(214, 218, 226, 0.12);
-      margin: 12px 0;
-    }
+    .sheet-btn-danger.is-confirm { background: linear-gradient(180deg, #DC2626 0%, #991B1B 100%); border-color: #FCA5A5; color: #FFFFFF; }
+    .sheet-divider { height: 1px; background: rgba(214, 218, 226, 0.12); margin: 12px 0; }
 
-    /* ===== SIATKA 2 KOLUMNY — PRECYZYJNE WEKTOROWE KAFELKI 3D Z WTOPIONYM GNIAZDEM DIODY (LEWO & GÓRA) ===== */
+    /* ===== SIATKA 2 KOLUMNY — KAFELKI v4 SVG (PROPORCJE 210:100, OVERFLOW VISIBLE DLA AURY!) ===== */
     .machine-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 11px;
-      margin-bottom: 12px;
+      gap: 13px 12px;
+      margin-bottom: 14px;
     }
     .machine-tile {
       position: relative;
@@ -1098,32 +1073,28 @@
       border-radius: 15px;
       border: none;
       background: transparent;
-      box-shadow: 0 7px 18px rgba(0, 0, 0, 0.48);
       color: var(--text);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 4px;
-      height: 92px;
+      gap: 3px;
+      aspect-ratio: 210 / 100;
+      min-height: 86px;
       overflow: visible;
       transition: transform 0.08s ease;
     }
-    .machine-tile--left {
-      padding: 14px 13px 14px 26px;
-    }
     .machine-tile--top {
-      padding: 23px 14px 12px 17px;
+      padding: 18px 13px 10px 18px;
+    }
+    .machine-tile--left {
+      padding: 12px 13px 12px 28px;
     }
     .machine-tile:active { transform: scale(0.975); }
 
-    /* Wybrany kafelek (złota 3D ramka + złoty napis + złota wtopiona dioda — IMG_2750) */
-    .machine-tile.is-selected {
-      box-shadow: var(--sel-outer-shadow);
-    }
     .machine-tile.is-selected .mt-name {
       color: var(--sel-title-color);
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.72);
     }
     .machine-tile.is-selected .mt-sn {
       color: var(--sel-sn-color);
@@ -1132,11 +1103,12 @@
     .mt-name {
       position: relative;
       z-index: 3;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       line-height: 1.18;
       color: #F7F8FA;
       letter-spacing: -0.015em;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -1145,7 +1117,7 @@
     .mt-sn {
       position: relative;
       z-index: 3;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
       color: #9CA3B0;
       letter-spacing: 0.01em;
@@ -1160,8 +1132,8 @@
       padding: 22px 12px;
       font-size: 12.5px;
       color: var(--muted);
-      background: linear-gradient(180deg, #1B212C 0%, #12161E 100%);
-      border: 1px dashed rgba(214, 218, 226, 0.24);
+      background: linear-gradient(180deg, #151B26 0%, #0D1119 100%);
+      border: 1px dashed rgba(148, 163, 184, 0.24);
       border-radius: 15px;
     }
 
@@ -1169,14 +1141,14 @@
       margin-top: 6px;
       padding: 8px 10px;
       border-radius: 11px;
-      background: rgba(223, 193, 132, 0.08);
-      border: 1px solid rgba(223, 193, 132, 0.22);
-      color: #E2D2B2;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      color: #BAE6FD;
       font-size: 11px;
       line-height: 1.35;
     }
 
-    /* ===== STAŁY DOLNY DOCK — PRZYDYMIONE SZKŁO (IMG_2749, REGULOWANE DO TYTANU IMG_2750) + 3 BARWIONE PRZYCISKI ===== */
+    /* ===== STAŁY DOLNY DOCK ===== */
     .select-dock-footer {
       flex: 0 0 auto;
       background: var(--dock-plate-bg);
@@ -1185,84 +1157,35 @@
       border-top: 1.5px solid var(--dock-plate-top-bd);
       border-radius: 24px 24px 0 0;
       padding: 13px 14px max(15px, calc(env(safe-area-inset-bottom, 0px) - 5px));
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.16),
-        0 -10px 28px rgba(0, 0, 0, 0.66);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 -10px 28px rgba(0, 0, 0, 0.72);
       z-index: 30;
     }
-
-    .lc-mode-dock {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
+    .lc-mode-dock { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .lc-mode-btn {
-      position: relative;
-      height: 68px;
-      padding: 8px 5px;
-      border-radius: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      cursor: pointer;
-      overflow: hidden;
+      position: relative; height: 68px; padding: 8px 5px; border-radius: 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 5px; cursor: pointer; overflow: hidden;
       transition: transform 0.09s ease, filter 0.14s ease;
     }
     .lc-mode-btn:active { transform: scale(0.96); filter: brightness(1.10); }
     .lc-mode-btn::after {
-      content: "";
-      position: absolute;
-      inset: 2.5px;
-      border-radius: 10.5px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      pointer-events: none;
-      z-index: 2;
+      content: ""; position: absolute; inset: 2.5px; border-radius: 10.5px;
+      border: 1px solid rgba(255, 255, 255, 0.14); pointer-events: none; z-index: 2;
     }
     .lc-mode-btn svg {
-      width: 20px;
-      height: 20px;
-      stroke-width: 1.8;
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      position: relative;
-      z-index: 3;
+      width: 20px; height: 20px; stroke-width: 1.8; fill: none;
+      stroke-linecap: round; stroke-linejoin: round; position: relative; z-index: 3;
     }
     .lc-mode-btn .lbl {
-      position: relative;
-      z-index: 3;
-      font-size: 11px;
-      font-weight: 600;
-      line-height: 1.12;
-      text-align: center;
-      letter-spacing: -0.015em;
+      position: relative; z-index: 3; font-size: 11px; font-weight: 600;
+      line-height: 1.12; text-align: center; letter-spacing: -0.015em;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
     }
-
-    .lc-mode-btn.green {
-      background: var(--dock1-bg);
-      border: 1.5px solid var(--dock1-bd);
-      box-shadow: var(--dock1-shadow);
-      color: var(--dock1-txt);
-    }
+    .lc-mode-btn.green { background: var(--dock1-bg); border: 1.5px solid var(--dock1-bd); box-shadow: var(--dock1-shadow); color: var(--dock1-txt); }
     .lc-mode-btn.green svg { stroke: var(--dock1-txt); filter: var(--dock1-ico-glow); }
-
-    .lc-mode-btn.amber {
-      background: var(--dock2-bg);
-      border: 1.5px solid var(--dock2-bd);
-      box-shadow: var(--dock2-shadow);
-      color: var(--dock2-txt);
-    }
+    .lc-mode-btn.amber { background: var(--dock2-bg); border: 1.5px solid var(--dock2-bd); box-shadow: var(--dock2-shadow); color: var(--dock2-txt); }
     .lc-mode-btn.amber svg { stroke: var(--dock2-txt); filter: var(--dock2-ico-glow); }
-
-    .lc-mode-btn.blue {
-      background: var(--dock3-bg);
-      border: 1.5px solid var(--dock3-bd);
-      box-shadow: var(--dock3-shadow);
-      color: var(--dock3-txt);
-    }
+    .lc-mode-btn.blue { background: var(--dock3-bg); border: 1.5px solid var(--dock3-bd); box-shadow: var(--dock3-shadow); color: var(--dock3-txt); }
     .lc-mode-btn.blue svg { stroke: var(--dock3-txt); filter: var(--dock3-ico-glow); }
 
     /* =========================================================================
@@ -2413,9 +2336,9 @@
           </div>
         </div>
 
-        <!-- Wiersz 2: Karta punktu z rzeźbioną srebrno-tytanową ramką 3D (SVG z zaokrąglonymi R) + wnętrze IMG_2749 -->
+        <!-- Wiersz 2: Karta punktu z silnikiem ramek 3D SVG v4 -->
         <button type="button" class="point-hero-btn" id="pointSelectorBtn" aria-label="Wybierz punkt i datę">
-          <svg class="svg-frame-layer" id="venueFrameSvg" viewBox="0 0 360 82" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <svg class="svg-frame-layer" id="venueFrameSvg" viewBox="0 0 360 82" preserveAspectRatio="none" overflow="visible" aria-hidden="true"></svg>
           <div class="ph-left">
             <span class="ph-name" id="heroPointName">Kino Kołobrzeg</span>
             <span class="ph-date" id="heroEntryDate">12 gru 2026</span>
@@ -2425,10 +2348,10 @@
           </div>
         </button>
 
-        <!-- Wiersz 3: Przyciski Edytuj | + Automat z rzeźbioną srebrno-tytanową ramką 3D (SVG, zaokrąglone R) -->
+        <!-- Wiersz 3: Przyciski Edytuj | + Automat z silnikiem ramek 3D SVG v4 -->
         <div class="top-action-row">
           <button type="button" class="metal-btn" id="openEditMachineBtn">
-            <svg class="svg-frame-layer" id="editFrameSvg" viewBox="0 0 176 45" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <svg class="svg-frame-layer" id="editFrameSvg" viewBox="0 0 176 45" preserveAspectRatio="none" overflow="visible" aria-hidden="true"></svg>
             <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"></path>
               <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
@@ -2436,7 +2359,7 @@
             <span>Edytuj</span>
           </button>
           <button type="button" class="metal-btn" id="openAddMachineBtn">
-            <svg class="svg-frame-layer" id="addFrameSvg" viewBox="0 0 176 45" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <svg class="svg-frame-layer" id="addFrameSvg" viewBox="0 0 176 45" preserveAspectRatio="none" overflow="visible" aria-hidden="true"></svg>
             <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
               <line x1="12" y1="5" x2="12" y2="19"></line>
               <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -2445,7 +2368,7 @@
           </button>
         </div>
 
-        <!-- Wiersz 4: 3 zaokrąglone pigułki statusów (Do spisania · Do odczytu · Odczyt ✓) -->
+        <!-- Wiersz 4: 3 zaokrąglone pigułki statusów -->
         <div class="status-strip" id="statusStrip">
           <button type="button" class="st-chip" data-filter="to_init">
             <span class="st-bar st-bar--to_init"></span>
@@ -2462,127 +2385,312 @@
         </div>
       </header>
 
-      <!-- Przestronne, wygodne pod palec studio personalizacji pod ⚙ -->
+      <!-- KOMPLETNE STUDIO SVG v4 POD ⚙ (4 ZAKŁADKI, SZEROKIE SUWAKI POD PALEC) -->
       <div class="pref-drawer hidden" id="prefDrawer">
         <div class="drawer-tabs" id="drawerTabs">
-          <button type="button" data-dtab="lamps" class="is-on">Lampki</button>
-          <button type="button" data-dtab="sel">Zaznaczenie</button>
-          <button type="button" data-dtab="chrome">Góra / Dół</button>
-          <button type="button" data-dtab="layout">Układ</button>
+          <button type="button" data-dtab="led" class="is-on">1. LED</button>
+          <button type="button" data-dtab="glow">2. Poświaty</button>
+          <button type="button" data-dtab="frame">3. Ramka</button>
+          <button type="button" data-dtab="layout">4. Dół / Kod</button>
         </div>
 
-        <!-- Zakładka 1: Lampki statusu (wybór statusu, WŁ/WYŁ, pozycja Połowa/Lewo/Góra, 24 kolory, przestronne suwaki) -->
-        <div class="drawer-pane" id="paneLamps">
+        <!-- ZAKŁADKA 1: ŚWIATŁO LED, STATUSY, WYMIARY, SOCZEWKA 3D I STRUMIEŃ -->
+        <div class="drawer-pane" id="paneLed">
           <div class="st-edit-bar">
             <div class="mini-seg" id="lampEditSeg">
-              <button type="button" data-lkey="init" class="is-on">Do spisania</button>
-              <button type="button" data-lkey="read">Do odczytu</button>
-              <button type="button" data-lkey="done">Odczyt ✓</button>
+              <button type="button" data-lkey="init">Spis.</button>
+              <button type="button" data-lkey="read" class="is-on">Odczyt</button>
+              <button type="button" data-lkey="done">OK ✓</button>
+              <button type="button" data-lkey="sel">Zazn.</button>
             </div>
-            <button type="button" class="onoff-pill" id="lampToggleOnBtn">Dioda: WŁ</button>
+            <button type="button" class="onoff-pill" id="lampToggleOnBtn">LED: WŁ</button>
           </div>
 
           <div class="pref-block">
-            <span class="pref-lbl">Wtopienie lampki w ramkę</span>
+            <span class="pref-lbl">Wtopienie paska LED w ramkę</span>
             <div class="mini-seg" id="lampPosSeg">
-              <button type="button" data-lpos="half" class="is-on">Połowa (L + G)</button>
-              <button type="button" data-lpos="left">Z lewej</button>
+              <button type="button" data-lpos="half" class="is-on">Połowa (G + L)</button>
               <button type="button" data-lpos="top">U góry</button>
+              <button type="button" data-lpos="left">Z lewej</button>
             </div>
           </div>
 
-          <div class="swatch-box">
-            <div class="swatch-strip" id="lampColorSwatches"></div>
-            <div class="sw-caption-row">
-              <span>Kolor: <strong id="lampColorName">Kanarkowy Żółty</strong></span>
-              <span>Jednolity rdzeń · 24 kolory</span>
-            </div>
+          <span class="studio-sec-tag">Presety statusów i kolory LED</span>
+          <div class="v4-preset-grid" id="v4LedPresets"></div>
+
+          <div class="v4-color-row">
+            <label class="v4-color-box">
+              <span class="lbl">Kolor LED</span>
+              <div class="v4-color-in">
+                <input type="color" id="pickLedColor" value="#38bdf8">
+                <span class="v4-color-hex" id="hexLedColor">#38BDF8</span>
+              </div>
+            </label>
+            <label class="v4-color-box">
+              <span class="lbl">Gorący rdzeń</span>
+              <div class="v4-color-in">
+                <input type="color" id="pickCoreColor" value="#e0f2fe">
+                <span class="v4-color-hex" id="hexCoreColor">#E0F2FE</span>
+              </div>
+            </label>
+            <label class="v4-color-box" id="boxGlowColor">
+              <span class="lbl">Poświata</span>
+              <div class="v4-color-in">
+                <input type="color" id="pickGlowColor" value="#0ea5e9">
+                <span class="v4-color-hex" id="hexGlowColor">#0EA5E9</span>
+              </div>
+            </label>
           </div>
 
+          <label class="v4-check-row">
+            <input type="checkbox" id="chkSyncGlow" checked>
+            <span>Synchronizuj poświatę i strumień z kolorem LED</span>
+          </label>
+
+          <span class="studio-sec-tag">Wymiary paska i ostrość soczewki 3D</span>
           <div class="br-card">
-            <div class="br-head">
-              <span class="br-lbl">Jasność diody</span>
-              <span class="br-val" id="valLampLed">90%</span>
-            </div>
-            <input type="range" class="br-slider" id="slLampLed" min="15" max="100" step="5" value="90">
+            <div class="br-head"><span class="br-lbl">Szerokość paska LED</span><span class="br-val" id="valV4LedW">50%</span></div>
+            <input type="range" class="br-slider" data-v4="ledWidthPct" min="32" max="72" step="1" value="50">
+          </div>
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Grubość LED</span><span class="br-val" id="valV4LedH">5.0 u</span></div>
+            <input type="range" class="br-slider" data-v4="ledHeight" min="3.2" max="8.5" step="0.1" value="5.0">
+          </div>
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Kąt szpica (°)</span><span class="br-val" id="valV4Alpha">42°</span></div>
+            <input type="range" class="br-slider" data-v4="alphaDeg" min="34" max="56" step="1" value="42">
+          </div>
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Ostrość LED (Neon ↔ Żyleta)</span><span class="br-val" id="valV4Sharp">82%</span></div>
+            <input type="range" class="br-slider" data-v4="ledSharpness" min="0" max="100" step="1" value="82">
+          </div>
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Gorący środek (Hotspot)</span><span class="br-val" id="valV4Hotspot">85%</span></div>
+            <input type="range" class="br-slider" data-v4="coreHotspot" min="0" max="100" step="1" value="85">
+          </div>
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Szerokość rdzenia w pasku</span><span class="br-val" id="valV4CoreSpan">78%</span></div>
+            <input type="range" class="br-slider" data-v4="coreSpan" min="20" max="100" step="1" value="78">
+          </div>
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Faska soczewki 3D i grzbiet szpica</span><span class="br-val" id="valV4LensBevel">75%</span></div>
+            <input type="range" class="br-slider" data-v4="lensBevel" min="0" max="100" step="1" value="75">
           </div>
 
+          <span class="studio-sec-tag">Strumień świetlny w głąb kafelka</span>
           <div class="br-card">
-            <div class="br-head">
-              <span class="br-lbl">Poświata diody</span>
-              <span class="br-val" id="valLampGlow">35%</span>
-            </div>
-            <input type="range" class="br-slider" id="slLampGlow" min="0" max="100" step="5" value="35">
+            <div class="br-head"><span class="br-lbl">Moc strumienia świetlnego</span><span class="br-val" id="valV4BeamPow">58%</span></div>
+            <input type="range" class="br-slider" data-v4="beamPower" min="0" max="100" step="1" value="58">
+          </div>
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Długość (zasięg) wiązki</span><span class="br-val" id="valV4BeamLen">55%</span></div>
+            <input type="range" class="br-slider" data-v4="beamLength" min="10" max="100" step="1" value="55">
+          </div>
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Rozwarcie / szerokość wiązki</span><span class="br-val" id="valV4BeamSpr">95%</span></div>
+            <input type="range" class="br-slider" data-v4="beamSpread" min="30" max="160" step="1" value="95">
+          </div>
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Mgiełka ↔ Stożek reflektora</span><span class="br-val" id="valV4BeamCone">50%</span></div>
+            <input type="range" class="br-slider" data-v4="beamCone" min="0" max="100" step="1" value="50">
           </div>
         </div>
 
-        <!-- Zakładka 2: Zaznaczony kafelek (24 kolory + szeroko rozstawione suwaki ramki, poświaty i wnętrza) -->
-        <div class="drawer-pane hidden" id="paneSel">
-          <div class="swatch-box">
-            <div class="swatch-strip" id="selColorSwatches"></div>
-            <div class="sw-caption-row">
-              <span>Zaznaczenie: <strong id="selColorName">Szampańskie Złoto</strong></span>
-              <span>Dioda + napis w tym kolorze</span>
-            </div>
+        <!-- ZAKŁADKA 2: 3 STREFY POŚWIAT + PULSOWANIE I CZĘSTOTLIWOŚĆ -->
+        <div class="drawer-pane hidden" id="paneGlow">
+          <span class="studio-sec-tag">A. Poświata wokół samego LEDa</span>
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Intensywność poświaty LED</span><span class="br-val" id="valV4HaloInt">70%</span></div>
+            <input type="range" class="br-slider" data-v4="ledHaloIntensity" min="0" max="100" step="1" value="70">
+          </div>
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Promień rozproszenia LED</span><span class="br-val" id="valV4HaloRad">6.5</span></div>
+            <input type="range" class="br-slider" data-v4="ledHaloRadius" min="1.0" max="18.0" step="0.5" value="6.5">
           </div>
 
+          <span class="studio-sec-tag studio-sec-tag--amber">B. Poświata Głównej Ramki Zewnętrznej</span>
           <div class="br-card">
-            <div class="br-head">
-              <span class="br-lbl">Jasność ramki aktywnej</span>
-              <span class="br-val" id="valSelBorder">85%</span>
-            </div>
-            <input type="range" class="br-slider" id="slSelBorder" min="20" max="100" step="5" value="85">
+            <div class="br-head"><span class="br-lbl">Intensywność aury głównej ramki</span><span class="br-val" id="valV4OutInt">42%</span></div>
+            <input type="range" class="br-slider" data-v4="outerGlowIntensity" min="0" max="100" step="1" value="42">
+          </div>
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Rozmycie aury głównej ramki</span><span class="br-val" id="valV4OutBlur">9.0</span></div>
+            <input type="range" class="br-slider" data-v4="outerGlowBlur" min="1.5" max="22.0" step="0.5" value="9.0">
+          </div>
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Zasięg (przy LED ↔ Cały obwód)</span><span class="br-val" id="valV4OutSpr">35%</span></div>
+            <input type="range" class="br-slider" data-v4="outerGlowSpread" min="0" max="100" step="1" value="35">
+          </div>
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Odbicie światła na metalu ramki</span><span class="br-val" id="valV4OutRefl">65%</span></div>
+            <input type="range" class="br-slider" data-v4="outerMetalReflect" min="0" max="100" step="1" value="65">
           </div>
 
+          <span class="studio-sec-tag studio-sec-tag--green">C. Poświata Wewnętrznej Ramki (Faska C)</span>
           <div class="br-card">
-            <div class="br-head">
-              <span class="br-lbl">Poświata ramki aktywnej</span>
-              <span class="br-val" id="valSelGlow">35%</span>
-            </div>
-            <input type="range" class="br-slider" id="slSelGlow" min="0" max="100" step="5" value="35">
+            <div class="br-head"><span class="br-lbl">Intensywność wewnętrznej ramki</span><span class="br-val" id="valV4InInt">68%</span></div>
+            <input type="range" class="br-slider" data-v4="innerGlowIntensity" min="0" max="100" step="1" value="68">
+          </div>
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Rozmycie na fasce wnętrza</span><span class="br-val" id="valV4InBlur">3.5</span></div>
+            <input type="range" class="br-slider" data-v4="innerGlowBlur" min="0.5" max="12.0" step="0.25" value="3.5">
+          </div>
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Zasięg wokół wnętrza</span><span class="br-val" id="valV4InReach">40%</span></div>
+            <input type="range" class="br-slider" data-v4="innerGlowReach" min="10" max="100" step="1" value="40">
           </div>
 
+          <span class="studio-sec-tag studio-sec-tag--green">D. Pulsowanie i częstotliwość (SVG)</span>
+          <div class="mini-seg" id="v4PulseModeSeg">
+            <button type="button" data-pm="none">Stałe</button>
+            <button type="button" data-pm="breath" class="is-on">Oddech</button>
+            <button type="button" data-pm="dynamic">Puls</button>
+            <button type="button" data-pm="double">2x Błysk</button>
+            <button type="button" data-pm="wave">Fala</button>
+          </div>
           <div class="br-card">
-            <div class="br-head">
-              <span class="br-lbl">Poświata wnętrza aktywnego</span>
-              <span class="br-val" id="valSelFill">20%</span>
-            </div>
-            <input type="range" class="br-slider" id="slSelFill" min="0" max="100" step="5" value="20">
+            <div class="br-head"><span class="br-lbl">Częstotliwość pulsowania</span><span class="br-val" id="valV4Hz">0.65 Hz (1.54 s)</span></div>
+            <input type="range" class="br-slider" data-v4="pulseHz" min="0.20" max="3.00" step="0.05" value="0.65">
+          </div>
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Min. jasność w dołku</span><span class="br-val" id="valV4PMin">28%</span></div>
+            <input type="range" class="br-slider" data-v4="pulseMinPct" min="0" max="85" step="1" value="28">
+          </div>
+          <div class="pulse-target-row">
+            <button type="button" class="ptg-btn is-on" data-ptg="pulseTargetCore">Rdzeń</button>
+            <button type="button" class="ptg-btn is-on" data-ptg="pulseTargetBeam">Strumień</button>
+            <button type="button" class="ptg-btn is-on" data-ptg="pulseTargetFrames">Ramki</button>
+          </div>
+          <div class="drawer-actions">
+            <button type="button" class="drawer-act-btn drawer-act-btn--sky" id="v4AnimPlayBtn">Animacja: PLAY</button>
+            <button type="button" class="drawer-act-btn" id="v4PulseOnlySelBtn">Puls: Tylko aktywny</button>
           </div>
         </div>
 
-        <!-- Zakładka 3: Góra / Dół (przestronne suwaki + palety dolnych ikon + kolor kropki Dźwięk) -->
-        <div class="drawer-pane hidden" id="paneChrome">
-          <div class="br-card">
-            <div class="br-head">
-              <span class="br-lbl">Poświata kropki „Dźwięk”</span>
-              <span class="br-val" id="valSoundGlow">25%</span>
+        <!-- ZAKŁADKA 3: ZEWNĘTRZNA RAMKA 3D + WNĘTRZE KAFELKA -->
+        <div class="drawer-pane hidden" id="paneFrame">
+          <div class="pref-block">
+            <span class="pref-lbl">Edytowana obudowa metaliczna</span>
+            <div class="mini-seg" id="frameTargetSeg">
+              <button type="button" data-ft="normal" class="is-on">Nieaktywne (Tytan)</button>
+              <button type="button" data-ft="sel">Zaznaczony (Złoto)</button>
             </div>
-            <input type="range" class="br-slider" id="slSoundGlow" min="0" max="100" step="5" value="25">
+          </div>
+
+          <div class="v4-preset-grid" id="v4FramePresets"></div>
+
+          <div class="v4-color-row">
+            <label class="v4-color-box">
+              <span class="lbl">Blik metalu</span>
+              <div class="v4-color-in">
+                <input type="color" id="pickFrameHi" value="#e3e5e0">
+                <span class="v4-color-hex" id="hexFrameHi">#E3E5E0</span>
+              </div>
+            </label>
+            <label class="v4-color-box">
+              <span class="lbl">Baza metalu</span>
+              <div class="v4-color-in">
+                <input type="color" id="pickFrameBase" value="#969996">
+                <span class="v4-color-hex" id="hexFrameBase">#969996</span>
+              </div>
+            </label>
+            <label class="v4-color-box">
+              <span class="lbl">Cień faski</span>
+              <div class="v4-color-in">
+                <input type="color" id="pickFrameSh" value="#383b3e">
+                <span class="v4-color-hex" id="hexFrameSh">#383B3E</span>
+              </div>
+            </label>
+          </div>
+
+          <span class="studio-sec-tag studio-sec-tag--amber">Profil faski i geometria ramki 3D</span>
+          <div class="mini-seg" id="v4BevelSeg">
+            <button type="button" data-bm="cnc" class="is-on">CNC 25%</button>
+            <button type="button" data-bm="diamond">Diament V</button>
+            <button type="button" data-bm="ios">iOS 16%</button>
+            <button type="button" data-bm="flat">Płaska</button>
           </div>
 
           <div class="br-card">
-            <div class="br-head">
-              <span class="br-lbl">Poświata dolnych przycisków</span>
-              <span class="br-val" id="valDockGlow">25%</span>
+            <div class="br-head"><span class="br-lbl">Grubość ramki (T)</span><span class="br-val" id="valV4FrameT">3.0 u</span></div>
+            <input type="range" class="br-slider" data-v4="frameT" min="1.6" max="6.5" step="0.1" value="3.0">
+          </div>
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Promień narożników (R)</span><span class="br-val" id="valV4ROut">14.0 u</span></div>
+            <input type="range" class="br-slider" data-v4="rOut" min="6.0" max="22.0" step="0.5" value="14.0">
+          </div>
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Stała szczelina (g)</span><span class="br-val" id="valV4Gap">2.20 u</span></div>
+            <input type="range" class="br-slider" data-v4="gap" min="1.20" max="4.00" step="0.05" value="2.20">
+          </div>
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Kontrast fasek ramki</span><span class="br-val" id="valV4FCon">74%</span></div>
+            <input type="range" class="br-slider" data-v4="frameContrast" min="0" max="100" step="1" value="74">
+          </div>
+
+          <span class="studio-sec-tag studio-sec-tag--green">Wnętrze kafelka i faska obwodowa (C)</span>
+          <div class="v4-preset-grid" id="v4InnerPresets"></div>
+
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Szerokość faski wnętrza (C)</span><span class="br-val" id="valV4InC">3.0 u</span></div>
+            <input type="range" class="br-slider" data-v4="innerBezelC" min="0" max="6.0" step="0.1" value="3.0">
+          </div>
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Rowek i głębia wcięcia 3D</span><span class="br-val" id="valV4InDepth">62%</span></div>
+            <input type="range" class="br-slider" data-v4="innerRecessDepth" min="0" max="100" step="1" value="62">
+          </div>
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Szklisty refleks góry</span><span class="br-val" id="valV4InSheen">24%</span></div>
+            <input type="range" class="br-slider" data-v4="innerGlassSheen" min="0" max="100" step="1" value="24">
+          </div>
+
+          <div class="pref-block">
+            <span class="pref-lbl">Tekstura wektorowa wnętrza</span>
+            <div class="mini-seg" id="v4TexSeg">
+              <button type="button" data-tx="smooth" class="is-on">Gładka</button>
+              <button type="button" data-tx="brushed">Szczotkowana</button>
+              <button type="button" data-tx="mesh">Mikro-siatka</button>
             </div>
+          </div>
+
+          <div class="v4-color-row">
+            <label class="v4-color-box">
+              <span class="lbl">Faska wewn.</span>
+              <div class="v4-color-in">
+                <input type="color" id="pickInBezel" value="#3c4554">
+                <span class="v4-color-hex" id="hexInBezel">#3C4554</span>
+              </div>
+            </label>
+            <label class="v4-color-box">
+              <span class="lbl">Tafla góra</span>
+              <div class="v4-color-in">
+                <input type="color" id="pickInTop" value="#1b212b">
+                <span class="v4-color-hex" id="hexInTop">#1B212B</span>
+              </div>
+            </label>
+            <label class="v4-color-box">
+              <span class="lbl">Tafla dół</span>
+              <div class="v4-color-in">
+                <input type="color" id="pickInBot" value="#0e1218">
+                <span class="v4-color-hex" id="hexInBot">#0E1218</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- ZAKŁADKA 4: DÓŁ / DŹWIĘK / UKŁAD / EKSPORT SVG I PARAMETRÓW -->
+        <div class="drawer-pane hidden" id="paneLayout">
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Dolna tacka (szkło → tytan)</span><span class="br-val" id="valDockPlate">15%</span></div>
+            <input type="range" class="br-slider" id="slDockPlate" min="0" max="100" step="5" value="15">
+          </div>
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Poświata dolnych przycisków</span><span class="br-val" id="valDockGlow">25%</span></div>
             <input type="range" class="br-slider" id="slDockGlow" min="0" max="100" step="5" value="25">
           </div>
-
           <div class="br-card">
-            <div class="br-head">
-              <span class="br-lbl">Jasność srebrnych ramek</span>
-              <span class="br-val" id="valGoldBorder">80%</span>
-            </div>
-            <input type="range" class="br-slider" id="slGoldBorder" min="30" max="100" step="5" value="80">
-          </div>
-
-          <div class="br-card">
-            <div class="br-head">
-              <span class="br-lbl">Dolna tacka (szkło → tytan)</span>
-              <span class="br-val" id="valDockPlate">15%</span>
-            </div>
-            <input type="range" class="br-slider" id="slDockPlate" min="0" max="100" step="5" value="15">
+            <div class="br-head"><span class="br-lbl">Poświata kropki „Dźwięk”</span><span class="br-val" id="valSoundGlow">25%</span></div>
+            <input type="range" class="br-slider" id="slSoundGlow" min="0" max="100" step="5" value="25">
           </div>
 
           <div class="pref-block">
@@ -2591,34 +2699,24 @@
           </div>
 
           <div class="pref-block">
-            <span class="pref-lbl">Kolor kropki „Dźwięk: WŁ”</span>
-            <div class="mini-seg" id="soundColorSeg">
-              <button type="button" data-sc="sel">Zazn.</button>
-              <button type="button" data-sc="steel_light">Stal</button>
-              <button type="button" data-sc="gold_champ">Złoto</button>
-              <button type="button" data-sc="green_em">Ziel.</button>
-              <button type="button" data-sc="ruby">Rubin</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Zakładka 4: Układ kart ekranu 2, akcje okresu, reset i kopiowanie -->
-        <div class="drawer-pane hidden" id="paneLayout">
-          <div class="pref-block">
-            <span class="pref-lbl">Układ kart odczytu</span>
+            <span class="pref-lbl">Układ kart ekranu odczytu</span>
             <div class="seg" id="segViews">
               <button type="button" data-view="grouped">Gotówka/Nagr.</button>
               <button type="button" data-view="list">Lista 1→2</button>
               <button type="button" data-view="split">Dzielone</button>
             </div>
           </div>
+
           <div class="drawer-actions">
             <button type="button" class="drawer-act-btn drawer-act-btn--sky" id="closePeriodBtn">Nowy okres (odczyt)</button>
             <button type="button" class="drawer-act-btn" id="resetStatusesBtn">Resetuj statusy</button>
           </div>
           <div class="drawer-actions">
-            <button type="button" class="drawer-act-btn" id="resetVisualBtn">Reset wyglądu</button>
             <button type="button" class="drawer-act-btn drawer-act-btn--sky" id="copyVisualBtn">Kopiuj ustawienia</button>
+            <button type="button" class="drawer-act-btn drawer-act-btn--sky" id="copyTileSvgBtn">Kopiuj SVG kafelka</button>
+          </div>
+          <div class="drawer-actions">
+            <button type="button" class="drawer-act-btn" id="resetVisualBtn" style="grid-column:1 / -1;">Przywróć fabryczne studio v4</button>
           </div>
         </div>
       </div>
@@ -3091,48 +3189,42 @@
         return pref + (next < 10 ? "0" : "") + next;
       }
 
-      // Rozszerzona paleta 24 kolorów (8 żółtych/złotych · 8 zielonych · 8 stalowych/niebieskich/rubinowych)
-      // Każdy kolor ma jednolity, nasycony środek (mid) — BEZ białego prześwietlania diody nawet na niskiej jasności!
-      var LED_PALETTE = [
-        // Rząd 1: 8 odcieni żółtego, złota i bursztynu
-        { id: "yel_lemon",  name: "Cytrynowy Żółty",  rgb: [245, 230, 56],  hex: "#E6D62E", mid: "#F5E642", edge: "#B8AA1B" },
-        { id: "yel_canary", name: "Kanarkowy Żółty",  rgb: [250, 204, 21],  hex: "#E8BA10", mid: "#FACC15", edge: "#B89008" },
-        { id: "yel_sun",    name: "Słoneczny Żółty",  rgb: [251, 191, 36],  hex: "#E8AB1E", mid: "#FBBF24", edge: "#B88410" },
-        { id: "yel_honey",  name: "Miodowy Złoty",    rgb: [234, 179, 8],   hex: "#D4A008", mid: "#EAB308", edge: "#A47B06" },
-        { id: "gold_champ", name: "Szampańskie Złoto",rgb: [223, 193, 132], hex: "#C9AA6C", mid: "#DFC184", edge: "#987E4A" },
-        { id: "amber_warm", name: "Ciepły Bursztyn",  rgb: [245, 158, 11],  hex: "#DC8B08", mid: "#F59E0B", edge: "#AB6A05" },
-        { id: "amber_deep", name: "Głęboki Bursztyn", rgb: [234, 132, 20],  hex: "#CC7010", mid: "#EA8414", edge: "#9B520A" },
-        { id: "yel_cream",  name: "Kremowy Żółty",    rgb: [246, 220, 122], hex: "#DEC060", mid: "#F6DC7A", edge: "#B39744" },
+      // ===== KOMPLETNY SILNIK SVG v4 (RAMKA 3D + WNĘTRZE + ŚWIATŁO LED GÓRA/LEWO + PULSOWANIE) =====
+      var V4_LED_PRESETS = [
+        { id: "spinwin_blue",  name: "Spin Win Błękit", led: "#38bdf8", core: "#e0f2fe", glow: "#0ea5e9", off: false },
+        { id: "read_green",    name: "Odczyt (Zielony)", led: "#22c55e", core: "#dcfce7", glow: "#10b981", off: false },
+        { id: "pending_amber", name: "Do odczytu (Burszt.)", led: "#f59e0b", core: "#fef3c7", glow: "#d97706", off: false },
+        { id: "winner_gold",   name: "Winner Time (Złoty)", led: "#eab308", core: "#fef9c3", glow: "#ca8a04", off: false },
+        { id: "alarm_red",     name: "Alarm / Serwis", led: "#ef4444", core: "#fee2e2", glow: "#dc2626", off: false },
+        { id: "vip_purple",    name: "Neon Fiolet VIP", led: "#a855f7", core: "#f3e8ff", glow: "#9333ea", off: false },
+        { id: "standby_off",   name: "Wygaszony (Spis.)", led: "#475569", core: "#64748b", glow: "#334155", off: true }
+      ];
 
-        // Rząd 2: 8 odcieni zielonego (od neonowej limonki po głęboką butelkową)
-        { id: "green_lime", name: "Neon Limonka",     rgb: [132, 204, 22],  hex: "#73B812", mid: "#8BD41E", edge: "#548A0B" },
-        { id: "green_juicy",name: "Soczysta Zieleń",  rgb: [74, 222, 128],  hex: "#32C76A", mid: "#52DF86", edge: "#20994E" },
-        { id: "green_em",   name: "Szmaragdowa",      rgb: [34, 197, 94],   hex: "#1CA84E", mid: "#2ED068", edge: "#137D38" },
-        { id: "green_mint", name: "Miętowy Szmaragd", rgb: [52, 211, 153],  hex: "#26BA84", mid: "#42D8A0", edge: "#1A8C62" },
-        { id: "green_b1",   name: "Jasna Butelkowa",  rgb: [16, 185, 129],  hex: "#109E6F", mid: "#1BBF88", edge: "#0B7552" },
-        { id: "green_b2",   name: "Zieleń Butelkowa", rgb: [15, 157, 104],  hex: "#0D8759", mid: "#15A670", edge: "#096340" },
-        { id: "green_b3",   name: "Głęboka Butelkowa",rgb: [12, 128, 84],   hex: "#0A6F48", mid: "#128C5C", edge: "#075034" },
-        { id: "green_teal", name: "Morski Turkus",    rgb: [20, 184, 166],  hex: "#119E8F", mid: "#1EC4B2", edge: "#0C766A" },
+      var V4_FRAME_PRESETS = [
+        { id: "titanium", name: "Tytan Spin Win", hi: "#e3e5e0", base: "#969996", sh: "#383b3e" },
+        { id: "gold",     name: "Złoto Winner",   hi: "#fff2c6", base: "#cca052", sh: "#543910" },
+        { id: "graphite", name: "Ciemny Grafit",  hi: "#8a919e", base: "#3e434c", sh: "#15181d" },
+        { id: "chrome",   name: "Chrom",          hi: "#ffffff", base: "#a2aab5", sh: "#282d34" },
+        { id: "emerald",  name: "Szmaragd",       hi: "#b8f5d8", base: "#3d7d62", sh: "#143025" },
+        { id: "amber",    name: "Bursztyn",       hi: "#ffe0b5", base: "#c7742c", sh: "#4a2208" }
+      ];
 
-        // Rząd 3: 8 odcieni stalowych, niebieskich i róż/rubin/magenta
-        { id: "steel_cool", name: "Stalowy Chłodny",  rgb: [156, 174, 194], hex: "#8FA3B8", mid: "#AABCCF", edge: "#6D7F92" },
-        { id: "steel_light",name: "Jasna Stal",       rgb: [194, 210, 226], hex: "#B0C2D4", mid: "#C8D8E8", edge: "#8A9CAD" },
-        { id: "platinum",   name: "Platyna",          rgb: [218, 224, 232], hex: "#C8CFD8", mid: "#DCE2EA", edge: "#9EA6B0" },
-        { id: "sky_ice",    name: "Lodowy Błękit",    rgb: [90, 200, 250],  hex: "#42B2E8", mid: "#66CCFA", edge: "#2B88B5" },
-        { id: "sapphire",   name: "Szafir",           rgb: [59, 130, 246],  hex: "#2F72DE", mid: "#4E8CF6", edge: "#2054AB" },
-        { id: "pink_soft",  name: "Delikatny Róż",    rgb: [244, 166, 193], hex: "#DF8EAB", mid: "#F4A8C3", edge: "#B56D87" },
-        { id: "ruby",       name: "Rubin",            rgb: [232, 66, 114],  hex: "#D13462", mid: "#EC4E7B", edge: "#9E2246" },
-        { id: "magenta",    name: "Magenta",          rgb: [225, 29, 143],  hex: "#C9187E", mid: "#E82C98", edge: "#96105D" }
+      var V4_INNER_PRESETS = [
+        { id: "spinwin",  name: "Oryginał Spin Win", bezel: "#3c4554", top: "#1b212b", bot: "#0e1218", c: 3.0, depth: 62, sheen: 24, tex: "smooth" },
+        { id: "obsidian", name: "Obsydian",          bezel: "#2b323d", top: "#13171f", bot: "#090b10", c: 2.6, depth: 72, sheen: 16, tex: "smooth" },
+        { id: "iosglass", name: "Ciemne Szkło iOS",  bezel: "#4a5669", top: "#1f2735", bot: "#0d1118", c: 3.2, depth: 78, sheen: 52, tex: "smooth" },
+        { id: "warmgold", name: "Ciepły Antracyt",   bezel: "#524638", top: "#211d19", bot: "#110f0d", c: 3.0, depth: 66, sheen: 26, tex: "brushed" },
+        { id: "minimal",  name: "Czysta Tafla",      bezel: "#333b47", top: "#181e27", bot: "#0d1016", c: 0.0, depth: 40, sheen: 18, tex: "mesh" }
       ];
 
       var DOCK_PRESETS = [
         {
           id: "classic",
-          name: "Klasyk IMG (Butelk / Złoto / Granat)",
+          name: "Klasyk (Butelk / Złoto / Granat)",
           dots: ["#34A878", "#C8A464", "#4E78B4"],
-          d1: { top: "#355D4B", bot: "#1B3328", rgb: [92, 190, 144], txt: "#EAF7F0" },
-          d2: { top: "#6E5D40", bot: "#372D1D", rgb: [224, 192, 134], txt: "#FAF2E0" },
-          d3: { top: "#324A6B", bot: "#19263B", rgb: [118, 162, 222], txt: "#EAF2FC" }
+          d1: { top: "#2E644E", bot: "#162B25", rgb: [92, 190, 144], txt: "#D6F5E6" },
+          d2: { top: "#6E5838", bot: "#2C2317", rgb: [224, 192, 134], txt: "#F6E6C4" },
+          d3: { top: "#324B6E", bot: "#162135", rgb: [118, 162, 222], txt: "#D4E4FA" }
         },
         {
           id: "bottle_pink",
@@ -3168,13 +3260,6 @@
         }
       ];
 
-      function getPaletteItem(id) {
-        for (var i = 0; i < LED_PALETTE.length; i++) {
-          if (LED_PALETTE[i].id === id) return LED_PALETTE[i];
-        }
-        return LED_PALETTE[0];
-      }
-
       function getDockPreset(id) {
         for (var i = 0; i < DOCK_PRESETS.length; i++) {
           if (DOCK_PRESETS[i].id === id) return DOCK_PRESETS[i];
@@ -3184,439 +3269,807 @@
 
       function defaultVisualConfig() {
         return {
-          lampPos: "half", // "half" (połowa z lewej, połowa u góry) | "left" | "top"
+          lampPos: "half", // "half" (połowa u góry, połowa z lewej) | "top" | "left"
           lamps: {
-            init: { on: true, color: "steel_cool", led: 82, glow: 20 },
-            read: { on: true, color: "yel_canary", led: 92, glow: 35 },
-            done: { on: true, color: "green_em",   led: 94, glow: 42 }
+            init: { on: false, presetId: "standby_off",   ledColor: "#475569", coreColor: "#64748b", glowColor: "#334155", syncGlow: true },
+            read: { on: true,  presetId: "spinwin_blue",  ledColor: "#38bdf8", coreColor: "#e0f2fe", glowColor: "#0ea5e9", syncGlow: true },
+            done: { on: true,  presetId: "read_green",    ledColor: "#22c55e", coreColor: "#dcfce7", glowColor: "#10b981", syncGlow: true },
+            sel:  { on: true,  presetId: "winner_gold",   ledColor: "#eab308", coreColor: "#fef9c3", glowColor: "#ca8a04", syncGlow: true }
           },
-          sel: {
-            color: "gold_champ",
-            border: 88,
-            glow: 38,
-            fill: 20
-          },
-          soundColor: "sel",
-          soundGlow: 25,
+          // Geometria ramki v4
+          frameNormal: { presetId: "titanium", hi: "#e3e5e0", base: "#969996", sh: "#383b3e" },
+          frameSel:    { presetId: "gold",     hi: "#fff2c6", base: "#cca052", sh: "#543910" },
+          frameBevelMode: "cnc",
+          frameBevelPct: 25,
+          frameContrast: 74,
+          frameT: 3.0,
+          rOut: 14.0,
+          gap: 2.20,
+          // Wnętrze v4
+          innerPresetId: "spinwin",
+          innerBezelC: 3.0,
+          innerRecessDepth: 62,
+          innerGlassSheen: 24,
+          innerTexture: "smooth",
+          innerBezelColor: "#3c4554",
+          innerTopColor: "#1b212b",
+          innerBotColor: "#0e1218",
+          // Wymiary paska LED & ostrość soczewki v4
+          ledWidthPct: 50,
+          ledHeight: 5.0,
+          alphaDeg: 42,
+          ledSharpness: 82,
+          coreHotspot: 85,
+          coreSpan: 78,
+          lensBevel: 75,
+          // Strumień świetlny v4
+          beamPower: 58,
+          beamLength: 55,
+          beamSpread: 95,
+          beamCone: 50,
+          // 3 strefy poświat v4
+          ledHaloIntensity: 70,
+          ledHaloRadius: 6.5,
+          outerGlowIntensity: 42,
+          outerGlowBlur: 9.0,
+          outerGlowSpread: 35,
+          outerMetalReflect: 65,
+          innerGlowIntensity: 68,
+          innerGlowBlur: 3.5,
+          innerGlowReach: 40,
+          // Pulsowanie v4
+          pulseMode: "breath",
+          pulseHz: 0.65,
+          pulseMinPct: 28,
+          pulseTargetCore: true,
+          pulseTargetBeam: true,
+          pulseTargetFrames: true,
+          animPlaying: true,
+          pulseOnlySel: false,
+          // Dock i dźwięk
           dockPreset: "classic",
           dockGlow: 25,
-          dockPlate: 15, // domyślnie ciemne przydymione szkło z IMG_2749 (suwakiem aż do jasnego tytanu IMG_2750)
-          goldBorder: 82
+          dockPlate: 15,
+          soundGlow: 25
         };
       }
 
       function loadVisualConfig() {
         var def = defaultVisualConfig();
         try {
-          var raw = localStorage.getItem("lc_visual_studio_v5");
+          var raw = localStorage.getItem("lc_v4_studio_v1");
           if (!raw) return def;
           var p = JSON.parse(raw);
-          if (p && (p.lampPos === "half" || p.lampPos === "left" || p.lampPos === "top")) def.lampPos = p.lampPos;
-          if (p && p.lamps) {
-            ["init", "read", "done"].forEach(function (k) {
-              var s = p.lamps[k];
-              if (!s) return;
-              if (typeof s.on === "boolean") def.lamps[k].on = s.on;
-              if (typeof s.color === "string") def.lamps[k].color = s.color;
-              if (Number.isFinite(Number(s.led))) def.lamps[k].led = Math.max(15, Math.min(100, Number(s.led)));
-              if (Number.isFinite(Number(s.glow))) def.lamps[k].glow = Math.max(0, Math.min(100, Number(s.glow)));
-            });
-          }
-          if (p && p.sel) {
-            if (typeof p.sel.color === "string") def.sel.color = p.sel.color;
-            if (Number.isFinite(Number(p.sel.border))) def.sel.border = Math.max(20, Math.min(100, Number(p.sel.border)));
-            if (Number.isFinite(Number(p.sel.glow))) def.sel.glow = Math.max(0, Math.min(100, Number(p.sel.glow)));
-            if (Number.isFinite(Number(p.sel.fill))) def.sel.fill = Math.max(0, Math.min(100, Number(p.sel.fill)));
-          }
-          if (typeof p.soundColor === "string") def.soundColor = p.soundColor;
-          if (Number.isFinite(Number(p.soundGlow))) def.soundGlow = Math.max(0, Math.min(100, Number(p.soundGlow)));
-          if (typeof p.dockPreset === "string") def.dockPreset = p.dockPreset;
-          if (Number.isFinite(Number(p.dockGlow))) def.dockGlow = Math.max(0, Math.min(100, Number(p.dockGlow)));
-          if (Number.isFinite(Number(p.dockPlate))) def.dockPlate = Math.max(0, Math.min(100, Number(p.dockPlate)));
-          if (Number.isFinite(Number(p.goldBorder))) def.goldBorder = Math.max(30, Math.min(100, Number(p.goldBorder)));
+          if (!p || typeof p !== "object") return def;
+          Object.keys(def).forEach(function (k) {
+            if (k === "lamps" && p.lamps) {
+              ["init", "read", "done", "sel"].forEach(function (lk) {
+                if (p.lamps[lk]) Object.assign(def.lamps[lk], p.lamps[lk]);
+              });
+            } else if ((k === "frameNormal" || k === "frameSel") && p[k]) {
+              Object.assign(def[k], p[k]);
+            } else if (p[k] !== undefined && typeof p[k] === typeof def[k]) {
+              def[k] = p[k];
+            }
+          });
         } catch (e) {}
         return def;
       }
 
+      function v4f2(n) { return String(Number(n.toFixed(2))); }
+      function v4f3(n) { return String(Number(n.toFixed(3))); }
+
+      function hexToRgbObj(hex) {
+        var c = String(hex || "#38bdf8").replace("#", "");
+        if (c.length === 3) c = c[0]+c[0]+c[1]+c[1]+c[2]+c[2];
+        var num = parseInt(c, 16);
+        if (!Number.isFinite(num)) return { r: 56, g: 189, b: 248 };
+        return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+      }
+      function rgbToHexStr(r, g, b) {
+        var cl = function (v) { return Math.max(0, Math.min(255, Math.round(v))); };
+        return "#" + [cl(r), cl(g), cl(b)].map(function (v) { return v.toString(16).padStart(2, "0"); }).join("");
+      }
+      function mixHex(a, b, t) {
+        var ca = hexToRgbObj(a), cb = hexToRgbObj(b);
+        var k = Math.max(0, Math.min(1, t));
+        return rgbToHexStr(ca.r + (cb.r - ca.r) * k, ca.g + (cb.g - ca.g) * k, ca.b + (cb.b - ca.b) * k);
+      }
+      function rgbaHex(hex, a) {
+        var c = hexToRgbObj(hex);
+        return "rgba(" + c.r + "," + c.g + "," + c.b + "," + Math.max(0, Math.min(1, a)).toFixed(3) + ")";
+      }
       function rgbaStr(rgb, a) {
-        var cl = Math.max(0, Math.min(1, a));
-        return "rgba(" + rgb[0] + ", " + rgb[1] + ", " + rgb[2] + ", " + cl.toFixed(3) + ")";
+        return "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + "," + Math.max(0, Math.min(1, a)).toFixed(3) + ")";
+      }
+      function lerp(a, b, t) { return Math.round(a + (b - a) * t); }
+
+      function v4RectPath(W, H, inset, radius, cw) {
+        var x0 = 1.0 + inset, y0 = 1.0 + inset;
+        var x1 = (W - 1.0) - inset, y1 = (H - 1.0) - inset;
+        var maxR = Math.min((x1 - x0) / 2, (y1 - y0) / 2);
+        var r = Math.max(0.4, Math.min(radius, maxR));
+        if (cw !== false) {
+          return "M " + v4f3(x0 + r) + " " + v4f3(y0) + " H " + v4f3(x1 - r) +
+            " A " + v4f3(r) + " " + v4f3(r) + " 0 0 1 " + v4f3(x1) + " " + v4f3(y0 + r) +
+            " V " + v4f3(y1 - r) +
+            " A " + v4f3(r) + " " + v4f3(r) + " 0 0 1 " + v4f3(x1 - r) + " " + v4f3(y1) +
+            " H " + v4f3(x0 + r) +
+            " A " + v4f3(r) + " " + v4f3(r) + " 0 0 1 " + v4f3(x0) + " " + v4f3(y1 - r) +
+            " V " + v4f3(y0 + r) +
+            " A " + v4f3(r) + " " + v4f3(r) + " 0 0 1 " + v4f3(x0 + r) + " " + v4f3(y0) + " Z";
+        }
+        return "M " + v4f3(x0 + r) + " " + v4f3(y0) +
+          " A " + v4f3(r) + " " + v4f3(r) + " 0 0 0 " + v4f3(x0) + " " + v4f3(y0 + r) +
+          " V " + v4f3(y1 - r) +
+          " A " + v4f3(r) + " " + v4f3(r) + " 0 0 0 " + v4f3(x0 + r) + " " + v4f3(y1) +
+          " H " + v4f3(x1 - r) +
+          " A " + v4f3(r) + " " + v4f3(r) + " 0 0 0 " + v4f3(x1) + " " + v4f3(y1 - r) +
+          " V " + v4f3(y0 + r) +
+          " A " + v4f3(r) + " " + v4f3(r) + " 0 0 0 " + v4f3(x1 - r) + " " + v4f3(y0) + " Z";
       }
 
-      function rgbCss(rgb) {
-        return "rgb(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ")";
+      function v4RingPath(W, H, inA, rA, inB, rB) {
+        return v4RectPath(W, H, inA, rA, true) + " " + v4RectPath(W, H, inB, rB, false);
       }
 
-      function lerp(a, b, t) {
-        return Math.round(a + (b - a) * t);
-      }
+      // Silnik czystej ramki 3D v4 bez diody (dla karty Kino Kołobrzeg 360x82 oraz przycisków Edytuj/+Automat 176x45)
+      function buildV4PlainFrameSvg(uid, W, H, scaleK) {
+        var v = state.vis;
+        var fm = v.frameNormal;
+        var T = Math.max(1.8, Math.min(H * 0.14, v.frameT * scaleK));
+        var R_out = Math.max(6.0, Math.min(H * 0.42, v.rOut * scaleK));
+        var R_fin = Math.max(2.0, R_out - T);
+        var g = Math.max(1.1, Math.min(H * 0.08, v.gap * scaleK));
+        var C = Math.max(0, Math.min((H - 2 * (T + g) - 10) / 2, v.innerBezelC * scaleK));
 
-      function mixWithWhite(rgb, amt) {
-        return [
-          lerp(rgb[0], 255, amt),
-          lerp(rgb[1], 252, amt),
-          lerp(rgb[2], 242, amt)
-        ];
-      }
+        var bFrac = v.frameBevelPct / 100;
+        var off1 = bFrac * T, off2 = T - bFrac * T;
+        var rOff1 = Math.max(1.5, R_out - off1), rOff2 = Math.max(1.5, R_out - off2);
+        var ov = 0.06;
 
-      function darkenRgb(rgb, factor) {
-        return [
-          Math.round(rgb[0] * factor),
-          Math.round(rgb[1] * factor),
-          Math.round(rgb[2] * factor)
-        ];
-      }
+        var underlayD = v4RectPath(W, H, 0.2, Math.max(1.5, R_out - 0.2), true);
+        var outerContourD = v4RectPath(W, H, 0, R_out, true);
+        var frameBaseD = v4RingPath(W, H, 0, R_out, T, R_fin);
+        var frameBevelOutD = bFrac > 0.005 ? v4RingPath(W, H, 0, R_out, Math.min(T, off1 + ov), Math.max(1.5, rOff1 - ov)) : "";
+        var frameBevelInD = bFrac > 0.005 ? v4RingPath(W, H, Math.max(0, off2 - ov), rOff2 + ov, T, R_fin) : "";
+        var isDiamond = Math.abs(off1 - off2) < 0.08;
+        var frameCreaseOutD = bFrac > 0.01 ? v4RectPath(W, H, off1, rOff1, true) : "";
+        var frameCreaseInD = (!isDiamond && bFrac > 0.01) ? v4RectPath(W, H, off2, rOff2, true) : "";
 
-      // Decyzja o wtopieniu diody dla konkretnego indeksu (połowa z lewej, połowa u góry — pierwsze 2 rzędy lewo, kolejne 2 góra, reszta po połowie!)
-      function getTileLampMode(idx) {
-        var pos = (state.vis && state.vis.lampPos) || "half";
-        if (pos === "left" || pos === "top") return pos;
-        // W pierwszych 6 widocznych kafelkach: rząd 1 i 2 (0..3) = z lewej, rząd 3 i 4 (4..7) = u góry; dalej grupy po 2 rzędy (10 lewo, 9 góra)
-        return (Math.floor(idx / 4) % 2 === 0) ? "left" : "top";
-      }
+        var innerOuterD = v4RectPath(W, H, T + g, Math.max(1.5, R_fin - g), true);
+        var innerCoreD = C >= 0.08 ? v4RectPath(W, H, T + g + C, Math.max(1.2, R_fin - g - C), true) : innerOuterD;
 
-      // Wektorowa, rzeźbiona ramka 3D z gładkimi promieniami R dla górnej karty (360x82) i przycisków Edytuj/+Automat (176x45)
-      function buildMetallicFrameSvgContent(uid, w, h, rx, bezelW, grooveW, silverBright) {
-        var s = 0.45 + 0.55 * silverBright;
-        var cHi   = "rgb(" + Math.round(234 * s) + "," + Math.round(233 * s) + "," + Math.round(229 * s) + ")";
-        var cMid  = "rgb(" + Math.round(166 * s) + "," + Math.round(166 * s) + "," + Math.round(162 * s) + ")";
-        var cDark = "rgb(" + Math.round(88 * s)  + "," + Math.round(90 * s)  + "," + Math.round(96 * s)  + ")";
-        var cBot  = "rgb(" + Math.round(196 * s) + "," + Math.round(195 * s) + "," + Math.round(190 * s) + ")";
-        var cIn   = "rgba(218, 222, 230, " + (0.28 + 0.34 * silverBright).toFixed(2) + ")";
-
-        var gx = bezelW, gy = bezelW, gw = w - 2 * bezelW, gh = h - 2 * bezelW, gr = Math.max(4, rx - bezelW + 0.8);
-        var ix = bezelW + grooveW, iy = bezelW + grooveW, iw = w - 2 * ix, ih = h - 2 * iy, ir = Math.max(3, gr - grooveW);
+        var fK = v.frameContrast / 100;
+        var f0 = mixHex(fm.base, fm.hi, 0.25 + 0.60 * fK);
+        var f1 = mixHex(fm.base, fm.hi, 0.10 + 0.20 * fK);
+        var f3c = mixHex(fm.base, fm.sh, 0.25 + 0.55 * fK);
+        var f4 = mixHex(fm.base, fm.hi, 0.15 + 0.25 * fK);
+        var creaseOp = v4f2(0.12 + fK * 0.76);
+        var bezelBot = mixHex(v.innerBezelColor, "#090c10", 0.52);
+        var depthK = v.innerRecessDepth / 100;
+        var sheenOp = v4f2((v.innerGlassSheen / 100) * 0.24);
 
         return '<defs>' +
-          '<linearGradient id="mbz_' + uid + '" x1="0" y1="0" x2="1" y2="1">' +
-            '<stop offset="0%" stop-color="' + cHi + '"/>' +
-            '<stop offset="20%" stop-color="' + cMid + '"/>' +
-            '<stop offset="48%" stop-color="' + cDark + '"/>' +
-            '<stop offset="76%" stop-color="' + cBot + '"/>' +
-            '<stop offset="100%" stop-color="' + cMid + '"/>' +
+          '<linearGradient id="' + uid + '-ff" x1="12%" y1="5%" x2="88%" y2="95%">' +
+            '<stop offset="0%" stop-color="' + f0 + '"/><stop offset="28%" stop-color="' + f1 + '"/>' +
+            '<stop offset="52%" stop-color="' + fm.base + '"/><stop offset="80%" stop-color="' + f3c + '"/><stop offset="100%" stop-color="' + f4 + '"/>' +
           '</linearGradient>' +
-          '<linearGradient id="mtop_' + uid + '" x1="0" y1="0" x2="1" y2="0">' +
-            '<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>' +
-            '<stop offset="28%" stop-color="#FFFFFF" stop-opacity="' + (0.42 * s).toFixed(2) + '"/>' +
-            '<stop offset="52%" stop-color="#FFFFFF" stop-opacity="' + (0.14 * s).toFixed(2) + '"/>' +
-            '<stop offset="82%" stop-color="#FFFFFF" stop-opacity="' + (0.28 * s).toFixed(2) + '"/>' +
-            '<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>' +
+          '<linearGradient id="' + uid + '-bo" x1="12%" y1="5%" x2="88%" y2="95%">' +
+            '<stop offset="0%" stop-color="' + fm.hi + '"/><stop offset="48%" stop-color="' + fm.base + '"/><stop offset="100%" stop-color="' + mixHex(fm.sh, "#050608", 0.3) + '"/>' +
           '</linearGradient>' +
-          '<linearGradient id="mint_' + uid + '" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0%" stop-color="#222933"/>' +
-            '<stop offset="52%" stop-color="#1A2029"/>' +
-            '<stop offset="100%" stop-color="#141922"/>' +
+          '<linearGradient id="' + uid + '-bi" x1="12%" y1="5%" x2="88%" y2="95%">' +
+            '<stop offset="0%" stop-color="' + mixHex(fm.sh, "#05070a", 0.35) + '"/><stop offset="55%" stop-color="' + mixHex(fm.base, fm.sh, 0.45) + '"/><stop offset="100%" stop-color="' + f0 + '"/>' +
           '</linearGradient>' +
+          '<linearGradient id="' + uid + '-cr" x1="12%" y1="5%" x2="88%" y2="95%">' +
+            '<stop offset="0%" stop-color="#ffffff" stop-opacity="' + creaseOp + '"/><stop offset="50%" stop-color="' + fm.hi + '" stop-opacity="0.18"/><stop offset="100%" stop-color="' + fm.hi + '" stop-opacity="0.38"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + uid + '-ib" x1="15%" y1="3%" x2="85%" y2="97%">' +
+            '<stop offset="0%" stop-color="' + v.innerBezelColor + '"/><stop offset="100%" stop-color="' + bezelBot + '"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + uid + '-ic" x1="18%" y1="0%" x2="82%" y2="100%">' +
+            '<stop offset="0%" stop-color="' + v.innerTopColor + '"/><stop offset="100%" stop-color="' + v.innerBotColor + '"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + uid + '-sh" x1="40%" y1="0%" x2="55%" y2="100%">' +
+            '<stop offset="0%" stop-color="#ffffff" stop-opacity="' + sheenOp + '"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>' +
+          '</linearGradient>' +
+          '<clipPath id="' + uid + '-clp"><path d="' + innerCoreD + '"/></clipPath>' +
         '</defs>' +
-        // Zewnętrzna fazowana srebrno-tytanowa ramka 3D z promieniem R
-        '<rect x="0.6" y="0.6" width="' + (w - 1.2).toFixed(1) + '" height="' + (h - 1.2).toFixed(1) + '" rx="' + rx.toFixed(1) + '" fill="url(#mbz_' + uid + ')" stroke="rgba(255,255,255,0.28)" stroke-width="0.7"/>' +
-        // Subtelny blik na górnej fazie metalu
-        '<rect x="1.2" y="1.1" width="' + (w - 2.4).toFixed(1) + '" height="' + (bezelW - 0.6).toFixed(1) + '" rx="' + (rx * 0.6).toFixed(1) + '" fill="url(#mtop_' + uid + ')"/>' +
-        // Ciemny frezowany rowek oddzielający zewnętrzną fazę od wnętrza
-        '<rect x="' + gx.toFixed(1) + '" y="' + gy.toFixed(1) + '" width="' + gw.toFixed(1) + '" height="' + gh.toFixed(1) + '" rx="' + gr.toFixed(1) + '" fill="#0D1016"/>' +
-        // Wnętrze IMG_2749 (gładki ciemny grafitowo-granatowy gradient) + wyraźna wewnętrzna metaliczna obwódka
-        '<rect x="' + ix.toFixed(1) + '" y="' + iy.toFixed(1) + '" width="' + iw.toFixed(1) + '" height="' + ih.toFixed(1) + '" rx="' + ir.toFixed(1) + '" fill="url(#mint_' + uid + ')" stroke="' + cIn + '" stroke-width="1.15"/>';
+        '<path fill="#05070b" d="' + underlayD + '"/>' +
+        '<path fill-rule="evenodd" fill="url(#' + uid + '-ff)" d="' + frameBaseD + '"/>' +
+        (frameBevelOutD ? '<path fill-rule="evenodd" fill="url(#' + uid + '-bo)" d="' + frameBevelOutD + '"/>' : '') +
+        (frameBevelInD ? '<path fill-rule="evenodd" fill="url(#' + uid + '-bi)" d="' + frameBevelInD + '"/>' : '') +
+        (frameCreaseOutD ? '<path fill="none" stroke="url(#' + uid + '-cr)" stroke-width="0.30" d="' + frameCreaseOutD + '"/>' : '') +
+        (frameCreaseInD ? '<path fill="none" stroke="url(#' + uid + '-cr)" stroke-width="0.24" d="' + frameCreaseInD + '"/>' : '') +
+        '<path fill="none" stroke="#030507" stroke-opacity="0.6" stroke-width="0.26" d="' + outerContourD + '"/>' +
+        (C >= 0.08 ? '<path fill="url(#' + uid + '-ib)" d="' + innerOuterD + '"/>' : '') +
+        '<path fill="url(#' + uid + '-ic)" d="' + innerCoreD + '"/>' +
+        '<g clip-path="url(#' + uid + '-clp)">' +
+          (v.innerGlassSheen > 0 ? '<path fill="url(#' + uid + '-sh)" d="M 0 0 H ' + W + ' V ' + v4f2(H * 0.46) + ' Q ' + v4f2(W / 2) + ' ' + v4f2(H * 0.58) + ' 0 ' + v4f2(H * 0.38) + ' Z"/>' : '') +
+          (v.innerRecessDepth > 0 ? '<path fill="none" stroke="#020306" stroke-opacity="' + v4f2(depthK * 0.65) + '" stroke-width="' + v4f2(1.4 + depthK * 2.8) + '" d="' + innerCoreD + '"/>' : '') +
+        '</g>' +
+        (C >= 0.08 ? '<path fill="none" stroke="#04060a" stroke-opacity="' + v4f2(depthK * 0.90) + '" stroke-width="0.55" d="' + innerCoreD + '"/>' : '');
       }
 
-      // Wektorowy kafelek automatu (176x92): zaokrąglona 3D ramka (srebro lub złoto IMG_2750) + wtopione gniazdo diody (lewo lub góra) + wnętrze IMG_2749!
-      function buildTileSvgMarkup(uid, mode, isSelected, stKey) {
-        var w = 176, h = 92, R = 15;
+      // Wybór pozycji LED na kafelku: połowa u góry, połowa z lewej (pierwsze 2 rzędy góra, kolejne 2 lewo!)
+      function getTileLampMode(idx) {
+        var pos = (state.vis && state.vis.lampPos) || "half";
+        if (pos === "top" || pos === "left") return pos;
+        return (Math.floor(idx / 4) % 2 === 0) ? "top" : "left";
+      }
+
+      // Pełna matematyczna geometria koncentryczna v4 (210x100) dla OBU pozycji LED: "top" oraz "left"!
+      function computeV4TileGeometry(v, pos) {
+        var W = 210.0, H = 100.0, CX = 105.0, CY = 50.0;
+        var T = v.frameT;
+        var R_out = v.rOut;
+        var R_fin = Math.max(2.0, R_out - T);
+        var g = v.gap;
+        var C = Math.min(v.innerBezelC, Math.max(0, (H - 2 - 2 * (T + g) - 16) / 2));
+
+        var bFrac = v.frameBevelPct / 100;
+        var off1 = bFrac * T, off2 = T - bFrac * T;
+        var rOff1 = Math.max(1.5, R_out - off1), rOff2 = Math.max(1.5, R_out - off2);
+        var ov = 0.06;
+
+        var res = {
+          pos: pos, W: W, H: H, T: T, R_out: R_out, R_fin: R_fin, g: g, C: C,
+          hasInnerBezel: C >= 0.08,
+          underlayD: v4RectPath(W, H, 0.2, Math.max(1.5, R_out - 0.2), true),
+          outerContourD: v4RectPath(W, H, 0, R_out, true),
+          frameBaseD: v4RingPath(W, H, 0, R_out, T, R_fin),
+          frameBevelOutD: bFrac > 0.005 ? v4RingPath(W, H, 0, R_out, Math.min(T, off1 + ov), Math.max(1.5, rOff1 - ov)) : "",
+          frameBevelInD: bFrac > 0.005 ? v4RingPath(W, H, Math.max(0, off2 - ov), rOff2 + ov, T, R_fin) : "",
+          frameCreaseOutD: bFrac > 0.01 ? v4RectPath(W, H, off1, rOff1, true) : "",
+          frameCreaseInD: (Math.abs(off1 - off2) >= 0.08 && bFrac > 0.01) ? v4RectPath(W, H, off2, rOff2, true) : ""
+        };
+
+        var ix0 = 1.0 + T + g, iy0 = 1.0 + T + g;
+        var R_in = Math.max(1.5, R_fin - g);
+        var a = (v.alphaDeg * Math.PI) / 180;
+        var sinA = Math.sin(a), cosA = Math.cos(a), tanHalfA = Math.tan(a / 2);
+        var r_tip = 0.45;
+
+        if (pos === "top") {
+          var ly0 = iy0;
+          var lh = Math.min(v.ledHeight, Math.max(2.6, (H - 2 - 2 * (T + g)) * 0.26));
+          var ly1 = ly0 + lh;
+          var cornerClear = ix0 + Math.max(1.5, R_in - C) + C + (g + C) / sinA + 2.8;
+          var maxLw = Math.max(36.0, 2.0 * (CX - cornerClear));
+          var lw = Math.min(208.0 * (v.ledWidthPct / 100), maxLw);
+          var lx_tip = CX - lw / 2, rx_tip = CX + lw / 2;
+
+          var T1_x = lx_tip + r_tip / tanHalfA;
+          var tipDiagL = { x: T1_x - r_tip * sinA, y: ly0 + r_tip * (1.0 + cosA) };
+          var maxRb = Math.max(1.0, (lh - r_tip * (1.0 + cosA) - 0.25) / (1.0 - cosA));
+          var R_b = Math.min(8.0, maxRb);
+          var Y_cb = ly1 - R_b;
+          var X_cb = lx_tip + (R_b + (lh - R_b) * cosA) / sinA;
+          if ((W - X_cb) - X_cb < 2.0) {
+            R_b = Math.max(0.7, (lw / 2 - 1.0 - lh * (cosA / sinA)) * sinA / Math.max(0.05, 1.0 - cosA));
+            Y_cb = ly1 - R_b;
+            X_cb = lx_tip + (R_b + (lh - R_b) * cosA) / sinA;
+          }
+          var X_cb_R = W - X_cb;
+          var bArcL = { x: X_cb - R_b * sinA, y: Y_cb + R_b * cosA };
+          var T1_x_R = W - T1_x;
+          var tipDiagR = { x: W - tipDiagL.x, y: tipDiagL.y };
+          var bArcR = { x: W - bArcL.x, y: bArcL.y };
+
+          res.ledOuterD = "M " + v4f3(T1_x) + " " + v4f3(ly0) + " H " + v4f3(T1_x_R) +
+            " A " + v4f3(r_tip) + " " + v4f3(r_tip) + " 0 0 1 " + v4f3(tipDiagR.x) + " " + v4f3(tipDiagR.y) +
+            " L " + v4f3(bArcR.x) + " " + v4f3(bArcR.y) +
+            " A " + v4f3(R_b) + " " + v4f3(R_b) + " 0 0 1 " + v4f3(X_cb_R) + " " + v4f3(ly1) +
+            " H " + v4f3(X_cb) +
+            " A " + v4f3(R_b) + " " + v4f3(R_b) + " 0 0 1 " + v4f3(bArcL.x) + " " + v4f3(bArcL.y) +
+            " L " + v4f3(tipDiagL.x) + " " + v4f3(tipDiagL.y) +
+            " A " + v4f3(r_tip) + " " + v4f3(r_tip) + " 0 0 1 " + v4f3(T1_x) + " " + v4f3(ly0) + " Z";
+
+          var b_led = Math.min(lh * 0.24, 1.25);
+          var ly0_in = ly0 + b_led, ly1_in = ly1 - b_led;
+          var lx_lc = lx_tip + b_led / tanHalfA, rx_lc = W - lx_lc;
+          var r_lt = 0.22, d_lt = r_lt / tanHalfA;
+          var R_b_in = Math.max(0.5, R_b - b_led);
+          var lArcL = { x: X_cb - R_b_in * sinA, y: Y_cb + R_b_in * cosA };
+          var lArcR = { x: W - lArcL.x, y: lArcL.y };
+          var lTopL = lx_lc + d_lt, lTopR = W - lTopL;
+          var lDiagL = { x: lx_lc + d_lt * cosA, y: ly0_in + d_lt * sinA };
+          var lDiagR = { x: W - lDiagL.x, y: lDiagL.y };
+
+          res.ledInnerLensD = "M " + v4f3(lTopL) + " " + v4f3(ly0_in) + " H " + v4f3(lTopR) +
+            " A " + v4f3(r_lt) + " " + v4f3(r_lt) + " 0 0 1 " + v4f3(lDiagR.x) + " " + v4f3(lDiagR.y) +
+            " L " + v4f3(lArcR.x) + " " + v4f3(lArcR.y) +
+            " A " + v4f3(R_b_in) + " " + v4f3(R_b_in) + " 0 0 1 " + v4f3(X_cb_R) + " " + v4f3(ly1_in) +
+            " H " + v4f3(X_cb) +
+            " A " + v4f3(R_b_in) + " " + v4f3(R_b_in) + " 0 0 1 " + v4f3(lArcL.x) + " " + v4f3(lArcL.y) +
+            " L " + v4f3(lDiagL.x) + " " + v4f3(lDiagL.y) +
+            " A " + v4f3(r_lt) + " " + v4f3(r_lt) + " 0 0 1 " + v4f3(lTopL) + " " + v4f3(ly0_in) + " Z";
+
+          var mSL = { x: T1_x - r_tip * Math.sin(a / 2), y: ly0 + r_tip * (1.0 - Math.cos(a / 2)) };
+          var mEL = { x: lTopL - r_lt * Math.sin(a / 2), y: ly0_in + r_lt * (1.0 - Math.cos(a / 2)) };
+          res.ledMiterLinesD = "M " + v4f3(mSL.x) + " " + v4f3(mSL.y) + " L " + v4f3(mEL.x) + " " + v4f3(mEL.y) +
+            " M " + v4f3(W - mSL.x) + " " + v4f3(mSL.y) + " L " + v4f3(W - mEL.x) + " " + v4f3(mEL.y);
+
+          res.coreCx = CX; res.coreCy = (ly0_in + ly1_in) / 2;
+          res.coreRx = Math.max(6.0, (rx_lc - lx_lc) * 0.5 * (v.coreSpan / 100));
+          res.coreRy = Math.max(0.55, (ly1_in - ly0_in) * 0.36);
+
+          var buildTopOffset = function (inward, bendR) {
+            var dW = g + inward, dL = g + inward;
+            var px0 = 1.0 + T + dW, py0 = 1.0 + T + dW, px1 = (W - 1.0) - T - dW, py1 = (H - 1.0) - T - dW;
+            var pCR = Math.max(1.2, R_fin - dW);
+            var x_bend = lx_tip + ((py0 - ly0) * cosA - dL) / sinA;
+            var R_ia = R_b + dL;
+            var aTanL = { x: X_cb - R_ia * sinA, y: Y_cb + R_ia * cosA };
+            var y_rec = ly1 + dL;
+            var avArm = Math.max(0.2, x_bend - (px0 + pCR) - 0.15);
+            var avDiag = Math.hypot(aTanL.x - x_bend, aTanL.y - py0);
+            var rb = Math.max(0.25, Math.min(bendR, Math.max(0.15, Math.min(avArm, avDiag * 0.8)) / tanHalfA));
+            var db = rb * tanHalfA;
+            var bTL = { x: x_bend - db, y: py0 }, bDL = { x: x_bend + db * cosA, y: py0 + db * sinA };
+            var bTR = { x: W - bTL.x, y: py0 }, bDR = { x: W - bDL.x, y: bDL.y }, aTanR = { x: W - aTanL.x, y: aTanL.y };
+
+            var fullD = "M " + v4f3(px0 + pCR) + " " + v4f3(py0) + " H " + v4f3(bTL.x) +
+              " A " + v4f3(rb) + " " + v4f3(rb) + " 0 0 1 " + v4f3(bDL.x) + " " + v4f3(bDL.y) +
+              " L " + v4f3(aTanL.x) + " " + v4f3(aTanL.y) +
+              " A " + v4f3(R_ia) + " " + v4f3(R_ia) + " 0 0 0 " + v4f3(X_cb) + " " + v4f3(y_rec) +
+              " H " + v4f3(X_cb_R) +
+              " A " + v4f3(R_ia) + " " + v4f3(R_ia) + " 0 0 0 " + v4f3(aTanR.x) + " " + v4f3(aTanR.y) +
+              " L " + v4f3(bDR.x) + " " + v4f3(bDR.y) +
+              " A " + v4f3(rb) + " " + v4f3(rb) + " 0 0 1 " + v4f3(bTR.x) + " " + v4f3(py0) +
+              " H " + v4f3(px1 - pCR) +
+              " A " + v4f3(pCR) + " " + v4f3(pCR) + " 0 0 1 " + v4f3(px1) + " " + v4f3(py0 + pCR) +
+              " V " + v4f3(py1 - pCR) +
+              " A " + v4f3(pCR) + " " + v4f3(pCR) + " 0 0 1 " + v4f3(px1 - pCR) + " " + v4f3(py1) +
+              " H " + v4f3(px0 + pCR) +
+              " A " + v4f3(pCR) + " " + v4f3(pCR) + " 0 0 1 " + v4f3(px0) + " " + v4f3(py1 - pCR) +
+              " V " + v4f3(py0 + pCR) +
+              " A " + v4f3(pCR) + " " + v4f3(pCR) + " 0 0 1 " + v4f3(px0 + pCR) + " " + v4f3(py0) + " Z";
+
+            var ridgeD = "M " + v4f3(px0 + pCR * 0.4) + " " + v4f3(py0 + pCR * 0.15) +
+              " Q " + v4f3(px0 + pCR * 0.65) + " " + v4f3(py0) + " " + v4f3(px0 + pCR) + " " + v4f3(py0) +
+              " H " + v4f3(bTL.x) + " A " + v4f3(rb) + " " + v4f3(rb) + " 0 0 1 " + v4f3(bDL.x) + " " + v4f3(bDL.y) +
+              " L " + v4f3(aTanL.x) + " " + v4f3(aTanL.y) +
+              " A " + v4f3(R_ia) + " " + v4f3(R_ia) + " 0 0 0 " + v4f3(X_cb) + " " + v4f3(y_rec) +
+              " H " + v4f3(X_cb_R) +
+              " A " + v4f3(R_ia) + " " + v4f3(R_ia) + " 0 0 0 " + v4f3(aTanR.x) + " " + v4f3(aTanR.y) +
+              " L " + v4f3(bDR.x) + " " + v4f3(bDR.y) +
+              " A " + v4f3(rb) + " " + v4f3(rb) + " 0 0 1 " + v4f3(bTR.x) + " " + v4f3(py0) +
+              " H " + v4f3(px1 - pCR) +
+              " Q " + v4f3(px1 - pCR * 0.65) + " " + v4f3(py0) + " " + v4f3(px1 - pCR * 0.4) + " " + v4f3(py0 + pCR * 0.15);
+            return { fullD: fullD, ridgeD: ridgeD };
+          };
+
+          var oObj = buildTopOffset(0, 1.0);
+          var cObj = res.hasInnerBezel ? buildTopOffset(C, 0.85) : oObj;
+          res.innerPanelOuterD = oObj.fullD;
+          res.innerCradleRidgeD = oObj.ridgeD;
+          res.innerPanelCoreD = cObj.fullD;
+
+          var bBotY = ly1 + 10.0 + (v.beamLength / 100) * (96.0 - ly1 - 8.0);
+          var topHS = lw * 0.48, botHS = Math.max(14.0, topHS * (v.beamSpread / 100) * 1.45);
+          res.conePolygonD = "M " + v4f3(CX - topHS) + " " + v4f3(ly0 + lh * 0.5) +
+            " H " + v4f3(CX + topHS) + " L " + v4f3(CX + botHS) + " " + v4f3(bBotY) + " H " + v4f3(CX - botHS) + " Z";
+          res.auraCx = CX; res.auraCy = ly0;
+          res.metalReflD = "M " + v4f2(Math.max(12, lx_tip - 16)) + " " + v4f3(1.0 + T) + " H " + v4f2(Math.min(198, rx_tip + 16));
+          res.metalReflGradCoords = 'x1="' + v4f2(lx_tip - 16) + '" y1="0" x2="' + v4f2(rx_tip + 16) + '" y2="0"';
+          res.inGlowGradCoords = 'x1="105" y1="' + v4f2(ly0) + '" x2="105" y2="' + Math.round(16 + (v.innerGlowReach / 100) * 84) + '"';
+          res.beamConeCoords = 'x1="105" y1="' + v4f2(ly0) + '" x2="105" y2="' + v4f2(bBotY) + '"';
+          res.washCx = CX; res.washCy = ly1;
+          res.washRx = Math.max(24, topHS * (v.beamSpread / 100) * 1.55);
+          res.washRy = 14 + (v.beamLength / 100) * 76;
+          res.ledGradCoords = 'x1="50%" y1="0%" x2="50%" y2="100%"';
+        } else {
+          // POZYCJA LEWA: dokładny matematyczny odpowiednik v4 na lewej krawędzi (x = lx0 = ix0, skierowany w prawo!)
+          var lx0 = ix0;
+          var lhL = Math.min(v.ledHeight, Math.max(2.6, (W - 2 - 2 * (T + g)) * 0.14));
+          var lx1 = lx0 + lhL;
+          var cornerClearL = iy0 + Math.max(1.5, R_in - C) + C + (g + C) / sinA + 1.2;
+          var maxLl = Math.max(18.0, 2.0 * (CY - cornerClearL));
+          var desiredLl = (H - 2.0) * Math.min(0.76, Math.max(0.36, v.ledWidthPct / 100 + 0.14));
+          var ll = Math.min(desiredLl, maxLl);
+          var ty_tip = CY - ll / 2, by_tip = CY + ll / 2;
+
+          var T1_y = ty_tip + r_tip / tanHalfA;
+          var tipDiagT = { x: lx0 + r_tip * (1.0 + cosA), y: T1_y - r_tip * sinA };
+          var maxRbL = Math.max(1.0, (lhL - r_tip * (1.0 + cosA) - 0.25) / (1.0 - cosA));
+          var R_bL = Math.min(6.5, maxRbL);
+          var X_cbL = lx1 - R_bL;
+          var Y_cbL = ty_tip + (R_bL + (lhL - R_bL) * cosA) / sinA;
+          if ((H - Y_cbL) - Y_cbL < 2.0) {
+            R_bL = Math.max(0.6, (ll / 2 - 1.0 - lhL * (cosA / sinA)) * sinA / Math.max(0.05, 1.0 - cosA));
+            X_cbL = lx1 - R_bL;
+            Y_cbL = ty_tip + (R_bL + (lhL - R_bL) * cosA) / sinA;
+          }
+          var Y_cb_B = H - Y_cbL;
+          var bArcT = { x: X_cbL + R_bL * cosA, y: Y_cbL - R_bL * sinA };
+          var T1_y_B = H - T1_y;
+          var tipDiagB = { x: tipDiagT.x, y: H - tipDiagT.y };
+          var bArcB = { x: bArcT.x, y: H - bArcT.y };
+
+          res.ledOuterD = "M " + v4f3(lx0) + " " + v4f3(T1_y_B) + " V " + v4f3(T1_y) +
+            " A " + v4f3(r_tip) + " " + v4f3(r_tip) + " 0 0 1 " + v4f3(tipDiagT.x) + " " + v4f3(tipDiagT.y) +
+            " L " + v4f3(bArcT.x) + " " + v4f3(bArcT.y) +
+            " A " + v4f3(R_bL) + " " + v4f3(R_bL) + " 0 0 1 " + v4f3(lx1) + " " + v4f3(Y_cbL) +
+            " V " + v4f3(Y_cb_B) +
+            " A " + v4f3(R_bL) + " " + v4f3(R_bL) + " 0 0 1 " + v4f3(bArcB.x) + " " + v4f3(bArcB.y) +
+            " L " + v4f3(tipDiagB.x) + " " + v4f3(tipDiagB.y) +
+            " A " + v4f3(r_tip) + " " + v4f3(r_tip) + " 0 0 1 " + v4f3(lx0) + " " + v4f3(T1_y_B) + " Z";
+
+          var b_ledL = Math.min(lhL * 0.24, 1.25);
+          var lx0_in = lx0 + b_ledL, lx1_in = lx1 - b_ledL;
+          var ty_lc = ty_tip + b_ledL / tanHalfA, by_lc = H - ty_lc;
+          var r_ltL = 0.22, d_ltL = r_ltL / tanHalfA;
+          var R_b_inL = Math.max(0.5, R_bL - b_ledL);
+          var lArcT = { x: X_cbL + R_b_inL * cosA, y: Y_cbL - R_b_inL * sinA };
+          var lArcB = { x: lArcT.x, y: H - lArcT.y };
+          var lLeftT = ty_lc + d_ltL, lLeftB = H - lLeftT;
+          var lDiagT = { x: lx0_in + d_ltL * sinA, y: ty_lc + d_ltL * cosA };
+          var lDiagB = { x: lDiagT.x, y: H - lDiagT.y };
+
+          res.ledInnerLensD = "M " + v4f3(lx0_in) + " " + v4f3(lLeftB) + " V " + v4f3(lLeftT) +
+            " A " + v4f3(r_ltL) + " " + v4f3(r_ltL) + " 0 0 1 " + v4f3(lDiagT.x) + " " + v4f3(lDiagT.y) +
+            " L " + v4f3(lArcT.x) + " " + v4f3(lArcT.y) +
+            " A " + v4f3(R_b_inL) + " " + v4f3(R_b_inL) + " 0 0 1 " + v4f3(lx1_in) + " " + v4f3(Y_cbL) +
+            " V " + v4f3(Y_cb_B) +
+            " A " + v4f3(R_b_inL) + " " + v4f3(R_b_inL) + " 0 0 1 " + v4f3(lArcB.x) + " " + v4f3(lArcB.y) +
+            " L " + v4f3(lDiagB.x) + " " + v4f3(lDiagB.y) +
+            " A " + v4f3(r_ltL) + " " + v4f3(r_ltL) + " 0 0 1 " + v4f3(lx0_in) + " " + v4f3(lLeftB) + " Z";
+
+          var mST = { x: lx0 + r_tip * (1.0 - Math.cos(a / 2)), y: T1_y - r_tip * Math.sin(a / 2) };
+          var mET = { x: lx0_in + r_ltL * (1.0 - Math.cos(a / 2)), y: lLeftT - r_ltL * Math.sin(a / 2) };
+          res.ledMiterLinesD = "M " + v4f3(mST.x) + " " + v4f3(mST.y) + " L " + v4f3(mET.x) + " " + v4f3(mET.y) +
+            " M " + v4f3(mST.x) + " " + v4f3(H - mST.y) + " L " + v4f3(mET.x) + " " + v4f3(H - mET.y);
+
+          res.coreCx = (lx0_in + lx1_in) / 2; res.coreCy = CY;
+          res.coreRx = Math.max(0.55, (lx1_in - lx0_in) * 0.36);
+          res.coreRy = Math.max(5.0, (by_lc - ty_lc) * 0.5 * (v.coreSpan / 100));
+
+          var buildLeftOffset = function (inward, bendR) {
+            var dW = g + inward, dL = g + inward;
+            var px0 = 1.0 + T + dW, py0 = 1.0 + T + dW, px1 = (W - 1.0) - T - dW, py1 = (H - 1.0) - T - dW;
+            var pCR = Math.max(1.2, R_fin - dW);
+            var y_bend = ty_tip + ((px0 - lx0) * cosA - dL) / sinA;
+            var R_ia = R_bL + dL;
+            var aTanT = { x: X_cbL + R_ia * cosA, y: Y_cbL - R_ia * sinA };
+            var x_rec = lx1 + dL;
+            var avArm = Math.max(0.2, y_bend - (py0 + pCR) - 0.15);
+            var avDiag = Math.hypot(aTanT.x - px0, aTanT.y - y_bend);
+            var rb = Math.max(0.25, Math.min(bendR, Math.max(0.15, Math.min(avArm, avDiag * 0.8)) / tanHalfA));
+            var db = rb * tanHalfA;
+            var bLT = { x: px0, y: y_bend - db }, bDT = { x: px0 + db * sinA, y: y_bend + db * cosA };
+            var bLB = { x: px0, y: H - bLT.y }, bDB = { x: bDT.x, y: H - bDT.y }, aTanB = { x: aTanT.x, y: H - aTanT.y };
+
+            var fullD = "M " + v4f3(px0 + pCR) + " " + v4f3(py0) + " H " + v4f3(px1 - pCR) +
+              " A " + v4f3(pCR) + " " + v4f3(pCR) + " 0 0 1 " + v4f3(px1) + " " + v4f3(py0 + pCR) +
+              " V " + v4f3(py1 - pCR) +
+              " A " + v4f3(pCR) + " " + v4f3(pCR) + " 0 0 1 " + v4f3(px1 - pCR) + " " + v4f3(py1) +
+              " H " + v4f3(px0 + pCR) +
+              " A " + v4f3(pCR) + " " + v4f3(pCR) + " 0 0 1 " + v4f3(px0) + " " + v4f3(py1 - pCR) +
+              " V " + v4f3(bLB.y) +
+              " A " + v4f3(rb) + " " + v4f3(rb) + " 0 0 1 " + v4f3(bDB.x) + " " + v4f3(bDB.y) +
+              " L " + v4f3(aTanB.x) + " " + v4f3(aTanB.y) +
+              " A " + v4f3(R_ia) + " " + v4f3(R_ia) + " 0 0 0 " + v4f3(x_rec) + " " + v4f3(Y_cb_B) +
+              " V " + v4f3(Y_cbL) +
+              " A " + v4f3(R_ia) + " " + v4f3(R_ia) + " 0 0 0 " + v4f3(aTanT.x) + " " + v4f3(aTanT.y) +
+              " L " + v4f3(bDT.x) + " " + v4f3(bDT.y) +
+              " A " + v4f3(rb) + " " + v4f3(rb) + " 0 0 1 " + v4f3(bLT.x) + " " + v4f3(bLT.y) +
+              " V " + v4f3(py0 + pCR) +
+              " A " + v4f3(pCR) + " " + v4f3(pCR) + " 0 0 1 " + v4f3(px0 + pCR) + " " + v4f3(py0) + " Z";
+
+            var ridgeD = "M " + v4f3(px0 + pCR * 0.15) + " " + v4f3(py1 - pCR * 0.4) +
+              " Q " + v4f3(px0) + " " + v4f3(py1 - pCR * 0.65) + " " + v4f3(px0) + " " + v4f3(py1 - pCR) +
+              " V " + v4f3(bLB.y) + " A " + v4f3(rb) + " " + v4f3(rb) + " 0 0 1 " + v4f3(bDB.x) + " " + v4f3(bDB.y) +
+              " L " + v4f3(aTanB.x) + " " + v4f3(aTanB.y) +
+              " A " + v4f3(R_ia) + " " + v4f3(R_ia) + " 0 0 0 " + v4f3(x_rec) + " " + v4f3(Y_cb_B) +
+              " V " + v4f3(Y_cbL) +
+              " A " + v4f3(R_ia) + " " + v4f3(R_ia) + " 0 0 0 " + v4f3(aTanT.x) + " " + v4f3(aTanT.y) +
+              " L " + v4f3(bDT.x) + " " + v4f3(bDT.y) +
+              " A " + v4f3(rb) + " " + v4f3(rb) + " 0 0 1 " + v4f3(bLT.x) + " " + v4f3(bLT.y) +
+              " V " + v4f3(py0 + pCR) +
+              " Q " + v4f3(px0) + " " + v4f3(py0 + pCR * 0.65) + " " + v4f3(px0 + pCR * 0.15) + " " + v4f3(py0 + pCR * 0.4);
+            return { fullD: fullD, ridgeD: ridgeD };
+          };
+
+          var oObjL = buildLeftOffset(0, 1.0);
+          var cObjL = res.hasInnerBezel ? buildLeftOffset(C, 0.85) : oObjL;
+          res.innerPanelOuterD = oObjL.fullD;
+          res.innerCradleRidgeD = oObjL.ridgeD;
+          res.innerPanelCoreD = cObjL.fullD;
+
+          var bRightX = lx1 + 16.0 + (v.beamLength / 100) * (196.0 - lx1 - 14.0);
+          var sideHS = ll * 0.48, farHS = Math.max(16.0, sideHS * (v.beamSpread / 100) * 1.45);
+          res.conePolygonD = "M " + v4f3(lx0 + lhL * 0.5) + " " + v4f3(CY - sideHS) +
+            " V " + v4f3(CY + sideHS) + " L " + v4f3(bRightX) + " " + v4f3(CY + farHS) + " V " + v4f3(CY - farHS) + " Z";
+          res.auraCx = lx0; res.auraCy = CY;
+          res.metalReflD = "M " + v4f3(1.0 + T) + " " + v4f2(Math.max(10, ty_tip - 12)) + " V " + v4f2(Math.min(90, by_tip + 12));
+          res.metalReflGradCoords = 'x1="0" y1="' + v4f2(ty_tip - 12) + '" x2="0" y2="' + v4f2(by_tip + 12) + '"';
+          res.inGlowGradCoords = 'x1="' + v4f2(lx0) + '" y1="50" x2="' + Math.round(28 + (v.innerGlowReach / 100) * 172) + '" y2="50"';
+          res.beamConeCoords = 'x1="' + v4f2(lx0) + '" y1="50" x2="' + v4f2(bRightX) + '" y2="50"';
+          res.washCx = lx1; res.washCy = CY;
+          res.washRx = 20 + (v.beamLength / 100) * 145;
+          res.washRy = Math.max(20, sideHS * (v.beamSpread / 100) * 1.55);
+          res.ledGradCoords = 'x1="0%" y1="50%" x2="100%" y2="50%"';
+        }
+        return res;
+      }
+
+      // Buduje reguły @keyframes dla pulsowania LED (płynna faza z performance.now)
+      function buildV4PulseCss(v, uid, allowPulse, isExport) {
+        var periodSec = 1.0 / Math.max(0.2, v.pulseHz);
+        var durStr = v4f2(periodSec) + "s";
+        if (!allowPulse || v.pulseMode === "none") {
+          return { styleBlock: "", coreCls: "", beamCls: "", frameCls: "", durStr: durStr };
+        }
+        var minOp = v4f2(v.pulseMinPct / 100);
+        var midBoost = v4f2(Math.min(1, Number(minOp) + (1 - Number(minOp)) * 0.55));
+        var delayStr = isExport ? "0s" : ("-" + ((performance.now() / 1000) % periodSec).toFixed(3) + "s");
+        var playState = (!isExport && !v.animPlaying) ? "paused" : "running";
+        var kfMain = "", timingFn = "ease-in-out";
+        if (v.pulseMode === "breath" || v.pulseMode === "wave") {
+          kfMain = "@keyframes " + uid + "-pm{0%,100%{opacity:1}50%{opacity:" + minOp + "}}";
+        } else if (v.pulseMode === "dynamic") {
+          kfMain = "@keyframes " + uid + "-pm{0%,16%,100%{opacity:1}62%{opacity:" + minOp + "}84%{opacity:" + midBoost + "}}";
+          timingFn = "cubic-bezier(0.4,0,0.2,1)";
+        } else if (v.pulseMode === "double") {
+          kfMain = "@keyframes " + uid + "-pm{0%,100%{opacity:1}18%{opacity:" + minOp + "}34%{opacity:1}68%,82%{opacity:" + minOp + "}}";
+        }
+        var durRef = isExport ? "var(--pulse-dur)" : durStr;
+        var rule = "animation:" + uid + "-pm " + durRef + " " + timingFn + " " + delayStr + " infinite " + playState + ";";
+        var kfWave = "", coreRule = "";
+        if (v.pulseMode === "wave") {
+          kfWave = "@keyframes " + uid + "-ps{0%,100%{opacity:1}50%{opacity:0.9}}";
+          coreRule = v.pulseTargetCore ? ("animation:" + uid + "-ps " + durRef + " ease-in-out " + delayStr + " infinite " + playState + ";") : "";
+        } else {
+          coreRule = v.pulseTargetCore ? rule : "";
+        }
+        return {
+          styleBlock: kfMain + kfWave +
+            (coreRule ? ("." + uid + "-ac{" + coreRule + "}") : "") +
+            (v.pulseTargetBeam ? ("." + uid + "-ab{" + rule + "}") : "") +
+            (v.pulseTargetFrames ? ("." + uid + "-af{" + rule + "}") : ""),
+          coreCls: v.pulseTargetCore ? (uid + "-ac") : "",
+          beamCls: v.pulseTargetBeam ? (uid + "-ab") : "",
+          frameCls: v.pulseTargetFrames ? (uid + "-af") : "",
+          durStr: durStr
+        };
+      }
+
+      // Kompletny generator kafelka SVG v4 (Ramka 3D + Wnętrze + Światło LED + Strumień + 3 Poświaty + Pulsowanie)
+      function buildTileSvgMarkup(uid, mode, isSelected, stKey, isExport) {
         var v = state.vis;
-        var silverBright = v.goldBorder / 100;
-
-        // Zgodnie z punktem 4: na zaznaczonym kafelku ramka, napis ORAZ wtopiona dioda przyjmują kolor zaznaczenia (domyślnie Złoto IMG_2750)
-        var selPal = getPaletteItem(v.sel.color);
-        var sb = v.sel.border / 100;
-        var sg = v.sel.glow / 100;
-        var sf = v.sel.fill / 100;
-
         var stMap = stKey === "read_done" ? "done" : (stKey === "to_read" ? "read" : "init");
-        var lCfg = v.lamps[stMap];
-        var ledPal = isSelected ? selPal : getPaletteItem(lCfg.color);
-        var ledOn  = isSelected ? true : lCfg.on;
-        var ledOp  = isSelected ? Math.min(1, 0.72 + 0.28 * sb) : (lCfg.on ? (lCfg.led / 100) : 0.70);
-        var ledGl  = isSelected ? Math.max(0.28, sg) : (lCfg.on ? (lCfg.glow / 100) : 0);
+        var lampCfg = isSelected ? v.lamps.sel : v.lamps[stMap];
+        var fm = isSelected ? v.frameSel : v.frameNormal;
 
-        // Grubość ramki (wyraźna, rzeźbiona 3D z IMG_2747/2750; na wybranym kafelku złota jeszcze pełniejsza!)
-        var bw = isSelected ? 4.4 : 3.2;
-        var gw = 1.6;
-        var inset = bw + gw + 0.8; // linia wewnętrznej metalicznej obwódki
-        var ri = Math.max(4.5, R - inset + 1.4);
+        var isLit = Boolean(lampCfg.on);
+        var ledHex = lampCfg.ledColor;
+        var coreHex = lampCfg.coreColor;
+        var glowHex = lampCfg.syncGlow ? lampCfg.ledColor : lampCfg.glowColor;
 
-        var x0 = inset, y0 = inset, x1 = w - inset, y1 = h - inset;
-        var innerPath = "", cradleAccent = "", ledSlotBg = "", ledBar = "", ledGlowEl = "";
+        var geo = computeV4TileGeometry(v, mode);
+        var allowPulse = isLit && (!v.pulseOnlySel || isSelected);
+        var anim = buildV4PulseCss(v, uid, allowPulse, Boolean(isExport));
 
-        if (mode === "left") {
-          // Wtopione pionowe gniazdo po lewej: wewnętrzna linia ramki płynnie wygina się do środka i obrysowuje diodę!
-          var bayX = x0 + 7.2;
-          var by0 = 19.0, by1 = h - 19.0, ramp = 7.5;
-          innerPath =
-            "M " + (x0 + ri).toFixed(2) + "," + y0.toFixed(2) +
-            " L " + (x1 - ri).toFixed(2) + "," + y0.toFixed(2) +
-            " A " + ri.toFixed(2) + "," + ri.toFixed(2) + " 0 0 1 " + x1.toFixed(2) + "," + (y0 + ri).toFixed(2) +
-            " L " + x1.toFixed(2) + "," + (y1 - ri).toFixed(2) +
-            " A " + ri.toFixed(2) + "," + ri.toFixed(2) + " 0 0 1 " + (x1 - ri).toFixed(2) + "," + y1.toFixed(2) +
-            " L " + (x0 + ri).toFixed(2) + "," + y1.toFixed(2) +
-            " A " + ri.toFixed(2) + "," + ri.toFixed(2) + " 0 0 1 " + x0.toFixed(2) + "," + (y1 - ri).toFixed(2) +
-            " L " + x0.toFixed(2) + "," + (by1 + ramp).toFixed(2) +
-            " C " + x0.toFixed(2) + "," + (by1 + 2.4).toFixed(2) + " " + bayX.toFixed(2) + "," + (by1 + 2.4).toFixed(2) + " " + bayX.toFixed(2) + "," + (by1 - 2.6).toFixed(2) +
-            " L " + bayX.toFixed(2) + "," + (by0 + 2.6).toFixed(2) +
-            " C " + bayX.toFixed(2) + "," + (by0 - 2.4).toFixed(2) + " " + x0.toFixed(2) + "," + (by0 - 2.4).toFixed(2) + " " + x0.toFixed(2) + "," + (by0 - ramp).toFixed(2) +
-            " L " + x0.toFixed(2) + "," + (y0 + ri).toFixed(2) +
-            " A " + ri.toFixed(2) + "," + ri.toFixed(2) + " 0 0 1 " + (x0 + ri).toFixed(2) + "," + y0.toFixed(2) + " Z";
+        var cLed = isExport ? "var(--led-color)" : ledHex;
+        var cCore = isExport ? "var(--core-color)" : coreHex;
+        var cGlow = isExport ? "var(--glow-color)" : glowHex;
 
-          // Subtelny kolorowy refleks na samej metalicznej krawędzi kołyski obok diody
-          cradleAccent =
-            "M " + x0.toFixed(2) + "," + (by1 + ramp - 1).toFixed(2) +
-            " C " + x0.toFixed(2) + "," + (by1 + 2.4).toFixed(2) + " " + bayX.toFixed(2) + "," + (by1 + 2.4).toFixed(2) + " " + bayX.toFixed(2) + "," + (by1 - 2.6).toFixed(2) +
-            " L " + bayX.toFixed(2) + "," + (by0 + 2.6).toFixed(2) +
-            " C " + bayX.toFixed(2) + "," + (by0 - 2.4).toFixed(2) + " " + x0.toFixed(2) + "," + (by0 - 2.4).toFixed(2) + " " + x0.toFixed(2) + "," + (by0 - ramp + 1).toFixed(2);
+        // Kolory ramki metalicznej
+        var fK = v.frameContrast / 100;
+        var f0 = mixHex(fm.base, fm.hi, 0.25 + 0.60 * fK);
+        var f1 = mixHex(fm.base, fm.hi, 0.10 + 0.20 * fK);
+        var f3c = mixHex(fm.base, fm.sh, 0.25 + 0.55 * fK);
+        var f4 = mixHex(fm.base, fm.hi, 0.15 + 0.25 * fK);
+        var creaseOp = v4f2(0.12 + fK * 0.76);
 
-          var lx = x0 - 0.5, lw = 4.6, ly = by0 + 1.0, lh = (by1 - by0) - 2.0;
-          ledSlotBg = '<rect x="' + (lx - 1.1).toFixed(2) + '" y="' + (ly - 1.6).toFixed(2) + '" width="' + (lw + 2.2).toFixed(2) + '" height="' + (lh + 3.2).toFixed(2) + '" rx="3.0" fill="#0A0C11"/>';
-          ledBar = '<rect x="' + lx.toFixed(2) + '" y="' + ly.toFixed(2) + '" width="' + lw.toFixed(2) + '" height="' + lh.toFixed(2) + '" rx="2.3" fill="url(#tled_' + uid + ')" opacity="' + ledOp.toFixed(2) + '"/>';
-          if (ledGl > 0.005) {
-            var rxG = (18 + 38 * ledGl).toFixed(1);
-            var ryG = (24 + 16 * ledGl).toFixed(1);
-            ledGlowEl = '<ellipse cx="' + (lx + 2.4).toFixed(1) + '" cy="' + (h / 2).toFixed(1) + '" rx="' + rxG + '" ry="' + ryG + '" fill="url(#tglw_' + uid + ')"/>';
-          }
-        } else {
-          // Wtopione poziome gniazdo u góry: proporcjonalna długość (78px ze 176px, centralnie u góry), płynnie wyprofilowana w górnej ramce!
-          var bayY = y0 + 6.8;
-          var bx0 = 49.0, bx1 = w - 49.0, rampT = 8.0;
-          innerPath =
-            "M " + (x0 + ri).toFixed(2) + "," + y0.toFixed(2) +
-            " L " + (bx0 - rampT).toFixed(2) + "," + y0.toFixed(2) +
-            " C " + (bx0 - 2.4).toFixed(2) + "," + y0.toFixed(2) + " " + (bx0 - 2.4).toFixed(2) + "," + bayY.toFixed(2) + " " + (bx0 + 2.8).toFixed(2) + "," + bayY.toFixed(2) +
-            " L " + (bx1 - 2.8).toFixed(2) + "," + bayY.toFixed(2) +
-            " C " + (bx1 + 2.4).toFixed(2) + "," + bayY.toFixed(2) + " " + (bx1 + 2.4).toFixed(2) + "," + y0.toFixed(2) + " " + (bx1 + rampT).toFixed(2) + "," + y0.toFixed(2) +
-            " L " + (x1 - ri).toFixed(2) + "," + y0.toFixed(2) +
-            " A " + ri.toFixed(2) + "," + ri.toFixed(2) + " 0 0 1 " + x1.toFixed(2) + "," + (y0 + ri).toFixed(2) +
-            " L " + x1.toFixed(2) + "," + (y1 - ri).toFixed(2) +
-            " A " + ri.toFixed(2) + "," + ri.toFixed(2) + " 0 0 1 " + (x1 - ri).toFixed(2) + "," + y1.toFixed(2) +
-            " L " + (x0 + ri).toFixed(2) + "," + y1.toFixed(2) +
-            " A " + ri.toFixed(2) + "," + ri.toFixed(2) + " 0 0 1 " + x0.toFixed(2) + "," + (y1 - ri).toFixed(2) +
-            " L " + x0.toFixed(2) + "," + (y0 + ri).toFixed(2) +
-            " A " + ri.toFixed(2) + "," + ri.toFixed(2) + " 0 0 1 " + (x0 + ri).toFixed(2) + "," + y0.toFixed(2) + " Z";
+        // Wnętrze
+        var bezelBot = mixHex(v.innerBezelColor, "#090c10", 0.52);
+        var depthK = v.innerRecessDepth / 100;
+        var grooveOp = v4f2(depthK * 0.92);
+        var vigOp = v4f2(depthK * 0.65);
+        var vigSW = v4f2(1.4 + depthK * 3.0);
+        var sheenOp = v4f2((v.innerGlassSheen / 100) * 0.26);
 
-          cradleAccent =
-            "M " + (bx0 - rampT + 1).toFixed(2) + "," + y0.toFixed(2) +
-            " C " + (bx0 - 2.4).toFixed(2) + "," + y0.toFixed(2) + " " + (bx0 - 2.4).toFixed(2) + "," + bayY.toFixed(2) + " " + (bx0 + 2.8).toFixed(2) + "," + bayY.toFixed(2) +
-            " L " + (bx1 - 2.8).toFixed(2) + "," + bayY.toFixed(2) +
-            " C " + (bx1 + 2.4).toFixed(2) + "," + bayY.toFixed(2) + " " + (bx1 + 2.4).toFixed(2) + "," + y0.toFixed(2) + " " + (bx1 + rampT - 1).toFixed(2) + "," + y0.toFixed(2);
-
-          var tx = bx0 + 1.0, tw = (bx1 - bx0) - 2.0, ty = y0 - 0.5, th = 4.4;
-          ledSlotBg = '<rect x="' + (tx - 1.6).toFixed(2) + '" y="' + (ty - 1.1).toFixed(2) + '" width="' + (tw + 3.2).toFixed(2) + '" height="' + (th + 2.2).toFixed(2) + '" rx="3.0" fill="#0A0C11"/>';
-          ledBar = '<rect x="' + tx.toFixed(2) + '" y="' + ty.toFixed(2) + '" width="' + tw.toFixed(2) + '" height="' + th.toFixed(2) + '" rx="2.2" fill="url(#tled_' + uid + ')" opacity="' + ledOp.toFixed(2) + '"/>';
-          if (ledGl > 0.005) {
-            var rxGT = (34 + 28 * ledGl).toFixed(1);
-            var ryGT = (14 + 24 * ledGl).toFixed(1);
-            ledGlowEl = '<ellipse cx="' + (w / 2).toFixed(1) + '" cy="' + (ty + 2.2).toFixed(1) + '" rx="' + rxGT + '" ry="' + ryGT + '" fill="url(#tglw_' + uid + ')"/>';
-          }
+        var texDef = "", texRect = "";
+        if (v.innerTexture === "brushed") {
+          texDef = '<pattern id="' + uid + '-tx" width="16" height="2" patternUnits="userSpaceOnUse"><line x1="0" y1="0.5" x2="16" y2="0.5" stroke="#ffffff" stroke-opacity="0.032" stroke-width="0.45"/><line x1="0" y1="1.5" x2="16" y2="1.5" stroke="#000000" stroke-opacity="0.14" stroke-width="0.55"/></pattern>';
+          texRect = '<rect x="0" y="0" width="210" height="100" fill="url(#' + uid + '-tx)"/>';
+        } else if (v.innerTexture === "mesh") {
+          texDef = '<pattern id="' + uid + '-tx" width="3.5" height="3.5" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="0.42" fill="#ffffff" fill-opacity="0.036"/><circle cx="2.8" cy="2.8" r="0.45" fill="#000000" fill-opacity="0.16"/></pattern>';
+          texRect = '<rect x="0" y="0" width="210" height="100" fill="url(#' + uid + '-tx)"/>';
         }
 
-        // Gradient zewnętrznej rzeźbionej ramki 3D: złoto/kolor zaznaczenia vs chłodny srebrny tytan IMG_2750
-        var bzStops = "", innerStroke = "", topGlint = "";
-        if (isSelected) {
-          var sHi   = mixWithWhite(selPal.rgb, 0.55);
-          var sMain = mixWithWhite(selPal.rgb, 0.14);
-          var sDark = darkenRgb(selPal.rgb, 0.50);
-          var opB   = (0.35 + 0.65 * sb).toFixed(2);
-          bzStops =
-            '<stop offset="0%" stop-color="' + rgbCss(sHi) + '" stop-opacity="' + opB + '"/>' +
-            '<stop offset="20%" stop-color="' + rgbCss(sMain) + '" stop-opacity="' + opB + '"/>' +
-            '<stop offset="46%" stop-color="' + rgbCss(sDark) + '" stop-opacity="' + opB + '"/>' +
-            '<stop offset="76%" stop-color="' + rgbCss(sMain) + '" stop-opacity="' + opB + '"/>' +
-            '<stop offset="90%" stop-color="' + rgbCss(sHi) + '" stop-opacity="' + opB + '"/>' +
-            '<stop offset="100%" stop-color="' + rgbCss(sDark) + '" stop-opacity="' + opB + '"/>';
-          innerStroke = rgbaStr(sHi, 0.34 + 0.44 * sb);
-          topGlint = rgbaStr(sHi, 0.55 * sb);
-        } else {
-          var ss = 0.48 + 0.52 * silverBright;
-          var gHi   = "rgb(" + Math.round(226 * ss) + "," + Math.round(226 * ss) + "," + Math.round(223 * ss) + ")";
-          var gMid  = "rgb(" + Math.round(158 * ss) + "," + Math.round(159 * ss) + "," + Math.round(158 * ss) + ")";
-          var gDark = "rgb(" + Math.round(82 * ss)  + "," + Math.round(84 * ss)  + "," + Math.round(90 * ss)  + ")";
-          var gBot  = "rgb(" + Math.round(190 * ss) + "," + Math.round(190 * ss) + "," + Math.round(186 * ss) + ")";
-          bzStops =
-            '<stop offset="0%" stop-color="' + gHi + '"/>' +
-            '<stop offset="22%" stop-color="' + gMid + '"/>' +
-            '<stop offset="50%" stop-color="' + gDark + '"/>' +
-            '<stop offset="78%" stop-color="' + gBot + '"/>' +
-            '<stop offset="100%" stop-color="' + gMid + '"/>';
-          innerStroke = "rgba(182, 188, 198, " + (0.28 + 0.34 * silverBright).toFixed(2) + ")";
-          topGlint = "rgba(255, 255, 255, " + (0.36 * ss).toFixed(2) + ")";
-        }
+        // Optyka LED (wygaszony = przydymiona soczewka bez snopa i aury)
+        var sharpK = v.ledSharpness / 100;
+        var coreStd = v4f2((1.0 - sharpK) * 3.0);
+        var bodyStd = v4f2((1.0 - sharpK) * 1.35);
+        var ledRimOp = isLit ? v4f2(0.18 + sharpK * 0.75) : "0.24";
+        var hotspotOp = isLit ? v4f2((v.coreHotspot / 100) * 0.98) : "0.10";
+        var lensBevelK = v.lensBevel / 100;
+        var lensPlateauOp = v4f2(0.16 + lensBevelK * 0.58);
+        var miterOp = v4f2(lensBevelK * (isLit ? 0.88 : 0.35));
 
-        // Gradient samej diody (JEDNOLITY nasycony kolor bez białego prześwitu w środku!)
-        var ledGradDir = (mode === "left") ? 'x1="0" y1="0" x2="0" y2="1"' : 'x1="0" y1="0" x2="1" y2="0"';
-        var ledStops = ledOn
-          ? '<stop offset="0%" stop-color="' + ledPal.edge + '"/>' +
-            '<stop offset="20%" stop-color="' + ledPal.hex + '"/>' +
-            '<stop offset="50%" stop-color="' + ledPal.mid + '"/>' +
-            '<stop offset="80%" stop-color="' + ledPal.hex + '"/>' +
-            '<stop offset="100%" stop-color="' + ledPal.edge + '"/>'
-          : '<stop offset="0%" stop-color="#1E2128"/><stop offset="50%" stop-color="#292D36"/><stop offset="100%" stop-color="#1E2128"/>';
+        var effBeamP = isLit ? v.beamPower : 0;
+        var effHaloI = isLit ? v.ledHaloIntensity : 0;
+        var effOutGI = isLit ? v.outerGlowIntensity : 0;
+        var effOutMR = isLit ? v.outerMetalReflect : 6;
+        var effInGI  = isLit ? v.innerGlowIntensity : 6;
 
-        var selFillEl = "";
-        if (isSelected && sf > 0.005) {
-          selFillEl = '<ellipse cx="88" cy="88" rx="86" ry="38" fill="url(#tsfill_' + uid + ')"/>';
-        }
+        var beamK = effBeamP / 100, coneK = v.beamCone / 100;
+        var washOp = v4f2(beamK * (1.0 - coneK * 0.62) * 0.78);
+        var coneOp = v4f2(beamK * (0.18 + coneK * 0.82) * 0.72);
+        var coneBlur = v4f2(6.2 - coneK * 4.4);
 
-        // Miękki kolorowy refleks na metalicznym brzegu gniazda diody (łączy diodę optycznie z ramką!)
-        var cradleGlowStroke = (ledOn && ledGl > 0.02)
-          ? '<path d="' + cradleAccent + '" fill="none" stroke="' + rgbaStr(ledPal.rgb, 0.45 + 0.45 * ledGl) + '" stroke-width="1.35" stroke-linecap="round"/>'
+        var ledHaloOp = v4f2((effHaloI / 100) * 0.92);
+        var outGlowOp = v4f2((effOutGI / 100) * 0.90);
+        var outSpreadK = v.outerGlowSpread / 100;
+        var outMidStop = Math.round(18 + outSpreadK * 82);
+        var outBotOp = v4f2(Math.max(0, (outSpreadK - 0.55) / 0.45));
+        var metalReflOp = v4f2((effOutMR / 100) * 0.92);
+        var inGlowOp = v4f2((effInGI / 100) * 0.92);
+        var inCatchOp = v4f2(Math.min(1, (effInGI / 100) * 1.05));
+
+        var ledDark = mixHex(ledHex, "#0b101a", 0.42);
+        var ledBright = mixHex(ledHex, coreHex, 0.42);
+
+        var styleTag = (isExport || anim.styleBlock)
+          ? '<style>' +
+              (isExport ? ('svg{--led-color:' + ledHex + ';--core-color:' + coreHex + ';--glow-color:' + glowHex + ';--pulse-dur:' + anim.durStr + ';}') : '') +
+              anim.styleBlock +
+            '</style>'
           : '';
 
-        return '<svg class="svg-frame-layer" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true">' +
-          '<defs>' +
-            '<linearGradient id="tbg_' + uid + '" x1="0" y1="0" x2="0" y2="1">' +
-              '<stop offset="0%" stop-color="#1F2630"/>' +
-              '<stop offset="52%" stop-color="#191F28"/>' +
-              '<stop offset="100%" stop-color="#141821"/>' +
-            '</linearGradient>' +
-            '<linearGradient id="tbz_' + uid + '" x1="0" y1="0" x2="1" y2="1">' + bzStops + '</linearGradient>' +
-            '<linearGradient id="tlin_' + uid + '" x1="0" y1="0" x2="1" y2="0">' +
-              '<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>' +
-              '<stop offset="32%" stop-color="' + topGlint + '"/>' +
-              '<stop offset="72%" stop-color="' + topGlint + '" stop-opacity="0.35"/>' +
-              '<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>' +
-            '</linearGradient>' +
-            '<linearGradient id="tled_' + uid + '" ' + ledGradDir + '>' + ledStops + '</linearGradient>' +
-            '<radialGradient id="tglw_' + uid + '">' +
-              '<stop offset="0%" stop-color="' + ledPal.mid + '" stop-opacity="' + (0.62 * ledGl).toFixed(2) + '"/>' +
-              '<stop offset="45%" stop-color="' + ledPal.hex + '" stop-opacity="' + (0.24 * ledGl).toFixed(2) + '"/>' +
-              '<stop offset="100%" stop-color="' + ledPal.hex + '" stop-opacity="0"/>' +
-            '</radialGradient>' +
-            (isSelected && sf > 0.005
-              ? '<radialGradient id="tsfill_' + uid + '"><stop offset="0%" stop-color="' + selPal.mid + '" stop-opacity="' + (0.34 * sf).toFixed(2) + '"/><stop offset="60%" stop-color="' + selPal.hex + '" stop-opacity="' + (0.10 * sf).toFixed(2) + '"/><stop offset="100%" stop-color="' + selPal.hex + '" stop-opacity="0"/></radialGradient>'
-              : '') +
-            '<clipPath id="tclp_' + uid + '"><path d="' + innerPath + '"/></clipPath>' +
+        var svgOpen = isExport
+          ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 100" overflow="visible">'
+          : '<svg class="svg-frame-layer" viewBox="0 0 210 100" preserveAspectRatio="xMidYMid meet" overflow="visible" aria-hidden="true">';
+
+        return svgOpen +
+          '<defs>' + styleTag +
+            (effOutGI > 0 ? '<filter id="' + uid + '-fog" filterUnits="userSpaceOnUse" x="-50" y="-50" width="310" height="200"><feGaussianBlur stdDeviation="' + v4f2(v.outerGlowBlur) + '"/></filter>' : '') +
+            (effHaloI > 0 ? '<filter id="' + uid + '-flh" filterUnits="userSpaceOnUse" x="-50" y="-50" width="310" height="200"><feGaussianBlur stdDeviation="' + v4f2(v.ledHaloRadius) + '"/></filter>' : '') +
+            (effInGI > 0 ? '<filter id="' + uid + '-fig" filterUnits="userSpaceOnUse" x="-50" y="-50" width="310" height="200"><feGaussianBlur stdDeviation="' + v4f2(v.innerGlowBlur) + '"/></filter>' : '') +
+            (effBeamP > 0 ? '<filter id="' + uid + '-fbc" filterUnits="userSpaceOnUse" x="-50" y="-50" width="310" height="200"><feGaussianBlur stdDeviation="' + coneBlur + '"/></filter>' : '') +
+            (isLit && Number(coreStd) > 0.04 ? '<filter id="' + uid + '-fcs" filterUnits="userSpaceOnUse" x="-50" y="-50" width="310" height="200"><feGaussianBlur stdDeviation="' + coreStd + '"/></filter>' : '') +
+            (isLit && Number(bodyStd) > 0.04 ? '<filter id="' + uid + '-flb" filterUnits="userSpaceOnUse" x="-50" y="-50" width="310" height="200"><feGaussianBlur stdDeviation="' + bodyStd + '"/></filter>' : '') +
+
+            '<linearGradient id="' + uid + '-ff" x1="12%" y1="5%" x2="88%" y2="95%"><stop offset="0%" stop-color="' + f0 + '"/><stop offset="28%" stop-color="' + f1 + '"/><stop offset="52%" stop-color="' + fm.base + '"/><stop offset="80%" stop-color="' + f3c + '"/><stop offset="100%" stop-color="' + f4 + '"/></linearGradient>' +
+            '<linearGradient id="' + uid + '-bo" x1="12%" y1="5%" x2="88%" y2="95%"><stop offset="0%" stop-color="' + fm.hi + '"/><stop offset="48%" stop-color="' + fm.base + '"/><stop offset="100%" stop-color="' + mixHex(fm.sh, "#050608", 0.3) + '"/></linearGradient>' +
+            '<linearGradient id="' + uid + '-bi" x1="12%" y1="5%" x2="88%" y2="95%"><stop offset="0%" stop-color="' + mixHex(fm.sh, "#05070a", 0.35) + '"/><stop offset="55%" stop-color="' + mixHex(fm.base, fm.sh, 0.45) + '"/><stop offset="100%" stop-color="' + f0 + '"/></linearGradient>' +
+            '<linearGradient id="' + uid + '-cr" x1="12%" y1="5%" x2="88%" y2="95%"><stop offset="0%" stop-color="#ffffff" stop-opacity="' + creaseOp + '"/><stop offset="50%" stop-color="' + fm.hi + '" stop-opacity="0.18"/><stop offset="100%" stop-color="' + fm.hi + '" stop-opacity="0.38"/></linearGradient>' +
+
+            '<radialGradient id="' + uid + '-oa" gradientUnits="userSpaceOnUse" cx="' + v4f2(geo.auraCx) + '" cy="' + v4f2(geo.auraCy) + '" r="' + v4f2(72 + outSpreadK * 95) + '"><stop offset="0%" stop-color="' + cGlow + '" stop-opacity="1"/><stop offset="' + outMidStop + '%" stop-color="' + cGlow + '" stop-opacity="' + v4f2(0.28 + outSpreadK * 0.62) + '"/><stop offset="100%" stop-color="' + cGlow + '" stop-opacity="' + outBotOp + '"/></radialGradient>' +
+            '<linearGradient id="' + uid + '-mr" gradientUnits="userSpaceOnUse" ' + geo.metalReflGradCoords + '><stop offset="0%" stop-color="' + cGlow + '" stop-opacity="0"/><stop offset="18%" stop-color="' + cLed + '" stop-opacity="0.75"/><stop offset="50%" stop-color="' + cCore + '" stop-opacity="1"/><stop offset="82%" stop-color="' + cLed + '" stop-opacity="0.75"/><stop offset="100%" stop-color="' + cGlow + '" stop-opacity="0"/></linearGradient>' +
+
+            '<linearGradient id="' + uid + '-ib" x1="15%" y1="3%" x2="85%" y2="97%"><stop offset="0%" stop-color="' + v.innerBezelColor + '"/><stop offset="100%" stop-color="' + bezelBot + '"/></linearGradient>' +
+            '<linearGradient id="' + uid + '-ic" x1="18%" y1="0%" x2="82%" y2="100%"><stop offset="0%" stop-color="' + v.innerTopColor + '"/><stop offset="100%" stop-color="' + v.innerBotColor + '"/></linearGradient>' +
+            '<linearGradient id="' + uid + '-sh" x1="40%" y1="0%" x2="55%" y2="100%"><stop offset="0%" stop-color="#ffffff" stop-opacity="' + sheenOp + '"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></linearGradient>' +
+
+            '<linearGradient id="' + uid + '-ig" gradientUnits="userSpaceOnUse" ' + geo.inGlowGradCoords + '><stop offset="0%" stop-color="' + cLed + '" stop-opacity="1"/><stop offset="45%" stop-color="' + cGlow + '" stop-opacity="0.55"/><stop offset="100%" stop-color="' + cGlow + '" stop-opacity="0"/></linearGradient>' +
+            '<radialGradient id="' + uid + '-bw" gradientUnits="userSpaceOnUse" cx="' + v4f2(geo.washCx) + '" cy="' + v4f2(geo.washCy) + '" r="1" gradientTransform="translate(' + v4f2(geo.washCx) + ' ' + v4f2(geo.washCy) + ') scale(' + v4f2(geo.washRx) + ' ' + v4f2(geo.washRy) + ') translate(-' + v4f2(geo.washCx) + ' -' + v4f2(geo.washCy) + ')"><stop offset="0%" stop-color="' + cCore + '" stop-opacity="0.65"/><stop offset="28%" stop-color="' + cGlow + '" stop-opacity="0.48"/><stop offset="100%" stop-color="' + cGlow + '" stop-opacity="0"/></radialGradient>' +
+            '<linearGradient id="' + uid + '-bc" gradientUnits="userSpaceOnUse" ' + geo.beamConeCoords + '><stop offset="0%" stop-color="' + cCore + '" stop-opacity="0.88"/><stop offset="32%" stop-color="' + cGlow + '" stop-opacity="0.46"/><stop offset="100%" stop-color="' + cGlow + '" stop-opacity="0"/></linearGradient>' +
+
+            '<linearGradient id="' + uid + '-lb" ' + geo.ledGradCoords + '><stop offset="0%" stop-color="' + ledBright + '"/><stop offset="48%" stop-color="' + cLed + '"/><stop offset="100%" stop-color="' + ledDark + '"/></linearGradient>' +
+            '<linearGradient id="' + uid + '-ll" ' + geo.ledGradCoords + '><stop offset="0%" stop-color="' + cCore + '" stop-opacity="0.85"/><stop offset="55%" stop-color="' + cLed + '" stop-opacity="0.45"/><stop offset="100%" stop-color="' + ledDark + '" stop-opacity="0.65"/></linearGradient>' +
+            '<radialGradient id="' + uid + '-lh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffffff" stop-opacity="1"/><stop offset="48%" stop-color="' + cCore + '" stop-opacity="0.92"/><stop offset="100%" stop-color="' + cLed + '" stop-opacity="0"/></radialGradient>' +
+
+            '<clipPath id="' + uid + '-ca"><path d="' + geo.innerPanelOuterD + '"/></clipPath>' +
+            '<clipPath id="' + uid + '-cc"><path d="' + geo.innerPanelCoreD + '"/></clipPath>' +
+            '<clipPath id="' + uid + '-cl"><path d="' + geo.ledOuterD + '"/></clipPath>' + texDef +
           '</defs>' +
-          // 1. Zewnętrzna rzeźbiona ramka 3D z promieniem R
-          '<rect x="0.6" y="0.6" width="' + (w - 1.2).toFixed(1) + '" height="' + (h - 1.2).toFixed(1) + '" rx="' + R + '" fill="url(#tbz_' + uid + ')" stroke="rgba(255,255,255,0.24)" stroke-width="0.65"/>' +
-          // 2. Blik na górnej krawędzi fazy 3D
-          '<rect x="1.5" y="1.0" width="' + (w - 3.0).toFixed(1) + '" height="' + (bw - 0.8).toFixed(1) + '" rx="' + (R * 0.55).toFixed(1) + '" fill="url(#tlin_' + uid + ')"/>' +
-          // 3. Ciemny frezowany rowek między zewnętrzną a wewnętrzną ramką
-          '<rect x="' + bw.toFixed(1) + '" y="' + bw.toFixed(1) + '" width="' + (w - 2 * bw).toFixed(1) + '" height="' + (h - 2 * bw).toFixed(1) + '" rx="' + (R - bw + 0.8).toFixed(1) + '" fill="#0C0F15"/>' +
-          // 4. Gładkie ciemne wnętrze IMG_2749 + poświata diody + ew. poświata wnętrza (przycięte do obrysu wewnętrznego)
-          '<g clip-path="url(#tclp_' + uid + ')">' +
-            '<path d="' + innerPath + '" fill="url(#tbg_' + uid + ')"/>' +
-            selFillEl +
-            ledGlowEl +
+
+          (effOutGI > 0 ? '<g class="' + anim.frameCls + '"><path fill="none" stroke="url(#' + uid + '-oa)" stroke-width="' + v4f2(2.4 + outSpreadK * 2.8) + '" stroke-opacity="' + outGlowOp + '" filter="url(#' + uid + '-fog)" d="' + geo.outerContourD + '"/></g>' : '') +
+          '<path fill="#05070b" d="' + geo.underlayD + '"/>' +
+
+          '<g>' +
+            '<path fill-rule="evenodd" fill="url(#' + uid + '-ff)" d="' + geo.frameBaseD + '"/>' +
+            (geo.frameBevelOutD ? '<path fill-rule="evenodd" fill="url(#' + uid + '-bo)" d="' + geo.frameBevelOutD + '"/>' : '') +
+            (geo.frameBevelInD ? '<path fill-rule="evenodd" fill="url(#' + uid + '-bi)" d="' + geo.frameBevelInD + '"/>' : '') +
+            (geo.frameCreaseOutD ? '<path fill="none" stroke="url(#' + uid + '-cr)" stroke-width="0.28" d="' + geo.frameCreaseOutD + '"/>' : '') +
+            (geo.frameCreaseInD ? '<path fill="none" stroke="url(#' + uid + '-cr)" stroke-width="0.24" d="' + geo.frameCreaseInD + '"/>' : '') +
+            '<path fill="none" stroke="#030507" stroke-opacity="0.6" stroke-width="0.25" d="' + geo.outerContourD + '"/>' +
+            (effOutMR > 0 ? '<g class="' + anim.frameCls + '"><path fill="none" stroke="url(#' + uid + '-mr)" stroke-width="0.7" stroke-opacity="' + metalReflOp + '" d="' + geo.metalReflD + '"/></g>' : '') +
           '</g>' +
-          // 5. Ciągła wewnętrzna metaliczna linia obrysowująca wyprofilowane gniazdo diody
-          '<path d="' + innerPath + '" fill="none" stroke="' + innerStroke + '" stroke-width="1.2"/>' +
-          cradleGlowStroke +
-          // 6. Ciemne gniazdo + jednolita świecąca dioda LED
-          ledSlotBg +
-          ledBar +
+
+          '<g>' +
+            (geo.hasInnerBezel ? '<path fill="url(#' + uid + '-ib)" d="' + geo.innerPanelOuterD + '"/>' : '') +
+            '<path fill="url(#' + uid + '-ic)" d="' + geo.innerPanelCoreD + '"/>' +
+            '<g clip-path="url(#' + uid + '-cc)">' +
+              texRect +
+              (v.innerGlassSheen > 0 ? '<path fill="url(#' + uid + '-sh)" d="M 0 0 H 210 V 46 Q 105 58 0 38 Z"/>' : '') +
+              (v.innerRecessDepth > 0 ? '<path fill="none" stroke="#020306" stroke-opacity="' + vigOp + '" stroke-width="' + vigSW + '" d="' + geo.innerPanelCoreD + '"/>' : '') +
+            '</g>' +
+            (geo.hasInnerBezel ? '<path fill="none" stroke="#04060a" stroke-opacity="' + grooveOp + '" stroke-width="0.55" d="' + geo.innerPanelCoreD + '"/>' : '') +
+            (effBeamP > 0 ? '<g clip-path="url(#' + uid + '-ca)" class="' + anim.beamCls + '"><rect x="0" y="0" width="210" height="100" fill="url(#' + uid + '-bw)" opacity="' + washOp + '"/><path fill="url(#' + uid + '-bc)" opacity="' + coneOp + '" filter="url(#' + uid + '-fbc)" d="' + geo.conePolygonD + '"/></g>' : '') +
+            (effInGI > 0 ? '<g class="' + anim.frameCls + '"><g clip-path="url(#' + uid + '-ca)"><path fill="none" stroke="url(#' + uid + '-ig)" stroke-width="' + v4f2(1.6 + geo.C * 0.65) + '" stroke-opacity="' + inGlowOp + '" filter="url(#' + uid + '-fig)" d="' + geo.innerPanelOuterD + '"/></g><path fill="none" stroke="url(#' + uid + '-ig)" stroke-width="0.52" stroke-opacity="' + inCatchOp + '" stroke-linecap="round" d="' + geo.innerCradleRidgeD + '"/></g>' : '') +
+          '</g>' +
+
+          '<g>' +
+            (effHaloI > 0 ? '<g class="' + anim.beamCls + '"><path fill="' + cGlow + '" fill-opacity="' + ledHaloOp + '" filter="url(#' + uid + '-flh)" d="' + geo.ledOuterD + '"/></g>' : '') +
+            '<g class="' + anim.coreCls + '">' +
+              '<path fill="url(#' + uid + '-lb)"' + (isLit && Number(bodyStd) > 0.04 ? (' filter="url(#' + uid + '-flb)"') : '') + ' d="' + geo.ledOuterD + '"/>' +
+              (v.lensBevel > 0 ? '<path fill="url(#' + uid + '-ll)" opacity="' + lensPlateauOp + '" stroke="' + cCore + '" stroke-opacity="' + v4f2(lensBevelK * 0.55) + '" stroke-width="0.24" d="' + geo.ledInnerLensD + '"/><path fill="none" stroke="' + cCore + '" stroke-opacity="' + miterOp + '" stroke-width="0.32" stroke-linecap="round" d="' + geo.ledMiterLinesD + '"/>' : '') +
+              (v.coreHotspot > 0 ? '<g clip-path="url(#' + uid + '-cl)"><ellipse cx="' + v4f3(geo.coreCx) + '" cy="' + v4f3(geo.coreCy) + '" rx="' + v4f3(geo.coreRx) + '" ry="' + v4f3(geo.coreRy) + '" fill="url(#' + uid + '-lh)" opacity="' + hotspotOp + '"' + (isLit && Number(coreStd) > 0.04 ? (' filter="url(#' + uid + '-fcs)"') : '') + '/></g>' : '') +
+              '<path fill="none" stroke="' + cCore + '" stroke-opacity="' + ledRimOp + '" stroke-width="0.32" d="' + geo.ledOuterD + '"/>' +
+            '</g>' +
+          '</g>' +
         '</svg>';
       }
 
-      // Aktualizuje wektorowe ramki górnego bloku (Kino Kołobrzeg, Edytuj, + Automat) i wszystkie zmienne kolorystyczne!
       function applyVisualStudio() {
         var v = state.vis;
         var rs = document.documentElement.style;
-        var g = v.goldBorder / 100;
 
-        // 1. Przerysuj wektorowe ramki 3D (Kino Kołobrzeg, Edytuj, + Automat) z aktualną jasnością srebrnego tytanu
+        // 1. Górne ramki 3D v4 (Kino Kołobrzeg 360x82, Edytuj 176x45, + Automat 176x45)
         var vSvg = document.getElementById("venueFrameSvg");
-        if (vSvg) vSvg.innerHTML = buildMetallicFrameSvgContent("ven", 360, 82, 16, 4.4, 1.8, g);
+        if (vSvg) vSvg.innerHTML = buildV4PlainFrameSvg("ven", 360, 82, 1.0);
         var eSvg = document.getElementById("editFrameSvg");
-        if (eSvg) eSvg.innerHTML = buildMetallicFrameSvgContent("edt", 176, 45, 12.5, 3.5, 1.5, g);
+        if (eSvg) eSvg.innerHTML = buildV4PlainFrameSvg("edt", 176, 45, 0.85);
         var aSvg = document.getElementById("addFrameSvg");
-        if (aSvg) aSvg.innerHTML = buildMetallicFrameSvgContent("add", 176, 45, 12.5, 3.5, 1.5, g);
+        if (aSvg) aSvg.innerHTML = buildV4PlainFrameSvg("add", 176, 45, 0.85);
 
-        // 2. Pigułki statusów u góry (zsynchronizowane z kolorami diod)
+        // 2. Pigułki statusów u góry
         ["init", "read", "done"].forEach(function (k) {
           var cfg = v.lamps[k];
-          var pal = getPaletteItem(cfg.color);
-          var gl = cfg.on ? (cfg.glow / 100) : 0;
           if (!cfg.on) {
             rs.setProperty("--chip-" + k + "-dot", "#606674");
             rs.setProperty("--chip-" + k + "-shadow", "none");
-            rs.setProperty("--chip-" + k + "-bg", "rgba(120, 126, 138, 0.06)");
-            rs.setProperty("--chip-" + k + "-bd", "rgba(150, 158, 170, 0.22)");
-            rs.setProperty("--chip-" + k + "-act-bg", "rgba(150, 158, 170, 0.16)");
-            rs.setProperty("--chip-" + k + "-act-bd", "rgba(204, 210, 222, 0.54)");
+            rs.setProperty("--chip-" + k + "-bg", "rgba(120,126,138,0.06)");
+            rs.setProperty("--chip-" + k + "-bd", "rgba(150,158,170,0.22)");
+            rs.setProperty("--chip-" + k + "-act-bg", "rgba(150,158,170,0.16)");
+            rs.setProperty("--chip-" + k + "-act-bd", "rgba(204,210,222,0.54)");
             return;
           }
-          rs.setProperty("--chip-" + k + "-dot", pal.mid);
-          rs.setProperty("--chip-" + k + "-shadow", gl > 0.005 ? ("0 0 " + (3 + 6 * gl).toFixed(1) + "px " + rgbaStr(pal.rgb, 0.80 * gl)) : "none");
-          rs.setProperty("--chip-" + k + "-bg", rgbaStr(pal.rgb, 0.09));
-          rs.setProperty("--chip-" + k + "-bd", rgbaStr(pal.rgb, 0.36));
-          rs.setProperty("--chip-" + k + "-act-bg", rgbaStr(pal.rgb, 0.20));
-          rs.setProperty("--chip-" + k + "-act-bd", rgbaStr(pal.rgb, 0.74));
+          rs.setProperty("--chip-" + k + "-dot", cfg.ledColor);
+          rs.setProperty("--chip-" + k + "-shadow", "0 0 7px " + rgbaHex(cfg.ledColor, 0.72));
+          rs.setProperty("--chip-" + k + "-bg", rgbaHex(cfg.ledColor, 0.09));
+          rs.setProperty("--chip-" + k + "-bd", rgbaHex(cfg.ledColor, 0.36));
+          rs.setProperty("--chip-" + k + "-act-bg", rgbaHex(cfg.ledColor, 0.20));
+          rs.setProperty("--chip-" + k + "-act-bd", rgbaHex(cfg.ledColor, 0.74));
         });
 
-        // 3. Zewnętrzna poświata i kolor napisów zaznaczonego kafelka (IMG_2750)
-        var selPal = getPaletteItem(v.sel.color);
-        var sg = v.sel.glow / 100;
-        rs.setProperty("--sel-title-color", rgbCss(mixWithWhite(selPal.rgb, 0.60)));
-        rs.setProperty("--sel-sn-color", rgbaStr(mixWithWhite(selPal.rgb, 0.72), 0.84));
-        if (sg <= 0.005) {
-          rs.setProperty("--sel-outer-shadow", "0 7px 18px rgba(0, 0, 0, 0.54)");
-        } else {
-          var sSh =
-            "0 0 " + (4 + 8 * sg).toFixed(1) + "px " + rgbaStr(selPal.rgb, 0.42 * sg) + ", " +
-            "0 0 " + (10 + 18 * sg).toFixed(1) + "px -2px " + rgbaStr(selPal.rgb, 0.52 * sg) + ", " +
-            "0 8px 20px rgba(0, 0, 0, 0.56)";
-          rs.setProperty("--sel-outer-shadow", sSh);
-        }
+        // 3. Kolor tytułu aktywnego kafelka (zsynchronizowany z jego złotą/wybraną ramką!)
+        rs.setProperty("--sel-title-color", mixHex(v.frameSel.hi, v.lamps.sel.coreColor, 0.35));
+        rs.setProperty("--sel-sn-color", rgbaHex(v.frameSel.hi, 0.82));
 
-        // 4. Kropka w przycisku „Dźwięk: WŁ”
-        var sndPal = getPaletteItem(v.soundColor === "sel" ? v.sel.color : v.soundColor);
+        // 4. Kropka „Dźwięk: WŁ”
+        var sndHex = v.lamps.sel.ledColor;
         var sndG = v.soundGlow / 100;
-        rs.setProperty("--snd-dot-bg", sndPal.mid);
-        if (sndG <= 0.005) {
-          rs.setProperty("--snd-dot-shadow", "none");
-          rs.setProperty("--snd-pill-bg", "linear-gradient(180deg, #212732 0%, #151A22 100%)");
-        } else {
-          rs.setProperty("--snd-dot-shadow", "0 0 " + (3 + 8 * sndG).toFixed(1) + "px " + rgbaStr(sndPal.rgb, 0.90 * sndG));
-          rs.setProperty("--snd-pill-bg", "radial-gradient(48% 120% at 17% 50%, " + rgbaStr(sndPal.rgb, 0.24 * sndG) + " 0%, rgba(22, 27, 36, 0) 70%), linear-gradient(180deg, #212732 0%, #151A22 100%)");
-        }
+        rs.setProperty("--snd-dot-bg", sndHex);
+        rs.setProperty("--snd-dot-shadow", sndG > 0.005 ? ("0 0 " + (3 + 8 * sndG).toFixed(1) + "px " + rgbaHex(sndHex, 0.88 * sndG)) : "none");
+        rs.setProperty("--snd-pill-bg", sndG > 0.005
+          ? ("radial-gradient(48% 120% at 17% 50%, " + rgbaHex(sndHex, 0.24 * sndG) + " 0%, rgba(20,25,34,0) 70%), linear-gradient(180deg, #1E2430 0%, #12161E 100%)")
+          : "linear-gradient(180deg, #1E2430 0%, #12161E 100%)");
 
-        // 5. Dolna tacka (0% = ciemne przydymione szkło IMG_2749 -> 100% = szczotkowany tytan IMG_2750)
+        // 5. Dolna tacka i 3 dolne przyciski
         var pt = v.dockPlate / 100;
-        var topR = lerp(30, 152, pt), topG = lerp(35, 146, pt), topB = lerp(46, 138, pt);
-        var midR = lerp(20, 114, pt), midG = lerp(24, 110, pt), midB = lerp(32, 102, pt);
-        var botR = lerp(14, 76,  pt), botG = lerp(17, 72,  pt), botB = lerp(24, 66,  pt);
+        var topR = lerp(24, 152, pt), topG = lerp(28, 146, pt), topB = lerp(38, 138, pt);
+        var midR = lerp(16, 114, pt), midG = lerp(20, 110, pt), midB = lerp(28, 102, pt);
+        var botR = lerp(10, 76,  pt), botG = lerp(13, 72,  pt), botB = lerp(20, 66,  pt);
         rs.setProperty("--dock-plate-bg", "linear-gradient(180deg, rgb(" + topR + "," + topG + "," + topB + ") 0%, rgb(" + midR + "," + midG + "," + midB + ") 42%, rgb(" + botR + "," + botG + "," + botB + ") 100%)");
-        rs.setProperty("--dock-plate-top-bd", "rgba(222, 226, 234, " + (0.20 + 0.52 * pt).toFixed(3) + ")");
+        rs.setProperty("--dock-plate-top-bd", "rgba(222,226,234," + (0.20 + 0.52 * pt).toFixed(3) + ")");
 
-        // 6. 3 dolne szklane przyciski
         var dp = getDockPreset(v.dockPreset);
         var dg = v.dockGlow / 100;
-        [
-          ["1", dp.d1],
-          ["2", dp.d2],
-          ["3", dp.d3]
-        ].forEach(function (pair) {
+        [["1", dp.d1], ["2", dp.d2], ["3", dp.d3]].forEach(function (pair) {
           var num = pair[0], d = pair[1];
           rs.setProperty("--dock" + num + "-txt", d.txt);
           rs.setProperty("--dock" + num + "-bd", rgbaStr(d.rgb, 0.44 + 0.42 * dg));
           if (dg <= 0.005) {
             rs.setProperty("--dock" + num + "-bg", "linear-gradient(180deg, " + d.top + " 0%, " + d.bot + " 100%)");
-            rs.setProperty("--dock" + num + "-shadow", "inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 5px 12px rgba(0, 0, 0, 0.42)");
+            rs.setProperty("--dock" + num + "-shadow", "inset 0 1px 0 rgba(255,255,255,0.20), 0 5px 12px rgba(0,0,0,0.42)");
             rs.setProperty("--dock" + num + "-ico-glow", "none");
           } else {
-            var dBg =
-              "radial-gradient(85% 65% at 50% 0%, " + rgbaStr(d.rgb, 0.38 * dg) + " 0%, transparent 74%), " +
-              "radial-gradient(80% 45% at 50% 105%, " + rgbaStr(d.rgb, 0.28 * dg) + " 0%, transparent 74%), " +
-              "linear-gradient(180deg, " + d.top + " 0%, " + d.bot + " 100%)";
-            rs.setProperty("--dock" + num + "-bg", dBg);
-            rs.setProperty("--dock" + num + "-shadow", "inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 " + (6 + 15 * dg).toFixed(1) + "px -2px " + rgbaStr(d.rgb, 0.54 * dg) + ", 0 5px 12px rgba(0, 0, 0, 0.40)");
+            rs.setProperty("--dock" + num + "-bg", "radial-gradient(85% 65% at 50% 0%, " + rgbaStr(d.rgb, 0.38 * dg) + " 0%, transparent 74%), radial-gradient(80% 45% at 50% 105%, " + rgbaStr(d.rgb, 0.28 * dg) + " 0%, transparent 74%), linear-gradient(180deg, " + d.top + " 0%, " + d.bot + " 100%)");
+            rs.setProperty("--dock" + num + "-shadow", "inset 0 1px 0 rgba(255,255,255,0.28), 0 0 " + (6 + 15 * dg).toFixed(1) + "px -2px " + rgbaStr(d.rgb, 0.54 * dg) + ", 0 5px 12px rgba(0,0,0,0.40)");
             rs.setProperty("--dock" + num + "-ico-glow", "drop-shadow(0 0 " + (2 + 5 * dg).toFixed(1) + "px " + rgbaStr(d.rgb, 0.65 * dg) + ")");
           }
         });
 
-        // 7. Szybka aktualizacja SVG w już wyrenderowanych kafelkach podczas przesuwania suwaków!
         refreshTileFramesOnly();
-
-        try { localStorage.setItem("lc_visual_studio_v5", JSON.stringify(v)); } catch (e) {}
+        try { localStorage.setItem("lc_v4_studio_v1", JSON.stringify(v)); } catch (e) {}
       }
 
-      // Przerysowuje tylko ramki SVG w siatce automatów bez niszczenia scrolla ani utraty suwaka na iOS!
       function refreshTileFramesOnly() {
         var tiles = document.querySelectorAll("#machineGrid .machine-tile");
         if (!tiles.length) return;
@@ -3627,12 +4080,12 @@
           var st = m.status || "to_init";
           var mode = getTileLampMode(idx);
           var isSel = idx === state.machineIdx;
-          btn.classList.toggle("machine-tile--left", mode === "left");
           btn.classList.toggle("machine-tile--top", mode === "top");
+          btn.classList.toggle("machine-tile--left", mode === "left");
           var oldSvg = btn.querySelector("svg.svg-frame-layer");
           if (oldSvg) {
             var tmp = document.createElement("div");
-            tmp.innerHTML = buildTileSvgMarkup("m" + idx, mode, isSel, st);
+            tmp.innerHTML = buildTileSvgMarkup("m" + idx, mode, isSel, st, false);
             if (tmp.firstChild) oldSvg.replaceWith(tmp.firstChild);
           }
         });
@@ -3640,18 +4093,19 @@
 
       var _todayIso = getTodayIso();
       var state = {
-        screen: "select",   // "select" | "entry"
-        mode: "end",        // "start" | "end" | "service"
-        view: "grouped",    // "grouped" | "list" | "split"
+        screen: "select",
+        mode: "end",
+        view: "grouped",
         vis: loadVisualConfig(),
-        drawerTab: "lamps", // "lamps" | "sel" | "chrome" | "layout"
-        editLampKey: "read",// "init" | "read" | "done"
+        drawerTab: "led",       // "led" | "glow" | "frame" | "layout"
+        editLampKey: "read",    // "init" | "read" | "done" | "sel"
+        editFrameTarget: "normal", // "normal" | "sel"
         pointIdx: 0,
         entryYear: _todayIso.slice(0, 4),
         entryDate: _todayIso,
         machineIdx: 0,
-        statusFilter: null,  // null | "to_init" | "to_read" | "read_done"
-        bnLayout: "top",     // "top" | "center" | "wide"
+        statusFilter: null,
+        bnLayout: "top",
         prefsOpen: false,
         sound: true,
         activeBind: null
@@ -4004,7 +4458,223 @@
         img.src = "./" + list[0] + ".png";
       }
 
-      /* ===== EKRAN 1 (100% UKŁAD IMG_2725 + PODWÓJNE ZŁOTE RAMKI + 7 MOTYWÓW POD ⚙) ===== */
+      /* ===== EKRAN 1: SIATKA AUTOMATÓW + PEŁNA SYNCHRONIZACJA STUDIA v4 ===== */
+      function syncV4DrawerControls() {
+        var v = state.vis;
+        var lKey = state.editLampKey || "read";
+        var lCfg = v.lamps[lKey] || v.lamps.read;
+        var fObj = state.editFrameTarget === "sel" ? v.frameSel : v.frameNormal;
+
+        document.querySelectorAll("#drawerTabs button").forEach(function (b) {
+          b.classList.toggle("is-on", b.getAttribute("data-dtab") === state.drawerTab);
+        });
+        document.getElementById("paneLed").classList.toggle("hidden", state.drawerTab !== "led");
+        document.getElementById("paneGlow").classList.toggle("hidden", state.drawerTab !== "glow");
+        document.getElementById("paneFrame").classList.toggle("hidden", state.drawerTab !== "frame");
+        document.getElementById("paneLayout").classList.toggle("hidden", state.drawerTab !== "layout");
+
+        document.querySelectorAll("#lampEditSeg button").forEach(function (b) {
+          b.classList.toggle("is-on", b.getAttribute("data-lkey") === lKey);
+        });
+        document.querySelectorAll("#lampPosSeg button").forEach(function (b) {
+          b.classList.toggle("is-on", b.getAttribute("data-lpos") === (v.lampPos || "half"));
+        });
+        var onBtn = document.getElementById("lampToggleOnBtn");
+        if (onBtn) {
+          onBtn.classList.toggle("is-off", !lCfg.on);
+          onBtn.textContent = lCfg.on ? "LED: WŁ" : "LED: WYŁ";
+        }
+
+        // Presety LED
+        var lpGrid = document.getElementById("v4LedPresets");
+        if (lpGrid) {
+          lpGrid.innerHTML = V4_LED_PRESETS.map(function (p) {
+            var act = lCfg.presetId === p.id;
+            return '<button type="button" class="v4-preset-btn' + (act ? " is-on" : "") + '" data-v4-lp="' + p.id + '"' + (p.off ? ' style="grid-column:1 / -1;"' : '') + '>' +
+              '<span class="v4-preset-dot" style="background:' + p.led + ';box-shadow:' + (p.off ? "none" : ("0 0 8px " + p.led)) + ';"></span>' +
+              '<span>' + esc(p.name) + '</span>' +
+            '</button>';
+          }).join("");
+          lpGrid.querySelectorAll("[data-v4-lp]").forEach(function (b) {
+            b.addEventListener("click", function () {
+              var id = b.getAttribute("data-v4-lp");
+              var p = V4_LED_PRESETS.find(function (x) { return x.id === id; });
+              if (!p) return;
+              playClick(195);
+              var cur = state.vis.lamps[state.editLampKey];
+              cur.presetId = p.id;
+              cur.ledColor = p.led;
+              cur.coreColor = p.core;
+              cur.glowColor = p.glow;
+              cur.on = !p.off;
+              applyVisualStudio();
+              syncV4DrawerControls();
+            });
+          });
+        }
+
+        // Próbniki kolorów LED
+        var effGlow = lCfg.syncGlow ? lCfg.ledColor : lCfg.glowColor;
+        var setIn = function (id, val) { var el = document.getElementById(id); if (el) el.value = val; };
+        var setTx = function (id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; };
+        setIn("pickLedColor", lCfg.ledColor); setTx("hexLedColor", lCfg.ledColor.toUpperCase());
+        setIn("pickCoreColor", lCfg.coreColor); setTx("hexCoreColor", lCfg.coreColor.toUpperCase());
+        setIn("pickGlowColor", effGlow); setTx("hexGlowColor", effGlow.toUpperCase());
+        var chkS = document.getElementById("chkSyncGlow");
+        if (chkS) chkS.checked = Boolean(lCfg.syncGlow);
+        var boxG = document.getElementById("boxGlowColor");
+        if (boxG) boxG.style.opacity = lCfg.syncGlow ? "0.52" : "1";
+
+        // Wszystkie suwaki data-v4
+        document.querySelectorAll("#prefDrawer input[data-v4]").forEach(function (sl) {
+          var k = sl.getAttribute("data-v4");
+          if (v[k] !== undefined) sl.value = String(v[k]);
+        });
+        syncV4SliderReadouts();
+
+        // Pulsowanie
+        document.querySelectorAll("#v4PulseModeSeg button").forEach(function (b) {
+          b.classList.toggle("is-on", b.getAttribute("data-pm") === v.pulseMode);
+        });
+        document.querySelectorAll("[data-ptg]").forEach(function (b) {
+          var k = b.getAttribute("data-ptg");
+          b.classList.toggle("is-on", Boolean(v[k]));
+        });
+        var playBtn = document.getElementById("v4AnimPlayBtn");
+        if (playBtn) playBtn.textContent = v.animPlaying ? "Animacja: PLAY" : "Animacja: PAUZA";
+        var onlyBtn = document.getElementById("v4PulseOnlySelBtn");
+        if (onlyBtn) onlyBtn.textContent = v.pulseOnlySel ? "Puls: Tylko aktywny" : "Puls: Wszystkie LED";
+
+        // Zakładka 3: Ramka i Wnętrze
+        document.querySelectorAll("#frameTargetSeg button").forEach(function (b) {
+          b.classList.toggle("is-on", b.getAttribute("data-ft") === state.editFrameTarget);
+        });
+        var fpGrid = document.getElementById("v4FramePresets");
+        if (fpGrid) {
+          fpGrid.innerHTML = V4_FRAME_PRESETS.map(function (m) {
+            var act = fObj.presetId === m.id;
+            return '<button type="button" class="v4-preset-btn v4-preset-btn--gold' + (act ? " is-on" : "") + '" data-v4-fp="' + m.id + '">' +
+              '<span class="v4-preset-sq" style="background:linear-gradient(135deg,' + m.hi + ' 0%,' + m.base + ' 52%,' + m.sh + ' 100%);"></span>' +
+              '<span>' + esc(m.name) + '</span>' +
+            '</button>';
+          }).join("");
+          fpGrid.querySelectorAll("[data-v4-fp]").forEach(function (b) {
+            b.addEventListener("click", function () {
+              var id = b.getAttribute("data-v4-fp");
+              var m = V4_FRAME_PRESETS.find(function (x) { return x.id === id; });
+              if (!m) return;
+              playClick(195);
+              var tgt = state.editFrameTarget === "sel" ? state.vis.frameSel : state.vis.frameNormal;
+              tgt.presetId = m.id; tgt.hi = m.hi; tgt.base = m.base; tgt.sh = m.sh;
+              applyVisualStudio();
+              syncV4DrawerControls();
+            });
+          });
+        }
+        setIn("pickFrameHi", fObj.hi); setTx("hexFrameHi", fObj.hi.toUpperCase());
+        setIn("pickFrameBase", fObj.base); setTx("hexFrameBase", fObj.base.toUpperCase());
+        setIn("pickFrameSh", fObj.sh); setTx("hexFrameSh", fObj.sh.toUpperCase());
+
+        document.querySelectorAll("#v4BevelSeg button").forEach(function (b) {
+          b.classList.toggle("is-on", b.getAttribute("data-bm") === v.frameBevelMode);
+        });
+
+        var ipGrid = document.getElementById("v4InnerPresets");
+        if (ipGrid) {
+          ipGrid.innerHTML = V4_INNER_PRESETS.map(function (s) {
+            var act = v.innerPresetId === s.id;
+            return '<button type="button" class="v4-preset-btn' + (act ? " is-on" : "") + '" data-v4-ip="' + s.id + '">' +
+              '<span class="v4-preset-sq" style="background:linear-gradient(135deg,' + s.top + ',' + s.bot + ');border-color:' + (s.c > 0 ? s.bezel : "#334155") + ';"></span>' +
+              '<span>' + esc(s.name) + '</span>' +
+            '</button>';
+          }).join("");
+          ipGrid.querySelectorAll("[data-v4-ip]").forEach(function (b) {
+            b.addEventListener("click", function () {
+              var id = b.getAttribute("data-v4-ip");
+              var s = V4_INNER_PRESETS.find(function (x) { return x.id === id; });
+              if (!s) return;
+              playClick(195);
+              state.vis.innerPresetId = s.id;
+              state.vis.innerBezelColor = s.bezel;
+              state.vis.innerTopColor = s.top;
+              state.vis.innerBotColor = s.bot;
+              state.vis.innerBezelC = s.c;
+              state.vis.innerRecessDepth = s.depth;
+              state.vis.innerGlassSheen = s.sheen;
+              state.vis.innerTexture = s.tex;
+              applyVisualStudio();
+              syncV4DrawerControls();
+            });
+          });
+        }
+        document.querySelectorAll("#v4TexSeg button").forEach(function (b) {
+          b.classList.toggle("is-on", b.getAttribute("data-tx") === v.innerTexture);
+        });
+        setIn("pickInBezel", v.innerBezelColor); setTx("hexInBezel", v.innerBezelColor.toUpperCase());
+        setIn("pickInTop", v.innerTopColor); setTx("hexInTop", v.innerTopColor.toUpperCase());
+        setIn("pickInBot", v.innerBotColor); setTx("hexInBot", v.innerBotColor.toUpperCase());
+
+        // Zakładka 4: Dół / Układ
+        setIn("slDockPlate", String(v.dockPlate)); setTx("valDockPlate", v.dockPlate + "%");
+        setIn("slDockGlow", String(v.dockGlow)); setTx("valDockGlow", v.dockGlow + "%");
+        setIn("slSoundGlow", String(v.soundGlow)); setTx("valSoundGlow", v.soundGlow + "%");
+
+        var dpRow = document.getElementById("dockPresetRow");
+        if (dpRow) {
+          dpRow.innerHTML = DOCK_PRESETS.map(function (dp) {
+            var dots = dp.dots.map(function (c) { return '<span class="dp-mini" style="background:' + c + ';"></span>'; }).join("");
+            return '<button type="button" class="dp-btn' + (dp.id === v.dockPreset ? " is-on" : "") + '" data-dp="' + dp.id + '" title="' + esc(dp.name) + '">' + dots + '</button>';
+          }).join("");
+          dpRow.querySelectorAll(".dp-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              playClick(195);
+              state.vis.dockPreset = btn.getAttribute("data-dp");
+              applyVisualStudio();
+              syncV4DrawerControls();
+              showToast(getDockPreset(state.vis.dockPreset).name);
+            });
+          });
+        }
+        document.querySelectorAll("#segViews button").forEach(function (b) {
+          b.classList.toggle("is-on", b.getAttribute("data-view") === state.view);
+        });
+      }
+
+      function syncV4SliderReadouts() {
+        var v = state.vis;
+        var setT = function (id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; };
+        setT("valV4LedW", v.ledWidthPct + "%");
+        setT("valV4LedH", Number(v.ledHeight).toFixed(1) + " u");
+        setT("valV4Alpha", v.alphaDeg + "°");
+        setT("valV4Sharp", v.ledSharpness + "%");
+        setT("valV4Hotspot", v.coreHotspot + "%");
+        setT("valV4CoreSpan", v.coreSpan + "%");
+        setT("valV4LensBevel", v.lensBevel + "%");
+        setT("valV4BeamPow", v.beamPower + "%");
+        setT("valV4BeamLen", v.beamLength + "%");
+        setT("valV4BeamSpr", v.beamSpread + "%");
+        setT("valV4BeamCone", v.beamCone + "%");
+        setT("valV4HaloInt", v.ledHaloIntensity + "%");
+        setT("valV4HaloRad", Number(v.ledHaloRadius).toFixed(1));
+        setT("valV4OutInt", v.outerGlowIntensity + "%");
+        setT("valV4OutBlur", Number(v.outerGlowBlur).toFixed(1));
+        setT("valV4OutSpr", v.outerGlowSpread + "%");
+        setT("valV4OutRefl", v.outerMetalReflect + "%");
+        setT("valV4InInt", v.innerGlowIntensity + "%");
+        setT("valV4InBlur", Number(v.innerGlowBlur).toFixed(2).replace(/\.00$/, ".0"));
+        setT("valV4InReach", v.innerGlowReach + "%");
+        var per = (1.0 / Math.max(0.2, v.pulseHz)).toFixed(2);
+        setT("valV4Hz", Number(v.pulseHz).toFixed(2) + " Hz (" + per + " s)");
+        setT("valV4PMin", v.pulseMinPct + "%");
+        setT("valV4FrameT", Number(v.frameT).toFixed(1) + " u");
+        setT("valV4ROut", Number(v.rOut).toFixed(1) + " u");
+        setT("valV4Gap", Number(v.gap).toFixed(2) + " u");
+        setT("valV4FCon", v.frameContrast + "%");
+        setT("valV4InC", Number(v.innerBezelC).toFixed(1) + " u");
+        setT("valV4InDepth", v.innerRecessDepth + "%");
+        setT("valV4InSheen", v.innerGlassSheen + "%");
+      }
+
       function renderSelectScreen() {
         syncActivePointFleet();
         var pt = getActivePoint();
@@ -4028,9 +4698,7 @@
 
         var filtered = [];
         MACHINES.forEach(function (m, idx) {
-          if (!state.statusFilter || m.status === state.statusFilter) {
-            filtered.push({ m: m, idx: idx });
-          }
+          if (!state.statusFilter || m.status === state.statusFilter) filtered.push({ m: m, idx: idx });
         });
 
         var kickerEl = document.getElementById("gridKicker");
@@ -4049,13 +4717,11 @@
           grid.innerHTML = '<div class="grid-empty-note">Brak automatów w tym statusie. Dotknij aktywnego filtra powyżej, aby wrócić do pełnej listy.</div>';
         } else {
           grid.innerHTML = filtered.map(function (item) {
-            var m = item.m;
-            var idx = item.idx;
-            var st = m.status || "to_init";
+            var m = item.m, idx = item.idx, st = m.status || "to_init";
             var mode = getTileLampMode(idx);
             var isSel = idx === state.machineIdx;
             return '<button type="button" class="machine-tile machine-tile--' + mode + ' st-' + st + (isSel ? " is-selected" : "") + '" data-midx="' + idx + '">' +
-              buildTileSvgMarkup("m" + idx, mode, isSel, st) +
+              buildTileSvgMarkup("m" + idx, mode, isSel, st, false) +
               '<span class="mt-name">' + esc(m.name) + '</span>' +
               '<span class="mt-sn">SN: ' + esc(m.sn) + '</span>' +
             '</button>';
@@ -4072,118 +4738,7 @@
 
         document.getElementById("prefDrawer").classList.toggle("hidden", !state.prefsOpen);
         document.getElementById("togglePrefsBtn").classList.toggle("is-open", state.prefsOpen);
-
-        document.querySelectorAll("#drawerTabs button").forEach(function (b) {
-          b.classList.toggle("is-on", b.getAttribute("data-dtab") === state.drawerTab);
-        });
-        document.getElementById("paneLamps").classList.toggle("hidden", state.drawerTab !== "lamps");
-        document.getElementById("paneSel").classList.toggle("hidden", state.drawerTab !== "sel");
-        document.getElementById("paneChrome").classList.toggle("hidden", state.drawerTab !== "chrome");
-        document.getElementById("paneLayout").classList.toggle("hidden", state.drawerTab !== "layout");
-
-        // Zakładka 1: Lampki (3 statusy, WŁ/WYŁ, 12 kolorów, osobno jasność diody i poświata)
-        var lKey = state.editLampKey || "init";
-        var lCfg = state.vis.lamps[lKey];
-        document.querySelectorAll("#lampEditSeg button").forEach(function (b) {
-          b.classList.toggle("is-on", b.getAttribute("data-lkey") === lKey);
-        });
-        document.querySelectorAll("#lampPosSeg button").forEach(function (b) {
-          b.classList.toggle("is-on", b.getAttribute("data-lpos") === (state.vis.lampPos || "half"));
-        });
-        var lOnBtn = document.getElementById("lampToggleOnBtn");
-        if (lOnBtn) {
-          lOnBtn.classList.toggle("is-off", !lCfg.on);
-          lOnBtn.textContent = lCfg.on ? "Dioda: WŁ" : "Dioda: WYŁ";
-        }
-        var lampSw = document.getElementById("lampColorSwatches");
-        if (lampSw) {
-          lampSw.innerHTML = LED_PALETTE.map(function (c) {
-            return '<button type="button" class="sw-dot-btn' + (c.id === lCfg.color ? " is-on" : "") + '" data-lamp-c="' + c.id + '" title="' + esc(c.name) + '" style="background:' + c.mid + ';"></button>';
-          }).join("");
-          lampSw.querySelectorAll(".sw-dot-btn").forEach(function (btn) {
-            btn.addEventListener("click", function () {
-              playClick(195);
-              state.vis.lamps[state.editLampKey].color = btn.getAttribute("data-lamp-c");
-              state.vis.lamps[state.editLampKey].on = true;
-              applyVisualStudio();
-              renderSelectScreen();
-            });
-          });
-        }
-        var lName = document.getElementById("lampColorName");
-        if (lName) lName.textContent = getPaletteItem(lCfg.color).name;
-        var slLL = document.getElementById("slLampLed"), vlLL = document.getElementById("valLampLed");
-        var slLG = document.getElementById("slLampGlow"), vlLG = document.getElementById("valLampGlow");
-        if (slLL) slLL.value = String(lCfg.led);
-        if (vlLL) vlLL.textContent = lCfg.led + "%";
-        if (slLG) slLG.value = String(lCfg.glow);
-        if (vlLG) vlLG.textContent = lCfg.glow + "%";
-
-        // Zakładka 2: Zaznaczenie (12 kolorów w tym Stalowy neutralny + 3 niezależne suwaki)
-        var sCfg = state.vis.sel;
-        var selSw = document.getElementById("selColorSwatches");
-        if (selSw) {
-          selSw.innerHTML = LED_PALETTE.map(function (c) {
-            return '<button type="button" class="sw-dot-btn' + (c.id === sCfg.color ? " is-on" : "") + '" data-sel-c="' + c.id + '" title="' + esc(c.name) + '" style="background:' + c.mid + ';"></button>';
-          }).join("");
-          selSw.querySelectorAll(".sw-dot-btn").forEach(function (btn) {
-            btn.addEventListener("click", function () {
-              playClick(195);
-              state.vis.sel.color = btn.getAttribute("data-sel-c");
-              applyVisualStudio();
-              renderSelectScreen();
-            });
-          });
-        }
-        var sName = document.getElementById("selColorName");
-        if (sName) sName.textContent = getPaletteItem(sCfg.color).name;
-        var slSB = document.getElementById("slSelBorder"), vlSB = document.getElementById("valSelBorder");
-        var slSG = document.getElementById("slSelGlow"),   vlSG = document.getElementById("valSelGlow");
-        var slSF = document.getElementById("slSelFill"),   vlSF = document.getElementById("valSelFill");
-        if (slSB) slSB.value = String(sCfg.border);
-        if (vlSB) vlSB.textContent = sCfg.border + "%";
-        if (slSG) slSG.value = String(sCfg.glow);
-        if (vlSG) vlSG.textContent = sCfg.glow + "%";
-        if (slSF) slSF.value = String(sCfg.fill);
-        if (vlSF) vlSF.textContent = sCfg.fill + "%";
-
-        // Zakładka 3: Góra / Dół
-        var slSnd = document.getElementById("slSoundGlow"), vlSnd = document.getElementById("valSoundGlow");
-        var slDk  = document.getElementById("slDockGlow"),  vlDk  = document.getElementById("valDockGlow");
-        var slGd  = document.getElementById("slGoldBorder"),vlGd  = document.getElementById("valGoldBorder");
-        var slDp  = document.getElementById("slDockPlate"), vlDp  = document.getElementById("valDockPlate");
-        if (slSnd) slSnd.value = String(state.vis.soundGlow);
-        if (vlSnd) vlSnd.textContent = state.vis.soundGlow + "%";
-        if (slDk)  slDk.value  = String(state.vis.dockGlow);
-        if (vlDk)  vlDk.textContent  = state.vis.dockGlow + "%";
-        if (slGd)  slGd.value  = String(state.vis.goldBorder);
-        if (vlGd)  vlGd.textContent  = state.vis.goldBorder + "%";
-        if (slDp)  slDp.value  = String(state.vis.dockPlate);
-        if (vlDp)  vlDp.textContent  = state.vis.dockPlate + "%";
-
-        var dpRow = document.getElementById("dockPresetRow");
-        if (dpRow) {
-          dpRow.innerHTML = DOCK_PRESETS.map(function (dp) {
-            var dots = dp.dots.map(function (c) { return '<span class="dp-mini" style="background:' + c + ';"></span>'; }).join("");
-            return '<button type="button" class="dp-btn' + (dp.id === state.vis.dockPreset ? " is-on" : "") + '" data-dp="' + dp.id + '" title="' + esc(dp.name) + '">' + dots + '</button>';
-          }).join("");
-          dpRow.querySelectorAll(".dp-btn").forEach(function (btn) {
-            btn.addEventListener("click", function () {
-              playClick(195);
-              state.vis.dockPreset = btn.getAttribute("data-dp");
-              applyVisualStudio();
-              renderSelectScreen();
-              showToast(getDockPreset(state.vis.dockPreset).name);
-            });
-          });
-        }
-        document.querySelectorAll("#soundColorSeg button").forEach(function (b) {
-          b.classList.toggle("is-on", b.getAttribute("data-sc") === state.vis.soundColor);
-        });
-
-        document.querySelectorAll("#segViews button").forEach(function (b) {
-          b.classList.toggle("is-on", b.getAttribute("data-view") === state.view);
-        });
+        syncV4DrawerControls();
 
         var isStandalone = window.navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
         document.getElementById("pwaHint").classList.toggle("hidden", isStandalone);
@@ -5314,14 +5869,11 @@
         updateLiveCalculations();
       }
 
-      /* ===== ZDARZENIA ===== */
+      /* ===== ZDARZENIA STUDIA v4 ===== */
       document.getElementById("headerSoundBtn").addEventListener("click", function () {
         state.sound = !state.sound;
         applyAudioSessionMode();
-        if (state.sound) {
-          unlockAudio(true);
-          playClick(205);
-        }
+        if (state.sound) { unlockAudio(true); playClick(205); }
         renderSelectScreen();
       });
 
@@ -5335,7 +5887,7 @@
         b.addEventListener("click", function () {
           playClick(185);
           state.drawerTab = b.getAttribute("data-dtab");
-          renderSelectScreen();
+          syncV4DrawerControls();
         });
       });
 
@@ -5343,7 +5895,7 @@
         b.addEventListener("click", function () {
           playClick(185);
           state.editLampKey = b.getAttribute("data-lkey");
-          renderSelectScreen();
+          syncV4DrawerControls();
         });
       });
 
@@ -5352,7 +5904,7 @@
           playClick(190);
           state.vis.lampPos = b.getAttribute("data-lpos");
           applyVisualStudio();
-          renderSelectScreen();
+          syncV4DrawerControls();
         });
       });
 
@@ -5360,81 +5912,142 @@
         playClick(190);
         var cfg = state.vis.lamps[state.editLampKey];
         cfg.on = !cfg.on;
+        cfg.presetId = cfg.on ? "custom" : "standby_off";
         applyVisualStudio();
-        renderSelectScreen();
+        syncV4DrawerControls();
       });
 
-      document.getElementById("slLampLed").addEventListener("input", function (ev) {
-        var v = Number(ev.target.value);
-        state.vis.lamps[state.editLampKey].led = v;
-        state.vis.lamps[state.editLampKey].on = true;
-        document.getElementById("valLampLed").textContent = v + "%";
+      function onPickLedColor(prop, val) {
+        var cfg = state.vis.lamps[state.editLampKey];
+        cfg[prop] = val;
+        if (prop === "ledColor" && cfg.syncGlow) cfg.glowColor = val;
+        cfg.presetId = "custom";
+        cfg.on = true;
         applyVisualStudio();
+        syncV4DrawerControls();
+      }
+      document.getElementById("pickLedColor").addEventListener("input", function (ev) { onPickLedColor("ledColor", ev.target.value); });
+      document.getElementById("pickCoreColor").addEventListener("input", function (ev) { onPickLedColor("coreColor", ev.target.value); });
+      document.getElementById("pickGlowColor").addEventListener("input", function (ev) { onPickLedColor("glowColor", ev.target.value); });
+      document.getElementById("chkSyncGlow").addEventListener("change", function (ev) {
+        var cfg = state.vis.lamps[state.editLampKey];
+        cfg.syncGlow = Boolean(ev.target.checked);
+        if (cfg.syncGlow) cfg.glowColor = cfg.ledColor;
+        applyVisualStudio();
+        syncV4DrawerControls();
       });
 
-      document.getElementById("slLampGlow").addEventListener("input", function (ev) {
-        var v = Number(ev.target.value);
-        state.vis.lamps[state.editLampKey].glow = v;
-        document.getElementById("valLampGlow").textContent = v + "%";
-        applyVisualStudio();
+      // Wszystkie suwaki data-v4 (wygodne, płynne odświeżanie w locie!)
+      document.querySelectorAll("#prefDrawer input[data-v4]").forEach(function (sl) {
+        sl.addEventListener("input", function (ev) {
+          var k = sl.getAttribute("data-v4");
+          state.vis[k] = Number(ev.target.value);
+          syncV4SliderReadouts();
+          applyVisualStudio();
+        });
       });
 
-      document.getElementById("slSelBorder").addEventListener("input", function (ev) {
-        var v = Number(ev.target.value);
-        state.vis.sel.border = v;
-        document.getElementById("valSelBorder").textContent = v + "%";
-        applyVisualStudio();
-      });
-
-      document.getElementById("slSelGlow").addEventListener("input", function (ev) {
-        var v = Number(ev.target.value);
-        state.vis.sel.glow = v;
-        document.getElementById("valSelGlow").textContent = v + "%";
-        applyVisualStudio();
-      });
-
-      document.getElementById("slSelFill").addEventListener("input", function (ev) {
-        var v = Number(ev.target.value);
-        state.vis.sel.fill = v;
-        document.getElementById("valSelFill").textContent = v + "%";
-        applyVisualStudio();
-      });
-
-      document.getElementById("slSoundGlow").addEventListener("input", function (ev) {
-        var v = Number(ev.target.value);
-        state.vis.soundGlow = v;
-        document.getElementById("valSoundGlow").textContent = v + "%";
-        applyVisualStudio();
-      });
-
-      document.getElementById("slDockGlow").addEventListener("input", function (ev) {
-        var v = Number(ev.target.value);
-        state.vis.dockGlow = v;
-        document.getElementById("valDockGlow").textContent = v + "%";
-        applyVisualStudio();
-      });
-
-      document.getElementById("slGoldBorder").addEventListener("input", function (ev) {
-        var v = Number(ev.target.value);
-        state.vis.goldBorder = v;
-        document.getElementById("valGoldBorder").textContent = v + "%";
-        applyVisualStudio();
-      });
-
-      document.getElementById("slDockPlate").addEventListener("input", function (ev) {
-        var v = Number(ev.target.value);
-        state.vis.dockPlate = v;
-        document.getElementById("valDockPlate").textContent = v + "%";
-        applyVisualStudio();
-      });
-
-      document.querySelectorAll("#soundColorSeg button").forEach(function (b) {
+      document.querySelectorAll("#v4PulseModeSeg button").forEach(function (b) {
         b.addEventListener("click", function () {
           playClick(185);
-          state.vis.soundColor = b.getAttribute("data-sc");
+          state.vis.pulseMode = b.getAttribute("data-pm");
           applyVisualStudio();
-          renderSelectScreen();
+          syncV4DrawerControls();
         });
+      });
+
+      document.querySelectorAll("[data-ptg]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          playClick(185);
+          var k = b.getAttribute("data-ptg");
+          state.vis[k] = !state.vis[k];
+          applyVisualStudio();
+          syncV4DrawerControls();
+        });
+      });
+
+      document.getElementById("v4AnimPlayBtn").addEventListener("click", function () {
+        playClick(185);
+        state.vis.animPlaying = !state.vis.animPlaying;
+        applyVisualStudio();
+        syncV4DrawerControls();
+      });
+
+      document.getElementById("v4PulseOnlySelBtn").addEventListener("click", function () {
+        playClick(185);
+        state.vis.pulseOnlySel = !state.vis.pulseOnlySel;
+        applyVisualStudio();
+        syncV4DrawerControls();
+      });
+
+      document.querySelectorAll("#frameTargetSeg button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          playClick(185);
+          state.editFrameTarget = b.getAttribute("data-ft");
+          syncV4DrawerControls();
+        });
+      });
+
+      function onPickFrameColor(prop, val) {
+        var tgt = state.editFrameTarget === "sel" ? state.vis.frameSel : state.vis.frameNormal;
+        tgt[prop] = val;
+        tgt.presetId = "custom";
+        applyVisualStudio();
+        syncV4DrawerControls();
+      }
+      document.getElementById("pickFrameHi").addEventListener("input", function (ev) { onPickFrameColor("hi", ev.target.value); });
+      document.getElementById("pickFrameBase").addEventListener("input", function (ev) { onPickFrameColor("base", ev.target.value); });
+      document.getElementById("pickFrameSh").addEventListener("input", function (ev) { onPickFrameColor("sh", ev.target.value); });
+
+      document.querySelectorAll("#v4BevelSeg button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          playClick(185);
+          var bm = b.getAttribute("data-bm");
+          var map = { cnc: [25, 74], diamond: [50, 95], ios: [16, 62], flat: [6, 26] };
+          state.vis.frameBevelMode = bm;
+          if (map[bm]) {
+            state.vis.frameBevelPct = map[bm][0];
+            state.vis.frameContrast = map[bm][1];
+          }
+          applyVisualStudio();
+          syncV4DrawerControls();
+        });
+      });
+
+      document.querySelectorAll("#v4TexSeg button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          playClick(185);
+          state.vis.innerTexture = b.getAttribute("data-tx");
+          state.vis.innerPresetId = "custom";
+          applyVisualStudio();
+          syncV4DrawerControls();
+        });
+      });
+
+      function onPickInnerColor(prop, val) {
+        state.vis[prop] = val;
+        state.vis.innerPresetId = "custom";
+        applyVisualStudio();
+        syncV4DrawerControls();
+      }
+      document.getElementById("pickInBezel").addEventListener("input", function (ev) { onPickInnerColor("innerBezelColor", ev.target.value); });
+      document.getElementById("pickInTop").addEventListener("input", function (ev) { onPickInnerColor("innerTopColor", ev.target.value); });
+      document.getElementById("pickInBot").addEventListener("input", function (ev) { onPickInnerColor("innerBotColor", ev.target.value); });
+
+      document.getElementById("slDockPlate").addEventListener("input", function (ev) {
+        state.vis.dockPlate = Number(ev.target.value);
+        document.getElementById("valDockPlate").textContent = state.vis.dockPlate + "%";
+        applyVisualStudio();
+      });
+      document.getElementById("slDockGlow").addEventListener("input", function (ev) {
+        state.vis.dockGlow = Number(ev.target.value);
+        document.getElementById("valDockGlow").textContent = state.vis.dockGlow + "%";
+        applyVisualStudio();
+      });
+      document.getElementById("slSoundGlow").addEventListener("input", function (ev) {
+        state.vis.soundGlow = Number(ev.target.value);
+        document.getElementById("valSoundGlow").textContent = state.vis.soundGlow + "%";
+        applyVisualStudio();
       });
 
       document.getElementById("resetVisualBtn").addEventListener("click", function () {
@@ -5442,31 +6055,37 @@
         state.vis = defaultVisualConfig();
         applyVisualStudio();
         renderSelectScreen();
-        showToast("Przywrócono domyślny wygląd");
+        showToast("Przywrócono fabryczne studio v4");
       });
+
+      function copyTextSafe(txt, okMsg) {
+        if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () { showToast(okMsg); }).catch(function () {
+            var ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand("copy"); showToast(okMsg); } catch (e) {}
+            document.body.removeChild(ta);
+          });
+        } else {
+          var ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); showToast(okMsg); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
 
       document.getElementById("copyVisualBtn").addEventListener("click", function () {
         playClick(210);
-        var v = state.vis;
-        var txt =
-          "Lucky Cash — ustawienia wyglądu:\n" +
-          "Pozycja lampek: " + (v.lampPos === "half" ? "Połowa (Lewo + Góra)" : (v.lampPos === "left" ? "Wszystkie z lewej" : "Wszystkie u góry")) + "\n" +
-          "Do spisania: " + (v.lamps.init.on ? (getPaletteItem(v.lamps.init.color).name + " (dioda " + v.lamps.init.led + "%, poświata " + v.lamps.init.glow + "%)") : "WYŁ") + "\n" +
-          "Do odczytu: " + (v.lamps.read.on ? (getPaletteItem(v.lamps.read.color).name + " (dioda " + v.lamps.read.led + "%, poświata " + v.lamps.read.glow + "%)") : "WYŁ") + "\n" +
-          "Odczyt OK: " + (v.lamps.done.on ? (getPaletteItem(v.lamps.done.color).name + " (dioda " + v.lamps.done.led + "%, poświata " + v.lamps.done.glow + "%)") : "WYŁ") + "\n" +
-          "Zaznaczenie: " + getPaletteItem(v.sel.color).name + " (ramka " + v.sel.border + "%, poświata ramki " + v.sel.glow + "%, wnętrze " + v.sel.fill + "%)\n" +
-          "Dźwięk: " + (v.soundColor === "sel" ? "jak zaznaczenie" : getPaletteItem(v.soundColor).name) + " (poświata " + v.soundGlow + "%)\n" +
-          "Dolne ikony: " + getDockPreset(v.dockPreset).name + " (poświata " + v.dockGlow + "%)\n" +
-          "Tytan ramek: " + v.goldBorder + "% · Jasność tacki: " + v.dockPlate + "%";
-        if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).then(function () {
-            showToast("✓ Skopiowano ustawienia do schowka");
-          }).catch(function () {
-            showToast("Ustawienia gotowe — zrób screena");
-          });
-        } else {
-          showToast("Ustawienia gotowe — zrób screena");
-        }
+        copyTextSafe("Lucky Cash v4 — JSON ustawień:\n" + JSON.stringify(state.vis, null, 2), "✓ Skopiowano parametry studia v4");
+      });
+
+      document.getElementById("copyTileSvgBtn").addEventListener("click", function () {
+        playClick(210);
+        var idx = state.machineIdx || 0;
+        var m = MACHINES[idx] || { status: "to_read" };
+        var mode = getTileLampMode(idx);
+        var svgCode = buildTileSvgMarkup("sw", mode, true, m.status || "to_read", true);
+        copyTextSafe(svgCode, "✓ Skopiowano czysty kod SVG kafelka");
       });
 
       document.getElementById("pointSelectorBtn").addEventListener("click", function () {
