@@ -401,11 +401,17 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .ph-left {
-      min-width: 0;
+    .point-picker-group {
+      position: relative;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+    }
+    .ph-left {
+      min-width: 0;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5px;
     }
     .ph-name {
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -419,6 +425,12 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .ph-sub-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
     .ph-date {
       display: inline-flex;
       align-items: center;
@@ -427,6 +439,7 @@
       font-weight: 600;
       color: #93C5FD;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
     .ph-date::before {
       content: "";
@@ -436,10 +449,221 @@
       background: #38BDF8;
       box-shadow: 0 0 6px rgba(56, 189, 248, 0.75);
     }
+    /* Przygaszona, dyskretna mikro-etykieta układu (100% / 50/50) przesunięta na lewo obok daty */
+    .ph-meta-share {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 18px;
+      padding: 0 6.5px;
+      border-radius: 5.5px;
+      background: rgba(148, 163, 184, 0.10);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: rgba(186, 201, 222, 0.68);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 10.2px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .ph-meta-share.is-partner {
+      background: rgba(245, 196, 98, 0.10);
+      border-color: rgba(245, 196, 98, 0.24);
+      color: rgba(243, 214, 152, 0.80);
+    }
     .ph-right {
       display: flex;
       align-items: center;
       flex: 0 0 auto;
+    }
+    /* Przycisk dwóch strzałek (iOS Picker ⌃/⌄) po prawej stronie karty punktu */
+    .ph-arrows-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(180deg, rgba(28, 42, 66, 0.88) 0%, rgba(14, 21, 35, 0.94) 100%);
+      border: 1px solid rgba(125, 172, 232, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 3px 10px rgba(0, 0, 0, 0.38);
+      color: #BAE6FD;
+      transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease, transform 0.14s ease;
+    }
+    .ph-arrows-pill svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2.15;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .point-hero-btn.is-dropdown-open .ph-arrows-pill {
+      background: linear-gradient(180deg, rgba(14, 116, 144, 0.50) 0%, rgba(15, 23, 42, 0.96) 100%);
+      border-color: #38BDF8;
+      color: #FFFFFF;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 0 12px rgba(56, 189, 248, 0.36);
+    }
+
+    /* Płynnie rozwijana lista wszystkich punktów bezpośrednio pod kartą */
+    .point-dropdown-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      pointer-events: none;
+      transition: grid-template-rows 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease, margin-top 0.22s ease;
+      margin-top: 0;
+    }
+    .point-dropdown-wrap.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      pointer-events: auto;
+      margin-top: 7px;
+    }
+    .point-dropdown-inner {
+      min-height: 0;
+      overflow: hidden;
+    }
+    .point-dropdown-card {
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(20, 29, 45, 0.97) 0%, rgba(11, 16, 26, 0.99) 100%);
+      border: 1.25px solid rgba(96, 165, 250, 0.32);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 14px 30px rgba(0, 0, 0, 0.68);
+      padding: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pdd-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 248px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .pdd-item {
+      width: 100%;
+      padding: 10px 11px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      background: rgba(15, 22, 35, 0.76);
+      color: #F1F5F9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.08s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+    .pdd-item:active { transform: scale(0.985); }
+    .pdd-item.is-active {
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.18) 0%, rgba(18, 30, 49, 0.94) 100%);
+      border-color: rgba(56, 189, 248, 0.58);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 12px rgba(56, 189, 248, 0.14);
+    }
+    .pdd-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .pdd-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(148, 163, 184, 0.34);
+      background: rgba(8, 12, 20, 0.65);
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      flex: 0 0 20px;
+    }
+    .pdd-item.is-active .pdd-check {
+      border-color: #38BDF8;
+      background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%);
+      color: #041322;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.45);
+    }
+    .pdd-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .pdd-name {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14.2px;
+      font-weight: 700;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pdd-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: #94A3B8;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .pdd-share-tag {
+      flex: 0 0 auto;
+      height: 21px;
+      padding: 0 7.5px;
+      border-radius: 6.5px;
+      background: rgba(148, 163, 184, 0.10);
+      border: 1px solid rgba(148, 163, 184, 0.20);
+      color: #94A3B8;
+      font-size: 10.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pdd-share-tag.is-partner {
+      background: rgba(245, 196, 98, 0.11);
+      border-color: rgba(245, 196, 98, 0.28);
+      color: #DFC082;
+    }
+    .pdd-footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding-top: 5px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .pdd-foot-btn {
+      height: 33px;
+      padding: 0 9px;
+      border-radius: 9.5px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(13, 19, 31, 0.90);
+      color: #CBD5E1;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11.2px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pdd-foot-btn:active { transform: scale(0.97); }
+    .pdd-foot-btn--add {
+      border-color: rgba(56, 189, 248, 0.38);
+      background: rgba(14, 116, 144, 0.22);
+      color: #BAE6FD;
     }
     .ph-share-pill {
       display: inline-flex;
@@ -2909,30 +3133,51 @@
       </div>
 
       <div class="select-scroll" id="selectScroll">
-        <!-- Górne panele (Kino Kołobrzeg, Edytuj/+Automat, 3 filtry) — płynnie przewijane razem z listą -->
+        <!-- Górne panele (Kino Kołobrzeg + rozwijana lista punktów, Edytuj/+Automat, 3 filtry) -->
         <div class="select-top-controls">
-          <button type="button" class="point-hero-btn" id="pointSelectorBtn" aria-label="Wybierz punkt i datę">
-            <svg class="svg-frame-layer" id="venueFrameSvg" viewBox="0 0 360 98" overflow="visible" aria-hidden="true"></svg>
-            <div class="ph-top-row">
-              <div class="ph-left">
-                <span class="ph-name" id="heroPointName">Kino Kołobrzeg</span>
-                <span class="ph-date" id="heroEntryDate">13 gru 2026</span>
+          <div class="point-picker-group" id="pointPickerGroup">
+            <button type="button" class="point-hero-btn" id="pointSelectorBtn" aria-expanded="false" aria-label="Rozwiń listę punktów">
+              <svg class="svg-frame-layer" id="venueFrameSvg" viewBox="0 0 360 98" overflow="visible" aria-hidden="true"></svg>
+              <div class="ph-top-row">
+                <div class="ph-left">
+                  <span class="ph-name" id="heroPointName">Kino Kołobrzeg</span>
+                  <div class="ph-sub-meta">
+                    <span class="ph-date" id="heroEntryDate">13 gru 2026</span>
+                    <span class="ph-meta-share" id="heroPointShare">100%</span>
+                  </div>
+                </div>
+                <div class="ph-right">
+                  <span class="ph-arrows-pill" aria-hidden="true" title="Rozwiń listę punktów">
+                    <svg viewBox="0 0 24 24">
+                      <polyline points="8 9.5 12 5.5 16 9.5"></polyline>
+                      <polyline points="8 14.5 12 18.5 16 14.5"></polyline>
+                    </svg>
+                  </span>
+                </div>
               </div>
-              <div class="ph-right">
-                <span class="ph-share-pill">
-                  <span class="ph-share-txt" id="heroPointShare">100%</span>
-                </span>
+              <div class="ph-progress-wrap">
+                <div class="ph-progress-track" aria-hidden="true">
+                  <span class="ph-seg-done" id="heroSegDone" style="width:16%"></span>
+                  <span class="ph-seg-read" id="heroSegRead" style="width:26%"></span>
+                  <span class="ph-seg-init" id="heroSegInit" style="width:58%"></span>
+                </div>
+                <span class="ph-progress-lbl" id="heroProgressLbl">3 / 19 gotowe</span>
+              </div>
+            </button>
+
+            <!-- ROZWIJANA LISTA WSZYSTKICH PUNKTÓW BEZPOŚREDNIO POD KARTĄ -->
+            <div class="point-dropdown-wrap" id="pointDropdownWrap" aria-hidden="true">
+              <div class="point-dropdown-inner">
+                <div class="point-dropdown-card">
+                  <div class="pdd-list" id="pointDropdownList"></div>
+                  <div class="pdd-footer">
+                    <button type="button" class="pdd-foot-btn" id="pddDateBtn">Data wpisu</button>
+                    <button type="button" class="pdd-foot-btn pdd-foot-btn--add" id="pddManageBtn">+ Dodaj / Edytuj</button>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="ph-progress-wrap">
-              <div class="ph-progress-track" aria-hidden="true">
-                <span class="ph-seg-done" id="heroSegDone" style="width:16%"></span>
-                <span class="ph-seg-read" id="heroSegRead" style="width:26%"></span>
-                <span class="ph-seg-init" id="heroSegInit" style="width:58%"></span>
-              </div>
-              <span class="ph-progress-lbl" id="heroProgressLbl">3 / 19 gotowe</span>
-            </div>
-          </button>
+          </div>
 
           <div class="top-action-row">
             <button type="button" class="metal-btn" id="openEditMachineBtn">
@@ -4826,6 +5071,7 @@
         editLampKey: "read",    // "init" | "read" | "done" | "sel"
         editFrameTarget: "normal", // "normal" | "sel"
         pointIdx: 0,
+        pointDropdownOpen: false,
         entryYear: _todayIso.slice(0, 4),
         entryDate: _todayIso,
         machineIdx: 0,
@@ -5958,7 +6204,24 @@
 
         document.getElementById("heroPointName").textContent = pt.name;
         document.getElementById("heroEntryDate").textContent = formatDatePl(state.entryDate);
-        document.getElementById("heroPointShare").textContent = pt.share === 100 ? "100%" : "50/50";
+        var shareEl = document.getElementById("heroPointShare");
+        if (shareEl) {
+          shareEl.textContent = pt.share === 100 ? "100%" : "50/50";
+          shareEl.classList.toggle("is-partner", pt.share !== 100);
+        }
+
+        var heroBtnEl = document.getElementById("pointSelectorBtn");
+        var pddWrapEl = document.getElementById("pointDropdownWrap");
+        var isPddOpen = Boolean(state.pointDropdownOpen && !state.prefsOpen);
+        if (heroBtnEl) {
+          heroBtnEl.classList.toggle("is-dropdown-open", isPddOpen);
+          heroBtnEl.setAttribute("aria-expanded", isPddOpen ? "true" : "false");
+        }
+        if (pddWrapEl) {
+          pddWrapEl.classList.toggle("is-open", isPddOpen);
+          pddWrapEl.setAttribute("aria-hidden", isPddOpen ? "false" : "true");
+        }
+        renderInlinePointDropdown();
 
         var sndBtn = document.getElementById("headerSoundBtn");
         var sndTxt = document.getElementById("headerSoundTxt");
@@ -6823,6 +7086,7 @@
       }
 
       function openEntryScreen(mode) {
+        state.pointDropdownOpen = false;
         syncActivePointFleet();
         if (!MACHINES.length) {
           showToast("Najpierw dodaj automat (+ Automat)");
@@ -6927,8 +7191,53 @@
         if (dp) dp.disabled = POINTS.length <= 1;
       }
 
-      function openPointSheet() {
+      function renderInlinePointDropdown() {
+        var listEl = document.getElementById("pointDropdownList");
+        if (!listEl) return;
+        listEl.innerHTML = POINTS.map(function (pItem, idx) {
+          var isAct = idx === state.pointIdx;
+          var shTxt = pItem.share === 100 ? "100%" : "50/50";
+          var doneCnt = 0;
+          (pItem.machines || []).forEach(function (m) {
+            if (m.status === "read_done") doneCnt++;
+          });
+          var totalCnt = (pItem.machines || []).length;
+          var subTxt = totalCnt > 0
+            ? (doneCnt + " z " + totalCnt + " gotowe")
+            : "brak automatów";
+          return '<button type="button" class="pdd-item' + (isAct ? " is-active" : "") + '" data-pdd-idx="' + idx + '">' +
+            '<div class="pdd-left">' +
+              '<span class="pdd-check">' + (isAct ? "✓" : "") + '</span>' +
+              '<div class="pdd-info">' +
+                '<span class="pdd-name">' + esc(pItem.name) + '</span>' +
+                '<span class="pdd-sub">' + esc(subTxt) + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<span class="pdd-share-tag' + (pItem.share !== 100 ? " is-partner" : "") + '">' + shTxt + '</span>' +
+          '</button>';
+        }).join("");
+
+        listEl.querySelectorAll(".pdd-item").forEach(function (btn) {
+          btn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            var nextIdx = Number(btn.getAttribute("data-pdd-idx"));
+            playClick(205);
+            state.pointDropdownOpen = false;
+            if (nextIdx !== state.pointIdx) {
+              state.pointIdx = nextIdx;
+              state.machineIdx = 0;
+              state.statusFilter = null;
+              syncActivePointFleet();
+              showToast("Punkt: " + getActivePoint().name);
+            }
+            renderSelectScreen();
+          });
+        });
+      }
+
+      function openPointSheet(focusNewName) {
         state.prefsOpen = false;
+        state.pointDropdownOpen = false;
         renderSelectScreen();
         renderPointSheetList();
         document.getElementById("newPointNameInput").value = "";
@@ -6937,6 +7246,14 @@
           b.classList.toggle("is-on", Number(b.getAttribute("data-share")) === newPointShare);
         });
         openSheet("sheetPoint");
+        if (focusNewName) {
+          setTimeout(function () {
+            var ni = document.getElementById("newPointNameInput");
+            if (ni) {
+              try { ni.scrollIntoView({ behavior: "smooth", block: "center" }); ni.focus(); } catch (e) {}
+            }
+          }, 120);
+        }
       }
 
       function openEditMachineSheet() {
@@ -7184,6 +7501,7 @@
 
       document.getElementById("togglePrefsBtn").addEventListener("click", function () {
         playClick(180);
+        state.pointDropdownOpen = false;
         state.prefsOpen = !state.prefsOpen;
         renderSelectScreen();
         var sc = document.getElementById("selectScroll");
@@ -7602,9 +7920,31 @@
         copyTextSafe(svgCode, "✓ Skopiowano czysty kod SVG kafelka");
       });
 
-      document.getElementById("pointSelectorBtn").addEventListener("click", function () {
+      document.getElementById("pointSelectorBtn").addEventListener("click", function (ev) {
+        ev.stopPropagation();
         playClick(195);
-        openPointSheet();
+        state.pointDropdownOpen = !state.pointDropdownOpen;
+        renderSelectScreen();
+      });
+
+      document.getElementById("pddDateBtn").addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        playClick(190);
+        openPointSheet(false);
+      });
+
+      document.getElementById("pddManageBtn").addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        playClick(195);
+        openPointSheet(true);
+      });
+
+      document.addEventListener("click", function (ev) {
+        if (!state.pointDropdownOpen) return;
+        var grp = document.getElementById("pointPickerGroup");
+        if (grp && ev.target && grp.contains(ev.target)) return;
+        state.pointDropdownOpen = false;
+        renderSelectScreen();
       });
 
       document.getElementById("openEditMachineBtn").addEventListener("click", function () {
