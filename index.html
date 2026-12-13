@@ -106,10 +106,10 @@
       --hdr-btn-bg: linear-gradient(180deg, rgba(26, 39, 60, 0.90) 0%, rgba(14, 20, 33, 0.94) 100%);
       --hdr-btn-bd: rgba(125, 172, 232, 0.34);
 
-      /* Aktywny (kliknięty, pulsujący) kafelek */
+      /* Aktywny (kliknięty, pulsujący) kafelek — zero zewnętrznej poświaty */
       --sel-title-color: #ECFDF5;
       --sel-sn-color: #A7F3D0;
-      --sel-tile-drop: rgba(46, 209, 126, 0.30);
+      --sel-tile-drop: none;
       --sel-title-glow: rgba(52, 211, 153, 0.35);
 
       /* Kropka w przycisku Dźwięk: WŁ */
@@ -1929,7 +1929,7 @@
       aspect-ratio: 210 / 100;
       min-height: 84px;
       overflow: visible;
-      transition: transform 0.09s ease, filter 0.18s ease;
+      transition: transform 0.09s ease;
     }
     .machine-tile--top {
       padding: 20px 14px 12px 18px;
@@ -2001,9 +2001,9 @@
       flex: 0 0 auto;
     }
 
-    /* Wybrany (kliknięty) kafelek — poświata dopasowana do koloru LED aktywnego stylu */
+    /* Wybrany (kliknięty) kafelek — czyste półokrągłe rogi, zero zewnętrznej poświaty */
     .machine-tile.is-selected {
-      filter: drop-shadow(0 0 11px var(--sel-tile-drop));
+      filter: none;
     }
     .machine-tile.is-selected .mt-name {
       color: var(--sel-title-color);
@@ -4247,8 +4247,8 @@
 
           <span class="studio-sec-tag studio-sec-tag--amber">B. Poświata Głównej Ramki Zewnętrznej</span>
           <div class="br-card">
-            <div class="br-head"><span class="br-lbl">Intensywność aury głównej ramki</span><span class="br-val" id="valV4OutInt">42%</span></div>
-            <input type="range" class="br-slider" data-v4="outerGlowIntensity" min="0" max="100" step="1" value="42">
+            <div class="br-head"><span class="br-lbl">Intensywność aury głównej ramki</span><span class="br-val" id="valV4OutInt">0%</span></div>
+            <input type="range" class="br-slider" data-v4="outerGlowIntensity" min="0" max="100" step="1" value="0">
           </div>
           <div class="br-card">
             <div class="br-head"><span class="br-lbl">Rozmycie aury głównej ramki</span><span class="br-val" id="valV4OutBlur">9.0</span></div>
@@ -5882,7 +5882,7 @@
           // 3 strefy poświat
           ledHaloIntensity: 58,
           ledHaloRadius: 5.5,
-          outerGlowIntensity: 28,
+          outerGlowIntensity: 0,
           outerGlowBlur: 8.5,
           outerGlowSpread: 28,
           outerMetalReflect: 55,
@@ -5960,6 +5960,12 @@
               def[k] = p[k];
             }
           });
+          if (!localStorage.getItem("lc_no_outer_glow_mig_v1")) {
+            def.outerGlowIntensity = 0;
+            try {
+              localStorage.setItem("lc_v4_studio_v5", JSON.stringify(def));
+            } catch (e2) {}
+          }
         } catch (e) {}
         return def;
       }
@@ -6170,12 +6176,23 @@
           if (rawV2) {
             var arr2 = JSON.parse(rawV2);
             if (Array.isArray(arr2)) {
-              return arr2
+              var needMig = !localStorage.getItem("lc_no_outer_glow_mig_v1");
+              var cleaned = arr2
                 .filter(function (x) { return x && typeof x.id === "string" && typeof x.name === "string" && x.vis; })
                 .map(function (x) {
                   x.mods = normalizeProfileMods(x.mods, true);
+                  if (needMig && x.vis && (x.vis.outerGlowIntensity === 28 || x.vis.outerGlowIntensity === 42)) {
+                    x.vis.outerGlowIntensity = 0;
+                  }
                   return x;
                 });
+              if (needMig) {
+                try {
+                  localStorage.setItem("lc_v4_saved_themes_v2", JSON.stringify(cleaned));
+                  localStorage.setItem("lc_no_outer_glow_mig_v1", "1");
+                } catch (e3) {}
+              }
+              return cleaned;
             }
           }
           // Migracja z v1 jeśli użytkownik zdążył coś zapisać wcześniej
@@ -6196,7 +6213,7 @@
               });
             }
           }
-          try { localStorage.setItem("lc_v4_saved_themes_v2", JSON.stringify(seeded)); } catch (e2) {}
+          try { localStorage.setItem("lc_v4_saved_themes_v2", JSON.stringify(seeded)); localStorage.setItem("lc_no_outer_glow_mig_v1", "1"); } catch (e2) {}
           return seeded;
         } catch (e) {}
         return buildSeedCustomThemes();
@@ -6931,7 +6948,8 @@
         var hMid  = isRead ? "#FFF3D6" : (isDone ? "#E3FFF0" : "#ffffff");
         var hSide = isRead ? "#F8CC78" : (isDone ? "#7CE8B1" : "#bfc0c0");
         var bSide = isRead ? "#8A5818" : (isDone ? "#166E43" : "#606162");
-        var auraOp = useSelPulse ? "0.38" : (isOn ? "0.24" : "0.03");
+        var outK = Math.max(0, Math.min(1, ((state.vis && Number(state.vis.outerGlowIntensity)) || 0) / 100));
+        var auraOp = outK <= 0.005 ? "0" : v4f2((useSelPulse ? 0.38 : (isOn ? 0.24 : 0.03)) * outK);
         var beamOp = useSelPulse ? "0.32" : (isOn ? "0.22" : "0");
         var kissOp = useSelPulse ? "0.46" : (isOn ? "0.30" : "0.04");
         var cradOp = useSelPulse ? "0.68" : (isOn ? "0.48" : "0.16");
@@ -6969,7 +6987,7 @@
           '<path fill="#0a0b0c" d="M 19.5 6.25 H 190.5 A 13.25 13.25 0 0 1 203.75 19.5 V 80.5 A 13.25 13.25 0 0 1 190.5 93.75 H 19.5 A 13.25 13.25 0 0 1 6.25 80.5 V 19.5 A 13.25 13.25 0 0 1 19.5 6.25 Z"/>' +
           '<path fill-rule="evenodd" fill="url(#' + uid + '-gr)" d="M 19.5 3 H 190.5 A 16.5 16.5 0 0 1 207 19.5 V 80.5 A 16.5 16.5 0 0 1 190.5 97 H 19.5 A 16.5 16.5 0 0 1 3 80.5 V 19.5 A 16.5 16.5 0 0 1 19.5 3 Z M 19.5 3.82 A 15.68 15.68 0 0 0 3.82 19.5 V 80.5 A 15.68 15.68 0 0 0 19.5 96.18 H 190.5 A 15.68 15.68 0 0 0 206.18 80.5 V 19.5 A 15.68 15.68 0 0 0 190.5 3.82 Z"/>' +
           '<path fill-rule="evenodd" fill="url(#' + uid + '-tb)" d="M 19.5 3.78 H 190.5 A 15.72 15.72 0 0 1 206.22 19.5 V 80.5 A 15.72 15.72 0 0 1 190.5 96.22 H 19.5 A 15.72 15.72 0 0 1 3.78 80.5 V 19.5 A 15.72 15.72 0 0 1 19.5 3.78 Z M 19.5 5.72 A 13.78 13.78 0 0 0 5.72 19.5 V 80.5 A 13.78 13.78 0 0 0 19.5 94.28 H 190.5 A 13.78 13.78 0 0 0 204.28 80.5 V 19.5 A 13.78 13.78 0 0 0 190.5 5.72 Z"/>' +
-          '<rect x="0" y="0" width="210" height="100" filter="url(#m30-satin-noise)" clip-path="url(#' + uid + '-cf)" pointer-events="none"/>' +
+          '<rect x="3.5" y="3.5" width="203" height="93" rx="16" ry="16" filter="url(#m30-satin-noise)" clip-path="url(#' + uid + '-cf)" pointer-events="none"/>' +
           '<path fill-rule="evenodd" fill="url(#' + uid + '-fu)" d="M 19.5 5.68 H 190.5 A 13.82 13.82 0 0 1 204.32 19.5 V 80.5 A 13.82 13.82 0 0 1 190.5 94.32 H 19.5 A 13.82 13.82 0 0 1 5.68 80.5 V 19.5 A 13.82 13.82 0 0 1 19.5 5.68 Z M 19.5 6.4 A 13.1 13.1 0 0 0 6.4 19.5 V 80.5 A 13.1 13.1 0 0 0 19.5 93.6 H 190.5 A 13.1 13.1 0 0 0 203.6 80.5 V 19.5 A 13.1 13.1 0 0 0 190.5 6.4 Z"/>' +
           '<g' + pCls + '><path fill-rule="evenodd" fill="url(#' + uid + '-fk)" opacity="' + kissOp + '" d="M 19.5 3 H 190.5 A 16.5 16.5 0 0 1 207 19.5 V 80.5 A 16.5 16.5 0 0 1 190.5 97 H 19.5 A 16.5 16.5 0 0 1 3 80.5 V 19.5 A 16.5 16.5 0 0 1 19.5 3 Z M 19.5 6.4 A 13.1 13.1 0 0 0 6.4 19.5 V 80.5 A 13.1 13.1 0 0 0 19.5 93.6 H 190.5 A 13.1 13.1 0 0 0 203.6 80.5 V 19.5 A 13.1 13.1 0 0 0 190.5 6.4 Z"/></g>' +
           '<path fill="none" stroke="#fff6e3" stroke-opacity="0.19" stroke-width="0.24" d="M 19.5 3.78 H 190.5 A 15.72 15.72 0 0 1 206.22 19.5 V 80.5 A 15.72 15.72 0 0 1 190.5 96.22 H 19.5 A 15.72 15.72 0 0 1 3.78 80.5 V 19.5 A 15.72 15.72 0 0 1 19.5 3.78 Z"/>' +
@@ -6980,7 +6998,7 @@
           '<path fill="url(#' + uid + '-sp)" d="M 19.5 10.85 H 58.693 A 0.827 0.827 0 0 1 59.268 11.082 L 64.981 16.599 A 6.95 6.95 0 0 0 69.809 18.55 H 140.191 A 6.95 6.95 0 0 0 145.019 16.599 L 150.732 11.082 A 0.827 0.827 0 0 1 151.307 10.85 H 190.5 A 8.65 8.65 0 0 1 199.15 19.5 V 80.5 A 8.65 8.65 0 0 1 190.5 89.15 H 19.5 A 8.65 8.65 0 0 1 10.85 80.5 V 19.5 A 8.65 8.65 0 0 1 19.5 10.85 Z"/>' +
           '<g clip-path="url(#' + uid + '-cp)">' +
             '<rect x="6" y="6" width="198" height="88" fill="url(#' + uid + '-sb)"/>' +
-            '<rect x="6" y="6" width="198" height="88" filter="url(#m30-satin-noise)" pointer-events="none"/>' +
+            '<rect x="10" y="10" width="190" height="80" rx="9" ry="9" filter="url(#m30-satin-noise)" pointer-events="none"/>' +
             '<path fill="none" stroke="#050607" stroke-opacity="0.23" stroke-width="2.34" d="M 19.5 10.85 H 58.693 A 0.827 0.827 0 0 1 59.268 11.082 L 64.981 16.599 A 6.95 6.95 0 0 0 69.809 18.55 H 140.191 A 6.95 6.95 0 0 0 145.019 16.599 L 150.732 11.082 A 0.827 0.827 0 0 1 151.307 10.85 H 190.5 A 8.65 8.65 0 0 1 199.15 19.5 V 80.5 A 8.65 8.65 0 0 1 190.5 89.15 H 19.5 A 8.65 8.65 0 0 1 10.85 80.5 V 19.5 A 8.65 8.65 0 0 1 19.5 10.85 Z"/>' +
             (isOn ? '<g' + pCls + '><rect x="44" y="14" width="122" height="44" fill="url(#' + uid + '-db)" opacity="' + beamOp + '"/></g>' : '') +
           '</g>' +
@@ -7040,6 +7058,7 @@
           s = s.replace("</style>", " *{" + playStyle + "}</style>");
         }
 
+        s = s.replace(/<rect\s+x="0"\s+y="0"\s+width="210"\s+height="100"/g, '<rect x="3.5" y="3.5" width="203" height="93" rx="16" ry="16"');
         s = s.replace(/<svg\b([^>]*)>/, function (m, attrs) {
           var clean = attrs
             .replace(/\sclass="[^"]*"/g, "")
@@ -7201,6 +7220,7 @@
             '<linearGradient id="' + uid + '-ll" ' + geo.ledGradCoords + '><stop offset="0%" stop-color="' + cCore + '" stop-opacity="0.85"/><stop offset="55%" stop-color="' + cLed + '" stop-opacity="0.45"/><stop offset="100%" stop-color="' + ledDark + '" stop-opacity="0.65"/></linearGradient>' +
             '<radialGradient id="' + uid + '-lh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffffff" stop-opacity="1"/><stop offset="48%" stop-color="' + cCore + '" stop-opacity="0.92"/><stop offset="100%" stop-color="' + cLed + '" stop-opacity="0"/></radialGradient>' +
 
+            '<clipPath id="' + uid + '-cout"><path d="' + geo.outerContourD + '"/></clipPath>' +
             '<clipPath id="' + uid + '-ca"><path d="' + geo.innerPanelOuterD + '"/></clipPath>' +
             '<clipPath id="' + uid + '-cc"><path d="' + geo.innerPanelCoreD + '"/></clipPath>' +
             '<clipPath id="' + uid + '-cl"><path d="' + geo.ledOuterD + '"/></clipPath>' + texDef +
@@ -7234,7 +7254,7 @@
 
           '<g>' +
             '<path fill="#080b10" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.24" d="' + geo.ledOuterD + '"/>' +
-            (effHaloI > 0 ? '<g class="' + anim.beamCls + '"><path fill="' + cGlow + '" fill-opacity="' + ledHaloOp + '" filter="url(#' + uid + '-flh)" d="' + geo.ledOuterD + '"/></g>' : '') +
+            (effHaloI > 0 ? '<g' + (effOutGI <= 0 ? (' clip-path="url(#' + uid + '-cout)"') : '') + ' class="' + anim.beamCls + '"><path fill="' + cGlow + '" fill-opacity="' + ledHaloOp + '" filter="url(#' + uid + '-flh)" d="' + geo.ledOuterD + '"/></g>' : '') +
             '<g' + barOpAttr + barBoostStyle + '>' +
               '<g class="' + anim.coreCls + '">' +
                 '<path fill="url(#' + uid + '-lb)"' + (isLit && Number(bodyStd) > 0.04 ? (' filter="url(#' + uid + '-flb)"') : '') + ' d="' + geo.ledOuterD + '"/>' +
@@ -7481,7 +7501,7 @@
 
         rs.setProperty("--sel-title-color", v.tileSource === "github" ? "#ECFDF5" : mixHex(selLedHex, "#FFFFFF", 0.86));
         rs.setProperty("--sel-sn-color", v.tileSource === "github" ? "#A7F3D0" : mixHex(selLedHex, "#FFFFFF", 0.56));
-        rs.setProperty("--sel-tile-drop", v.tileSource === "github" ? "rgba(46, 209, 126, 0.30)" : rgbaHex(selLedHex, 0.34));
+        rs.setProperty("--sel-tile-drop", "none");
         rs.setProperty("--sel-title-glow", v.tileSource === "github" ? "rgba(52, 211, 153, 0.35)" : rgbaHex(selLedHex, 0.38));
 
         if (isFactoryBg) {
@@ -7618,7 +7638,9 @@
               }
 
               var auraEl = svg.querySelector('ellipse[cx="105"]');
-              if (auraEl) wrapNodeInSvgGlowGroup(auraEl);
+              if (auraEl) {
+                auraEl.setAttribute("data-lc-outer-aura", auraEl.getAttribute("opacity") || "0.32");
+              }
               var beamRect = svg.querySelector('rect[x="44"][y="14"]');
               if (beamRect) wrapNodeInSvgGlowGroup(beamRect);
               var allP = svg.querySelectorAll("path");
@@ -7662,9 +7684,17 @@
           }
 
           var glowWraps = svg.querySelectorAll("[data-lc-glow-wrap]");
-          var glowOp = (v.dimLinkGlow && bri < 100) ? (bri / 100).toFixed(3) : "1";
+          var glowOpNum = (v.dimLinkGlow && bri < 100) ? (bri / 100) : 1;
+          var glowOp = glowOpNum.toFixed(3);
           for (var g = 0; g < glowWraps.length; g++) {
             glowWraps[g].setAttribute("opacity", glowOp);
+          }
+          var outAura = svg.querySelector("[data-lc-outer-aura]");
+          if (outAura) {
+            var baseAuraOp = Number(outAura.getAttribute("data-lc-outer-aura")) || 0.32;
+            var outIntK = Math.max(0, Math.min(1, (Number(v.outerGlowIntensity) || 0) / 100));
+            outAura.setAttribute("opacity", (baseAuraOp * outIntK * glowOpNum).toFixed(3));
+            outAura.style.display = outIntK <= 0.005 ? "none" : "";
           }
         }
       }
