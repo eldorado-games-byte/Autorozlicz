@@ -1207,6 +1207,46 @@
     }
     .mini-seg button.is-on { background: rgba(56, 189, 248, 0.20); border-color: rgba(56, 189, 248, 0.48); color: #FFFFFF; }
 
+    .gh-file-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      padding: 6px 9px;
+      border-radius: 9.5px;
+      background: rgba(7, 11, 19, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.20);
+    }
+    .gh-file-status-txt {
+      font-size: 10.6px;
+      font-weight: 700;
+      color: #94A3B8;
+      line-height: 1.25;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gh-file-status-txt.is-ok {
+      color: #6EE7B7;
+    }
+    .gh-file-status-txt.is-err {
+      color: #FCD34D;
+    }
+    .gh-file-reload-btn {
+      height: 25px;
+      padding: 0 8.5px;
+      border-radius: 7px;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(14, 116, 144, 0.22);
+      color: #BAE6FD;
+      font-size: 10.2px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .gh-file-reload-btn:active { transform: scale(0.94); }
+
     #lampEditSeg {
       display: flex;
       gap: 3px;
@@ -2217,6 +2257,75 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
+    }
+    .bps-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 10px;
+      background: #070B13;
+      border: 1px solid rgba(148, 174, 214, 0.18);
+    }
+    .bps-tab-btn {
+      height: 30px;
+      border: 1px solid transparent;
+      border-radius: 7.5px;
+      background: transparent;
+      color: #94A3B8;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .bps-tab-btn.is-on {
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.22) 0%, rgba(14, 165, 233, 0.12) 100%);
+      border-color: rgba(56, 189, 248, 0.48);
+      color: #F0F9FF;
+    }
+    .bps-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bps-pane.hidden { display: none !important; }
+    .bps-preset-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .bps-preset-chip {
+      height: 29px;
+      padding: 0 4px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 174, 214, 0.20);
+      background: rgba(9, 14, 24, 0.92);
+      color: #CBD5E1;
+      font-size: 10.2px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: transform 0.08s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .bps-preset-chip:active { transform: scale(0.95); }
+    .bps-preset-chip.is-on {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.24) 0%, rgba(5, 150, 105, 0.18) 100%);
+      border-color: rgba(52, 211, 153, 0.62);
+      color: #ECFDF5;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.18);
+    }
+    .bps-mini-btn--flt-on {
+      border-color: rgba(52, 211, 153, 0.55);
+      background: rgba(16, 185, 129, 0.18);
+      color: #A7F3D0;
+    }
+    .bps-mini-btn--flt-off {
+      border-color: rgba(148, 163, 184, 0.24);
+      background: rgba(15, 23, 38, 0.85);
+      color: #94A3B8;
     }
     .bps-slider {
       -webkit-appearance: none;
@@ -3997,7 +4106,7 @@
           <button type="button" class="onoff-pill is-off" id="toggleLivePreviewTopBtn">UKRYTY</button>
         </div>
         <div class="scaler-top-toggle-bar">
-          <span class="scaler-top-toggle-lbl">Suwak skali pod zdjęciem na dole</span>
+          <span class="scaler-top-toggle-lbl">Panel Filtr HD i Skala pod zdjęciem</span>
           <button type="button" class="onoff-pill" id="toggleBottomScalerTopBtn">WIDOCZNY</button>
         </div>
         <div class="drawer-tabs" id="drawerTabs">
@@ -4040,7 +4149,16 @@
           </div>
 
           <div class="pref-block" id="ghGreenModeBlock">
-            <span class="pref-lbl">Tryb pulsowania (Model 30 z GitHuba)</span>
+            <span class="pref-lbl">Ikona statusu „Gotowe” (zielony SVG z GitHuba)</span>
+            <div class="mini-seg" id="ghDoneVariantSeg">
+              <button type="button" data-ghd="v1" class="is-on">Nowy: zielonystatycyv1</button>
+              <button type="button" data-ghd="m30">Model 30 Szmaragd</button>
+            </div>
+            <div class="gh-file-status-row">
+              <span class="gh-file-status-txt" id="ghDoneFileStatus">⏳ Pobieranie zielonystatycyv1.svg...</span>
+              <button type="button" class="gh-file-reload-btn" id="ghReloadSvgBtn" title="Pobierz ponownie pliki SVG z GitHuba z pominięciem cache">↻ Odśwież</button>
+            </div>
+            <span class="pref-lbl" style="margin-top:3px;">Tryb pulsowania (kafelki z GitHuba)</span>
             <div class="mini-seg" id="ghGreenModeSeg">
               <button type="button" data-ghg="sel_only" class="is-on">Puls: kliknięty</button>
               <button type="button" data-ghg="static">Wszystkie stałe</button>
@@ -4638,7 +4756,7 @@
             </div>
           </div>
           <div class="scaler-top-toggle-bar">
-            <span class="scaler-top-toggle-lbl">Panel skali pod zdjęciem</span>
+            <span class="scaler-top-toggle-lbl">Panel Filtr HD i Skala pod zdjęciem</span>
             <button type="button" class="onoff-pill" id="toggleBottomScalerTabBtn">WIDOCZNY</button>
           </div>
           <div class="br-card">
@@ -4806,48 +4924,109 @@
           </div>
         </div>
 
-        <!-- SUWAKI SKALI I ROZCIĄGANIA OBRAZU Z RAMKĄ (DOMYŚLNIE WIDOCZNE NA DOLE, UKRYWANE POD ⚙) -->
+        <!-- STUDIO ZDJĘCIA NA DOLE: FILTR TŁA HD (ANTY-PIKSELOZA / SMUGI) + SKALA I RAMKA (UKRYWANE POD ⚙) -->
         <div class="bottom-photo-scaler" id="bottomPhotoScaler">
           <div class="bps-head">
-            <span class="bps-title" id="bpsMachineTitle">SKALA • WINNER TIME</span>
+            <span class="bps-title" id="bpsMachineTitle">ZDJĘCIE • WINNER TIME</span>
             <div class="bps-actions">
-              <button type="button" class="bps-mini-btn" id="bpsSquareBtn" title="Wyrównaj wysokość 1:1 do szerokości">1:1</button>
-              <button type="button" class="bps-mini-btn bps-mini-btn--accent" id="bpsApplyAllBtn" title="Zastosuj tę szerokość i wysokość do wszystkich automatów">Na wszystkie</button>
+              <button type="button" class="bps-mini-btn bps-mini-btn--flt-on" id="bpsFltToggleBtn" title="Szybkie porównanie Przed / Po">Filtr: WŁ</button>
+              <button type="button" class="bps-mini-btn hidden" id="bpsSquareBtn" title="Wyrównaj wysokość 1:1 do szerokości">1:1</button>
+              <button type="button" class="bps-mini-btn bps-mini-btn--accent" id="bpsApplyAllBtn" title="Zastosuj ustawienia aktywnej zakładki do wszystkich automatów">Na wszystkie</button>
               <button type="button" class="bps-mini-btn" id="bpsResetBtn">Reset</button>
               <button type="button" class="bps-mini-btn bps-mini-btn--hide" id="bpsHideBtn" title="Ukryj panel (włączysz ponownie pod ⚙)">Ukryj</button>
             </div>
           </div>
 
-          <div class="bps-row">
-            <div class="bps-row-top">
-              <span class="bps-lbl">Szerokość z ramką (X) <small>· 100% siatka · 108% ekran</small></span>
-              <span class="bps-val" id="valBpsW">100%</span>
-            </div>
-            <input type="range" class="bps-slider" id="slBpsW" min="55" max="140" step="1" value="100">
+          <div class="bps-mode-tabs" id="bpsModeTabs">
+            <button type="button" class="bps-tab-btn is-on" data-bpstab="filter">1. Filtr tła HD</button>
+            <button type="button" class="bps-tab-btn" data-bpstab="scale">2. Skala i ramka</button>
           </div>
 
-          <div class="bps-row">
-            <div class="bps-row-top">
-              <span class="bps-lbl">Wysokość z ramką (Y) <small>· swobodna proporcja</small></span>
-              <span class="bps-val" id="valBpsH">88%</span>
+          <!-- ZAKŁADKA 1: SELEKTYWNY FILTR TŁA (USUWANIE SKOŚNYCH PASÓW, PIKSELOZY I SMUG BEZ ROZMYWANIA AUTOMATU) -->
+          <div class="bps-pane" id="bpsPaneFilter">
+            <div class="bps-preset-strip" id="bpsFilterPresets">
+              <button type="button" class="bps-preset-chip" data-fpreset="raw">Surowe</button>
+              <button type="button" class="bps-preset-chip" data-fpreset="natural">Naturalny</button>
+              <button type="button" class="bps-preset-chip is-on" data-fpreset="studio">Czyste Studio</button>
+              <button type="button" class="bps-preset-chip" data-fpreset="oled">Głęboki OLED</button>
             </div>
-            <input type="range" class="bps-slider" id="slBpsH" min="45" max="140" step="1" value="88">
+
+            <div class="bps-row">
+              <div class="bps-row-top">
+                <span class="bps-lbl">Wygładzanie pasów i pikselozy tła <small>· chroni automat</small></span>
+                <span class="bps-val" id="valBpsDeband">82%</span>
+              </div>
+              <input type="range" class="bps-slider" id="slBpsDeband" min="0" max="100" step="1" value="82">
+            </div>
+
+            <div class="bps-grid-2">
+              <div class="bps-row">
+                <div class="bps-row-top">
+                  <span class="bps-lbl">Tłumienie smug z góry</span>
+                  <span class="bps-val" id="valBpsHaze">54%</span>
+                </div>
+                <input type="range" class="bps-slider" id="slBpsHaze" min="0" max="100" step="1" value="54">
+              </div>
+              <div class="bps-row">
+                <div class="bps-row-top">
+                  <span class="bps-lbl">Mikro-ziarno OLED</span>
+                  <span class="bps-val" id="valBpsGrain">42%</span>
+                </div>
+                <input type="range" class="bps-slider" id="slBpsGrain" min="0" max="100" step="1" value="42">
+              </div>
+            </div>
+
+            <div class="bps-grid-2">
+              <div class="bps-row">
+                <div class="bps-row-top">
+                  <span class="bps-lbl">Winieta studyjna</span>
+                  <span class="bps-val" id="valBpsVig">32%</span>
+                </div>
+                <input type="range" class="bps-slider" id="slBpsVig" min="0" max="100" step="1" value="32">
+              </div>
+              <div class="bps-row">
+                <div class="bps-row-top">
+                  <span class="bps-lbl">Ostrość automatu</span>
+                  <span class="bps-val" id="valBpsSharp">26%</span>
+                </div>
+                <input type="range" class="bps-slider" id="slBpsSharp" min="0" max="100" step="1" value="26">
+              </div>
+            </div>
           </div>
 
-          <div class="bps-grid-2">
+          <!-- ZAKŁADKA 2: SKALA I ROZCIĄGANIE OBRAZU Z RAMKĄ -->
+          <div class="bps-pane hidden" id="bpsPaneScale">
             <div class="bps-row">
               <div class="bps-row-top">
-                <span class="bps-lbl">Naciąg w ramce</span>
-                <span class="bps-val" id="valBpsInZ">100%</span>
+                <span class="bps-lbl">Szerokość z ramką (X) <small>· 100% siatka · 108% ekran</small></span>
+                <span class="bps-val" id="valBpsW">100%</span>
               </div>
-              <input type="range" class="bps-slider" id="slBpsInZ" min="92" max="165" step="1" value="100">
+              <input type="range" class="bps-slider" id="slBpsW" min="55" max="140" step="1" value="100">
             </div>
+
             <div class="bps-row">
               <div class="bps-row-top">
-                <span class="bps-lbl">Boki X w ramce</span>
-                <span class="bps-val" id="valBpsInX">100%</span>
+                <span class="bps-lbl">Wysokość z ramką (Y) <small>· swobodna proporcja</small></span>
+                <span class="bps-val" id="valBpsH">88%</span>
               </div>
-              <input type="range" class="bps-slider" id="slBpsInX" min="85" max="155" step="1" value="100">
+              <input type="range" class="bps-slider" id="slBpsH" min="45" max="140" step="1" value="88">
+            </div>
+
+            <div class="bps-grid-2">
+              <div class="bps-row">
+                <div class="bps-row-top">
+                  <span class="bps-lbl">Naciąg w ramce</span>
+                  <span class="bps-val" id="valBpsInZ">100%</span>
+                </div>
+                <input type="range" class="bps-slider" id="slBpsInZ" min="92" max="165" step="1" value="100">
+              </div>
+              <div class="bps-row">
+                <div class="bps-row-top">
+                  <span class="bps-lbl">Boki X w ramce</span>
+                  <span class="bps-val" id="valBpsInX">100%</span>
+                </div>
+                <input type="range" class="bps-slider" id="slBpsInX" min="85" max="155" step="1" value="100">
+              </div>
             </div>
           </div>
         </div>
@@ -5838,7 +6017,8 @@
 
       function defaultVisualConfig() {
         return {
-          tileSource: "github", // "github" (4 nowe pliki spin-win-model30-*.svg) | "v4" (wbudowany generator)
+          tileSource: "github", // "github" (pliki SVG z repozytorium GitHub) | "v4" (wbudowany generator)
+          ghDoneVariant: "v1",  // "v1" (zielonystatycyv1.svg) | "m30" (spin-win-model30-01-zielony-szmaragd-satynowy.svg)
           ghGreenMode: "sel_only", // "sel_only" (puls TYLKO na klikniętym!) | "static" | "pulse"
           lampPos: "top",       // "top" | "half" | "left"
           lamps: {
@@ -5906,6 +6086,7 @@
           showBottomScaler: true,
           photoDefW: 100,
           photoDefH: 88,
+          photoFltDef: { on: true, preset: "studio", deband: 82, haze: 54, vig: 32, grain: 42, sharp: 26 },
           photoCalib: {},
           // Tylne tło całej aplikacji (Studio Tła 3D)
           bgPresetId: "night_sapphire",
@@ -5944,7 +6125,7 @@
         var def = defaultVisualConfig();
         try {
           var raw = localStorage.getItem("lc_v4_studio_v5");
-          if (!raw) return def;
+          if (!raw) { try { localStorage.setItem("lc_gh_zielonystatycyv1_mig1", "1"); } catch (e0) {} return def; }
           var p = JSON.parse(raw);
           if (!p || typeof p !== "object") return def;
           Object.keys(def).forEach(function (k) {
@@ -5952,6 +6133,8 @@
               ["init", "read", "done", "sel"].forEach(function (lk) {
                 if (p.lamps[lk]) Object.assign(def.lamps[lk], p.lamps[lk]);
               });
+            } else if (k === "photoFltDef" && p.photoFltDef && typeof p.photoFltDef === "object") {
+              Object.assign(def.photoFltDef, p.photoFltDef);
             } else if (k === "photoCalib" && p.photoCalib && typeof p.photoCalib === "object") {
               def.photoCalib = Object.assign({}, p.photoCalib);
             } else if ((k === "frameNormal" || k === "frameSel") && p[k]) {
@@ -5966,11 +6149,19 @@
               localStorage.setItem("lc_v4_studio_v5", JSON.stringify(def));
             } catch (e2) {}
           }
+          if (!localStorage.getItem("lc_gh_zielonystatycyv1_mig1")) {
+            def.tileSource = "github";
+            def.ghDoneVariant = "v1";
+            try {
+              localStorage.setItem("lc_v4_studio_v5", JSON.stringify(def));
+              localStorage.setItem("lc_gh_zielonystatycyv1_mig1", "1");
+            } catch (e3) {}
+          }
         } catch (e) {}
         return def;
       }
 
-      var PHOTO_CALIB_KEYS = { showBottomScaler: 1, photoDefW: 1, photoDefH: 1, photoCalib: 1 };
+      var PHOTO_CALIB_KEYS = { showBottomScaler: 1, photoDefW: 1, photoDefH: 1, photoFltDef: 1, photoCalib: 1 };
 
       // 5 w pełni niezależnych modułów stylu odpowiadających 5 zakładkom Studia
       var STYLE_MOD_DEFS = [
@@ -5979,7 +6170,7 @@
           num: "1",
           title: "1. Diody LED",
           short: "LED",
-          keys: ["tileSource", "ghGreenMode", "lampPos", "lamps", "dimLinkGlow", "ledWidthPct", "ledHeight", "alphaDeg", "ledSharpness", "coreHotspot", "coreSpan", "lensBevel", "beamPower", "beamLength", "beamSpread", "beamCone"]
+          keys: ["tileSource", "ghDoneVariant", "ghGreenMode", "lampPos", "lamps", "dimLinkGlow", "ledWidthPct", "ledHeight", "alphaDeg", "ledSharpness", "coreHotspot", "coreSpan", "lensBevel", "beamPower", "beamLength", "beamSpread", "beamCone"]
         },
         {
           key: "glow",
@@ -6906,33 +7097,87 @@
         el.innerHTML = buildCoolHeroFrameSvgContent("ven", w, h, 17.0);
       }
 
-      // ===== LOADER 4 PLIKÓW SVG MODEL 30 Z GITHUBA: STATYCZNE STATUSY + PULS WYŁĄCZNIE NA WYBRANYM AUTOMACIE! =====
+      // ===== LOADER PLIKÓW SVG Z GITHUBA (W TYM NOWY ZIELONY STATUS GOTOWE: zielonystatycyv1.svg) =====
       var GITHUB_SVG_FILES = {
-        init:       "spin-win-model30-01-szary.svg",
-        read:       "spin-win-model30-03-bursztynowy-satynowy.svg",
-        doneStatic: "spin-win-model30-01-zielony-szmaragd-satynowy.svg",
-        donePulse:  "spin-win-model30-01-zielony-puls.svg"
+        init:         "spin-win-model30-01-szary.svg",
+        read:         "spin-win-model30-03-bursztynowy-satynowy.svg",
+        doneStatic:   "spin-win-model30-01-zielony-szmaragd-satynowy.svg",
+        doneStaticV1: "zielonystatycyv1.svg",
+        donePulse:    "spin-win-model30-01-zielony-puls.svg"
+      };
+      var GITHUB_SVG_ALT_CHAIN = {
+        "zielonystatycyv1.svg": ["zielonystatycyv1.svg", "zielonystatycznyv1.svg", "Zielonystatycyv1.svg"]
       };
       var GITHUB_SVG_CACHE = {};
+      var GITHUB_SVG_STATUS = {};
+      var GITHUB_SVG_RESOLVED = {};
       var GITHUB_SVG_LOADING = false;
 
-      function preloadGithubSvgs() {
-        if (GITHUB_SVG_LOADING) return;
+      function getActiveGhDoneFilename(vObj) {
+        var vv = vObj || (state && state.vis) || {};
+        return (vv.ghDoneVariant === "m30") ? GITHUB_SVG_FILES.doneStatic : GITHUB_SVG_FILES.doneStaticV1;
+      }
+
+      function syncGhFileStatusUi() {
+        var stEl = document.getElementById("ghDoneFileStatus");
+        if (!stEl || !state || !state.vis) return;
+        var targetFile = getActiveGhDoneFilename(state.vis);
+        var st = GITHUB_SVG_STATUS[targetFile] || "idle";
+        stEl.classList.remove("is-ok", "is-err");
+        if (st === "ok") {
+          var actual = GITHUB_SVG_RESOLVED[targetFile] || targetFile;
+          stEl.textContent = "✓ Aktywny z GitHuba: " + actual;
+          stEl.classList.add("is-ok");
+        } else if (st === "error") {
+          stEl.textContent = "⚠ Brak " + targetFile + " na GitHubie (zatwierdź Commit i kliknij ↻)";
+          stEl.classList.add("is-err");
+        } else {
+          stEl.textContent = "⏳ Pobieranie " + targetFile + " z GitHuba...";
+        }
+      }
+
+      function fetchGithubSvgWithChain(canonicalName, chain, idx, bustTag, forceNoStore) {
+        if (idx >= chain.length) {
+          GITHUB_SVG_STATUS[canonicalName] = "error";
+          syncGhFileStatusUi();
+          return;
+        }
+        var candidate = chain[idx];
+        var url = encodeURI("./" + candidate) + "?" + bustTag;
+        var fOpts = forceNoStore ? { cache: "no-store" } : undefined;
+        fetch(url, fOpts).then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.text();
+        }).then(function (txt) {
+          if (txt && txt.indexOf("<svg") !== -1) {
+            GITHUB_SVG_CACHE[canonicalName] = txt;
+            GITHUB_SVG_STATUS[canonicalName] = "ok";
+            GITHUB_SVG_RESOLVED[canonicalName] = candidate;
+            refreshTileFramesOnly();
+            syncGhFileStatusUi();
+          } else {
+            throw new Error("Brak znacznika SVG");
+          }
+        }).catch(function () {
+          fetchGithubSvgWithChain(canonicalName, chain, idx + 1, bustTag, forceNoStore);
+        });
+      }
+
+      function preloadGithubSvgs(forceReload) {
+        if (GITHUB_SVG_LOADING && !forceReload) return;
         GITHUB_SVG_LOADING = true;
+        var bust = forceReload ? ("t=" + Date.now()) : "v=5";
         var names = Object.keys(GITHUB_SVG_FILES).map(function (k) { return GITHUB_SVG_FILES[k]; });
         names.forEach(function (fname) {
-          if (GITHUB_SVG_CACHE[fname]) return;
-          var url = encodeURI("./" + fname) + "?v=3";
-          fetch(url).then(function (r) {
-            if (!r.ok) throw new Error("HTTP " + r.status);
-            return r.text();
-          }).then(function (txt) {
-            if (txt && txt.indexOf("<svg") !== -1) {
-              GITHUB_SVG_CACHE[fname] = txt;
-              refreshTileFramesOnly();
-            }
-          }).catch(function () {});
+          if (!forceReload && GITHUB_SVG_CACHE[fname]) return;
+          if (forceReload) {
+            delete GITHUB_SVG_CACHE[fname];
+          }
+          GITHUB_SVG_STATUS[fname] = "loading";
+          var chain = GITHUB_SVG_ALT_CHAIN[fname] || [fname];
+          fetchGithubSvgWithChain(fname, chain, 0, bust, Boolean(forceReload));
         });
+        syncGhFileStatusUi();
       }
 
       // Wbudowany natychmiastowy podkład 1:1 wg sw30-01: wszystkie nieaktywne statyczne, TYLKO kliknięty (isSelected) pulsuje na zielono!
@@ -7016,15 +7261,17 @@
         '</svg>';
       }
 
-      // Bezpieczna izolacja id, #id oraz @keyframes w plikach spin-win-model30-*.svg pod iOS Safari
+      // Bezpieczna izolacja id, klas CSS, zmiennych :root/svg oraz @keyframes w zewnętrznych plikach SVG z GitHuba pod iOS Safari
       function scopeExternalSvg(rawSvg, uid, v) {
         var s = String(rawSvg || "").trim();
         var svgIdx = s.indexOf("<svg");
         if (svgIdx > 0) s = s.slice(svgIdx);
+        var rootId = uid + "-svgroot";
 
+        // 1. Izolacja wszystkich id="..." oraz id='...'
         var ids = [];
-        s.replace(/\bid="([^"]+)"/g, function (_, id) {
-          if (ids.indexOf(id) === -1) ids.push(id);
+        s.replace(/\bid\s*=\s*["']([^"']+)["']/g, function (_, id) {
+          if (id && ids.indexOf(id) === -1) ids.push(id);
           return _;
         });
         ids.sort(function (a, b) { return b.length - a.length; });
@@ -7032,12 +7279,46 @@
         ids.forEach(function (id) {
           var escId = id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
           var newId = uid + "-" + id;
-          s = s.replace(new RegExp('id="' + escId + '"', "g"), 'id="' + newId + '"');
-          s = s.replace(new RegExp('url\\(#' + escId + '\\)', "g"), 'url(#' + newId + ')');
-          s = s.replace(new RegExp('href="#' + escId + '"', "g"), 'href="#' + newId + '"');
-          s = s.replace(new RegExp('#' + escId + '(?![0-9a-zA-Z_-])', "g"), '#' + newId);
+          s = s.replace(new RegExp('\\bid\\s*=\\s*"' + escId + '"', "g"), 'id="' + newId + '"');
+          s = s.replace(new RegExp("\\bid\\s*=\\s*'" + escId + "'", "g"), 'id="' + newId + '"');
+          s = s.replace(new RegExp('url\\(\\s*["\']?#' + escId + '["\']?\\s*\\)', "g"), 'url(#' + newId + ')');
+          s = s.replace(new RegExp('href\\s*=\\s*"#' + escId + '"', "g"), 'href="#' + newId + '"');
+          s = s.replace(new RegExp("href\\s*=\\s*'#" + escId + "'", "g"), 'href="#' + newId + '"');
         });
 
+        // 2. Izolacja klas CSS, selektorów #id oraz :root/svg wewnątrz <style>...</style> (bez naruszania kolorów hex!)
+        var styleClasses = [];
+        s = s.replace(/<style\b[^>]*>([\s\S]*?)<\/style>/gi, function (fullStyle, cssBody) {
+          var scopedCss = cssBody.replace(/([^{}]+)\{/g, function (mSel, selPart) {
+            if (/^\s*@keyframes\b/i.test(selPart)) return mSel;
+            if (/^\s*[0-9.]+%(\s*,\s*[0-9.]+%)*\s*$/.test(selPart)) return mSel;
+            var outSel = selPart;
+            ids.forEach(function (id) {
+              var escId = id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+              outSel = outSel.replace(new RegExp('#' + escId + '(?![0-9a-zA-Z_-])', "g"), '#' + uid + '-' + id);
+            });
+            outSel = outSel.replace(/(^|[,\s>+~])\.([a-zA-Z_][a-zA-Z0-9_-]*)/g, function (_, pre, clsName) {
+              if (styleClasses.indexOf(clsName) === -1) styleClasses.push(clsName);
+              return pre + "." + uid + "-" + clsName;
+            });
+            outSel = outSel.replace(/(^|[,\s]):root(?=\s|$|[:,])/g, "$1#" + rootId);
+            outSel = outSel.replace(/(^|[,\s])svg(?=\s|$|[:,.#\[])/gi, "$1#" + rootId);
+            return outSel + "{";
+          });
+          return "<style>" + scopedCss + "</style>";
+        });
+
+        if (styleClasses.length) {
+          styleClasses.sort(function (a, b) { return b.length - a.length; });
+          s = s.replace(/\bclass\s*=\s*(["'])([^"']*)\1/g, function (mCls, q, clsVal) {
+            var tokens = clsVal.split(/\s+/).map(function (tk) {
+              return styleClasses.indexOf(tk) !== -1 ? (uid + "-" + tk) : tk;
+            });
+            return 'class="' + tokens.join(" ") + '"';
+          });
+        }
+
+        // 3. Izolacja @keyframes
         var kfNames = [];
         s.replace(/@keyframes\s+([a-zA-Z0-9_-]+)/g, function (_, kf) {
           if (kfNames.indexOf(kf) === -1) kfNames.push(kf);
@@ -7052,20 +7333,37 @@
         });
 
         var durStr = v4f2(1.0 / Math.max(0.2, v.pulseHz || 0.70)) + "s";
-        var playStyle = v.animPlaying ? "" : "animation-play-state:paused !important;";
+        var playStyle = v.animPlaying ? "" : ("#" + rootId + " *{animation-play-state:paused !important;}");
         s = s.replace(/--pulse-dur\s*:\s*[^;\x7d\n]+/g, "--pulse-dur: " + durStr);
         if (playStyle && s.indexOf("</style>") !== -1) {
-          s = s.replace("</style>", " *{" + playStyle + "}</style>");
+          s = s.replace("</style>", " " + playStyle + "</style>");
         }
 
-        s = s.replace(/<rect\s+x="0"\s+y="0"\s+width="210"\s+height="100"/g, '<rect x="3.5" y="3.5" width="203" height="93" rx="16" ry="16"');
+        // Zaokrąglamy pełny prostokąt 210x100 tylko jeśli pełni rolę warstwy z filtrem (np. ziarno satyny pod Safari)
+        s = s.replace(/<rect\b([^>]*?)\bx="0"\s+y="0"\s+width="210"\s+height="100"([^>]*?)>/g, function (full, a1, a2) {
+          if ((a1 + a2).indexOf("filter=") !== -1 && (a1 + a2).indexOf("rx=") === -1) {
+            return '<rect' + a1 + 'x="3.5" y="3.5" width="203" height="93" rx="16" ry="16"' + a2 + '>';
+          }
+          return full;
+        });
+
         s = s.replace(/<svg\b([^>]*)>/, function (m, attrs) {
+          var hasVb = /\bviewBox\s*=/i.test(attrs);
+          var vbExtra = "";
+          if (!hasVb) {
+            var wm = attrs.match(/\bwidth\s*=\s*["']?([0-9.]+)/i);
+            var hm = attrs.match(/\bheight\s*=\s*["']?([0-9.]+)/i);
+            var vw = wm ? wm[1] : "210";
+            var vh = hm ? hm[1] : "100";
+            vbExtra = ' viewBox="0 0 ' + vw + ' ' + vh + '"';
+          }
           var clean = attrs
-            .replace(/\sclass="[^"]*"/g, "")
-            .replace(/\spreserveAspectRatio="[^"]*"/g, "")
-            .replace(/\swidth="[^"]*"/g, "")
-            .replace(/\sheight="[^"]*"/g, "");
-          return '<svg class="svg-frame-layer" preserveAspectRatio="xMidYMid meet" overflow="visible" aria-hidden="true"' + clean + '>';
+            .replace(/\sid\s*=\s*["'][^"']*["']/g, "")
+            .replace(/\sclass\s*=\s*["'][^"']*["']/g, "")
+            .replace(/\spreserveAspectRatio\s*=\s*["'][^"']*["']/g, "")
+            .replace(/\swidth\s*=\s*["'][^"']*["']/g, "")
+            .replace(/\sheight\s*=\s*["'][^"']*["']/g, "");
+          return '<svg id="' + rootId + '" class="svg-frame-layer" preserveAspectRatio="xMidYMid meet" overflow="visible" aria-hidden="true"' + vbExtra + clean + '>';
         });
         return s;
       }
@@ -7074,14 +7372,15 @@
         var v = state.vis;
         if (v.tileSource !== "github") return null;
 
+        var doneFile = getActiveGhDoneFilename(v);
         var fname;
-        // Domyślnie ("sel_only"): zielony-puls.svg uruchamia się WYŁĄCZNIE na klikniętym automacie, a wszystkie pozostałe są 100% statyczne!
+        // Domyślnie ("sel_only"): zielony-puls.svg uruchamia się WYŁĄCZNIE na klikniętym automacie, a status "Gotowe" używa wybranej zielonej ikony (domyślnie zielonystatycyv1.svg)!
         if (isSelected && v.ghGreenMode !== "static") {
           fname = GITHUB_SVG_FILES.donePulse;
         } else if (stKey === "to_read") {
           fname = GITHUB_SVG_FILES.read;
         } else if (stKey === "read_done") {
-          fname = (v.ghGreenMode === "pulse") ? GITHUB_SVG_FILES.donePulse : GITHUB_SVG_FILES.doneStatic;
+          fname = (v.ghGreenMode === "pulse") ? GITHUB_SVG_FILES.donePulse : doneFile;
         } else {
           fname = GITHUB_SVG_FILES.init;
         }
@@ -7638,7 +7937,7 @@
               }
 
               var auraEl = svg.querySelector('ellipse[cx="105"]');
-              if (auraEl) {
+              if (auraEl && Number(auraEl.getAttribute("cy") || 99) < 7) {
                 auraEl.setAttribute("data-lc-outer-aura", auraEl.getAttribute("opacity") || "0.32");
               }
               var beamRect = svg.querySelector('rect[x="44"][y="14"]');
@@ -8091,6 +8390,27 @@
       var pfFitCache = {};
       var pfCurrentKey = "winnertime1";
       var pfHoverActive = false;
+      var bpsActiveTab = "filter"; // "filter" | "scale"
+      var pfRetouchCanvas = null;
+      var pfRetouchCacheKey = "";
+      var pfGrainTileCanvas = null;
+      var pfRafScheduled = false;
+
+      var PHOTO_FLT_PRESETS = {
+        raw:     { on: false, preset: "raw",     deband: 0,  haze: 0,  vig: 0,  grain: 0,  sharp: 0  },
+        natural: { on: true,  preset: "natural", deband: 58, haze: 26, vig: 16, grain: 32, sharp: 18 },
+        studio:  { on: true,  preset: "studio",  deband: 82, haze: 54, vig: 32, grain: 42, sharp: 26 },
+        oled:    { on: true,  preset: "oled",    deband: 94, haze: 80, vig: 58, grain: 48, sharp: 32 }
+      };
+
+      function scheduleBondedPhotoRender() {
+        if (pfRafScheduled) return;
+        pfRafScheduled = true;
+        requestAnimationFrame(function () {
+          pfRafScheduled = false;
+          renderBondedPhotoCanvas();
+        });
+      }
 
       var PF_FALLBACK_24 = {
         "winnertime1":  [1.062, -2.17, -0.99], "gift1":        [1.062, -2.19, -0.99],
@@ -8113,21 +8433,55 @@
         return a[Math.min(a.length - 1, Math.max(0, Math.floor(a.length * q)))];
       }
 
+      function getPhotoFltDefault() {
+        var fd = (state.vis && state.vis.photoFltDef) || PHOTO_FLT_PRESETS.studio;
+        return {
+          on: fd.on !== false,
+          preset: fd.preset || "studio",
+          deband: fd.deband !== undefined ? Number(fd.deband) : 82,
+          haze:   fd.haze   !== undefined ? Number(fd.haze)   : 54,
+          vig:    fd.vig    !== undefined ? Number(fd.vig)    : 32,
+          grain:  fd.grain  !== undefined ? Number(fd.grain)  : 42,
+          sharp:  fd.sharp  !== undefined ? Number(fd.sharp)  : 26
+        };
+      }
+
       function getPhotoCalibForKey(key) {
         var v = state.vis;
         if (!v.photoCalib || typeof v.photoCalib !== "object") v.photoCalib = {};
         var defW = Number(v.photoDefW) || 100;
         var defH = Number(v.photoDefH) || 88;
+        var fd = getPhotoFltDefault();
         var k = key || pfCurrentKey || "default";
         if (!v.photoCalib[k]) {
-          v.photoCalib[k] = { w: defW, h: defH, inZ: 100, inX: 100 };
+          v.photoCalib[k] = {
+            w: defW, h: defH, inZ: 100, inX: 100,
+            fltOn: fd.on, fltPreset: fd.preset,
+            deband: fd.deband, haze: fd.haze, vig: fd.vig, grain: fd.grain, sharp: fd.sharp
+          };
         }
         var c = v.photoCalib[k];
+        if (c.fltOn === undefined) {
+          c.fltOn = fd.on;
+          c.fltPreset = fd.preset;
+          c.deband = fd.deband;
+          c.haze = fd.haze;
+          c.vig = fd.vig;
+          c.grain = fd.grain;
+          c.sharp = fd.sharp;
+        }
         return {
           w: Math.max(55, Math.min(140, Number(c.w) || defW)),
           h: Math.max(45, Math.min(140, Number(c.h) || defH)),
           inZ: Math.max(92, Math.min(165, Number(c.inZ) || 100)),
-          inX: Math.max(85, Math.min(155, Number(c.inX) || 100))
+          inX: Math.max(85, Math.min(155, Number(c.inX) || 100)),
+          fltOn: Boolean(c.fltOn),
+          fltPreset: String(c.fltPreset || "custom"),
+          deband: Math.max(0, Math.min(100, c.deband !== undefined ? Number(c.deband) : fd.deband)),
+          haze:   Math.max(0, Math.min(100, c.haze   !== undefined ? Number(c.haze)   : fd.haze)),
+          vig:    Math.max(0, Math.min(100, c.vig    !== undefined ? Number(c.vig)    : fd.vig)),
+          grain:  Math.max(0, Math.min(100, c.grain  !== undefined ? Number(c.grain)  : fd.grain)),
+          sharp:  Math.max(0, Math.min(100, c.sharp  !== undefined ? Number(c.sharp)  : fd.sharp))
         };
       }
 
@@ -8165,11 +8519,35 @@
         var m = MACHINES[state.machineIdx];
         var titleEl = document.getElementById("bpsMachineTitle");
         if (titleEl && m) {
-          titleEl.textContent = "SKALA • " + m.name.toUpperCase();
+          titleEl.textContent = "ZDJĘCIE • " + m.name.toUpperCase();
         }
 
         var cal = getPhotoCalibForKey(pfCurrentKey);
         applyOuterFrameDimensions(cal);
+
+        // Zakładki w panelu zdjęcia (Filtr tła HD | Skala i ramka)
+        document.querySelectorAll("#bpsModeTabs .bps-tab-btn").forEach(function (tb) {
+          tb.classList.toggle("is-on", tb.getAttribute("data-bpstab") === bpsActiveTab);
+        });
+        var pFlt = document.getElementById("bpsPaneFilter");
+        var pScl = document.getElementById("bpsPaneScale");
+        if (pFlt) pFlt.classList.toggle("hidden", bpsActiveTab !== "filter");
+        if (pScl) pScl.classList.toggle("hidden", bpsActiveTab !== "scale");
+
+        var sqBtn = document.getElementById("bpsSquareBtn");
+        if (sqBtn) sqBtn.classList.toggle("hidden", bpsActiveTab !== "scale");
+
+        var fltBtn = document.getElementById("bpsFltToggleBtn");
+        if (fltBtn) {
+          fltBtn.textContent = cal.fltOn ? "Filtr: WŁ" : "Filtr: WYŁ";
+          fltBtn.classList.toggle("bps-mini-btn--flt-on", cal.fltOn);
+          fltBtn.classList.toggle("bps-mini-btn--flt-off", !cal.fltOn);
+        }
+
+        var activePreset = !cal.fltOn ? "raw" : cal.fltPreset;
+        document.querySelectorAll("#bpsFilterPresets .bps-preset-chip").forEach(function (ch) {
+          ch.classList.toggle("is-on", ch.getAttribute("data-fpreset") === activePreset);
+        });
 
         var setS = function (sId, vId, num) {
           var sEl = document.getElementById(sId);
@@ -8181,6 +8559,253 @@
         setS("slBpsH", "valBpsH", cal.h);
         setS("slBpsInZ", "valBpsInZ", cal.inZ);
         setS("slBpsInX", "valBpsInX", cal.inX);
+        setS("slBpsDeband", "valBpsDeband", cal.deband);
+        setS("slBpsHaze", "valBpsHaze", cal.haze);
+        setS("slBpsVig", "valBpsVig", cal.vig);
+        setS("slBpsGrain", "valBpsGrain", cal.grain);
+        setS("slBpsSharp", "valBpsSharp", cal.sharp);
+      }
+
+      // Szybkie rozmycie separowalne O(1)/px w tablicach Float32Array (ok. 2-3 ms na iPhone Safari)
+      function pfBoxBlurSep(src, W, H, rad) {
+        var r = Math.max(1, Math.round(rad));
+        var tmp = new Float32Array(W * H);
+        var out = new Float32Array(W * H);
+        var inv = 1.0 / (2 * r + 1);
+        var x, y, i, sum, rOff, li, ri;
+
+        for (y = 0; y < H; y++) {
+          rOff = y * W;
+          sum = src[rOff] * (r + 1);
+          for (i = 1; i <= r; i++) sum += src[rOff + (i < W ? i : W - 1)];
+          for (x = 0; x < W; x++) {
+            tmp[rOff + x] = sum * inv;
+            li = x - r; if (li < 0) li = 0;
+            ri = x + r + 1; if (ri >= W) ri = W - 1;
+            sum += src[rOff + ri] - src[rOff + li];
+          }
+        }
+        for (x = 0; x < W; x++) {
+          sum = tmp[x] * (r + 1);
+          for (i = 1; i <= r; i++) sum += tmp[(i < H ? i : H - 1) * W + x];
+          for (y = 0; y < H; y++) {
+            out[y * W + x] = sum * inv;
+            li = y - r; if (li < 0) li = 0;
+            ri = y + r + 1; if (ri >= H) ri = H - 1;
+            sum += tmp[ri * W + x] - tmp[li * W + x];
+          }
+        }
+        return out;
+      }
+
+      function pfGauss2(src, W, H, rad) {
+        if (rad < 1) return new Float32Array(src);
+        return pfBoxBlurSep(pfBoxBlurSep(src, W, H, rad), W, H, rad);
+      }
+
+      // Kafelek 256x256 z mikro-ziarnem TPDF (Triangular PDF) likwidującym schodkowanie gradientów na ekranach OLED
+      function pfEnsureGrainTile() {
+        if (pfGrainTileCanvas) return pfGrainTileCanvas;
+        var S = 256;
+        var c = document.createElement("canvas");
+        c.width = S;
+        c.height = S;
+        var ctx = c.getContext("2d");
+        var imgD = ctx.createImageData(S, S);
+        var d = imgD.data;
+        var seed = 2463534242;
+        function rnd() {
+          seed ^= seed << 13; seed >>>= 0;
+          seed ^= seed >>> 17; seed >>>= 0;
+          seed ^= seed << 5;  seed >>>= 0;
+          return seed / 4294967296.0;
+        }
+        for (var i = 0; i < S * S; i++) {
+          // Rozkład trójkątny [-1..+1] skupiony wokół 128 (neutralny dla trybu overlay)
+          var tri = (rnd() - rnd());
+          var v = Math.max(0, Math.min(255, Math.round(128 + tri * 72)));
+          var i4 = i * 4;
+          d[i4] = v; d[i4 + 1] = v; d[i4 + 2] = v; d[i4 + 3] = 255;
+        }
+        ctx.putImageData(imgD, 0, 0);
+        pfGrainTileCanvas = c;
+        return c;
+      }
+
+      // Selektywny retusz tła (Normalized Convolution): wygładza pikseloze, pasy i skośne smugi wyłącznie na tle,
+      // zostawiając sam automat, napisy i białe pałąki w 100% w pełnej natywnej ostrości 960x960!
+      function pfGetBackgroundRetouchCanvas(mImg, cal) {
+        if (!cal.fltOn || (cal.deband <= 0 && cal.haze <= 0 && cal.vig <= 0)) return null;
+        var srcId = (mImg.currentSrc || mImg.src || "") + "|" + mImg.naturalWidth + "x" + mImg.naturalHeight;
+        var rKey = srcId + "|d" + cal.deband + "|h" + cal.haze + "|v" + cal.vig;
+        if (pfRetouchCanvas && pfRetouchCacheKey === rKey) return pfRetouchCanvas;
+
+        var MAX_S = 340;
+        var nw = mImg.naturalWidth || MAX_S;
+        var nh = mImg.naturalHeight || MAX_S;
+        var sc = MAX_S / Math.max(nw, nh);
+        var W = Math.max(48, Math.round(nw * sc));
+        var H = Math.max(48, Math.round(nh * sc));
+        var tot = W * H;
+
+        var wc = pfRetouchCanvas || document.createElement("canvas");
+        wc.width = W;
+        wc.height = H;
+        var wctx = wc.getContext("2d", { willReadFrequently: true });
+        wctx.clearRect(0, 0, W, H);
+        wctx.drawImage(mImg, 0, 0, W, H);
+        var imgD = wctx.getImageData(0, 0, W, H);
+        var px = imgD.data;
+
+        var R = new Float32Array(tot);
+        var G = new Float32Array(tot);
+        var B = new Float32Array(tot);
+        var lum = new Float32Array(tot);
+        var chr = new Float32Array(tot);
+        var cool = new Uint8Array(tot);
+
+        var i, i4, r, g, b, mx, mn;
+        for (i = 0; i < tot; i++) {
+          i4 = i * 4;
+          r = px[i4]; g = px[i4 + 1]; b = px[i4 + 2];
+          R[i] = r; G[i] = g; B[i] = b;
+          lum[i] = 0.299 * r + 0.587 * g + 0.114 * b;
+          mx = r > g ? (r > b ? r : b) : (g > b ? g : b);
+          mn = r < g ? (r < b ? r : b) : (g < b ? g : b);
+          chr[i] = mx - mn;
+          cool[i] = (b >= g - 5 && g >= r - 7) ? 1 : 0;
+        }
+
+        var lumMed = pfGauss2(lum, W, H, 3);
+        var edgeW = new Float32Array(tot);
+        var x, y, idx, l0, gx, gy, gr, dv, ew;
+        for (y = 0; y < H; y++) {
+          var row = y * W;
+          var rUp = (y > 0 ? y - 1 : 0) * W;
+          var rDn = (y < H - 1 ? y + 1 : H - 1) * W;
+          for (x = 0; x < W; x++) {
+            idx = row + x;
+            l0 = lum[idx];
+            gx = 0.5 * (Math.abs(l0 - lum[row + (x > 0 ? x - 1 : 0)]) + Math.abs(lum[row + (x < W - 1 ? x + 1 : W - 1)] - l0));
+            gy = 0.5 * (Math.abs(l0 - lum[rUp + x]) + Math.abs(lum[rDn + x] - l0));
+            gr = gx + gy;
+            dv = Math.abs(l0 - lumMed[idx]);
+            ew = (1.0 - (gr - 1.9) / 5.8);
+            if (ew < 0) ew = 0; else if (ew > 1) ew = 1;
+            var dw = (1.0 - (dv - 3.0) / 8.2);
+            if (dw < 0) dw = 0; else if (dw > 1) dw = 1;
+            edgeW[idx] = ew * dw;
+          }
+        }
+
+        // Lekka erozja maski tła przy ostrych krawędziach, żeby białe wsporniki i napisy nie dawały żadnej poświaty
+        var edgeBlur = pfGauss2(edgeW, W, H, 2);
+        var wMask = new Float32Array(tot);
+        var Rw = new Float32Array(tot);
+        var Gw = new Float32Array(tot);
+        var Bw = new Float32Array(tot);
+
+        for (i = 0; i < tot; i++) {
+          ew = edgeBlur[i] < edgeW[i] ? edgeBlur[i] : edgeW[i];
+          var cLim = cool[i] ? 94.0 : 42.0;
+          var cw = 1.0 - (chr[i] - cLim) / 30.0;
+          if (cw < 0) cw = 0; else if (cw > 1) cw = 1;
+          var lw = 1.0 - (lum[i] - 136.0) / 28.0;
+          if (lw < 0) lw = 0; else if (lw > 1) lw = 1;
+          var wv = ew * cw * lw;
+          wMask[i] = wv;
+          Rw[i] = R[i] * wv;
+          Gw[i] = G[i] * wv;
+          Bw[i] = B[i] * wv;
+        }
+
+        var debK = cal.deband / 100;
+        var hazK = cal.haze / 100;
+        var vigK = cal.vig / 100;
+
+        // Szeroki promień znormalizowanego splotu (usuwa zarówno kostki 8x8 jak i szerokie skośne pasy gradientu!)
+        var blurRad = Math.max(4, Math.round(4 + debK * 12));
+        var wDen = pfGauss2(wMask, W, H, blurRad);
+        var sR = pfGauss2(Rw, W, H, blurRad);
+        var sG = pfGauss2(Gw, W, H, blurRad);
+        var sB = pfGauss2(Bw, W, H, blurRad);
+        var wSoft = pfGauss2(wMask, W, H, 1);
+
+        var invW = 1.0 / Math.max(1, W - 1);
+        var invH = 1.0 / Math.max(1, H - 1);
+        var effStrength = Math.max(debK, hazK * 0.92, vigK * 0.75);
+
+        for (y = 0; y < H; y++) {
+          var yFrac = y * invH;
+          var topFactor = 1.18 - yFrac * 0.85;
+          if (topFactor < 0.25) topFactor = 0.25; else if (topFactor > 1.0) topFactor = 1.0;
+          var dyN = (yFrac - 0.50) * 2.0;
+          var rO = y * W;
+
+          for (x = 0; x < W; x++) {
+            idx = rO + x;
+            var den = wDen[idx];
+            var br, bg, bb;
+            if (den > 0.002) {
+              br = sR[idx] / den;
+              bg = sG[idx] / den;
+              bb = sB[idx] / den;
+            } else {
+              br = R[idx]; bg = G[idx]; bb = B[idx];
+            }
+
+            // 1. Wygładzanie pasów (mieszanie surowego tła ze znormalizowaną gładką taflą)
+            var fr = R[idx] + (br - R[idx]) * debK;
+            var fg = G[idx] + (bg - G[idx]) * debK;
+            var fb = B[idx] + (bb - B[idx]) * debK;
+
+            // 2. Tłumienie skośnych smug i sztucznej niebieskiej łuny z góry
+            if (hazK > 0.005) {
+              var sL = 0.299 * fr + 0.587 * fg + 0.114 * fb;
+              var hump = (sL - 16.0) / 86.0;
+              if (hump < 0) hump = 0; else if (hump > 1) hump = 1;
+              var damp = 1.0 - hazK * 0.44 * hump * topFactor;
+              var tL = sL * damp;
+              var nR = tL * 0.94, nG = tL * 0.98, nB = tL * 1.05;
+              var hMix = hazK * 0.80 * topFactor;
+              fr = fr + (nR - fr) * hMix;
+              fg = fg + (nG - fg) * hMix;
+              fb = fb + (nB - fb) * hMix;
+            }
+
+            // 3. Miękka winieta studyjna na tle (wtapia brzegi w ciemny tytan)
+            if (vigK > 0.005) {
+              var dxN = (x * invW - 0.50) * 2.0;
+              var r2 = dxN * dxN + dyN * dyN;
+              var vFall = (r2 - 0.22) / 1.35;
+              if (vFall < 0) vFall = 0; else if (vFall > 1) vFall = 1;
+              var vMul = 1.0 - vigK * 0.62 * vFall;
+              fr *= vMul; fg *= vMul; fb *= vMul;
+            }
+
+            // Alpha nakładki = miękka maska tła * siła efektu (na automacie alpha = 0 -> 100% natywnej ostrości!)
+            var aOut = wSoft[idx] * effStrength;
+            if (vigK > 0.01) {
+              // Przy krawędziach kadru winieta delikatnie obejmuje sam brzeg podłogi
+              var dxE = (x * invW - 0.50) * 2.0;
+              var r2E = dxE * dxE + dyN * dyN;
+              var edgeVigA = ((r2E - 0.55) / 1.1) * vigK * 0.45 * wSoft[idx];
+              if (edgeVigA > aOut) aOut = edgeVigA;
+            }
+            if (aOut < 0) aOut = 0; else if (aOut > 1) aOut = 1;
+
+            i4 = idx * 4;
+            px[i4]     = fr < 0 ? 0 : (fr > 255 ? 255 : (fr + 0.5) | 0);
+            px[i4 + 1] = fg < 0 ? 0 : (fg > 255 ? 255 : (fg + 0.5) | 0);
+            px[i4 + 2] = fb < 0 ? 0 : (fb > 255 ? 255 : (fb + 0.5) | 0);
+            px[i4 + 3] = (aOut * 255 + 0.5) | 0;
+          }
+        }
+
+        wctx.putImageData(imgD, 0, 0);
+        pfRetouchCanvas = wc;
+        pfRetouchCacheKey = rKey;
+        return wc;
       }
 
       function pfAnalyzeRamka(rImg) {
@@ -8540,7 +9165,38 @@
 
           mctx.imageSmoothingEnabled = true;
           if ("imageSmoothingQuality" in mctx) mctx.imageSmoothingQuality = "high";
+          var useSharp = cal.fltOn && cal.sharp > 0;
+          if (useSharp && "filter" in mctx) {
+            var cBoost = (1 + (cal.sharp / 100) * 0.11).toFixed(3);
+            var sBoost = (1 + (cal.sharp / 100) * 0.08).toFixed(3);
+            mctx.filter = "contrast(" + cBoost + ") saturate(" + sBoost + ")";
+          }
           mctx.drawImage(mediaImg, zDx * k, zDy * k, zDw * k, zDh * k);
+          if (useSharp && "filter" in mctx) {
+            mctx.filter = "none";
+          }
+
+          // 2b. Selektywny filtr tła HD (wygładzenie pasów/pikselozy + tłumienie smug z góry + mikro-ziarno OLED)
+          if (cal.fltOn) {
+            try {
+              var bgPatch = pfGetBackgroundRetouchCanvas(mediaImg, cal);
+              if (bgPatch) {
+                mctx.drawImage(bgPatch, zDx * k, zDy * k, zDw * k, zDh * k);
+              }
+              if (cal.grain > 0) {
+                var gTile = pfEnsureGrainTile();
+                var gPat = mctx.createPattern(gTile, "repeat");
+                if (gPat) {
+                  mctx.save();
+                  mctx.globalCompositeOperation = "overlay";
+                  mctx.globalAlpha = Math.min(0.22, (cal.grain / 100) * 0.16);
+                  mctx.fillStyle = gPat;
+                  mctx.fillRect(0, 0, PF_OUT, PF_OUT);
+                  mctx.restore();
+                }
+              }
+            } catch (fltErr) {}
+          }
 
           // 3. Maska alfa ze środka litej ścianki ramka.png (0.000 px wystawania na rogach!)
           mctx.globalCompositeOperation = "destination-in";
@@ -8657,6 +9313,10 @@
         document.querySelectorAll("#tileSourceSeg button").forEach(function (b) {
           b.classList.toggle("is-on", b.getAttribute("data-tsrc") === (v.tileSource || "github"));
         });
+        document.querySelectorAll("#ghDoneVariantSeg button").forEach(function (b) {
+          b.classList.toggle("is-on", b.getAttribute("data-ghd") === (v.ghDoneVariant || "v1"));
+        });
+        syncGhFileStatusUi();
         document.querySelectorAll("#ghGreenModeSeg button").forEach(function (b) {
           b.classList.toggle("is-on", b.getAttribute("data-ghg") === (v.ghGreenMode || "sel_only"));
         });
@@ -8688,16 +9348,33 @@
           qb.classList.toggle("is-on", Number(qb.getAttribute("data-bri")) === curBri);
         });
 
-        // Presety LED
+        // Presety LED (wraz z bezpośrednią ikoną GitHub SVG: zielonystatycyv1.svg dla statusu Gotowe)
         var lpGrid = document.getElementById("v4LedPresets");
         if (lpGrid) {
-          lpGrid.innerHTML = V4_LED_PRESETS.map(function (p) {
-            var act = lCfg.presetId === p.id;
+          var isGhV1Act = (v.tileSource === "github" && (v.ghDoneVariant || "v1") === "v1");
+          var ghV1BtnHtml = '<button type="button" class="v4-preset-btn' + (isGhV1Act ? " is-on" : "") + '" data-gh-v1-preset="1" style="grid-column:1 / -1;border-color:' + (isGhV1Act ? "rgba(52,211,153,0.72)" : "rgba(52,211,153,0.34)") + ';">' +
+            '<span class="v4-preset-dot" style="background:#22c55e;box-shadow:0 0 9px #22c55e;"></span>' +
+            '<span>Gotowe • zielonystatycyv1.svg (GitHub)</span>' +
+          '</button>';
+          lpGrid.innerHTML = ghV1BtnHtml + V4_LED_PRESETS.map(function (p) {
+            var act = (v.tileSource === "v4") && (lCfg.presetId === p.id);
             return '<button type="button" class="v4-preset-btn' + (act ? " is-on" : "") + '" data-v4-lp="' + p.id + '"' + (p.off ? ' style="grid-column:1 / -1;"' : '') + '>' +
               '<span class="v4-preset-dot" style="background:' + p.led + ';box-shadow:' + (p.off ? "none" : ("0 0 8px " + p.led)) + ';"></span>' +
               '<span>' + esc(p.name) + '</span>' +
             '</button>';
           }).join("");
+          var ghV1Btn = lpGrid.querySelector("[data-gh-v1-preset]");
+          if (ghV1Btn) {
+            ghV1Btn.addEventListener("click", function () {
+              playClick(200);
+              state.vis.tileSource = "github";
+              state.vis.ghDoneVariant = "v1";
+              preloadGithubSvgs(false);
+              applyVisualStudio();
+              syncV4DrawerControls();
+              showToast("✓ Status Gotowe → zielonystatycyv1.svg (GitHub)");
+            });
+          }
           lpGrid.querySelectorAll("[data-v4-lp]").forEach(function (b) {
             b.addEventListener("click", function () {
               var id = b.getAttribute("data-v4-lp");
@@ -10838,6 +11515,24 @@
         });
       });
 
+      document.querySelectorAll("#ghDoneVariantSeg button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          playClick(195);
+          state.vis.ghDoneVariant = b.getAttribute("data-ghd") || "v1";
+          preloadGithubSvgs(false);
+          applyVisualStudio();
+          syncV4DrawerControls();
+          var fName = getActiveGhDoneFilename(state.vis);
+          showToast("Gotowe (zielony) → " + fName);
+        });
+      });
+
+      document.getElementById("ghReloadSvgBtn").addEventListener("click", function () {
+        playClick(205);
+        preloadGithubSvgs(true);
+        showToast("↻ Pobieram świeżą wersję SVG z GitHuba...");
+      });
+
       document.querySelectorAll("#ghGreenModeSeg button").forEach(function (b) {
         b.addEventListener("click", function () {
           playClick(190);
@@ -11237,33 +11932,152 @@
         showToast("Proporcja 1:1 (" + cal.w + "% × " + cal.h + "%)");
       });
 
+      document.querySelectorAll("#bpsModeTabs .bps-tab-btn").forEach(function (tb) {
+        tb.addEventListener("click", function () {
+          playClick(185);
+          bpsActiveTab = tb.getAttribute("data-bpstab") || "filter";
+          syncBottomPhotoScalerUi();
+        });
+      });
+
+      document.getElementById("bpsFltToggleBtn").addEventListener("click", function () {
+        playClick(195);
+        var cal = getPhotoCalibForKey(pfCurrentKey);
+        cal.fltOn = !cal.fltOn;
+        if (cal.fltOn && cal.deband === 0 && cal.haze === 0 && cal.vig === 0 && cal.grain === 0) {
+          Object.assign(cal, PHOTO_FLT_PRESETS.studio, { fltOn: true, fltPreset: "studio" });
+        }
+        state.vis.photoCalib[pfCurrentKey] = cal;
+        syncBottomPhotoScalerUi();
+        renderBondedPhotoCanvas();
+        savePhotoCalib();
+        showToast(cal.fltOn ? "Filtr tła HD: WŁĄCZONY" : "Filtr tła HD: WYŁĄCZONY (surowe PNG)");
+      });
+
+      document.querySelectorAll("#bpsFilterPresets .bps-preset-chip").forEach(function (ch) {
+        ch.addEventListener("click", function () {
+          playClick(195);
+          var pid = ch.getAttribute("data-fpreset");
+          var p = PHOTO_FLT_PRESETS[pid];
+          if (!p) return;
+          var cal = getPhotoCalibForKey(pfCurrentKey);
+          cal.fltOn = p.on;
+          cal.fltPreset = p.preset;
+          if (p.on) {
+            cal.deband = p.deband;
+            cal.haze = p.haze;
+            cal.vig = p.vig;
+            cal.grain = p.grain;
+            cal.sharp = p.sharp;
+          }
+          state.vis.photoCalib[pfCurrentKey] = cal;
+          syncBottomPhotoScalerUi();
+          renderBondedPhotoCanvas();
+          savePhotoCalib();
+          var names = { raw: "Surowe PNG (bez filtra)", natural: "Naturalny retusz tła", studio: "Czyste Studio HD", oled: "Głęboki OLED" };
+          showToast("Filtr: " + (names[pid] || pid));
+        });
+      });
+
+      [
+        ["slBpsDeband", "valBpsDeband", "deband"],
+        ["slBpsHaze",   "valBpsHaze",   "haze"],
+        ["slBpsVig",    "valBpsVig",    "vig"],
+        ["slBpsGrain",  "valBpsGrain",  "grain"],
+        ["slBpsSharp",  "valBpsSharp",  "sharp"]
+      ].forEach(function (cfg) {
+        var sl = document.getElementById(cfg[0]);
+        if (!sl) return;
+        sl.addEventListener("input", function (ev) {
+          var cal = getPhotoCalibForKey(pfCurrentKey);
+          cal[cfg[2]] = Number(ev.target.value);
+          cal.fltOn = true;
+          cal.fltPreset = "custom";
+          state.vis.photoCalib[pfCurrentKey] = cal;
+          var vEl = document.getElementById(cfg[1]);
+          if (vEl) vEl.textContent = cal[cfg[2]] + "%";
+          var fltBtn = document.getElementById("bpsFltToggleBtn");
+          if (fltBtn) {
+            fltBtn.textContent = "Filtr: WŁ";
+            fltBtn.classList.add("bps-mini-btn--flt-on");
+            fltBtn.classList.remove("bps-mini-btn--flt-off");
+          }
+          document.querySelectorAll("#bpsFilterPresets .bps-preset-chip").forEach(function (c) { c.classList.remove("is-on"); });
+          scheduleBondedPhotoRender();
+          savePhotoCalib();
+        });
+      });
+
       document.getElementById("bpsApplyAllBtn").addEventListener("click", function () {
         playClick(210);
         var cur = getPhotoCalibForKey(pfCurrentKey);
-        state.vis.photoDefW = cur.w;
-        state.vis.photoDefH = cur.h;
-        Object.keys(MACHINE_PNG).forEach(function (mName) {
-          var r = MACHINE_PNG[mName];
-          var keys = Array.isArray(r) ? r : [r];
-          keys.forEach(function (k) {
-            var existing = getPhotoCalibForKey(k);
-            existing.w = cur.w;
-            existing.h = cur.h;
-            state.vis.photoCalib[k] = existing;
+        if (bpsActiveTab === "filter") {
+          state.vis.photoFltDef = {
+            on: cur.fltOn, preset: cur.fltPreset,
+            deband: cur.deband, haze: cur.haze, vig: cur.vig, grain: cur.grain, sharp: cur.sharp
+          };
+          Object.keys(MACHINE_PNG).forEach(function (mName) {
+            var r = MACHINE_PNG[mName];
+            var keys = Array.isArray(r) ? r : [r];
+            keys.forEach(function (k) {
+              var ex = getPhotoCalibForKey(k);
+              ex.fltOn = cur.fltOn;
+              ex.fltPreset = cur.fltPreset;
+              ex.deband = cur.deband;
+              ex.haze = cur.haze;
+              ex.vig = cur.vig;
+              ex.grain = cur.grain;
+              ex.sharp = cur.sharp;
+              state.vis.photoCalib[k] = ex;
+            });
           });
-        });
-        syncBottomPhotoScalerUi();
-        savePhotoCalib();
-        showToast("✓ Zastosowano " + cur.w + "% × " + cur.h + "% na wszystkie zdjęcia");
+          syncBottomPhotoScalerUi();
+          savePhotoCalib();
+          showToast("✓ Zastosowano ten filtr tła HD na wszystkie automaty");
+        } else {
+          state.vis.photoDefW = cur.w;
+          state.vis.photoDefH = cur.h;
+          Object.keys(MACHINE_PNG).forEach(function (mName) {
+            var r = MACHINE_PNG[mName];
+            var keys = Array.isArray(r) ? r : [r];
+            keys.forEach(function (k) {
+              var existing = getPhotoCalibForKey(k);
+              existing.w = cur.w;
+              existing.h = cur.h;
+              state.vis.photoCalib[k] = existing;
+            });
+          });
+          syncBottomPhotoScalerUi();
+          savePhotoCalib();
+          showToast("✓ Zastosowano " + cur.w + "% × " + cur.h + "% na wszystkie zdjęcia");
+        }
       });
 
       document.getElementById("bpsResetBtn").addEventListener("click", function () {
         playClick(175);
-        state.vis.photoCalib[pfCurrentKey] = { w: 100, h: 88, inZ: 100, inX: 100 };
-        syncBottomPhotoScalerUi();
-        renderBondedPhotoCanvas();
-        savePhotoCalib();
-        showToast("Zresetowano skalę tego zdjęcia");
+        var cur = getPhotoCalibForKey(pfCurrentKey);
+        if (bpsActiveTab === "filter") {
+          var st = PHOTO_FLT_PRESETS.studio;
+          cur.fltOn = true;
+          cur.fltPreset = "studio";
+          cur.deband = st.deband;
+          cur.haze = st.haze;
+          cur.vig = st.vig;
+          cur.grain = st.grain;
+          cur.sharp = st.sharp;
+          state.vis.photoCalib[pfCurrentKey] = cur;
+          syncBottomPhotoScalerUi();
+          renderBondedPhotoCanvas();
+          savePhotoCalib();
+          showToast("Przywrócono domyślny filtr Czyste Studio");
+        } else {
+          cur.w = 100; cur.h = 88; cur.inZ = 100; cur.inX = 100;
+          state.vis.photoCalib[pfCurrentKey] = cur;
+          syncBottomPhotoScalerUi();
+          renderBondedPhotoCanvas();
+          savePhotoCalib();
+          showToast("Zresetowano skalę tego zdjęcia");
+        }
       });
 
       document.getElementById("slSoundGlow").addEventListener("input", function (ev) {
@@ -11338,7 +12152,10 @@
         if (!isEnabled) return "Pominięte — nie zmienia wyglądu";
         if (!tv) return "Zapisane w stylu";
         if (modKey === "led") {
-          return tv.tileSource === "github" ? "Zapisane • Model 30" : ("Zapisane • Własne diody LED");
+          if (tv.tileSource === "github") {
+            return "Zapisane • " + (tv.ghDoneVariant === "m30" ? "Model 30" : "zielonystatycyv1");
+          }
+          return "Zapisane • Własne diody LED";
         }
         if (modKey === "glow") {
           var pmNames = { none: "Stałe", breath: "Oddech", dynamic: "Puls dyn.", double: "2x Błysk", wave: "Fala" };
