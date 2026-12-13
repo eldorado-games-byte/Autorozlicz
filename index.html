@@ -552,21 +552,23 @@
       filter: drop-shadow(0 0 5px rgba(52, 211, 153, 0.45));
     }
 
-    /* 3 kolorowe kapsułki statusów z żywymi licznikami (Stal / Bursztyn / Szmaragd) */
+    /* 3 kolorowe kapsułki statusów z żywymi licznikami: Wpisz start · Odczytaj · Gotowe */
     .status-strip {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 7px;
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
     }
     .st-chip {
       position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
       height: 36px;
       border-radius: 11px;
       padding: 0 7px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5.5px;
+      gap: 5px;
       cursor: pointer;
       transition: transform 0.08s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     }
@@ -695,11 +697,85 @@
     }
     .mini-seg button.is-on { background: rgba(56, 189, 248, 0.20); border-color: rgba(56, 189, 248, 0.48); color: #FFFFFF; }
 
+    #lampEditSeg {
+      display: flex;
+      gap: 3px;
+    }
+    #lampEditSeg button {
+      flex: 1 1 auto;
+      padding: 0 5px;
+    }
+
     .onoff-pill {
       height: 36px; padding: 0 11px; border-radius: 10px; border: 1px solid rgba(52, 211, 153, 0.50);
       background: rgba(16, 185, 129, 0.16); color: #A7F3D0; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
     }
     .onoff-pill.is-off { border-color: rgba(148, 163, 184, 0.25); background: rgba(255, 255, 255, 0.04); color: #7E8594; }
+
+    /* Główny suwak jasności całego paska LED (tryb Standby 0% – 140%) */
+    .lc-dimmer-card {
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(16, 30, 48, 0.95) 0%, rgba(9, 14, 24, 0.98) 100%);
+      border: 1.25px solid rgba(56, 189, 248, 0.42);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 18px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .lc-dimmer-quick {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+    .lc-dq-btn {
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: #070B13;
+      color: #CBD5E1;
+      font-size: 10.2px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 2px;
+      white-space: nowrap;
+    }
+    .lc-dq-btn:active { transform: scale(0.95); }
+    .lc-dq-btn.is-on {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: rgba(56, 189, 248, 0.65);
+      color: #FFFFFF;
+    }
+    .lc-dimmer-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 2px;
+    }
+    .lc-dimmer-foot .v4-check-row {
+      font-size: 11px;
+      padding: 0;
+      gap: 7px;
+    }
+    .lc-dimmer-foot .v4-check-row input {
+      width: 16px;
+      height: 16px;
+    }
+    .lc-dimmer-all-btn {
+      height: 27px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      background: rgba(16, 185, 129, 0.16);
+      color: #A7F3D0;
+      font-size: 10.3px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .lc-dimmer-all-btn:active { transform: scale(0.95); }
 
     .v4-preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
     .v4-preset-btn {
@@ -2481,12 +2557,35 @@
 
           <div class="st-edit-bar">
             <div class="mini-seg" id="lampEditSeg">
-              <button type="button" data-lkey="init">Spis.</button>
-              <button type="button" data-lkey="read" class="is-on">Odczyt</button>
-              <button type="button" data-lkey="done">OK ✓</button>
+              <button type="button" data-lkey="init">Start</button>
+              <button type="button" data-lkey="read" class="is-on">Odczytaj</button>
+              <button type="button" data-lkey="done">Gotowe</button>
               <button type="button" data-lkey="sel">Zazn.</button>
             </div>
             <button type="button" class="onoff-pill" id="lampToggleOnBtn">LED: WŁ</button>
+          </div>
+
+          <!-- GŁÓWNY ŚCIEMNIACZ CAŁEGO PASKA LED (TRYB STANDBY 0% – 140%) -->
+          <div class="lc-dimmer-card" id="lcDimmerCard">
+            <div class="br-head">
+              <span class="br-lbl" id="lcDimTitle">Jasność paska LED • Odczytaj</span>
+              <span class="br-val" id="lcDimVal">100%</span>
+            </div>
+            <input type="range" class="br-slider" id="lcDimSlider" min="0" max="140" step="1" value="100">
+            <div class="lc-dimmer-quick" id="lcDimQuick">
+              <button type="button" class="lc-dq-btn" data-bri="0">0%</button>
+              <button type="button" class="lc-dq-btn" data-bri="20">Standby 20%</button>
+              <button type="button" class="lc-dq-btn" data-bri="50">50%</button>
+              <button type="button" class="lc-dq-btn is-on" data-bri="100">100%</button>
+              <button type="button" class="lc-dq-btn" data-bri="125">125%</button>
+            </div>
+            <div class="lc-dimmer-foot">
+              <label class="v4-check-row">
+                <input type="checkbox" id="lcDimLinkGlow">
+                <span>Przygaszaj też poświatę i strumień</span>
+              </label>
+              <button type="button" class="lc-dimmer-all-btn" id="lcDimApplyAll">Na wszystkie</button>
+            </div>
           </div>
 
           <div class="pref-block">
@@ -2831,7 +2930,7 @@
                 <span class="ph-seg-read" id="heroSegRead" style="width:26%"></span>
                 <span class="ph-seg-init" id="heroSegInit" style="width:58%"></span>
               </div>
-              <span class="ph-progress-lbl" id="heroProgressLbl">3 / 19 odczyt.</span>
+              <span class="ph-progress-lbl" id="heroProgressLbl">3 / 19 gotowe</span>
             </div>
           </button>
 
@@ -2855,12 +2954,12 @@
           <div class="status-strip" id="statusStrip">
             <button type="button" class="st-chip" data-filter="to_init">
               <span class="st-bar st-bar--to_init"></span>
-              <span class="st-chip-lbl">Spisanie</span>
+              <span class="st-chip-lbl">Wpisz start</span>
               <span class="st-cnt" id="cntInit">11</span>
             </button>
             <button type="button" class="st-chip" data-filter="to_read">
               <span class="st-bar st-bar--to_read"></span>
-              <span class="st-chip-lbl">Odczyt</span>
+              <span class="st-chip-lbl">Odczytaj</span>
               <span class="st-cnt" id="cntRead">5</span>
             </button>
             <button type="button" class="st-chip" data-filter="read_done">
@@ -3231,11 +3330,11 @@
         "duzalapka1": [0.9661, 1.62, 1.67]
       };
 
-      // 3 czyste, logiczne statusy: Do spisania (grafit) · Do odczytu (niebieski) · Odczyt ✓ (zielony)
+      // 3 czyste, logiczne statusy: Wpisz start (grafit) · Odczytaj (bursztyn) · Gotowe (zielony)
       var STATUS_META = {
-        to_init:   { short: "Do spisania", full: "Do spisania", dot: "○" },
-        to_read:   { short: "Do odczytu",  full: "Do odczytu",  dot: "●" },
-        read_done: { short: "Odczyt ✓",    full: "Odczytany ✓", dot: "✓" }
+        to_init:   { short: "Wpisz start", full: "Wpisz start", dot: "○" },
+        to_read:   { short: "Odczytaj",    full: "Odczytaj",    dot: "●" },
+        read_done: { short: "Gotowe",      full: "Gotowe",      dot: "✓" }
       };
 
       function createMachineInstance(modelName, opts) {
@@ -3400,12 +3499,12 @@
       // ===== KOMPLETNY SILNIK SVG v4 (RAMKA 3D + WNĘTRZE + ŚWIATŁO LED GÓRA/LEWO + PULSOWANIE) =====
       var V4_LED_PRESETS = [
         { id: "spinwin_blue",  name: "Spin Win Błękit", led: "#38bdf8", core: "#e0f2fe", glow: "#0ea5e9", off: false },
-        { id: "read_green",    name: "Odczyt (Zielony)", led: "#22c55e", core: "#dcfce7", glow: "#10b981", off: false },
-        { id: "pending_amber", name: "Do odczytu (Burszt.)", led: "#f59e0b", core: "#fef3c7", glow: "#d97706", off: false },
+        { id: "read_green",    name: "Gotowe (Zielony)", led: "#22c55e", core: "#dcfce7", glow: "#10b981", off: false },
+        { id: "pending_amber", name: "Odczytaj (Burszt.)", led: "#f59e0b", core: "#fef3c7", glow: "#d97706", off: false },
         { id: "winner_gold",   name: "Winner Time (Złoty)", led: "#eab308", core: "#fef9c3", glow: "#ca8a04", off: false },
         { id: "alarm_red",     name: "Alarm / Serwis", led: "#ef4444", core: "#fee2e2", glow: "#dc2626", off: false },
         { id: "vip_purple",    name: "Neon Fiolet VIP", led: "#a855f7", core: "#f3e8ff", glow: "#9333ea", off: false },
-        { id: "standby_off",   name: "Wygaszony (Spis.)", led: "#475569", core: "#64748b", glow: "#334155", off: true }
+        { id: "standby_off",   name: "Wygaszony (Wpisz start)", led: "#475569", core: "#64748b", glow: "#334155", off: true }
       ];
 
       var V4_FRAME_PRESETS = [
@@ -3481,11 +3580,12 @@
           ghGreenMode: "sel_only", // "sel_only" (puls TYLKO na klikniętym!) | "static" | "pulse"
           lampPos: "top",       // "top" | "half" | "left"
           lamps: {
-            init: { on: false, presetId: "standby_off",   ledColor: "#6e7275", coreColor: "#bfc0c0", glowColor: "#33383b", syncGlow: true },
-            read: { on: true,  presetId: "pending_amber", ledColor: "#e59a2a", coreColor: "#fff1d0", glowColor: "#c87a14", syncGlow: true },
-            done: { on: true,  presetId: "read_green",    ledColor: "#26bc6d", coreColor: "#dfffe9", glowColor: "#109450", syncGlow: true },
-            sel:  { on: true,  presetId: "read_green",    ledColor: "#34d399", coreColor: "#ecfdf5", glowColor: "#10b981", syncGlow: true }
+            init: { on: false, bri: 100, presetId: "standby_off",   ledColor: "#6e7275", coreColor: "#bfc0c0", glowColor: "#33383b", syncGlow: true },
+            read: { on: true,  bri: 100, presetId: "pending_amber", ledColor: "#e59a2a", coreColor: "#fff1d0", glowColor: "#c87a14", syncGlow: true },
+            done: { on: true,  bri: 100, presetId: "read_green",    ledColor: "#26bc6d", coreColor: "#dfffe9", glowColor: "#109450", syncGlow: true },
+            sel:  { on: true,  bri: 100, presetId: "read_green",    ledColor: "#34d399", coreColor: "#ecfdf5", glowColor: "#10b981", syncGlow: true }
           },
+          dimLinkGlow: false,
           // Geometria ramki v4 dopasowana kolorystycznie do Model 30-01
           frameNormal: { presetId: "graphite", hi: "#9c9077", base: "#33322e", sh: "#171717" },
           frameSel:    { presetId: "gold",     hi: "#f6e3b8", base: "#b89656", sh: "#4a3818" },
@@ -4412,11 +4512,20 @@
         var lensPlateauOp = v4f2(0.16 + lensBevelK * 0.58);
         var miterOp = v4f2(lensBevelK * (isLit ? 0.88 : 0.35));
 
-        var effBeamP = isLit ? v.beamPower : 0;
-        var effHaloI = isLit ? v.ledHaloIntensity : 0;
-        var effOutGI = isLit ? v.outerGlowIntensity : 0;
-        var effOutMR = isLit ? v.outerMetalReflect : 6;
-        var effInGI  = isLit ? v.innerGlowIntensity : 6;
+        var lampBri = (lampCfg.bri !== undefined && Number.isFinite(Number(lampCfg.bri)))
+          ? Math.max(0, Math.min(140, Number(lampCfg.bri)))
+          : 100;
+        var glowBriK = (v.dimLinkGlow && lampBri < 100) ? (lampBri / 100) : 1.0;
+        var barOpAttr = lampBri <= 100 ? (' opacity="' + v4f3(lampBri / 100) + '"') : ' opacity="1"';
+        var barBoostStyle = lampBri > 100
+          ? (' style="filter:brightness(' + v4f2(lampBri / 100) + ') saturate(' + v4f2(1 + ((lampBri / 100) - 1) * 0.32) + ');"')
+          : '';
+
+        var effBeamP = (isLit ? v.beamPower : 0) * glowBriK;
+        var effHaloI = (isLit ? v.ledHaloIntensity : 0) * glowBriK;
+        var effOutGI = (isLit ? v.outerGlowIntensity : 0) * glowBriK;
+        var effOutMR = (isLit ? v.outerMetalReflect : 6) * glowBriK;
+        var effInGI  = (isLit ? v.innerGlowIntensity : 6) * glowBriK;
 
         var beamK = effBeamP / 100, coneK = v.beamCone / 100;
         var washOp = v4f2(beamK * (1.0 - coneK * 0.62) * 0.78);
@@ -4444,7 +4553,7 @@
 
         var svgOpen = isExport
           ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 100" overflow="visible">'
-          : '<svg class="svg-frame-layer" viewBox="0 0 210 100" preserveAspectRatio="xMidYMid meet" overflow="visible" aria-hidden="true">';
+          : '<svg class="svg-frame-layer" data-v4-native="1" viewBox="0 0 210 100" preserveAspectRatio="xMidYMid meet" overflow="visible" aria-hidden="true">';
 
         return svgOpen +
           '<defs>' + styleTag +
@@ -4507,12 +4616,15 @@
           '</g>' +
 
           '<g>' +
+            '<path fill="#080b10" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.24" d="' + geo.ledOuterD + '"/>' +
             (effHaloI > 0 ? '<g class="' + anim.beamCls + '"><path fill="' + cGlow + '" fill-opacity="' + ledHaloOp + '" filter="url(#' + uid + '-flh)" d="' + geo.ledOuterD + '"/></g>' : '') +
-            '<g class="' + anim.coreCls + '">' +
-              '<path fill="url(#' + uid + '-lb)"' + (isLit && Number(bodyStd) > 0.04 ? (' filter="url(#' + uid + '-flb)"') : '') + ' d="' + geo.ledOuterD + '"/>' +
-              (v.lensBevel > 0 ? '<path fill="url(#' + uid + '-ll)" opacity="' + lensPlateauOp + '" stroke="' + cCore + '" stroke-opacity="' + v4f2(lensBevelK * 0.55) + '" stroke-width="0.24" d="' + geo.ledInnerLensD + '"/><path fill="none" stroke="' + cCore + '" stroke-opacity="' + miterOp + '" stroke-width="0.32" stroke-linecap="round" d="' + geo.ledMiterLinesD + '"/>' : '') +
-              (v.coreHotspot > 0 ? '<g clip-path="url(#' + uid + '-cl)"><ellipse cx="' + v4f3(geo.coreCx) + '" cy="' + v4f3(geo.coreCy) + '" rx="' + v4f3(geo.coreRx) + '" ry="' + v4f3(geo.coreRy) + '" fill="url(#' + uid + '-lh)" opacity="' + hotspotOp + '"' + (isLit && Number(coreStd) > 0.04 ? (' filter="url(#' + uid + '-fcs)"') : '') + '/></g>' : '') +
-              '<path fill="none" stroke="' + cCore + '" stroke-opacity="' + ledRimOp + '" stroke-width="0.32" d="' + geo.ledOuterD + '"/>' +
+            '<g' + barOpAttr + barBoostStyle + '>' +
+              '<g class="' + anim.coreCls + '">' +
+                '<path fill="url(#' + uid + '-lb)"' + (isLit && Number(bodyStd) > 0.04 ? (' filter="url(#' + uid + '-flb)"') : '') + ' d="' + geo.ledOuterD + '"/>' +
+                (v.lensBevel > 0 ? '<path fill="url(#' + uid + '-ll)" opacity="' + lensPlateauOp + '" stroke="' + cCore + '" stroke-opacity="' + v4f2(lensBevelK * 0.55) + '" stroke-width="0.24" d="' + geo.ledInnerLensD + '"/><path fill="none" stroke="' + cCore + '" stroke-opacity="' + miterOp + '" stroke-width="0.32" stroke-linecap="round" d="' + geo.ledMiterLinesD + '"/>' : '') +
+                (v.coreHotspot > 0 ? '<g clip-path="url(#' + uid + '-cl)"><ellipse cx="' + v4f3(geo.coreCx) + '" cy="' + v4f3(geo.coreCy) + '" rx="' + v4f3(geo.coreRx) + '" ry="' + v4f3(geo.coreRy) + '" fill="url(#' + uid + '-lh)" opacity="' + hotspotOp + '"' + (isLit && Number(coreStd) > 0.04 ? (' filter="url(#' + uid + '-fcs)"') : '') + '/></g>' : '') +
+                '<path fill="none" stroke="' + cCore + '" stroke-opacity="' + ledRimOp + '" stroke-width="0.32" d="' + geo.ledOuterD + '"/>' +
+              '</g>' +
             '</g>' +
           '</g>' +
         '</svg>';
@@ -4574,6 +4686,109 @@
         try { localStorage.setItem("lc_v4_studio_v5", JSON.stringify(v)); } catch (e) {}
       }
 
+      function wrapNodeInSvgGlowGroup(el) {
+        if (!el || !el.parentNode) return;
+        if (el.parentNode.getAttribute && el.parentNode.getAttribute("data-lc-glow-wrap") === "1") return;
+        var gw = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        gw.setAttribute("data-lc-glow-wrap", "1");
+        el.parentNode.insertBefore(gw, el);
+        gw.appendChild(el);
+      }
+
+      function applyGithubTileLedDimmer() {
+        var grid = document.getElementById("machineGrid");
+        if (!grid || !state || !state.vis) return;
+        var v = state.vis;
+        var tiles = grid.querySelectorAll(".machine-tile");
+        for (var i = 0; i < tiles.length; i++) {
+          var tile = tiles[i];
+          var svg = tile.querySelector("svg.svg-frame-layer");
+          if (!svg || svg.getAttribute("data-v4-native") === "1") continue;
+
+          if (svg.getAttribute("data-lc-bar-ready") !== "1") {
+            svg.setAttribute("data-lc-bar-ready", "1");
+            var paths = svg.querySelectorAll("path");
+            var cavityPath = null;
+            for (var p = 0; p < paths.length; p++) {
+              var fl = (paths[p].getAttribute("fill") || "").toLowerCase();
+              var dAttr = paths[p].getAttribute("d") || "";
+              if ((fl.indexOf("#0") === 0 || fl.indexOf("#1") === 0) && dAttr.indexOf("64.361") !== -1) {
+                cavityPath = paths[p];
+                break;
+              }
+            }
+            if (cavityPath && cavityPath.parentNode) {
+              var par = cavityPath.parentNode;
+              var barWrap = document.createElementNS("http://www.w3.org/2000/svg", "g");
+              barWrap.setAttribute("data-lc-bar-wrap", "1");
+              par.insertBefore(barWrap, cavityPath.nextSibling);
+
+              var cur = barWrap.nextSibling;
+              while (cur) {
+                var nxt = cur.nextSibling;
+                if (cur.nodeType === 1) {
+                  var cd = cur.getAttribute("d") || "";
+                  if (cur.tagName.toLowerCase() === "path" && cd.indexOf("64.5") !== -1 && cd.indexOf("8.84") !== -1) {
+                    cur.setAttribute("data-lc-passive-rim", cur.getAttribute("stroke-opacity") || "0.22");
+                  } else {
+                    barWrap.appendChild(cur);
+                  }
+                }
+                cur = nxt;
+              }
+
+              var auraEl = svg.querySelector('ellipse[cx="105"]');
+              if (auraEl) wrapNodeInSvgGlowGroup(auraEl);
+              var beamRect = svg.querySelector('rect[x="44"][y="14"]');
+              if (beamRect) wrapNodeInSvgGlowGroup(beamRect);
+              var allP = svg.querySelectorAll("path");
+              for (var j = 0; j < allP.length; j++) {
+                var pEl = allP[j];
+                if (barWrap.contains(pEl)) continue;
+                var pf = pEl.getAttribute("fill") || "";
+                var ps = pEl.getAttribute("stroke") || "";
+                if (pf.indexOf("-fk)") !== -1 || pf.indexOf("frame-kiss") !== -1 || ps.indexOf("-cr)") !== -1 || ps.indexOf("cradle") !== -1) {
+                  wrapNodeInSvgGlowGroup(pEl);
+                }
+              }
+            }
+          }
+
+          var lKey = tile.classList.contains("is-selected")
+            ? "sel"
+            : (tile.classList.contains("st-read_done") ? "done" : (tile.classList.contains("st-to_read") ? "read" : "init"));
+          var lCfg = (v.lamps && v.lamps[lKey]) || { bri: 100 };
+          var bri = (lCfg.bri !== undefined && Number.isFinite(Number(lCfg.bri)))
+            ? Math.max(0, Math.min(140, Number(lCfg.bri)))
+            : 100;
+
+          var bWrap = svg.querySelector("[data-lc-bar-wrap]");
+          if (bWrap) {
+            if (bri <= 100) {
+              bWrap.setAttribute("opacity", (bri / 100).toFixed(3));
+              bWrap.style.filter = "";
+            } else {
+              var boost = bri / 100;
+              bWrap.setAttribute("opacity", "1");
+              bWrap.style.filter = "brightness(" + boost.toFixed(2) + ") saturate(" + (1 + (boost - 1) * 0.32).toFixed(2) + ")";
+            }
+          }
+
+          var passiveRim = svg.querySelector("[data-lc-passive-rim]");
+          if (passiveRim) {
+            var baseRim = Number(passiveRim.getAttribute("data-lc-passive-rim")) || 0.22;
+            var rimOp = 0.06 + (baseRim - 0.06) * Math.min(1, bri / 100);
+            passiveRim.setAttribute("stroke-opacity", rimOp.toFixed(3));
+          }
+
+          var glowWraps = svg.querySelectorAll("[data-lc-glow-wrap]");
+          var glowOp = (v.dimLinkGlow && bri < 100) ? (bri / 100).toFixed(3) : "1";
+          for (var g = 0; g < glowWraps.length; g++) {
+            glowWraps[g].setAttribute("opacity", glowOp);
+          }
+        }
+      }
+
       function refreshTileFramesOnly() {
         var tiles = document.querySelectorAll("#machineGrid .machine-tile");
         if (!tiles.length) return;
@@ -4598,6 +4813,7 @@
             if (tmp.firstChild) oldSvg.replaceWith(tmp.firstChild);
           }
         });
+        applyGithubTileLedDimmer();
       }
 
       var _todayIso = getTodayIso();
@@ -5528,6 +5744,23 @@
           onBtn.textContent = lCfg.on ? "LED: WŁ" : "LED: WYŁ";
         }
 
+        // Główny ściemniacz paska LED (Standby 0% – 140%)
+        var dimNames = { init: "Wpisz start", read: "Odczytaj", done: "Gotowe", sel: "Zaznaczony" };
+        var curBri = (lCfg.bri !== undefined && Number.isFinite(Number(lCfg.bri)))
+          ? Math.max(0, Math.min(140, Math.round(Number(lCfg.bri))))
+          : 100;
+        var dimTitleEl = document.getElementById("lcDimTitle");
+        var dimValEl = document.getElementById("lcDimVal");
+        var dimSlEl = document.getElementById("lcDimSlider");
+        var dimChkEl = document.getElementById("lcDimLinkGlow");
+        if (dimTitleEl) dimTitleEl.textContent = "Jasność paska LED • " + (dimNames[lKey] || "Odczytaj");
+        if (dimValEl) dimValEl.textContent = (curBri > 0 && curBri <= 25) ? ("Standby " + curBri + "%") : (curBri + "%");
+        if (dimSlEl) dimSlEl.value = String(curBri);
+        if (dimChkEl) dimChkEl.checked = Boolean(v.dimLinkGlow);
+        document.querySelectorAll("#lcDimQuick .lc-dq-btn").forEach(function (qb) {
+          qb.classList.toggle("is-on", Number(qb.getAttribute("data-bri")) === curBri);
+        });
+
         // Presety LED
         var lpGrid = document.getElementById("v4LedPresets");
         if (lpGrid) {
@@ -5746,7 +5979,7 @@
         setW("heroSegRead", (cRead / tot) * 100);
         setW("heroSegInit", (cInit / tot) * 100);
         var progLbl = document.getElementById("heroProgressLbl");
-        if (progLbl) progLbl.textContent = cDone + " / " + MACHINES.length + " odczyt.";
+        if (progLbl) progLbl.textContent = cDone + " / " + MACHINES.length + " gotowe";
 
         var setCnt = function (id, n) { var el = document.getElementById(id); if (el) el.textContent = String(n); };
         setCnt("cntInit", cInit);
@@ -5803,6 +6036,7 @@
           });
         });
 
+        applyGithubTileLedDimmer();
         updateSelectedMachinePhoto(MACHINES[state.machineIdx]);
 
         document.getElementById("screenSelect").classList.toggle("is-prefs-open", state.prefsOpen);
@@ -6582,9 +6816,9 @@
         state.statusFilter = null;
         renderSelectScreen();
         if (changed > 0) {
-          showToast("Nowy okres: " + changed + " automatów gotowych „Do odczytu”");
+          showToast("Nowy okres: " + changed + " automatów ma status „Odczytaj”");
         } else {
-          showToast("Wszystkie spisane automaty są już „Do odczytu”");
+          showToast("Wszystkie spisane automaty mają już status „Odczytaj”");
         }
       }
 
@@ -6625,7 +6859,7 @@
         state.machineIdx = (state.machineIdx + 1) % MACHINES.length;
         renderEntryScreen();
         document.getElementById("entryScroll").scrollTop = 0;
-        var stLbl = state.mode === "start" ? "Do odczytu" : "Odczyt ✓";
+        var stLbl = state.mode === "start" ? "Odczytaj" : "Gotowe";
         showToast("✓ " + cur.name + " (" + stLbl + ") → " + MACHINES[state.machineIdx].name);
       }
 
@@ -6977,6 +7211,50 @@
           state.editLampKey = b.getAttribute("data-lkey");
           syncV4DrawerControls();
         });
+      });
+
+      document.getElementById("lcDimSlider").addEventListener("input", function (ev) {
+        var lKey = state.editLampKey || "read";
+        var cfg = state.vis.lamps[lKey];
+        if (!cfg) return;
+        cfg.bri = Number(ev.target.value);
+        var dv = document.getElementById("lcDimVal");
+        if (dv) dv.textContent = (cfg.bri > 0 && cfg.bri <= 25) ? ("Standby " + cfg.bri + "%") : (cfg.bri + "%");
+        document.querySelectorAll("#lcDimQuick .lc-dq-btn").forEach(function (qb) {
+          qb.classList.toggle("is-on", Number(qb.getAttribute("data-bri")) === cfg.bri);
+        });
+        applyVisualStudio();
+      });
+
+      document.querySelectorAll("#lcDimQuick .lc-dq-btn").forEach(function (qb) {
+        qb.addEventListener("click", function () {
+          playClick(185);
+          var lKey = state.editLampKey || "read";
+          var cfg = state.vis.lamps[lKey];
+          if (!cfg) return;
+          cfg.bri = Number(qb.getAttribute("data-bri"));
+          applyVisualStudio();
+          syncV4DrawerControls();
+        });
+      });
+
+      document.getElementById("lcDimLinkGlow").addEventListener("change", function (ev) {
+        playClick(180);
+        state.vis.dimLinkGlow = Boolean(ev.target.checked);
+        applyVisualStudio();
+      });
+
+      document.getElementById("lcDimApplyAll").addEventListener("click", function () {
+        playClick(205);
+        var lKey = state.editLampKey || "read";
+        var curCfg = state.vis.lamps[lKey];
+        var val = (curCfg && curCfg.bri !== undefined) ? curCfg.bri : 100;
+        ["init", "read", "done", "sel"].forEach(function (k) {
+          if (state.vis.lamps[k]) state.vis.lamps[k].bri = val;
+        });
+        applyVisualStudio();
+        syncV4DrawerControls();
+        showToast("✓ Jasność paska LED " + val + "% na wszystkie statusy");
       });
 
       document.querySelectorAll("#tileSourceSeg button").forEach(function (b) {
@@ -7534,7 +7812,7 @@
         state.statusFilter = null;
         state.prefsOpen = false;
         renderSelectScreen();
-        showToast("Wszystkie automaty ustawione na „Do spisania”");
+        showToast("Wszystkie automaty ustawione na „Wpisz start”");
       });
 
       document.getElementById("launchStartBtn").addEventListener("click", function () {
