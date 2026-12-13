@@ -537,13 +537,110 @@
       flex-direction: column;
       gap: 6px;
     }
+    .pdd-tools {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 2px 2px 4px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.13);
+    }
+    .pdd-search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pdd-search-ico {
+      position: absolute;
+      left: 10px;
+      width: 15px;
+      height: 15px;
+      stroke: #64748B;
+      stroke-width: 2.1;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+    .pdd-search-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 32px 0 32px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: #070B13;
+      color: #F8FAFC;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .pdd-search-input::placeholder {
+      color: #64748B;
+      font-weight: 500;
+      font-size: 13px;
+    }
+    .pdd-search-input:focus {
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+    }
+    .pdd-search-clear {
+      position: absolute;
+      right: 5px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(148, 163, 184, 0.18);
+      color: #CBD5E1;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .pdd-search-clear.hidden { display: none; }
+    .pdd-filter-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+    .pdd-fbtn {
+      height: 27px;
+      padding: 0 4px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(11, 16, 27, 0.85);
+      color: #94A3B8;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .pdd-fbtn.is-on {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.52);
+      color: #F0F9FF;
+    }
+    .pdd-empty {
+      padding: 16px 10px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #94A3B8;
+    }
     .pdd-list {
       display: flex;
       flex-direction: column;
       gap: 5px;
-      max-height: 248px;
+      max-height: min(52dvh, 370px);
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
+      padding-right: 1px;
     }
     .pdd-item {
       width: 100%;
@@ -1144,7 +1241,7 @@
       background: rgba(56, 189, 248, 0.10); border: 1px solid rgba(56, 189, 248, 0.28);
       border-radius: 10px; padding: 7px 10px; margin-bottom: 10px;
     }
-    .pt-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 11px; }
+    .pt-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 11px; max-height: 210px; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-right: 2px; }
     .pt-item {
       width: 100%; padding: 10px 12px; border-radius: 13px;
       border: 1px solid rgba(148, 163, 184, 0.20); background: linear-gradient(180deg, #1E293B 0%, #111827 100%);
@@ -3165,10 +3262,25 @@
               </div>
             </button>
 
-            <!-- ROZWIJANA LISTA WSZYSTKICH PUNKTÓW BEZPOŚREDNIO POD KARTĄ -->
+            <!-- ROZWIJANA LISTA WSZYSTKICH 43 PUNKTÓW BEZPOŚREDNIO POD KARTĄ -->
             <div class="point-dropdown-wrap" id="pointDropdownWrap" aria-hidden="true">
               <div class="point-dropdown-inner">
                 <div class="point-dropdown-card">
+                  <div class="pdd-tools">
+                    <div class="pdd-search-box">
+                      <svg class="pdd-search-ico" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                      </svg>
+                      <input type="text" class="pdd-search-input" id="pddSearchInput" placeholder="Szukaj miejscowości lub punktu..." autocomplete="off" autocorrect="off" spellcheck="false">
+                      <button type="button" class="pdd-search-clear hidden" id="pddSearchClear" aria-label="Wyczyść szukanie">✕</button>
+                    </div>
+                    <div class="pdd-filter-row" id="pddShareFilterRow">
+                      <button type="button" class="pdd-fbtn is-on" data-pddf="all" id="pddFAll">Wszystkie (43)</button>
+                      <button type="button" class="pdd-fbtn" data-pddf="100" id="pddF100">Własne 100% (3)</button>
+                      <button type="button" class="pdd-fbtn" data-pddf="50" id="pddF50">50/50 (40)</button>
+                    </div>
+                  </div>
                   <div class="pdd-list" id="pointDropdownList"></div>
                   <div class="pdd-footer">
                     <button type="button" class="pdd-foot-btn" id="pddDateBtn">Data wpisu</button>
@@ -3633,19 +3745,25 @@
         };
       }
 
+      var GLOBAL_SN_COUNTER = {};
+
       function buildFleetFromDef(defList, demoStatuses) {
         var list = [];
+        var modelTotals = {};
+        defList.forEach(function (entry) {
+          modelTotals[entry.model] = (modelTotals[entry.model] || 0) + (entry.count || 1);
+        });
         defList.forEach(function (entry) {
           var sp = MACHINE_SPECS[entry.model];
           if (!sp) return;
-          var startNum = entry.snStart || 1;
           for (var u = 0; u < entry.count; u++) {
-            var unit = startNum + u;
+            var unit = (GLOBAL_SN_COUNTER[entry.model] || 0) + 1;
+            GLOBAL_SN_COUNTER[entry.model] = unit;
             var idx = list.length;
             var snNum = (unit < 10 ? "0" : "") + unit;
             var inst = createMachineInstance(entry.model, {
               sn: sp.prefix + snNum,
-              showSnInTitle: entry.count > 1 || startNum > 1,
+              showSnInTitle: modelTotals[entry.model] > 1,
               status: (demoStatuses && demoStatuses[idx]) ? demoStatuses[idx] : "to_init"
             });
             if (inst) list.push(inst);
@@ -3654,46 +3772,173 @@
         return list;
       }
 
-      // Startowe 2 punkty: Kino Kołobrzeg (100% El Dorado, 19 automatów) oraz Pobierowo (50/50)
-      // Pierwsze 6 pozycji dokładnie jak na IMG_2725: Winner Time, Spin Win, Lucky Star, Sky Carnival, Teddy2Go, Cymbergaj
-      var KOLOBRZEG_DEFAULT_FLEET = [
-        { model: "Winner Time",       count: 1 },
-        { model: "Spin Win",          count: 1 },
-        { model: "Lucky Star",        count: 1 },
-        { model: "Sky Carnival",      count: 1 },
-        { model: "Teddy2Go",          count: 1 },
-        { model: "Cymbergaj",         count: 1 },
-        { model: "Teddy2Go",          count: 1, snStart: 2 },
-        { model: "Cymbergaj",         count: 3, snStart: 2 },
-        { model: "Treasure Alliance", count: 1 },
-        { model: "Hello Kitty łapka", count: 1 },
-        { model: "Super Shop",        count: 1 },
-        { model: "Lucky 7",           count: 1 },
-        { model: "Cymbergaj mały",    count: 1 },
-        { model: "Bujak",             count: 4 }
-      ];
-      var POBIEROWO_DEFAULT_FLEET = [
-        { model: "Winner Time", count: 1 },
-        { model: "Teddy2Go",    count: 1 },
-        { model: "Lucky Star",  count: 1 },
-        { model: "Cymbergaj",   count: 2 },
-        { model: "Bokser",      count: 1 }
+      // Pełna baza wszystkich 43 punktów sieci El Dorado (3 kina własne 100% + 40 punktów partnerskich 50/50)
+      var SEED_POINTS_DEF = [
+        { id: "kino_kolobrzeg", name: "Kino Kołobrzeg", share: 100, demo: { 1: "to_read", 2: "to_init", 3: "read_done", 4: "to_read", 5: "read_done", 6: "to_init", 7: "to_read", 8: "read_done", 10: "to_read" }, fleet: [
+          { model: "Winner Time", count: 1 }, { model: "Spin Win", count: 1 }, { model: "Lucky Star", count: 1 },
+          { model: "Sky Carnival", count: 1 }, { model: "Teddy2Go", count: 1 }, { model: "Cymbergaj", count: 1 },
+          { model: "Teddy2Go", count: 1 }, { model: "Cymbergaj", count: 3 }, { model: "Treasure Alliance", count: 1 },
+          { model: "Hello Kitty łapka", count: 1 }, { model: "Super Shop", count: 1 }, { model: "Lucky 7", count: 1 },
+          { model: "Cymbergaj mały", count: 1 }, { model: "Bujak", count: 4 }
+        ]},
+        { id: "kino_pobierowo", name: "Kino Pobierowo", share: 100, fleet: [
+          { model: "Winner Time", count: 1 }, { model: "Spin Win", count: 1 }, { model: "Sky Carnival", count: 1 },
+          { model: "Teddy2Go", count: 1 }, { model: "Lucky Star", count: 1 }, { model: "Treasure Alliance", count: 1 },
+          { model: "Super Shop", count: 1 }, { model: "Lucky 7", count: 1 }, { model: "Hello Kitty łapka", count: 2 },
+          { model: "Łapa duża", count: 6 }, { model: "Cymbergaj", count: 2 }, { model: "Bokser", count: 1 }
+        ]},
+        { id: "kino_wladyslawowo", name: "Kino Władysławowo", share: 100, fleet: [
+          { model: "Teddy2Go", count: 1 }, { model: "Spin Win", count: 1 }, { model: "Gift Wheel", count: 1 }
+        ]},
+        { id: "wicie", name: "Wicie", share: 50, fleet: [
+          { model: "Cymbergaj", count: 3 }, { model: "Cymbergaj mały", count: 1 }, { model: "Zbijak", count: 1 },
+          { model: "Bujak", count: 1 }, { model: "Gift Wheel", count: 1 }
+        ]},
+        { id: "uniescie_maksjan", name: "Unieście Grzegorz Maksjan", share: 50, fleet: [
+          { model: "Cymbergaj", count: 9 }, { model: "Cymbergaj mały", count: 2 }, { model: "Bujak", count: 2 },
+          { model: "Zbijak", count: 1 }, { model: "Lucky Star", count: 1 }
+        ]},
+        { id: "leba_jacek", name: "Łeba Jacek smażalnia", share: 50, fleet: [
+          { model: "Zbijak", count: 1 }
+        ]},
+        { id: "leba_turystyczna", name: "Łeba kemping Turystyczna", share: 50, fleet: [
+          { model: "Cymbergaj", count: 1 }, { model: "Zbijak", count: 1 }
+        ]},
+        { id: "leba_kosciuszki", name: "Łeba Kościuszki", share: 50, fleet: [
+          { model: "Zbijak", count: 2 }
+        ]},
+        { id: "gaski_krzysztof", name: "Gąski Krzysztof", share: 50, fleet: [
+          { model: "Cymbergaj", count: 1 }
+        ]},
+        { id: "ustronie_gosia", name: "Ustronie Gosia", share: 50, fleet: [
+          { model: "Cymbergaj mały", count: 1 }, { model: "Zbijak", count: 1 }, { model: "Gift Wheel", count: 1 }
+        ]},
+        { id: "ustronie_stolowka", name: "Ustronie Stołówka", share: 50, fleet: [
+          { model: "Cymbergaj", count: 1 }, { model: "Cymbergaj mały", count: 1 }, { model: "Zbijak", count: 1 }
+        ]},
+        { id: "kolobrzeg_szaniec", name: "Kołobrzeg Kamienny Szaniec", share: 50, fleet: [
+          { model: "Cymbergaj", count: 3 }, { model: "Cymbergaj mały", count: 1 }, { model: "Bokser", count: 1 },
+          { model: "Bujak", count: 3 }, { model: "Zbijak", count: 2 }, { model: "Młot", count: 1 },
+          { model: "Gift Wheel", count: 1 }, { model: "Buldożer", count: 1 }, { model: "Pink Date", count: 2 },
+          { model: "Lucky Star", count: 1 }
+        ]},
+        { id: "kolobrzeg_deptak", name: "Kołobrzeg Deptak Beata", share: 50, fleet: [
+          { model: "Zbijak", count: 1 }, { model: "Bujak", count: 1 }, { model: "Gift Wheel", count: 1 },
+          { model: "Super Shop", count: 1 }, { model: "Lucky Star", count: 1 }, { model: "Pink Date", count: 2 }
+        ]},
+        { id: "kolobrzeg_kemping", name: "Kołobrzeg Kemping", share: 50, fleet: [
+          { model: "Cymbergaj", count: 1 }, { model: "Zbijak", count: 1 }, { model: "Gift Wheel", count: 1 }
+        ]},
+        { id: "kolobrzeg_szczepan", name: "Kołobrzeg Szczepan", share: 50, fleet: [
+          { model: "Fancy Toyland", count: 1 }, { model: "Hello Kitty łapka", count: 1 }, { model: "Pink Date", count: 1 }
+        ]},
+        { id: "kolobrzeg_szaszlyk", name: "Kołobrzeg Szaszłyk", share: 50, fleet: [
+          { model: "Zbijak", count: 1 }
+        ]},
+        { id: "kolobrzeg_rondo", name: "Kołobrzeg Rondo", share: 50, fleet: [
+          { model: "Happy Moment", count: 1 }, { model: "Zbijak", count: 1 }, { model: "Super Shop", count: 1 }
+        ]},
+        { id: "grzybowo_lody", name: "Grzybowo Lody", share: 50, fleet: [
+          { model: "Cymbergaj", count: 2 }, { model: "Zbijak", count: 1 }, { model: "Gift Wheel", count: 1 }
+        ]},
+        { id: "grzybowo_burger", name: "Grzybowo Burger", share: 50, fleet: [
+          { model: "Cymbergaj", count: 2 }
+        ]},
+        { id: "grzybowo_plaza", name: "Grzybowo Plaża Gosia", share: 50, fleet: [
+          { model: "Cymbergaj", count: 3 }, { model: "Zbijak", count: 1 }
+        ]},
+        { id: "dzwirzyno_salon", name: "Dźwirzyno Wyzwolenia Salon", share: 50, fleet: [
+          { model: "Cymbergaj", count: 1 }, { model: "Pink Date", count: 2 }, { model: "Lucky Star", count: 1 },
+          { model: "Gift Wheel", count: 1 }, { model: "Hello Kitty łapka", count: 1 }
+        ]},
+        { id: "dzwirzyno_restauracja", name: "Dźwirzyno Wyzwolenia Restauracja", share: 50, fleet: [
+          { model: "Super Shop", count: 1 }, { model: "Gift Wheel", count: 1 }
+        ]},
+        { id: "mrzezyno_letniskowa", name: "Mrzeżyno Letniskowa", share: 50, fleet: [
+          { model: "Cymbergaj", count: 4 }, { model: "Cymbergaj mały", count: 1 }, { model: "Bokser", count: 2 },
+          { model: "Zbijak", count: 1 }, { model: "Bujak", count: 1 }, { model: "Łapa duża", count: 1 },
+          { model: "Pink Date", count: 1 }, { model: "Fancy Toyland", count: 1 }
+        ]},
+        { id: "mrzezyno_lody", name: "Mrzeżyno Lody", share: 50, fleet: [
+          { model: "Super Shop", count: 1 }, { model: "Teddy2Go", count: 2 }, { model: "Gift Wheel", count: 1 },
+          { model: "Lucky Star", count: 1 }, { model: "Zbijak", count: 1 }
+        ]},
+        { id: "mrzezyno_arendarczyk", name: "Mrzeżyno Arendarczyk", share: 50, fleet: [
+          { model: "Cymbergaj", count: 3 }, { model: "Cymbergaj mały", count: 1 }, { model: "Gift Wheel", count: 1 }
+        ]},
+        { id: "mrzezyno_wczasowa", name: "Mrzeżyno Wczasowa", share: 50, fleet: [
+          { model: "Cymbergaj", count: 2 }, { model: "Zbijak", count: 1 }
+        ]},
+        { id: "niechorze_brzozowa", name: "Niechorze Sklep Brzozowa", share: 50, fleet: [
+          { model: "Zbijak", count: 1 }, { model: "Pink Date", count: 1 }, { model: "Gift Wheel", count: 1 }
+        ]},
+        { id: "niechorze_wanda", name: "Niechorze Pani Wanda", share: 50, fleet: [
+          { model: "Cymbergaj", count: 2 }, { model: "Zbijak", count: 1 }, { model: "Super Shop", count: 1 },
+          { model: "Gift Wheel", count: 1 }, { model: "Pink Date", count: 1 }
+        ]},
+        { id: "niechorze_latarnia", name: "Niechorze Latarnia", share: 50, fleet: [
+          { model: "Zbijak", count: 1 }
+        ]},
+        { id: "rewal_kaluzny", name: "Rewal Kałużny", share: 50, fleet: [
+          { model: "Cymbergaj", count: 1 }, { model: "Cymbergaj mały", count: 1 }, { model: "Super Shop", count: 1 },
+          { model: "Gift Wheel", count: 1 }, { model: "Pink Date", count: 1 }, { model: "Spin Win", count: 1 },
+          { model: "Hello Kitty łapka", count: 1 }, { model: "Lucky Star", count: 1 }
+        ]},
+        { id: "pobierowo_osrodek", name: "Pobierowo Ośrodek", share: 50, fleet: [
+          { model: "Cymbergaj", count: 2 }, { model: "Zbijak", count: 1 }
+        ]},
+        { id: "pobierowo_monopol", name: "Pobierowo Krzysztof Monopol", share: 50, fleet: [
+          { model: "Gift Wheel", count: 1 }, { model: "Super Shop", count: 1 }, { model: "Spin Win", count: 1 },
+          { model: "Cute Party", count: 1 }, { model: "Zbijak", count: 1 }
+        ]},
+        { id: "pustkowo_sklep", name: "Pustkowo Sklep", share: 50, fleet: [
+          { model: "Cymbergaj", count: 2 }, { model: "Cymbergaj mały", count: 1 },
+          { model: "Happy Moment", count: 1 }, { model: "Zbijak", count: 1 }
+        ]},
+        { id: "dziwnowek_widelec", name: "Dziwnówek Pod Widelcem", share: 50, fleet: [
+          { model: "Cymbergaj", count: 3 }, { model: "Cymbergaj mały", count: 1 },
+          { model: "Zbijak", count: 1 }, { model: "Fancy Toyland", count: 1 }
+        ]},
+        { id: "dziwnow_szaszlyk", name: "Dziwnów Szaszłyk", share: 50, fleet: [
+          { model: "Cymbergaj", count: 1 }, { model: "Super Shop", count: 1 }, { model: "Lucky Star", count: 1 }
+        ]},
+        { id: "wiselka_beata", name: "Wisełka Beata", share: 50, fleet: [
+          { model: "Cymbergaj", count: 2 }, { model: "Zbijak", count: 1 }, { model: "Gift Wheel", count: 1 }
+        ]},
+        { id: "swidwin_relax", name: "Świdwin Park Wodny Relax", share: 50, fleet: [
+          { model: "Cymbergaj", count: 1 }, { model: "Cymbergaj mały", count: 1 },
+          { model: "Bujak", count: 1 }, { model: "Lucky Star", count: 1 }
+        ]},
+        { id: "gliwice_allegra", name: "Gliwice Sala Zabaw Allegra", share: 50, fleet: [
+          { model: "Zbijak", count: 1 }
+        ]},
+        { id: "ostrowiec_sala", name: "Ostrowiec Świętokrzyski Sala Zabaw", share: 50, fleet: [
+          { model: "Zbijak", count: 1 }
+        ]},
+        { id: "grudziadz_sala", name: "Grudziądz Sala Zabaw", share: 50, fleet: [
+          { model: "Zbijak", count: 1 }
+        ]},
+        { id: "lazy_osrodek", name: "Łazy Ośrodek", share: 50, fleet: [
+          { model: "Cymbergaj", count: 1 }
+        ]},
+        { id: "dabki_kochanska", name: "Dąbki Kochańska", share: 50, fleet: [
+          { model: "Cymbergaj", count: 4 }, { model: "Fancy Toyland", count: 1 }, { model: "Lucky Star", count: 1 },
+          { model: "Super Shop", count: 1 }, { model: "Sky Carnival", count: 1 }, { model: "Lucky 7", count: 1 },
+          { model: "Teddy2Go", count: 1 }
+        ]},
+        { id: "warszawa_male_zamieszanie", name: "Warszawa Sala Zabaw Małe Zamieszanie", share: 50, fleet: [
+          { model: "Cymbergaj mały", count: 1 }, { model: "Bujak", count: 1 }
+        ]}
       ];
 
-      var POINTS = [
-        {
-          id: "kolobrzeg",
-          name: "Kino Kołobrzeg",
-          share: 100,
-          machines: buildFleetFromDef(KOLOBRZEG_DEFAULT_FLEET, { 1: "to_read", 2: "to_init", 3: "read_done", 4: "to_read", 5: "read_done", 6: "to_init", 7: "to_read", 8: "read_done", 10: "to_read" })
-        },
-        {
-          id: "pobierowo",
-          name: "Pobierowo",
-          share: 50,
-          machines: buildFleetFromDef(POBIEROWO_DEFAULT_FLEET, { 1: "to_read", 3: "read_done" })
-        }
-      ];
+      var POINTS = SEED_POINTS_DEF.map(function (pDef) {
+        return {
+          id: pDef.id,
+          name: pDef.name,
+          share: pDef.share,
+          machines: buildFleetFromDef(pDef.fleet, pDef.demo || null)
+        };
+      });
 
       var MACHINES = POINTS[0].machines;
 
@@ -3731,11 +3976,13 @@
         if (!sp) return "A-01";
         var maxN = 0;
         var pref = sp.prefix;
-        MACHINES.forEach(function (m) {
-          if (m.sn && m.sn.indexOf(pref) === 0) {
-            var num = parseInt(m.sn.slice(pref.length), 10);
-            if (Number.isFinite(num) && num > maxN) maxN = num;
-          }
+        POINTS.forEach(function (pt) {
+          (pt.machines || []).forEach(function (m) {
+            if (m.sn && m.sn.indexOf(pref) === 0) {
+              var num = parseInt(m.sn.slice(pref.length), 10);
+              if (Number.isFinite(num) && num > maxN) maxN = num;
+            }
+          });
         });
         var next = maxN + 1;
         return pref + (next < 10 ? "0" : "") + next;
@@ -5072,6 +5319,8 @@
         editFrameTarget: "normal", // "normal" | "sel"
         pointIdx: 0,
         pointDropdownOpen: false,
+        pointSearchQuery: "",
+        pointShareFilter: "all",
         entryYear: _todayIso.slice(0, 4),
         entryDate: _todayIso,
         machineIdx: 0,
@@ -7191,10 +7440,56 @@
         if (dp) dp.disabled = POINTS.length <= 1;
       }
 
+      function foldPlStr(str) {
+        return String(str || "")
+          .toLowerCase()
+          .replace(/[ąàáâ]/g, "a")
+          .replace(/[ćč]/g, "c")
+          .replace(/[ęèéê]/g, "e")
+          .replace(/ł/g, "l")
+          .replace(/[ńň]/g, "n")
+          .replace(/[óòô]/g, "o")
+          .replace(/[śš]/g, "s")
+          .replace(/[źżž]/g, "z");
+      }
+
       function renderInlinePointDropdown() {
         var listEl = document.getElementById("pointDropdownList");
         if (!listEl) return;
-        listEl.innerHTML = POINTS.map(function (pItem, idx) {
+
+        var c100 = 0, c50 = 0;
+        POINTS.forEach(function (pt) {
+          if (pt.share === 100) c100++;
+          else c50++;
+        });
+        var fAllEl = document.getElementById("pddFAll");
+        var f100El = document.getElementById("pddF100");
+        var f50El  = document.getElementById("pddF50");
+        if (fAllEl) fAllEl.textContent = "Wszystkie (" + POINTS.length + ")";
+        if (f100El) f100El.textContent = "Własne 100% (" + c100 + ")";
+        if (f50El)  f50El.textContent  = "50/50 (" + c50 + ")";
+
+        document.querySelectorAll("#pddShareFilterRow .pdd-fbtn").forEach(function (fb) {
+          fb.classList.toggle("is-on", fb.getAttribute("data-pddf") === (state.pointShareFilter || "all"));
+        });
+
+        var sInp = document.getElementById("pddSearchInput");
+        var sClr = document.getElementById("pddSearchClear");
+        var rawQ = state.pointSearchQuery || "";
+        if (sInp && document.activeElement !== sInp && sInp.value !== rawQ) {
+          sInp.value = rawQ;
+        }
+        if (sClr) sClr.classList.toggle("hidden", !rawQ);
+
+        var normQ = foldPlStr(rawQ.trim());
+        var shFilter = state.pointShareFilter || "all";
+        var rowsHtml = [];
+
+        POINTS.forEach(function (pItem, idx) {
+          if (shFilter === "100" && pItem.share !== 100) return;
+          if (shFilter === "50" && pItem.share === 100) return;
+          if (normQ && foldPlStr(pItem.name).indexOf(normQ) === -1) return;
+
           var isAct = idx === state.pointIdx;
           var shTxt = pItem.share === 100 ? "100%" : "50/50";
           var doneCnt = 0;
@@ -7203,19 +7498,29 @@
           });
           var totalCnt = (pItem.machines || []).length;
           var subTxt = totalCnt > 0
-            ? (doneCnt + " z " + totalCnt + " gotowe")
+            ? (totalCnt + (totalCnt === 1 ? " automat" : (totalCnt < 5 ? " automaty" : " automatów")) + " • " + doneCnt + " gotowe")
             : "brak automatów";
-          return '<button type="button" class="pdd-item' + (isAct ? " is-active" : "") + '" data-pdd-idx="' + idx + '">' +
-            '<div class="pdd-left">' +
-              '<span class="pdd-check">' + (isAct ? "✓" : "") + '</span>' +
-              '<div class="pdd-info">' +
-                '<span class="pdd-name">' + esc(pItem.name) + '</span>' +
-                '<span class="pdd-sub">' + esc(subTxt) + '</span>' +
+
+          rowsHtml.push(
+            '<button type="button" class="pdd-item' + (isAct ? " is-active" : "") + '" data-pdd-idx="' + idx + '">' +
+              '<div class="pdd-left">' +
+                '<span class="pdd-check">' + (isAct ? "✓" : "") + '</span>' +
+                '<div class="pdd-info">' +
+                  '<span class="pdd-name">' + esc(pItem.name) + '</span>' +
+                  '<span class="pdd-sub">' + esc(subTxt) + '</span>' +
+                '</div>' +
               '</div>' +
-            '</div>' +
-            '<span class="pdd-share-tag' + (pItem.share !== 100 ? " is-partner" : "") + '">' + shTxt + '</span>' +
-          '</button>';
-        }).join("");
+              '<span class="pdd-share-tag' + (pItem.share !== 100 ? " is-partner" : "") + '">' + shTxt + '</span>' +
+            '</button>'
+          );
+        });
+
+        if (!rowsHtml.length) {
+          listEl.innerHTML = '<div class="pdd-empty">Brak punktów pasujących do filtra.</div>';
+          return;
+        }
+
+        listEl.innerHTML = rowsHtml.join("");
 
         listEl.querySelectorAll(".pdd-item").forEach(function (btn) {
           btn.addEventListener("click", function (ev) {
@@ -7223,6 +7528,9 @@
             var nextIdx = Number(btn.getAttribute("data-pdd-idx"));
             playClick(205);
             state.pointDropdownOpen = false;
+            state.pointSearchQuery = "";
+            var inp = document.getElementById("pddSearchInput");
+            if (inp) inp.value = "";
             if (nextIdx !== state.pointIdx) {
               state.pointIdx = nextIdx;
               state.machineIdx = 0;
@@ -7925,6 +8233,41 @@
         playClick(195);
         state.pointDropdownOpen = !state.pointDropdownOpen;
         renderSelectScreen();
+        if (state.pointDropdownOpen) {
+          requestAnimationFrame(function () {
+            var actItem = document.querySelector("#pointDropdownList .pdd-item.is-active");
+            if (actItem && actItem.scrollIntoView) {
+              try { actItem.scrollIntoView({ block: "nearest" }); } catch (e) {}
+            }
+          });
+        }
+      });
+
+      document.getElementById("pddSearchInput").addEventListener("click", function (ev) {
+        ev.stopPropagation();
+      });
+
+      document.getElementById("pddSearchInput").addEventListener("input", function (ev) {
+        state.pointSearchQuery = ev.target.value || "";
+        renderInlinePointDropdown();
+      });
+
+      document.getElementById("pddSearchClear").addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        playClick(175);
+        state.pointSearchQuery = "";
+        var inp = document.getElementById("pddSearchInput");
+        if (inp) { inp.value = ""; inp.focus(); }
+        renderInlinePointDropdown();
+      });
+
+      document.querySelectorAll("#pddShareFilterRow .pdd-fbtn").forEach(function (fb) {
+        fb.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          playClick(185);
+          state.pointShareFilter = fb.getAttribute("data-pddf") || "all";
+          renderInlinePointDropdown();
+        });
       });
 
       document.getElementById("pddDateBtn").addEventListener("click", function (ev) {
