@@ -96,9 +96,21 @@
       --chip-done-dot: #34D399;
       --chip-done-shadow: 0 0 7px rgba(52, 211, 153, 0.68);
 
+      /* Akcent motywu całej aplikacji (automatycznie dopasowany do wybranego stylu) */
+      --theme-accent: #38BDF8;
+      --theme-accent-soft: #93C5FD;
+      --theme-accent-kicker: #7DD3FC;
+      --theme-accent-glow: rgba(56, 189, 248, 0.75);
+      --theme-accent-fade: rgba(56, 189, 248, 0);
+      --theme-accent-line: rgba(56, 189, 248, 0.35);
+      --hdr-btn-bg: linear-gradient(180deg, rgba(26, 39, 60, 0.90) 0%, rgba(14, 20, 33, 0.94) 100%);
+      --hdr-btn-bd: rgba(125, 172, 232, 0.34);
+
       /* Aktywny (kliknięty, pulsujący) kafelek */
       --sel-title-color: #ECFDF5;
       --sel-sn-color: #A7F3D0;
+      --sel-tile-drop: rgba(46, 209, 126, 0.30);
+      --sel-title-glow: rgba(52, 211, 153, 0.35);
 
       /* Kropka w przycisku Dźwięk: WŁ */
       --snd-dot-bg: #34D399;
@@ -316,7 +328,7 @@
       width: 78px;
       height: 1.8px;
       border-radius: 2px;
-      background: linear-gradient(90deg, #F3D58D 0%, #38BDF8 68%, rgba(56, 189, 248, 0) 100%);
+      background: linear-gradient(90deg, #F3D58D 0%, var(--theme-accent) 68%, var(--theme-accent-fade) 100%);
     }
 
     .svg-frame-layer {
@@ -393,8 +405,8 @@
       height: 41px;
       padding: 0;
       border-radius: 50%;
-      border: 1.2px solid rgba(125, 172, 232, 0.34);
-      background: linear-gradient(180deg, rgba(26, 39, 60, 0.90) 0%, rgba(14, 20, 33, 0.94) 100%);
+      border: 1.2px solid var(--hdr-btn-bd);
+      background: var(--hdr-btn-bg);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 12px rgba(0, 0, 0, 0.42);
       color: #E2E8F0;
       display: inline-flex;
@@ -461,17 +473,17 @@
       filter: drop-shadow(0 0 5px rgba(251, 191, 36, 0.88));
     }
 
-    /* Powiększony szklany przycisk ⚙ (41×41 px) z chłodnym błękitnym akcentem */
+    /* Powiększony szklany przycisk ⚙ (41×41 px) z akcentem aktywnego stylu */
     .hdr-icon-btn {
       position: relative;
       width: 41px;
       height: 41px;
       padding: 0;
       border-radius: 50%;
-      border: 1.2px solid rgba(147, 197, 253, 0.36);
-      background: linear-gradient(180deg, rgba(26, 39, 62, 0.90) 0%, rgba(14, 20, 34, 0.94) 100%);
+      border: 1.2px solid var(--hdr-btn-bd);
+      background: var(--hdr-btn-bg);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 12px rgba(0, 0, 0, 0.42);
-      color: #93C5FD;
+      color: var(--theme-accent-soft);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -567,7 +579,7 @@
       gap: 5px;
       font-size: 12px;
       font-weight: 600;
-      color: #93C5FD;
+      color: var(--theme-accent-soft);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
@@ -576,8 +588,8 @@
       width: 5.5px;
       height: 5.5px;
       border-radius: 50%;
-      background: #38BDF8;
-      box-shadow: 0 0 6px rgba(56, 189, 248, 0.75);
+      background: var(--theme-accent);
+      box-shadow: 0 0 6px var(--theme-accent-glow);
     }
     /* Przygaszona, dyskretna mikro-etykieta układu (100% / 50/50) przesunięta na lewo obok daty */
     .ph-meta-share {
@@ -1314,7 +1326,271 @@
     }
     .ptg-btn.is-on { background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.50); color: #A7F3D0; }
 
-    .dock-preset-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .dock-preset-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+
+    /* ===== MENEDŻER WŁASNYCH STYLÓW CAŁEJ APLIKACJI (MOJE STYLE) W STUDIU ⚙ ===== */
+    .app-themes-card {
+      padding: 11px 12px;
+      border-radius: 15px;
+      background: linear-gradient(180deg, rgba(20, 31, 50, 0.94) 0%, rgba(10, 15, 25, 0.98) 100%);
+      border: 1.25px solid rgba(56, 189, 248, 0.40);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 8px 20px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 0 0 auto;
+    }
+    .atc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .atc-head-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .atc-kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #7DD3FC;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .atc-active-badge {
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.44);
+      color: #A7F3D0;
+      font-size: 10.8px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .atc-active-badge.is-modified {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: rgba(251, 191, 36, 0.48);
+      color: #FDE68A;
+    }
+    .atc-collapse-btn {
+      height: 27px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      background: rgba(9, 13, 22, 0.90);
+      color: #CBD5E1;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .atc-collapse-btn:active { transform: scale(0.95); }
+    .atc-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .atc-body.hidden { display: none !important; }
+    .atc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 196px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 1px;
+    }
+    .atc-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .atc-select-btn {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 44px;
+      padding: 6px 10px;
+      border-radius: 11.5px;
+      border: 1px solid rgba(148, 163, 184, 0.20);
+      background: rgba(9, 13, 22, 0.92);
+      color: #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.08s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .atc-select-btn:active { transform: scale(0.985); }
+    .atc-select-btn.is-active {
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.20) 0%, rgba(15, 24, 40, 0.96) 100%);
+      border-color: rgba(56, 189, 248, 0.68);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.18);
+    }
+    .atc-sel-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .atc-swatch {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(255, 255, 255, 0.30);
+      flex: 0 0 28px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 4px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+    }
+    .atc-swatch-led {
+      width: 15px;
+      height: 3.5px;
+      border-radius: 999px;
+    }
+    .atc-txt {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5px;
+      min-width: 0;
+    }
+    .atc-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .atc-meta {
+      font-size: 10.2px;
+      font-weight: 600;
+      color: #94A3B8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .atc-state-tag {
+      flex: 0 0 auto;
+      padding: 2.5px 7px;
+      border-radius: 6.5px;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.06);
+      color: #94A3B8;
+    }
+    .atc-select-btn.is-active .atc-state-tag {
+      background: rgba(52, 211, 153, 0.20);
+      border: 1px solid rgba(52, 211, 153, 0.46);
+      color: #A7F3D0;
+    }
+    .atc-del-btn {
+      flex: 0 0 auto;
+      height: 44px;
+      min-width: 38px;
+      padding: 0 9px;
+      border-radius: 11px;
+      border: 1px solid rgba(148, 163, 184, 0.20);
+      background: rgba(15, 20, 32, 0.90);
+      color: #94A3B8;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .atc-del-btn:active { transform: scale(0.94); }
+    .atc-del-btn.is-confirm {
+      background: linear-gradient(180deg, #DC2626 0%, #991B1B 100%);
+      border-color: #FCA5A5;
+      color: #FFFFFF;
+      font-size: 11px;
+    }
+    .atc-save-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 7px;
+      align-items: center;
+      padding-top: 2px;
+    }
+    .atc-name-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 11px;
+      border-radius: 10.5px;
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      background: #070A12;
+      color: #F8FAFC;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .atc-name-input::placeholder {
+      color: #64748B;
+      font-size: 12.2px;
+      font-weight: 500;
+    }
+    .atc-name-input:focus {
+      border-color: #38BDF8;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.20);
+    }
+    .atc-save-btn {
+      height: 40px;
+      padding: 0 13px;
+      border-radius: 10.5px;
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+      color: #031B12;
+      font-size: 12.2px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30);
+    }
+    .atc-save-btn:active { transform: scale(0.96); }
+    .atc-overwrite-btn {
+      width: 100%;
+      height: 37px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.24) 0%, rgba(146, 64, 14, 0.34) 100%);
+      color: #FEF3C7;
+      font-size: 11.8px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .atc-overwrite-btn:active { transform: scale(0.98); }
+    .atc-overwrite-btn.hidden { display: none !important; }
+    .led-sync-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .dp-btn {
       height: 36px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.20); background: #090D16;
       color: #C2C6D0; font-size: 10.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0 2px;
@@ -1369,14 +1645,14 @@
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #7DD3FC;
+      color: var(--theme-accent-kicker);
       white-space: nowrap;
     }
     .step-row::after {
       content: "";
       flex: 1 1 auto;
       height: 1px;
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.35) 0%, rgba(56, 189, 248, 0) 100%);
+      background: linear-gradient(90deg, var(--theme-accent-line) 0%, var(--theme-accent-fade) 100%);
     }
 
     /* ===== IPHONOWSKIE OKNA PEŁNOEKRANOWE — ROZWIJANE OD SAMEJ GÓRY EKRANU ===== */
@@ -1559,13 +1835,13 @@
       flex: 0 0 auto;
     }
 
-    /* Wybrany (kliknięty) kafelek — żywy szmaragdowy puls z pliku zielony-puls.svg! */
+    /* Wybrany (kliknięty) kafelek — poświata dopasowana do koloru LED aktywnego stylu */
     .machine-tile.is-selected {
-      filter: drop-shadow(0 0 11px rgba(46, 209, 126, 0.30));
+      filter: drop-shadow(0 0 11px var(--sel-tile-drop));
     }
     .machine-tile.is-selected .mt-name {
       color: var(--sel-title-color);
-      text-shadow: 0 0 10px rgba(52, 211, 153, 0.35), 0 1.5px 3px rgba(0, 0, 0, 0.95);
+      text-shadow: 0 0 10px var(--sel-title-glow), 0 1.5px 3px rgba(0, 0, 0, 0.95);
     }
     .machine-tile.is-selected .mt-sn {
       color: var(--sel-sn-color);
@@ -3515,6 +3791,27 @@
 
       <!-- KOMPLETNE STUDIO SVG v4 POD ⚙ (4 ZAKŁADKI, SZEROKIE SUWAKI POD PALEC) -->
       <div class="pref-drawer hidden" id="prefDrawer">
+        <!-- MENEDŻER WŁASNYCH STYLÓW CAŁEJ APLIKACJI (ZAPISZ / WYBIERZ / NADPISZ / USUŃ) -->
+        <div class="app-themes-card" id="appThemesCard">
+          <div class="atc-head">
+            <div class="atc-head-left">
+              <span class="atc-kicker">Style aplikacji</span>
+              <span class="atc-active-badge" id="atcActiveName">Nocny Szafir (Fabr.)</span>
+            </div>
+            <button type="button" class="atc-collapse-btn" id="atcToggleCollapseBtn" aria-expanded="true">Zwiń ▴</button>
+          </div>
+
+          <div class="atc-body" id="atcBody">
+            <div class="atc-list" id="appThemesList"></div>
+
+            <div class="atc-save-bar">
+              <input type="text" class="atc-name-input" id="newThemeNameInput" placeholder="Nazwa stylu (np. Mój Czerwony, Dark 2)..." maxlength="32" autocomplete="off" autocorrect="off" spellcheck="false">
+              <button type="button" class="atc-save-btn" id="saveNewThemeBtn">+ Zapisz styl</button>
+            </div>
+            <button type="button" class="atc-overwrite-btn hidden" id="overwriteActiveThemeBtn">✓ Zapisz zmiany w aktywnym stylu</button>
+          </div>
+        </div>
+
         <div class="scaler-top-toggle-bar">
           <span class="scaler-top-toggle-lbl">Podgląd kafelków na żywo u góry</span>
           <button type="button" class="onoff-pill is-off" id="toggleLivePreviewTopBtn">UKRYTY</button>
@@ -3619,10 +3916,13 @@
             </label>
           </div>
 
-          <label class="v4-check-row">
-            <input type="checkbox" id="chkSyncGlow" checked>
-            <span>Synchronizuj poświatę i strumień z kolorem LED</span>
-          </label>
+          <div class="led-sync-bar">
+            <label class="v4-check-row" style="flex:1 1 auto;">
+              <input type="checkbox" id="chkSyncGlow" checked>
+              <span>Synchronizuj poświatę z LED</span>
+            </label>
+            <button type="button" class="lc-dimmer-all-btn" id="applyLedColorAllBtn" title="Ustaw ten kolor LED na Odczytaj, Gotowe i Zaznaczony">Kolor na świecące</button>
+          </div>
 
           <span class="studio-sec-tag">Wymiary paska i ostrość soczewki 3D</span>
           <div class="br-card">
@@ -5217,6 +5517,30 @@
           d1: { top: "#35383E", bot: "#1D2026", rgb: [204, 200, 192], txt: "#F0EEE8" },
           d2: { top: "#484134", bot: "#242019", rgb: [223, 193, 132], txt: "#F7ECD4" },
           d3: { top: "#323842", bot: "#1B2028", rgb: [176, 194, 214], txt: "#E8EFF7" }
+        },
+        {
+          id: "crimson_red",
+          name: "Czerwony Rubin (Red Mood)",
+          dots: ["#EF4444", "#F97316", "#991B1B"],
+          d1: { top: "#7A1C24", bot: "#2D0A0E", rgb: [239, 68, 68], txt: "#FEE2E2" },
+          d2: { top: "#78350F", bot: "#2E1306", rgb: [249, 115, 22], txt: "#FFEDD5" },
+          d3: { top: "#4C1D24", bot: "#1F0B0E", rgb: [225, 29, 72], txt: "#FFE4E6" }
+        },
+        {
+          id: "dark_violet",
+          name: "Dark Fiolet (OLED)",
+          dots: ["#A855F7", "#D946EF", "#6366F1"],
+          d1: { top: "#4C1D95", bot: "#190A33", rgb: [168, 85, 247], txt: "#F3E8FF" },
+          d2: { top: "#6B21A8", bot: "#240B3B", rgb: [217, 70, 239], txt: "#FAE8FF" },
+          d3: { top: "#312E81", bot: "#121030", rgb: [129, 140, 248], txt: "#E0E7FF" }
+        },
+        {
+          id: "gold_noir",
+          name: "Złoto El Dorado (Noir)",
+          dots: ["#EAB308", "#F59E0B", "#78716C"],
+          d1: { top: "#684F12", bot: "#261D07", rgb: [234, 179, 8], txt: "#FEF9C3" },
+          d2: { top: "#783F0E", bot: "#2B1605", rgb: [245, 158, 11], txt: "#FEF3C7" },
+          d3: { top: "#3F3B36", bot: "#191715", rgb: [168, 162, 158], txt: "#F5F5F4" }
         }
       ];
 
@@ -5353,6 +5677,170 @@
           });
         } catch (e) {}
         return def;
+      }
+
+      var PHOTO_CALIB_KEYS = { showBottomScaler: 1, photoDefW: 1, photoDefH: 1, photoCalib: 1 };
+
+      function extractThemeSnapshotFromVis(visObj) {
+        var copy = JSON.parse(JSON.stringify(visObj || defaultVisualConfig()));
+        Object.keys(PHOTO_CALIB_KEYS).forEach(function (k) { delete copy[k]; });
+        return copy;
+      }
+
+      function mergeThemeSnapshotIntoVis(targetVis, snap) {
+        var base = defaultVisualConfig();
+        var preserved = {
+          showBottomScaler: targetVis.showBottomScaler,
+          photoDefW: targetVis.photoDefW,
+          photoDefH: targetVis.photoDefH,
+          photoCalib: JSON.parse(JSON.stringify(targetVis.photoCalib || {}))
+        };
+        Object.keys(base).forEach(function (k) {
+          if (PHOTO_CALIB_KEYS[k]) return;
+          if (k === "lamps") {
+            targetVis.lamps = JSON.parse(JSON.stringify(base.lamps));
+            if (snap && snap.lamps) {
+              ["init", "read", "done", "sel"].forEach(function (lk) {
+                if (snap.lamps[lk]) Object.assign(targetVis.lamps[lk], JSON.parse(JSON.stringify(snap.lamps[lk])));
+              });
+            }
+          } else if (k === "frameNormal" || k === "frameSel") {
+            targetVis[k] = JSON.parse(JSON.stringify(base[k]));
+            if (snap && snap[k]) Object.assign(targetVis[k], JSON.parse(JSON.stringify(snap[k])));
+          } else if (snap && snap[k] !== undefined && typeof snap[k] === typeof base[k]) {
+            targetVis[k] = snap[k];
+          } else {
+            targetVis[k] = base[k];
+          }
+        });
+        targetVis.showBottomScaler = preserved.showBottomScaler;
+        targetVis.photoDefW = preserved.photoDefW;
+        targetVis.photoDefH = preserved.photoDefH;
+        targetVis.photoCalib = preserved.photoCalib;
+      }
+
+      function buildSeedCustomThemes() {
+        // 1. Styl przykładowy „Czerwony” (czerwone tło + czerwone podświetlenie LED + rubinowy dock)
+        var redVis = extractThemeSnapshotFromVis(defaultVisualConfig());
+        redVis.tileSource = "v4";
+        redVis.lampPos = "top";
+        redVis.lamps.init = { on: false, bri: 100, presetId: "standby_off", ledColor: "#573a3e", coreColor: "#9e7b80", glowColor: "#2b181b", syncGlow: true };
+        redVis.lamps.read = { on: true,  bri: 105, presetId: "alarm_red",   ledColor: "#ef4444", coreColor: "#fee2e2", glowColor: "#dc2626", syncGlow: true };
+        redVis.lamps.done = { on: true,  bri: 95,  presetId: "custom",      ledColor: "#be123c", coreColor: "#ffe4e6", glowColor: "#9f1239", syncGlow: true };
+        redVis.lamps.sel  = { on: true,  bri: 118, presetId: "alarm_red",   ledColor: "#ff2a4b", coreColor: "#fff1f2", glowColor: "#e11d48", syncGlow: true };
+        redVis.frameNormal = { presetId: "custom", hi: "#fca5a5", base: "#472025", sh: "#17090b" };
+        redVis.frameSel    = { presetId: "custom", hi: "#ffe4e6", base: "#dc2626", sh: "#450a0a" };
+        redVis.innerPresetId = "custom";
+        redVis.innerBezelColor = "#4f2329";
+        redVis.innerTopColor = "#1f1014";
+        redVis.innerBotColor = "#0d0608";
+        redVis.pulseMode = "dynamic";
+        redVis.pulseHz = 0.75;
+        redVis.dockPreset = "crimson_red";
+        redVis.dockGlow = 35;
+        redVis.dockPlate = 10;
+        redVis.bgPresetId = "custom";
+        redVis.bgBri = 100;
+        redVis.bgApplyAll = true;
+        redVis.bgTopColor = "#1c060a";
+        redVis.bgMidColor = "#0f0306";
+        redVis.bgBotColor = "#060203";
+        redVis.bgGlowOn = true;
+        redVis.bgGlowLeft = "#ef4444";
+        redVis.bgGlowRight = "#991b1b";
+        redVis.bgGlowBottom = "#b91c1c";
+        redVis.bgGlowTopPow = 44;
+        redVis.bgGlowTopReach = 38;
+        redVis.bgGlowSpread = 96;
+        redVis.bgGlowBotPow = 20;
+        redVis.bgTexture = "satin";
+        redVis.bgTexOpacity = 30;
+        redVis.bgVignette = 46;
+        redVis.bgTopSheen = 16;
+        redVis.bgEdgeT = 1.6;
+        redVis.bgEdgeHi = "#fecaca";
+        redVis.bgEdgeBase = "#7f1d1d";
+        redVis.bgEdgeSh = "#1c0608";
+        redVis.bgHeaderAlpha = 80;
+
+        // 2. Styl przykładowy „Dark” (czysta czerń OLED + fioletowa poświata tła i fioletowe LED)
+        var darkVis = extractThemeSnapshotFromVis(defaultVisualConfig());
+        darkVis.tileSource = "v4";
+        darkVis.lampPos = "top";
+        darkVis.lamps.init = { on: false, bri: 100, presetId: "standby_off", ledColor: "#463d5c", coreColor: "#8578a3", glowColor: "#241d33", syncGlow: true };
+        darkVis.lamps.read = { on: true,  bri: 105, presetId: "vip_purple",  ledColor: "#a855f7", coreColor: "#f3e8ff", glowColor: "#9333ea", syncGlow: true };
+        darkVis.lamps.done = { on: true,  bri: 95,  presetId: "custom",      ledColor: "#7c3aed", coreColor: "#ede9fe", glowColor: "#6d28d9", syncGlow: true };
+        darkVis.lamps.sel  = { on: true,  bri: 120, presetId: "custom",      ledColor: "#d946ef", coreColor: "#fae8ff", glowColor: "#a855f7", syncGlow: true };
+        darkVis.frameNormal = { presetId: "custom", hi: "#c4b5fd", base: "#2f2642", sh: "#0c0914" };
+        darkVis.frameSel    = { presetId: "custom", hi: "#fae8ff", base: "#9333ea", sh: "#2e1065" };
+        darkVis.innerPresetId = "obsidian";
+        darkVis.innerBezelColor = "#382c52";
+        darkVis.innerTopColor = "#130f1f";
+        darkVis.innerBotColor = "#06040b";
+        darkVis.pulseMode = "breath";
+        darkVis.pulseHz = 0.65;
+        darkVis.dockPreset = "dark_violet";
+        darkVis.dockGlow = 35;
+        darkVis.dockPlate = 5;
+        darkVis.bgPresetId = "custom";
+        darkVis.bgBri = 100;
+        darkVis.bgApplyAll = true;
+        darkVis.bgTopColor = "#030108";
+        darkVis.bgMidColor = "#000000";
+        darkVis.bgBotColor = "#000000";
+        darkVis.bgGlowOn = true;
+        darkVis.bgGlowLeft = "#9333ea";
+        darkVis.bgGlowRight = "#6d28d9";
+        darkVis.bgGlowBottom = "#7e22ce";
+        darkVis.bgGlowTopPow = 48;
+        darkVis.bgGlowTopReach = 40;
+        darkVis.bgGlowSpread = 98;
+        darkVis.bgGlowBotPow = 24;
+        darkVis.bgTexture = "smooth";
+        darkVis.bgTexOpacity = 0;
+        darkVis.bgVignette = 50;
+        darkVis.bgTopSheen = 12;
+        darkVis.bgEdgeT = 1.4;
+        darkVis.bgEdgeHi = "#e9d5ff";
+        darkVis.bgEdgeBase = "#4c1d95";
+        darkVis.bgEdgeSh = "#080312";
+        darkVis.bgHeaderAlpha = 86;
+
+        return [
+          { id: "thm_red_mood", name: "Czerwony", vis: redVis },
+          { id: "thm_dark_violet", name: "Dark", vis: darkVis }
+        ];
+      }
+
+      function loadSavedThemesList() {
+        try {
+          var raw = localStorage.getItem("lc_v4_saved_themes_v1");
+          if (!raw) {
+            var seeded = buildSeedCustomThemes();
+            try { localStorage.setItem("lc_v4_saved_themes_v1", JSON.stringify(seeded)); } catch (e2) {}
+            return seeded;
+          }
+          var arr = JSON.parse(raw);
+          if (Array.isArray(arr)) {
+            return arr.filter(function (x) { return x && typeof x.id === "string" && typeof x.name === "string" && x.vis; });
+          }
+        } catch (e) {}
+        return buildSeedCustomThemes();
+      }
+
+      function persistSavedThemesList() {
+        try {
+          localStorage.setItem("lc_v4_saved_themes_v1", JSON.stringify(state.savedThemes || []));
+          localStorage.setItem("lc_v4_active_theme_id_v1", String(state.activeThemeId || "factory_sapphire"));
+        } catch (e) {}
+      }
+
+      function loadActiveThemeId() {
+        try {
+          return localStorage.getItem("lc_v4_active_theme_id_v1") || "factory_sapphire";
+        } catch (e) {
+          return "factory_sapphire";
+        }
       }
 
       function v4f2(n) { return String(Number(n.toFixed(2))); }
@@ -5892,39 +6380,72 @@
 
         var bx = v4f2(W * 0.25), by = v4f2(H * 0.24), br = v4f2(Math.max(W, H) * 0.62);
 
+        var v = (state && state.vis) ? state.vis : null;
+        var isFactory = !v || (v.bgPresetId === "night_sapphire" && v.tileSource === "github");
+        var acc = "#38BDF8";
+        if (!isFactory && v) {
+          var selCol = (v.lamps && v.lamps.sel && v.lamps.sel.on) ? v.lamps.sel.ledColor : "#38BDF8";
+          if (v.bgGlowOn && Number(v.bgGlowTopPow) >= 8) {
+            acc = v.bgSyncLed ? selCol : mixHex(v.bgGlowLeft || selCol, (v.tileSource === "v4") ? selCol : (v.bgGlowLeft || selCol), 0.42);
+          } else if (v.tileSource === "v4") {
+            acc = selCol;
+          }
+        }
+        var bgT = (v && v.bgTopColor) ? v.bgTopColor : "#090B10";
+        var rim0 = isFactory ? "#D8E6FA" : mixHex("#E2E8F0", acc, 0.34);
+        var rim1 = isFactory ? "#89A4C7" : mixHex("#7E8A9C", acc, 0.36);
+        var rim2 = isFactory ? "#485B78" : mixHex("#3B4250", acc, 0.28);
+        var rim3 = isFactory ? "#2E3B52" : mixHex("#222733", acc, 0.24);
+        var rim4 = isFactory ? "#7592B8" : mixHex("#687488", acc, 0.34);
+
+        var ti0  = isFactory ? "#495A74" : mixHex("#3D4452", acc, 0.28);
+        var ti1  = isFactory ? "#2F3B4E" : mixHex("#252A34", acc, 0.22);
+        var ti2  = isFactory ? "#202836" : mixHex("#181C24", bgT, 0.35);
+        var ti3  = isFactory ? "#35445B" : mixHex("#2C323E", acc, 0.25);
+
+        var und2 = isFactory ? "#384963" : mixHex("#2D3340", acc, 0.26);
+        var col0 = isFactory ? "#3E506B" : mixHex("#323846", acc, 0.26);
+        var col1 = isFactory ? "#222D40" : mixHex("#1B202B", bgT, 0.35);
+        var col2 = isFactory ? "#141B28" : mixHex("#10131B", bgT, 0.45);
+
+        var plt0 = isFactory ? "#1C283D" : mixHex(mixHex("#171C28", bgT, 0.45), acc, 0.16);
+        var plt1 = isFactory ? "#141D2E" : mixHex(mixHex("#111520", bgT, 0.55), acc, 0.10);
+        var plt2 = isFactory ? "#0C121E" : mixHex("#090C13", bgT, 0.65);
+        var blm1 = isFactory ? "#1E3A5F" : mixHex("#141824", acc, 0.42);
+
         return '<defs>' +
           '<linearGradient id="' + uid + '-rim" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="' + W + '" y2="' + H + '">' +
-            '<stop offset="0%" stop-color="#D8E6FA"/>' +
-            '<stop offset="22%" stop-color="#89A4C7"/>' +
-            '<stop offset="55%" stop-color="#485B78"/>' +
-            '<stop offset="85%" stop-color="#2E3B52"/>' +
-            '<stop offset="100%" stop-color="#7592B8"/>' +
+            '<stop offset="0%" stop-color="' + rim0 + '"/>' +
+            '<stop offset="22%" stop-color="' + rim1 + '"/>' +
+            '<stop offset="55%" stop-color="' + rim2 + '"/>' +
+            '<stop offset="85%" stop-color="' + rim3 + '"/>' +
+            '<stop offset="100%" stop-color="' + rim4 + '"/>' +
           '</linearGradient>' +
           '<linearGradient id="' + uid + '-ti" gradientUnits="userSpaceOnUse" x1="' + v4f2(W * 0.4) + '" y1="0" x2="' + v4f2(W * 0.6) + '" y2="' + H + '">' +
-            '<stop offset="0%" stop-color="#495A74"/>' +
-            '<stop offset="26%" stop-color="#2F3B4E"/>' +
-            '<stop offset="64%" stop-color="#202836"/>' +
-            '<stop offset="100%" stop-color="#35445B"/>' +
+            '<stop offset="0%" stop-color="' + ti0 + '"/>' +
+            '<stop offset="26%" stop-color="' + ti1 + '"/>' +
+            '<stop offset="64%" stop-color="' + ti2 + '"/>' +
+            '<stop offset="100%" stop-color="' + ti3 + '"/>' +
           '</linearGradient>' +
           '<linearGradient id="' + uid + '-und" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="' + H + '">' +
             '<stop offset="0%" stop-color="#0B101A"/>' +
-            '<stop offset="78%" stop-color="#121A29"/>' +
-            '<stop offset="100%" stop-color="#384963"/>' +
+            '<stop offset="78%" stop-color="' + col2 + '"/>' +
+            '<stop offset="100%" stop-color="' + und2 + '"/>' +
           '</linearGradient>' +
           '<linearGradient id="' + uid + '-col" gradientUnits="userSpaceOnUse" x1="16" y1="6" x2="' + v4f2(W - 16) + '" y2="' + v4f2(H - 6) + '">' +
-            '<stop offset="0%" stop-color="#3E506B"/>' +
-            '<stop offset="38%" stop-color="#222D40"/>' +
-            '<stop offset="100%" stop-color="#141B28"/>' +
+            '<stop offset="0%" stop-color="' + col0 + '"/>' +
+            '<stop offset="38%" stop-color="' + col1 + '"/>' +
+            '<stop offset="100%" stop-color="' + col2 + '"/>' +
           '</linearGradient>' +
           '<linearGradient id="' + uid + '-plt" gradientUnits="userSpaceOnUse" x1="16" y1="6" x2="' + v4f2(W - 16) + '" y2="' + v4f2(H - 6) + '">' +
-            '<stop offset="0%" stop-color="#1C283D"/>' +
-            '<stop offset="45%" stop-color="#141D2E"/>' +
-            '<stop offset="100%" stop-color="#0C121E"/>' +
+            '<stop offset="0%" stop-color="' + plt0 + '"/>' +
+            '<stop offset="45%" stop-color="' + plt1 + '"/>' +
+            '<stop offset="100%" stop-color="' + plt2 + '"/>' +
           '</linearGradient>' +
           '<radialGradient id="' + uid + '-blm" gradientUnits="userSpaceOnUse" cx="' + bx + '" cy="' + by + '" r="' + br + '" gradientTransform="translate(' + bx + ' ' + by + ') scale(1.25 0.72) translate(-' + bx + ' -' + by + ')">' +
-            '<stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16"/>' +
-            '<stop offset="55%" stop-color="#1E3A5F" stop-opacity="0.08"/>' +
-            '<stop offset="100%" stop-color="#0C121E" stop-opacity="0"/>' +
+            '<stop offset="0%" stop-color="' + acc + '" stop-opacity="0.18"/>' +
+            '<stop offset="55%" stop-color="' + blm1 + '" stop-opacity="0.09"/>' +
+            '<stop offset="100%" stop-color="' + plt2 + '" stop-opacity="0"/>' +
           '</radialGradient>' +
           '<clipPath id="' + uid + '-cp"><path d="' + plateD + '"/></clipPath>' +
         '</defs>' +
@@ -6538,7 +7059,47 @@
 
         refreshAppBgPerimeterSvgs();
 
-        // 1. Chłodna tytanowo-szafirowa ramka 3D karty Kino Kołobrzeg
+        // 0b. Harmonizacja akcentów motywu (linia pod logo, data, górne ikony, poświata wybranego kafelka)
+        var isFactoryTheme = (v.bgPresetId === "night_sapphire" && v.tileSource === "github");
+        var selLamp = (v.lamps && v.lamps.sel) ? v.lamps.sel : { on: true, ledColor: "#34D399" };
+        var selLedHex = (v.tileSource === "github")
+          ? "#34D399"
+          : (selLamp.on ? (selLamp.ledColor || "#34D399") : "#94A3B8");
+
+        rs.setProperty("--sel-title-color", v.tileSource === "github" ? "#ECFDF5" : mixHex(selLedHex, "#FFFFFF", 0.86));
+        rs.setProperty("--sel-sn-color", v.tileSource === "github" ? "#A7F3D0" : mixHex(selLedHex, "#FFFFFF", 0.56));
+        rs.setProperty("--sel-tile-drop", v.tileSource === "github" ? "rgba(46, 209, 126, 0.30)" : rgbaHex(selLedHex, 0.34));
+        rs.setProperty("--sel-title-glow", v.tileSource === "github" ? "rgba(52, 211, 153, 0.35)" : rgbaHex(selLedHex, 0.38));
+
+        if (isFactoryTheme) {
+          rs.setProperty("--theme-accent", "#38BDF8");
+          rs.setProperty("--theme-accent-soft", "#93C5FD");
+          rs.setProperty("--theme-accent-kicker", "#7DD3FC");
+          rs.setProperty("--theme-accent-glow", "rgba(56, 189, 248, 0.75)");
+          rs.setProperty("--theme-accent-fade", "rgba(56, 189, 248, 0)");
+          rs.setProperty("--theme-accent-line", "rgba(56, 189, 248, 0.35)");
+          rs.setProperty("--hdr-btn-bg", "linear-gradient(180deg, rgba(26, 39, 60, 0.90) 0%, rgba(14, 20, 33, 0.94) 100%)");
+          rs.setProperty("--hdr-btn-bd", "rgba(125, 172, 232, 0.34)");
+        } else {
+          var thAcc = "#38BDF8";
+          if (v.bgGlowOn && Number(v.bgGlowTopPow) >= 8) {
+            thAcc = v.bgSyncLed ? selLedHex : mixHex(v.bgGlowLeft || selLedHex, v.tileSource === "v4" ? selLedHex : (v.bgGlowLeft || selLedHex), 0.42);
+          } else if (v.tileSource === "v4") {
+            thAcc = selLedHex;
+          }
+          var btnTop = mixHex(mixHex("#1A2232", bgRes.effTop, 0.50), thAcc, 0.18);
+          var btnBot = mixHex("#0D121C", bgRes.effBot, 0.55);
+          rs.setProperty("--theme-accent", thAcc);
+          rs.setProperty("--theme-accent-soft", mixHex(thAcc, "#FFFFFF", 0.44));
+          rs.setProperty("--theme-accent-kicker", mixHex(thAcc, "#FFFFFF", 0.34));
+          rs.setProperty("--theme-accent-glow", rgbaHex(thAcc, 0.76));
+          rs.setProperty("--theme-accent-fade", rgbaHex(thAcc, 0));
+          rs.setProperty("--theme-accent-line", rgbaHex(thAcc, 0.38));
+          rs.setProperty("--hdr-btn-bg", "linear-gradient(180deg, " + rgbaHex(btnTop, 0.92) + " 0%, " + rgbaHex(btnBot, 0.95) + " 100%)");
+          rs.setProperty("--hdr-btn-bd", rgbaHex(mixHex(thAcc, "#CBD5E1", 0.40), 0.38));
+        }
+
+        // 1. Ramka 3D karty Kino Kołobrzeg
         refreshAllUpperModel30Frames();
 
         // 2. Kropki 3 statusów u góry
@@ -6587,6 +7148,7 @@
         syncBottomPhotoScalerUi();
 
         refreshTileFramesOnly();
+        if (typeof renderAppThemesManager === "function") renderAppThemesManager();
         try { localStorage.setItem("lc_v4_studio_v5", JSON.stringify(v)); } catch (e) {}
       }
 
@@ -6738,6 +7300,10 @@
         machineIdx: 0,
         statusFilter: null,
         bnLayout: "top",
+        savedThemes: loadSavedThemesList(),
+        activeThemeId: loadActiveThemeId(),
+        themesCardCollapsed: false,
+        pendingDeleteThemeId: null,
         prefsOpen: false,
         prefsLivePreview: false,
         bgPreviewManuallyClosed: false,
@@ -7694,6 +8260,10 @@
               cur.coreColor = p.core;
               cur.glowColor = p.glow;
               cur.on = !p.off;
+              if (state.vis.tileSource === "github") {
+                state.vis.tileSource = "v4";
+                showToast("Kafelki → Generator v4 (" + p.name + ")");
+              }
               applyVisualStudio();
               syncV4DrawerControls();
             });
@@ -7753,6 +8323,7 @@
               playClick(195);
               var tgt = state.editFrameTarget === "sel" ? state.vis.frameSel : state.vis.frameNormal;
               tgt.presetId = m.id; tgt.hi = m.hi; tgt.base = m.base; tgt.sh = m.sh;
+              if (state.vis.tileSource === "github") state.vis.tileSource = "v4";
               applyVisualStudio();
               syncV4DrawerControls();
             });
@@ -9847,6 +10418,7 @@
         if (prop === "ledColor" && cfg.syncGlow) cfg.glowColor = val;
         cfg.presetId = "custom";
         cfg.on = true;
+        if (state.vis.tileSource === "github") state.vis.tileSource = "v4";
         applyVisualStudio();
         syncV4DrawerControls();
       }
@@ -9916,6 +10488,7 @@
         var tgt = state.editFrameTarget === "sel" ? state.vis.frameSel : state.vis.frameNormal;
         tgt[prop] = val;
         tgt.presetId = "custom";
+        if (state.vis.tileSource === "github") state.vis.tileSource = "v4";
         applyVisualStudio();
         syncV4DrawerControls();
       }
@@ -10069,9 +10642,7 @@
       document.getElementById("copyBgCssBtn").addEventListener("click", function () {
         playClick(210);
         var res = computeAppBackgroundCssString(state.vis);
-        var cssTxt = "/* Lucky Cash — CSS tylnego tła aplikacji */
-background: " + res.fullCss + ";
-background-color: " + res.effBot + ";";
+        var cssTxt = "/* Lucky Cash — CSS tylnego tła aplikacji */\nbackground: " + res.fullCss + ";\nbackground-color: " + res.effBot + ";";
         copyTextSafe(cssTxt, "✓ Skopiowano gotowy kod CSS tylnego tła");
       });
 
@@ -10248,12 +10819,219 @@ background-color: " + res.effBot + ";";
         applyVisualStudio();
       });
 
+      /* ===== OBSŁUGA MENEDŻERA WŁASNYCH STYLÓW CAŁEJ APLIKACJI (MOJE STYLE) ===== */
+      function getAllThemesCatalog() {
+        var factorySnap = extractThemeSnapshotFromVis(defaultVisualConfig());
+        var list = [{
+          id: "factory_sapphire",
+          name: "Nocny Szafir (Fabr.)",
+          locked: true,
+          vis: factorySnap
+        }];
+        (state.savedThemes || []).forEach(function (t) {
+          list.push({ id: t.id, name: t.name, locked: false, vis: t.vis });
+        });
+        return list;
+      }
+
+      function isVisDifferentFromTheme(thm) {
+        if (!thm || !thm.vis) return true;
+        try {
+          var curSnap = extractThemeSnapshotFromVis(state.vis);
+          return JSON.stringify(curSnap) !== JSON.stringify(thm.vis);
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function describeThemeShort(tv, locked) {
+        if (locked) return "Fabryczny • Szafir + Model 30";
+        var srcTxt = tv.tileSource === "github" ? "Model 30" : "Własne LED";
+        var glowTxt = tv.bgGlowOn ? "Tło z łuną" : "Czyste tło";
+        return glowTxt + " • " + srcTxt;
+      }
+
+      function renderAppThemesManager() {
+        var listEl = document.getElementById("appThemesList");
+        var badgeEl = document.getElementById("atcActiveName");
+        var bodyEl = document.getElementById("atcBody");
+        var colBtn = document.getElementById("atcToggleCollapseBtn");
+        var ovBtn = document.getElementById("overwriteActiveThemeBtn");
+        if (!listEl) return;
+
+        if (bodyEl) bodyEl.classList.toggle("hidden", Boolean(state.themesCardCollapsed));
+        if (colBtn) {
+          colBtn.textContent = state.themesCardCollapsed ? "Rozwiń ▾" : "Zwiń ▴";
+          colBtn.setAttribute("aria-expanded", state.themesCardCollapsed ? "false" : "true");
+        }
+
+        var catalog = getAllThemesCatalog();
+        var activeObj = catalog.find(function (x) { return x.id === state.activeThemeId; }) || null;
+        var modified = activeObj ? isVisDifferentFromTheme(activeObj) : true;
+
+        if (badgeEl) {
+          if (activeObj) {
+            badgeEl.textContent = activeObj.name + (modified ? " • zmieniono" : "");
+            badgeEl.classList.toggle("is-modified", modified);
+          } else {
+            badgeEl.textContent = "Własny (niezapisany)";
+            badgeEl.classList.add("is-modified");
+          }
+        }
+
+        if (ovBtn) {
+          if (activeObj && !activeObj.locked && modified) {
+            ovBtn.classList.remove("hidden");
+            ovBtn.textContent = "✓ Zapisz zmiany w stylu „" + activeObj.name + "”";
+          } else {
+            ovBtn.classList.add("hidden");
+          }
+        }
+
+        listEl.innerHTML = catalog.map(function (thm) {
+          var tv = thm.vis || {};
+          var isAct = thm.id === state.activeThemeId;
+          var topC = tv.bgTopColor || "#090b10";
+          var botC = tv.bgBotColor || "#070b13";
+          var glowC = (tv.bgGlowOn && Number(tv.bgGlowTopPow) > 0) ? rgbaHex(tv.bgGlowLeft || "#2a6ee2", 0.55) : "transparent";
+          var ledC = (tv.tileSource === "github")
+            ? "#34D399"
+            : ((tv.lamps && tv.lamps.sel && tv.lamps.sel.on) ? tv.lamps.sel.ledColor : "#64748B");
+          var rimC = (tv.tileSource === "github")
+            ? "rgba(147, 197, 253, 0.45)"
+            : rgbaHex((tv.frameSel && tv.frameSel.base) || ledC, 0.72);
+          var swatchStyle = "background:radial-gradient(90% 65% at 25% 0%," + glowC + " 0%,transparent 75%),linear-gradient(180deg," + topC + " 0%," + botC + " 100%);border-color:" + rimC + ";";
+          var ledStyle = "background:" + ledC + ";box-shadow:0 0 6px " + ledC + ";";
+          var stateTxt = isAct ? (modified ? "Zmieniono" : "✓ Aktywny") : "Wybierz";
+          var isConfirmDel = state.pendingDeleteThemeId === thm.id;
+
+          return '<div class="atc-item">' +
+            '<button type="button" class="atc-select-btn' + (isAct ? " is-active" : "") + '" data-select-thm="' + esc(thm.id) + '">' +
+              '<span class="atc-sel-left">' +
+                '<span class="atc-swatch" style="' + swatchStyle + '"><span class="atc-swatch-led" style="' + ledStyle + '"></span></span>' +
+                '<span class="atc-txt">' +
+                  '<span class="atc-name">' + esc(thm.name) + '</span>' +
+                  '<span class="atc-meta">' + esc(describeThemeShort(tv, thm.locked)) + '</span>' +
+                '</span>' +
+              '</span>' +
+              '<span class="atc-state-tag">' + stateTxt + '</span>' +
+            '</button>' +
+            (thm.locked ? '' : '<button type="button" class="atc-del-btn' + (isConfirmDel ? " is-confirm" : "") + '" data-del-thm="' + esc(thm.id) + '" aria-label="Usuń styl">' + (isConfirmDel ? "Usuń?" : "✕") + '</button>') +
+          '</div>';
+        }).join("");
+
+        listEl.querySelectorAll("[data-select-thm]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = btn.getAttribute("data-select-thm");
+            var target = getAllThemesCatalog().find(function (x) { return x.id === id; });
+            if (!target) return;
+            playClick(205);
+            state.pendingDeleteThemeId = null;
+            state.activeThemeId = target.id;
+            mergeThemeSnapshotIntoVis(state.vis, target.vis);
+            if (state.vis.tileSource === "github") preloadGithubSvgs();
+            persistSavedThemesList();
+            applyVisualStudio();
+            renderSelectScreen();
+            showToast("✓ Włączono styl: " + target.name);
+          });
+        });
+
+        listEl.querySelectorAll("[data-del-thm]").forEach(function (dbtn) {
+          dbtn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            var id = dbtn.getAttribute("data-del-thm");
+            if (state.pendingDeleteThemeId !== id) {
+              playClick(150);
+              state.pendingDeleteThemeId = id;
+              renderAppThemesManager();
+              return;
+            }
+            var idx = (state.savedThemes || []).findIndex(function (x) { return x.id === id; });
+            if (idx === -1) return;
+            var removed = state.savedThemes.splice(idx, 1)[0];
+            state.pendingDeleteThemeId = null;
+            if (state.activeThemeId === id) {
+              state.activeThemeId = "custom_unsaved";
+            }
+            playClick(165);
+            persistSavedThemesList();
+            renderAppThemesManager();
+            showToast("Usunięto styl: " + removed.name);
+          });
+        });
+      }
+
+      document.getElementById("atcToggleCollapseBtn").addEventListener("click", function () {
+        playClick(175);
+        state.themesCardCollapsed = !state.themesCardCollapsed;
+        renderAppThemesManager();
+      });
+
+      document.getElementById("saveNewThemeBtn").addEventListener("click", function () {
+        var inp = document.getElementById("newThemeNameInput");
+        var rawName = (inp && inp.value ? inp.value : "").trim();
+        if (!rawName) {
+          var nextNr = (state.savedThemes ? state.savedThemes.length : 0) + 1;
+          rawName = "Mój styl " + nextNr;
+        }
+        var newId = "thm_" + Date.now() + "_" + Math.floor(Math.random() * 999);
+        var snap = extractThemeSnapshotFromVis(state.vis);
+        state.savedThemes.push({ id: newId, name: rawName, vis: snap });
+        state.activeThemeId = newId;
+        state.pendingDeleteThemeId = null;
+        if (inp) { inp.value = ""; inp.blur(); }
+        playClick(220);
+        persistSavedThemesList();
+        renderAppThemesManager();
+        showToast("✓ Zapisano nowy styl: " + rawName);
+      });
+
+      document.getElementById("newThemeNameInput").addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          document.getElementById("saveNewThemeBtn").click();
+        }
+      });
+
+      document.getElementById("overwriteActiveThemeBtn").addEventListener("click", function () {
+        var cur = (state.savedThemes || []).find(function (x) { return x.id === state.activeThemeId; });
+        if (!cur) return;
+        cur.vis = extractThemeSnapshotFromVis(state.vis);
+        state.pendingDeleteThemeId = null;
+        playClick(215);
+        persistSavedThemesList();
+        renderAppThemesManager();
+        showToast("✓ Zaktualizowano styl: " + cur.name);
+      });
+
+      document.getElementById("applyLedColorAllBtn").addEventListener("click", function () {
+        playClick(205);
+        var src = state.vis.lamps[state.editLampKey] || state.vis.lamps.read;
+        ["read", "done", "sel"].forEach(function (k) {
+          var t = state.vis.lamps[k];
+          if (!t) return;
+          t.on = true;
+          t.presetId = src.presetId || "custom";
+          t.ledColor = src.ledColor;
+          t.coreColor = src.coreColor;
+          t.glowColor = src.syncGlow ? src.ledColor : src.glowColor;
+          t.syncGlow = src.syncGlow;
+        });
+        if (state.vis.tileSource === "github") state.vis.tileSource = "v4";
+        applyVisualStudio();
+        syncV4DrawerControls();
+        showToast("✓ Kolor LED nałożony na Odczytaj, Gotowe i Zaznaczony");
+      });
+
       document.getElementById("resetVisualBtn").addEventListener("click", function () {
         playClick(170);
-        state.vis = defaultVisualConfig();
+        state.activeThemeId = "factory_sapphire";
+        mergeThemeSnapshotIntoVis(state.vis, extractThemeSnapshotFromVis(defaultVisualConfig()));
+        persistSavedThemesList();
         applyVisualStudio();
         renderSelectScreen();
-        showToast("Przywrócono fabryczne studio v4");
+        showToast("Przywrócono fabryczny styl (Twoje zapisane style zostały na liście)");
       });
 
       function copyTextSafe(txt, okMsg) {
@@ -10274,7 +11052,12 @@ background-color: " + res.effBot + ";";
 
       document.getElementById("copyVisualBtn").addEventListener("click", function () {
         playClick(210);
-        copyTextSafe("Lucky Cash v4 — JSON ustawień:\n" + JSON.stringify(state.vis, null, 2), "✓ Skopiowano parametry studia v4");
+        var exportBundle = {
+          activeThemeId: state.activeThemeId,
+          vis: state.vis,
+          savedThemes: state.savedThemes
+        };
+        copyTextSafe("Lucky Cash v4 — JSON ustawień i zapisanych stylów:\n" + JSON.stringify(exportBundle, null, 2), "✓ Skopiowano parametry i zapisane style");
       });
 
       document.getElementById("copyTileSvgBtn").addEventListener("click", function () {
