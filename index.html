@@ -222,12 +222,28 @@
 
     .select-header {
       flex: 0 0 auto;
-      padding: calc(env(safe-area-inset-top, 0px) + 10px) 15px 8px;
-      background: transparent;
-      z-index: 25;
+      padding: calc(env(safe-area-inset-top, 0px) + 10px) 15px 9px;
+      background: rgba(9, 11, 16, 0.76);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(125, 172, 232, 0.06);
+      z-index: 28;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .select-header.is-scrolled {
+      background: rgba(9, 12, 20, 0.92);
+      border-bottom-color: rgba(125, 172, 232, 0.22);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.54);
+    }
+
+    /* Karta punktu Kino Kołobrzeg, przyciski Edytuj/+Automat i 3 filtry — przewijane razem z listą */
+    .select-top-controls {
       display: flex;
       flex-direction: column;
       gap: 9px;
+      margin-bottom: 13px;
     }
 
     .brand-row {
@@ -632,10 +648,8 @@
     }
     .pref-drawer.hidden { display: none; }
 
-    .screen--select.is-prefs-open .select-header { order: 1; padding-bottom: 4px; }
-    .screen--select.is-prefs-open .point-hero-btn,
-    .screen--select.is-prefs-open .top-action-row,
-    .screen--select.is-prefs-open .status-strip { display: none; }
+    .screen--select.is-prefs-open .select-header { order: 1; padding-bottom: 6px; }
+    .screen--select.is-prefs-open .select-top-controls { display: none; }
     .screen--select.is-prefs-open .select-scroll {
       order: 2; flex: 0 0 33dvh; min-height: 194px; max-height: 246px;
       padding: 6px 15px 8px; border-bottom: 1.5px solid rgba(56, 189, 248, 0.32); background: #060910;
@@ -643,6 +657,7 @@
     .screen--select.is-prefs-open .select-scroll .step-row,
     .screen--select.is-prefs-open .select-scroll .sel-media-wrap,
     .screen--select.is-prefs-open .select-scroll .pwa-hint { display: none; }
+    .screen--select.is-prefs-open.is-tab-layout .select-scroll .sel-media-wrap { display: block; }
     .screen--select.is-prefs-open .pref-drawer {
       order: 3; flex: 1 1 auto; max-height: none; margin: 0; border-radius: 0;
       border-left: none; border-right: none; border-bottom: none;
@@ -762,7 +777,7 @@
       flex: 1 1 auto;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 6px 15px 22px;
+      padding: 8px 15px 24px;
     }
 
     .step-row {
@@ -965,14 +980,14 @@
       color: var(--sel-sn-color);
     }
 
-    /* ===== DUŻE ZDJĘCIE WYBRANEGO AUTOMATU W POJEDYNCZEJ RAMCE NA NEUTRALNYM TLE ===== */
+    /* ===== PROPORCJONALNE ZDJĘCIE WYBRANEGO AUTOMATU W POJEDYNCZEJ RAMCE NA NEUTRALNYM TLE ===== */
     .sel-media-wrap {
       position: relative;
-      width: min(100%, 358px);
+      width: min(79%, var(--photo-size, 284px));
       aspect-ratio: 1 / 1;
-      margin: 4px auto 14px;
+      margin: 6px auto 16px;
       flex: 0 0 auto;
-      filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.74));
+      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.74));
     }
     .sel-media-viewport {
       position: absolute;
@@ -992,6 +1007,13 @@
       transform-origin: 50% 50%;
       display: block;
       pointer-events: none;
+    }
+    .sel-media-viewport img.is-contained-fit {
+      left: 3.5%;
+      top: 3.5%;
+      width: 93%;
+      height: 93%;
+      object-fit: contain;
     }
     .sel-media-frame {
       position: absolute;
@@ -2219,8 +2241,8 @@
          EKRAN 1: 100% UKŁAD I PODWÓJNE ZŁOTE RAMKI Z IMG_2725
          =================================================================== -->
     <section class="screen screen--select" id="screenSelect">
-      <header class="select-header">
-        <!-- Wiersz 1: Złoty tytuł LUCKY CASH + lekkie szafirowe szkło [● Dźwięk: WŁ] + [⚙] -->
+      <header class="select-header" id="selectHeader">
+        <!-- Przypięty na stałe wyłącznie wąski pasek: LUCKY CASH + [● Dźwięk: WŁ] + [⚙] -->
         <div class="brand-row">
           <div class="brand-lockup">
             <h1 class="brand-title">Lucky Cash</h1>
@@ -2238,67 +2260,6 @@
               </svg>
             </button>
           </div>
-        </div>
-
-        <!-- Wiersz 2: Karta punktu Kino Kołobrzeg — Chłodny Tytan 3D + 3-kolorowy pasek postępu -->
-        <button type="button" class="point-hero-btn" id="pointSelectorBtn" aria-label="Wybierz punkt i datę">
-          <svg class="svg-frame-layer" id="venueFrameSvg" viewBox="0 0 360 98" overflow="visible" aria-hidden="true"></svg>
-          <div class="ph-top-row">
-            <div class="ph-left">
-              <span class="ph-name" id="heroPointName">Kino Kołobrzeg</span>
-              <span class="ph-date" id="heroEntryDate">13 gru 2026</span>
-            </div>
-            <div class="ph-right">
-              <span class="ph-share-pill">
-                <span class="ph-share-txt" id="heroPointShare">100%</span>
-              </span>
-            </div>
-          </div>
-          <div class="ph-progress-wrap">
-            <div class="ph-progress-track" aria-hidden="true">
-              <span class="ph-seg-done" id="heroSegDone" style="width:16%"></span>
-              <span class="ph-seg-read" id="heroSegRead" style="width:26%"></span>
-              <span class="ph-seg-init" id="heroSegInit" style="width:58%"></span>
-            </div>
-            <span class="ph-progress-lbl" id="heroProgressLbl">3 / 19 odczyt.</span>
-          </div>
-        </button>
-
-        <!-- Wiersz 3: Przyciski Edytuj (błękit) | + Automat (szmaragd) w lekkim szkle -->
-        <div class="top-action-row">
-          <button type="button" class="metal-btn" id="openEditMachineBtn">
-            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"></path>
-              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-            </svg>
-            <span>Edytuj</span>
-          </button>
-          <button type="button" class="metal-btn metal-btn--add" id="openAddMachineBtn">
-            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
-            <span>Automat</span>
-          </button>
-        </div>
-
-        <!-- Wiersz 4: 3 kolorowe kapsułki filtrów z licznikami -->
-        <div class="status-strip" id="statusStrip">
-          <button type="button" class="st-chip" data-filter="to_init">
-            <span class="st-bar st-bar--to_init"></span>
-            <span class="st-chip-lbl">Spisanie</span>
-            <span class="st-cnt" id="cntInit">11</span>
-          </button>
-          <button type="button" class="st-chip" data-filter="to_read">
-            <span class="st-bar st-bar--to_read"></span>
-            <span class="st-chip-lbl">Odczyt</span>
-            <span class="st-cnt" id="cntRead">5</span>
-          </button>
-          <button type="button" class="st-chip" data-filter="read_done">
-            <span class="st-bar st-bar--read_done"></span>
-            <span class="st-chip-lbl">Gotowe</span>
-            <span class="st-cnt" id="cntDone">3</span>
-          </button>
         </div>
       </header>
 
@@ -2616,6 +2577,10 @@
         <!-- ZAKŁADKA 4: DÓŁ / DŹWIĘK / UKŁAD / EKSPORT SVG I PARAMETRÓW -->
         <div class="drawer-pane hidden" id="paneLayout">
           <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Wielkość zdjęcia na dole</span><span class="br-val" id="valPhotoSize">284 px</span></div>
+            <input type="range" class="br-slider" id="slPhotoSize" min="190" max="358" step="4" value="284">
+          </div>
+          <div class="br-card">
             <div class="br-head"><span class="br-lbl">Dolna tacka (szkło → tytan)</span><span class="br-val" id="valDockPlate">15%</span></div>
             <input type="range" class="br-slider" id="slDockPlate" min="0" max="100" step="5" value="15">
           </div>
@@ -2656,7 +2621,68 @@
         </div>
       </div>
 
-      <div class="select-scroll">
+      <div class="select-scroll" id="selectScroll">
+        <!-- Górne panele (Kino Kołobrzeg, Edytuj/+Automat, 3 filtry) — płynnie przewijane razem z listą -->
+        <div class="select-top-controls">
+          <button type="button" class="point-hero-btn" id="pointSelectorBtn" aria-label="Wybierz punkt i datę">
+            <svg class="svg-frame-layer" id="venueFrameSvg" viewBox="0 0 360 98" overflow="visible" aria-hidden="true"></svg>
+            <div class="ph-top-row">
+              <div class="ph-left">
+                <span class="ph-name" id="heroPointName">Kino Kołobrzeg</span>
+                <span class="ph-date" id="heroEntryDate">13 gru 2026</span>
+              </div>
+              <div class="ph-right">
+                <span class="ph-share-pill">
+                  <span class="ph-share-txt" id="heroPointShare">100%</span>
+                </span>
+              </div>
+            </div>
+            <div class="ph-progress-wrap">
+              <div class="ph-progress-track" aria-hidden="true">
+                <span class="ph-seg-done" id="heroSegDone" style="width:16%"></span>
+                <span class="ph-seg-read" id="heroSegRead" style="width:26%"></span>
+                <span class="ph-seg-init" id="heroSegInit" style="width:58%"></span>
+              </div>
+              <span class="ph-progress-lbl" id="heroProgressLbl">3 / 19 odczyt.</span>
+            </div>
+          </button>
+
+          <div class="top-action-row">
+            <button type="button" class="metal-btn" id="openEditMachineBtn">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+              <span>Edytuj</span>
+            </button>
+            <button type="button" class="metal-btn metal-btn--add" id="openAddMachineBtn">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>Automat</span>
+            </button>
+          </div>
+
+          <div class="status-strip" id="statusStrip">
+            <button type="button" class="st-chip" data-filter="to_init">
+              <span class="st-bar st-bar--to_init"></span>
+              <span class="st-chip-lbl">Spisanie</span>
+              <span class="st-cnt" id="cntInit">11</span>
+            </button>
+            <button type="button" class="st-chip" data-filter="to_read">
+              <span class="st-bar st-bar--to_read"></span>
+              <span class="st-chip-lbl">Odczyt</span>
+              <span class="st-cnt" id="cntRead">5</span>
+            </button>
+            <button type="button" class="st-chip" data-filter="read_done">
+              <span class="st-bar st-bar--read_done"></span>
+              <span class="st-chip-lbl">Gotowe</span>
+              <span class="st-cnt" id="cntDone">3</span>
+            </button>
+          </div>
+        </div>
+
         <div class="step-row">
           <span class="step-kicker" id="gridKicker">KINO KOŁOBRZEG • 19 AUTOMATÓW</span>
         </div>
@@ -3275,7 +3301,8 @@
           dockPreset: "classic",
           dockGlow: 20,
           dockPlate: 12,
-          soundGlow: 25
+          soundGlow: 25,
+          photoSize: 284
         };
       }
 
@@ -4297,6 +4324,9 @@
           }
         });
 
+        var pSz = Math.max(180, Math.min(360, Number(v.photoSize) || 284));
+        rs.setProperty("--photo-size", pSz + "px");
+
         refreshTileFramesOnly();
         try { localStorage.setItem("lc_v4_studio_v5", JSON.stringify(v)); } catch (e) {}
       }
@@ -4667,7 +4697,7 @@
           '</div>';
       }
 
-      /* ===== DUŻE ZDJĘCIE WYBRANEGO AUTOMATU W POJEDYNCZEJ RAMCE NA DOLE EKRANU 1 ===== */
+      /* ===== PROPORCJONALNE ZDJĘCIE WYBRANEGO AUTOMATU W POJEDYNCZEJ RAMCE NA DOLE EKRANU 1 ===== */
       function updateSelectedMachinePhoto(m) {
         var wrap = document.getElementById("selMediaWrap");
         var img = document.getElementById("selMediaImg");
@@ -4695,6 +4725,9 @@
         img.onload = function () {
           var key = list[idx];
           var f = MACHINE_PNG_FIT[key];
+          var nonSquare = img.naturalWidth > 0 && img.naturalHeight > 0 &&
+            Math.abs((img.naturalWidth / img.naturalHeight) - 1) > 0.04;
+          img.classList.toggle("is-contained-fit", !f && nonSquare);
           img.style.transform = f ? ("translate(" + f[1] + "%, " + f[2] + "%) scale(" + f[0] + ")") : "";
           wrap.classList.remove("hidden");
         };
@@ -4867,6 +4900,8 @@
         setIn("pickInBot", v.innerBotColor); setTx("hexInBot", v.innerBotColor.toUpperCase());
 
         // Zakładka 4: Dół / Układ
+        var pSzVal = Math.max(180, Math.min(360, Number(v.photoSize) || 284));
+        setIn("slPhotoSize", String(pSzVal)); setTx("valPhotoSize", pSzVal + " px");
         setIn("slDockPlate", String(v.dockPlate)); setTx("valDockPlate", v.dockPlate + "%");
         setIn("slDockGlow", String(v.dockGlow)); setTx("valDockGlow", v.dockGlow + "%");
         setIn("slSoundGlow", String(v.soundGlow)); setTx("valSoundGlow", v.soundGlow + "%");
@@ -6160,6 +6195,15 @@
         playClick(180);
         state.prefsOpen = !state.prefsOpen;
         renderSelectScreen();
+        var sc = document.getElementById("selectScroll");
+        if (state.prefsOpen && sc) {
+          var selTile = document.querySelector("#machineGrid .machine-tile.is-selected");
+          if (selTile && selTile.scrollIntoView) {
+            try { selTile.scrollIntoView({ block: "nearest" }); } catch (e) { sc.scrollTop = 0; }
+          } else {
+            sc.scrollTop = 0;
+          }
+        }
       });
 
       document.querySelectorAll("#drawerTabs button").forEach(function (b) {
@@ -6341,6 +6385,15 @@
         state.vis.dockGlow = Number(ev.target.value);
         document.getElementById("valDockGlow").textContent = state.vis.dockGlow + "%";
         applyVisualStudio();
+      });
+      document.getElementById("slPhotoSize").addEventListener("input", function (ev) {
+        state.vis.photoSize = Number(ev.target.value);
+        document.getElementById("valPhotoSize").textContent = state.vis.photoSize + " px";
+        applyVisualStudio();
+        var mw = document.getElementById("selMediaWrap");
+        if (mw && !mw.classList.contains("hidden") && mw.scrollIntoView) {
+          try { mw.scrollIntoView({ block: "center" }); } catch (e) {}
+        }
       });
       document.getElementById("slSoundGlow").addEventListener("input", function (ev) {
         state.vis.soundGlow = Number(ev.target.value);
@@ -6703,6 +6756,14 @@
         else if (ev.key === "Backspace") { ev.preventDefault(); handleKey("back"); }
         else if (ev.key === "Escape") { ev.preventDefault(); closeKeypad(); }
       });
+
+      var selScrollEl = document.getElementById("selectScroll");
+      var selHeaderEl = document.getElementById("selectHeader");
+      if (selScrollEl && selHeaderEl) {
+        selScrollEl.addEventListener("scroll", function () {
+          selHeaderEl.classList.toggle("is-scrolled", selScrollEl.scrollTop > 4);
+        }, { passive: true });
+      }
 
       renderSelectScreen();
       applyVisualStudio();
