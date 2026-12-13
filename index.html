@@ -215,9 +215,9 @@
        ========================================================================= */
     .screen--select {
       background:
-        radial-gradient(92% 38% at 16% 0%, rgba(42, 110, 226, 0.23) 0%, rgba(7, 11, 19, 0) 72%),
-        radial-gradient(85% 34% at 88% 3%, rgba(16, 185, 129, 0.15) 0%, rgba(7, 11, 19, 0) 70%),
-        #070B13;
+        radial-gradient(92% 32% at 16% 0%, rgba(42, 110, 226, 0.20) 0%, rgba(9, 11, 16, 0) 70%),
+        radial-gradient(85% 28% at 88% 3%, rgba(16, 185, 129, 0.13) 0%, rgba(9, 11, 16, 0) 68%),
+        #090B10;
     }
 
     .select-header {
@@ -641,7 +641,7 @@
       padding: 6px 15px 8px; border-bottom: 1.5px solid rgba(56, 189, 248, 0.32); background: #060910;
     }
     .screen--select.is-prefs-open .select-scroll .step-row,
-    .screen--select.is-prefs-open .select-scroll .sel-showcase-section,
+    .screen--select.is-prefs-open .select-scroll .sel-media-wrap,
     .screen--select.is-prefs-open .select-scroll .pwa-hint { display: none; }
     .screen--select.is-prefs-open .pref-drawer {
       order: 3; flex: 1 1 auto; max-height: none; margin: 0; border-radius: 0;
@@ -965,165 +965,47 @@
       color: var(--sel-sn-color);
     }
 
-    /* ===== KOLOROWA WIZYTÓWKA I GALERIA ZDJĘĆ AUTOMATÓW NA DOLE LISTY (#selMediaWrap) ===== */
-    .sel-showcase-section {
-      margin-top: 6px;
-      margin-bottom: 12px;
-    }
-    .sel-showcase-card {
+    /* ===== DUŻE ZDJĘCIE WYBRANEGO AUTOMATU W POJEDYNCZEJ RAMCE NA NEUTRALNYM TLE ===== */
+    .sel-media-wrap {
       position: relative;
-      border-radius: 20px;
-      padding: 15px 14px 14px;
-      background:
-        radial-gradient(80% 58% at 50% 34%, rgba(56, 189, 248, 0.18) 0%, rgba(168, 85, 247, 0.10) 46%, rgba(15, 23, 42, 0) 76%),
-        linear-gradient(180deg, rgba(22, 32, 50, 0.92) 0%, rgba(12, 18, 30, 0.96) 100%);
-      border: 1px solid rgba(125, 178, 240, 0.30);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 14px 32px rgba(0, 0, 0, 0.52);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
+      width: min(100%, 358px);
+      aspect-ratio: 1 / 1;
+      margin: 4px auto 14px;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.74));
+    }
+    .sel-media-viewport {
+      position: absolute;
+      inset: 6.69%;
+      border-radius: 10.77%;
       overflow: hidden;
+      background: radial-gradient(circle at 50% 44%, #24272D 0%, #15171B 70%, #0C0D10 100%);
+      z-index: 1;
     }
-    .sel-stage-row {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
-    .sel-nav-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid rgba(148, 178, 224, 0.28);
-      background: rgba(15, 23, 42, 0.80);
-      color: #BAE6FD;
-      font-size: 20px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex: 0 0 38px;
-      transition: transform 0.08s ease, background 0.14s ease;
-    }
-    .sel-nav-btn:active { transform: scale(0.92); background: rgba(56, 189, 248, 0.25); }
-
-    .sel-photo-btn {
-      position: relative;
-      width: 212px;
-      height: 212px;
-      padding: 0;
-      border-radius: 26px;
-      border: 1.5px solid rgba(186, 214, 248, 0.36);
-      background: radial-gradient(circle at 50% 35%, #1E293B 0%, #090D16 100%);
-      box-shadow:
-        0 0 26px rgba(56, 189, 248, 0.22),
-        0 12px 28px rgba(0, 0, 0, 0.65),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      overflow: hidden;
-      cursor: pointer;
-      flex: 0 0 212px;
-      transition: transform 0.10s ease, box-shadow 0.16s ease;
-    }
-    .sel-photo-btn:active {
-      transform: scale(0.97);
-      box-shadow: 0 0 32px rgba(52, 211, 153, 0.36), 0 8px 20px rgba(0, 0, 0, 0.65);
-    }
-    .sel-photo-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .sel-media-viewport img {
+      position: absolute;
+      left: -7.7234%;
+      top: -7.7234%;
+      width: 115.4468%;
+      height: 115.4468%;
+      object-fit: contain;
+      transform-origin: 50% 50%;
       display: block;
       pointer-events: none;
     }
-
-    .sel-info-bar {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      text-align: center;
-    }
-    .sel-info-title {
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 16.5px;
-      font-weight: 800;
-      color: #FFFFFF;
-      letter-spacing: -0.015em;
-    }
-    .sel-badges-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .sel-spec-pill {
-      font-size: 10.8px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(30, 41, 59, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      color: #CBD5E1;
-    }
-    .sel-spec-pill--cyan {
-      background: rgba(14, 165, 233, 0.16);
-      border-color: rgba(56, 189, 248, 0.40);
-      color: #BAE6FD;
-    }
-    .sel-spec-pill--amber {
-      background: rgba(245, 158, 11, 0.16);
-      border-color: rgba(251, 191, 36, 0.44);
-      color: #FDE68A;
-    }
-    .sel-spec-pill--emerald {
-      background: rgba(16, 185, 129, 0.18);
-      border-color: rgba(52, 211, 153, 0.46);
-      color: #A7F3D0;
-    }
-
-    /* Poziomy pasek kolorowych miniaturek wszystkich automatów w punkcie */
-    .sel-thumb-strip {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      padding: 4px 2px 2px;
-      scrollbar-width: none;
-    }
-    .sel-thumb-strip::-webkit-scrollbar { display: none; }
-    .sel-thumb-btn {
-      position: relative;
-      width: 52px;
-      height: 52px;
-      flex: 0 0 52px;
-      padding: 0;
-      border-radius: 13px;
-      border: 1.5px solid rgba(148, 163, 184, 0.26);
-      background: #0B101B;
-      overflow: hidden;
-      cursor: pointer;
-      opacity: 0.72;
-      transition: transform 0.08s ease, opacity 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
-    }
-    .sel-thumb-btn img {
+    .sel-media-frame {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      display: block;
+      object-fit: contain;
       pointer-events: none;
+      z-index: 3;
+      display: block;
     }
-    .sel-thumb-btn.is-active {
-      opacity: 1;
-      border-color: #34D399;
-      box-shadow: 0 0 12px rgba(52, 211, 153, 0.52);
-      transform: scale(1.05);
+    .sel-media-wrap.is-fallback-frame .sel-media-viewport {
+      border: 3px solid rgba(190, 198, 210, 0.40);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
     .grid-empty-note {
@@ -2780,25 +2662,12 @@
         </div>
         <div class="machine-grid" id="machineGrid"></div>
 
-        <!-- KOLOROWA WIZYTÓWKA I GALERIA ZDJĘĆ AUTOMATÓW NA DOLE LISTY -->
-        <div class="sel-showcase-section" id="selMediaWrap">
-          <div class="step-row" style="margin-bottom:8px;">
-            <span class="step-kicker">PODGLĄD AUTOMATU • DOTKNIJ ZDJĘCIE, ABY OTWORZYĆ</span>
+        <!-- DUŻE ZDJĘCIE WYBRANEGO AUTOMATU W POJEDYNCZEJ RAMCE NA NEUTRALNYM TLE -->
+        <div class="sel-media-wrap hidden" id="selMediaWrap">
+          <div class="sel-media-viewport">
+            <img id="selMediaImg" alt="Zdjęcie wybranego automatu">
           </div>
-          <div class="sel-showcase-card">
-            <div class="sel-stage-row">
-              <button type="button" class="sel-nav-btn" id="selPrevPhotoBtn" aria-label="Poprzedni automat">‹</button>
-              <button type="button" class="sel-photo-btn" id="selPhotoLaunchBtn" aria-label="Otwórz wybrany automat">
-                <img id="selMediaImg" alt="Zdjęcie wybranego automatu">
-              </button>
-              <button type="button" class="sel-nav-btn" id="selNextPhotoBtn" aria-label="Następny automat">›</button>
-            </div>
-            <div class="sel-info-bar">
-              <div class="sel-info-title" id="selInfoTitle">Winner Time</div>
-              <div class="sel-badges-row" id="selBadgesRow"></div>
-            </div>
-            <div class="sel-thumb-strip" id="selThumbStrip" aria-label="Miniaturki automatów"></div>
-          </div>
+          <img class="sel-media-frame" id="selMediaFrame" src="./ramka.png?v=1" alt="" aria-hidden="true" onerror="this.parentElement.classList.add('is-fallback-frame');this.style.display='none';">
         </div>
 
         <div class="pwa-hint" id="pwaHint">
@@ -4798,66 +4667,15 @@
           '</div>';
       }
 
-      /* ===== KOLOROWA WIZYTÓWKA I GALERIA ZDJĘĆ AUTOMATÓW NA DOLE EKRANU 1 ===== */
-      function getPrimaryPngKey(m) {
-        if (!m) return null;
-        var raw = MACHINE_PNG[m.model || m.name];
-        if (Array.isArray(raw)) return raw[0] || null;
-        return raw || null;
-      }
-
+      /* ===== DUŻE ZDJĘCIE WYBRANEGO AUTOMATU W POJEDYNCZEJ RAMCE NA DOLE EKRANU 1 ===== */
       function updateSelectedMachinePhoto(m) {
         var wrap = document.getElementById("selMediaWrap");
         var img = document.getElementById("selMediaImg");
-        var titleEl = document.getElementById("selInfoTitle");
-        var badgesEl = document.getElementById("selBadgesRow");
-        var stripEl = document.getElementById("selThumbStrip");
         if (!wrap || !img) return;
         if (!m || !MACHINES.length) {
           wrap.classList.add("hidden");
           return;
         }
-
-        if (titleEl) titleEl.textContent = m.name + " (" + m.sn + ")";
-        if (badgesEl) {
-          var st = m.status || "to_init";
-          var stTxt = st === "read_done" ? "Odczyt ✓" : (st === "to_read" ? "Do odczytu" : "Do spisania");
-          var stCls = st === "read_done" ? "sel-spec-pill--emerald" : (st === "to_read" ? "sel-spec-pill--amber" : "");
-          var pills = [
-            '<span class="sel-spec-pill ' + stCls + '">' + stTxt + '</span>',
-            '<span class="sel-spec-pill sel-spec-pill--cyan">' + (m.prizes.length ? (m.prizes.length + " nagród") : "Bez nagród") + '</span>'
-          ];
-          if (m.hasBanknotes) pills.push('<span class="sel-spec-pill sel-spec-pill--emerald">Banknoty</span>');
-          if (m.mult > 1) pills.push('<span class="sel-spec-pill sel-spec-pill--amber">Mnożnik ×' + m.mult + '</span>');
-          badgesEl.innerHTML = pills.join("");
-        }
-
-        // Pasek kolorowych miniaturek wszystkich automatów w punkcie
-        if (stripEl) {
-          stripEl.innerHTML = MACHINES.map(function (item, idx) {
-            var key = getPrimaryPngKey(item);
-            if (!key) return "";
-            var f = MACHINE_PNG_FIT[key];
-            var tf = f ? (' style="transform:translate(' + f[1] + '%,' + f[2] + '%) scale(' + f[0] + ');"') : '';
-            var act = idx === state.machineIdx ? " is-active" : "";
-            return '<button type="button" class="sel-thumb-btn' + act + '" data-tidx="' + idx + '" title="' + esc(item.name + ' [' + item.sn + ']') + '">' +
-              '<img src="./' + key + '.png" alt="' + esc(item.name) + '" loading="lazy" decoding="async"' + tf + ' onerror="this.parentElement.style.display=\'none\'">' +
-            '</button>';
-          }).join("");
-
-          stripEl.querySelectorAll(".sel-thumb-btn").forEach(function (tbtn) {
-            tbtn.addEventListener("click", function () {
-              playClick(190);
-              state.machineIdx = Number(tbtn.getAttribute("data-tidx"));
-              renderSelectScreen();
-            });
-          });
-          var actThumb = stripEl.querySelector(".sel-thumb-btn.is-active");
-          if (actThumb && actThumb.scrollIntoView) {
-            try { actThumb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); } catch (e) {}
-          }
-        }
-
         var raw = MACHINE_PNG[m.model || m.name];
         var list = Array.isArray(raw) ? raw.slice() : (raw ? [raw] : []);
         if (!list.length) {
@@ -4865,21 +4683,20 @@
           return;
         }
 
-        wrap.classList.remove("hidden");
         var idx = 0;
         img.onerror = function () {
           idx++;
           if (idx < list.length) {
             img.src = "./" + list[idx] + ".png";
           } else {
-            img.style.opacity = "0.2";
+            wrap.classList.add("hidden");
           }
         };
         img.onload = function () {
-          img.style.opacity = "1";
           var key = list[idx];
           var f = MACHINE_PNG_FIT[key];
           img.style.transform = f ? ("translate(" + f[1] + "%, " + f[2] + "%) scale(" + f[0] + ")") : "";
+          wrap.classList.remove("hidden");
         };
         img.src = "./" + list[0] + ".png";
       }
@@ -6567,27 +6384,6 @@
         var mode = getTileLampMode(idx);
         var svgCode = buildTileSvgMarkup("sw", mode, true, m.status || "to_read", true);
         copyTextSafe(svgCode, "✓ Skopiowano czysty kod SVG kafelka");
-      });
-
-      document.getElementById("selPrevPhotoBtn").addEventListener("click", function () {
-        if (!MACHINES.length) return;
-        playClick(185);
-        state.machineIdx = (state.machineIdx - 1 + MACHINES.length) % MACHINES.length;
-        renderSelectScreen();
-      });
-
-      document.getElementById("selNextPhotoBtn").addEventListener("click", function () {
-        if (!MACHINES.length) return;
-        playClick(185);
-        state.machineIdx = (state.machineIdx + 1) % MACHINES.length;
-        renderSelectScreen();
-      });
-
-      document.getElementById("selPhotoLaunchBtn").addEventListener("click", function () {
-        if (!MACHINES.length) return;
-        playClick(215);
-        var cur = MACHINES[state.machineIdx];
-        openEntryScreen(cur && cur.status === "to_init" ? "start" : "end");
       });
 
       document.getElementById("pointSelectorBtn").addEventListener("click", function () {
