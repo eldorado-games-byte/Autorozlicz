@@ -1328,12 +1328,12 @@
 
     .dock-preset-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 
-    /* ===== MENEDŻER WŁASNYCH STYLÓW CAŁEJ APLIKACJI (MOJE STYLE) W STUDIU ⚙ ===== */
+    /* ===== MODUŁOWY MENEDŻER STYLÓW I PROFILI (ROZWIJANA LISTA + ZAPIS POSZCZEGÓLNYCH ELEMENTÓW) ===== */
     .app-themes-card {
       padding: 11px 12px;
       border-radius: 15px;
       background: linear-gradient(180deg, rgba(20, 31, 50, 0.94) 0%, rgba(10, 15, 25, 0.98) 100%);
-      border: 1.25px solid rgba(56, 189, 248, 0.40);
+      border: 1.25px solid rgba(56, 189, 248, 0.42);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 8px 20px rgba(0, 0, 0, 0.45);
       display: flex;
       flex-direction: column;
@@ -1365,19 +1365,14 @@
     .atc-active-badge {
       padding: 2.5px 8px;
       border-radius: 999px;
-      background: rgba(52, 211, 153, 0.16);
-      border: 1px solid rgba(52, 211, 153, 0.44);
-      color: #A7F3D0;
-      font-size: 10.8px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: #BAE6FD;
+      font-size: 10.6px;
       font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-    .atc-active-badge.is-modified {
-      background: rgba(251, 191, 36, 0.16);
-      border-color: rgba(251, 191, 36, 0.48);
-      color: #FDE68A;
     }
     .atc-collapse-btn {
       height: 27px;
@@ -1399,143 +1394,105 @@
       gap: 8px;
     }
     .atc-body.hidden { display: none !important; }
-    .atc-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 196px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      padding-right: 1px;
-    }
-    .atc-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .atc-select-btn {
-      flex: 1 1 auto;
-      min-width: 0;
-      min-height: 44px;
-      padding: 6px 10px;
-      border-radius: 11.5px;
-      border: 1px solid rgba(148, 163, 184, 0.20);
-      background: rgba(9, 13, 22, 0.92);
-      color: #E2E8F0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 9px;
-      cursor: pointer;
-      text-align: left;
-      transition: transform 0.08s ease, border-color 0.14s ease, background 0.14s ease;
-    }
-    .atc-select-btn:active { transform: scale(0.985); }
-    .atc-select-btn.is-active {
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.20) 0%, rgba(15, 24, 40, 0.96) 100%);
-      border-color: rgba(56, 189, 248, 0.68);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.18);
-    }
-    .atc-sel-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-      flex: 1 1 auto;
-    }
-    .atc-swatch {
+
+    /* Rozwijana lista iOS (<select>) z własną strzałką ▾ */
+    .ios-select-wrap {
       position: relative;
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1.5px solid rgba(255, 255, 255, 0.30);
-      flex: 0 0 28px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      padding-top: 4px;
-      overflow: hidden;
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
-    }
-    .atc-swatch-led {
-      width: 15px;
-      height: 3.5px;
-      border-radius: 999px;
-    }
-    .atc-txt {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5px;
+      flex: 1 1 auto;
       min-width: 0;
     }
-    .atc-name {
+    .ios-select-wrap::after {
+      content: "▾";
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #7DD3FC;
       font-size: 13px;
       font-weight: 800;
-      color: #FFFFFF;
+      pointer-events: none;
+    }
+    .ios-select-ctrl {
+      width: 100%;
+      height: 40px;
+      padding: 0 28px 0 11px;
+      border-radius: 10.5px;
+      border: 1px solid rgba(125, 172, 232, 0.36);
+      background: #070B13;
+      color: #F8FAFC;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      cursor: pointer;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .atc-meta {
-      font-size: 10.2px;
-      font-weight: 600;
-      color: #94A3B8;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .ios-select-ctrl:focus {
+      border-color: #38BDF8;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22);
     }
-    .atc-state-tag {
-      flex: 0 0 auto;
-      padding: 2.5px 7px;
-      border-radius: 6.5px;
-      font-size: 10px;
-      font-weight: 800;
-      background: rgba(255, 255, 255, 0.06);
-      color: #94A3B8;
+
+    .atc-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .atc-select-btn.is-active .atc-state-tag {
-      background: rgba(52, 211, 153, 0.20);
-      border: 1px solid rgba(52, 211, 153, 0.46);
+    .atc-top-mini-btn {
+      height: 40px;
+      padding: 0 10px;
+      border-radius: 10.5px;
+      border: 1px solid rgba(52, 211, 153, 0.48);
+      background: rgba(16, 185, 129, 0.16);
       color: #A7F3D0;
-    }
-    .atc-del-btn {
-      flex: 0 0 auto;
-      height: 44px;
-      min-width: 38px;
-      padding: 0 9px;
-      border-radius: 11px;
-      border: 1px solid rgba(148, 163, 184, 0.20);
-      background: rgba(15, 20, 32, 0.90);
-      color: #94A3B8;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       white-space: nowrap;
+      flex: 0 0 auto;
     }
-    .atc-del-btn:active { transform: scale(0.94); }
-    .atc-del-btn.is-confirm {
+    .atc-top-mini-btn:active { transform: scale(0.95); }
+    .atc-top-mini-btn--del {
+      border-color: rgba(248, 113, 113, 0.34);
+      background: rgba(127, 29, 29, 0.22);
+      color: #FCA5A5;
+    }
+    .atc-top-mini-btn--del.is-confirm {
       background: linear-gradient(180deg, #DC2626 0%, #991B1B 100%);
       border-color: #FCA5A5;
       color: #FFFFFF;
-      font-size: 11px;
     }
-    .atc-save-bar {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+    .atc-top-mini-btn:disabled {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .atc-new-box {
+      padding: 9px 10px;
+      border-radius: 11.5px;
+      background: rgba(7, 11, 19, 0.92);
+      border: 1px dashed rgba(52, 211, 153, 0.46);
+      display: flex;
+      flex-direction: column;
       gap: 7px;
-      align-items: center;
-      padding-top: 2px;
+    }
+    .atc-new-box.hidden { display: none !important; }
+    .atc-new-hint {
+      font-size: 10.8px;
+      font-weight: 600;
+      color: #94A3B8;
+      line-height: 1.3;
     }
     .atc-name-input {
       width: 100%;
-      height: 40px;
+      height: 39px;
       padding: 0 11px;
-      border-radius: 10.5px;
-      border: 1px solid rgba(148, 163, 184, 0.26);
-      background: #070A12;
+      border-radius: 9.5px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: #05080F;
       color: #F8FAFC;
       font-family: inherit;
       font-size: 16px;
@@ -1553,37 +1510,246 @@
       border-color: #38BDF8;
       box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.20);
     }
-    .atc-save-btn {
-      height: 40px;
-      padding: 0 13px;
-      border-radius: 10.5px;
+    .atc-new-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .atc-create-btn {
+      height: 36px;
+      padding: 0 8px;
+      border-radius: 9px;
       border: 1px solid rgba(52, 211, 153, 0.55);
       background: linear-gradient(180deg, #10B981 0%, #059669 100%);
       color: #031B12;
-      font-size: 12.2px;
+      font-size: 11.2px;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30);
     }
-    .atc-save-btn:active { transform: scale(0.96); }
-    .atc-overwrite-btn {
-      width: 100%;
-      height: 37px;
-      padding: 0 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(251, 191, 36, 0.55);
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.24) 0%, rgba(146, 64, 14, 0.34) 100%);
-      color: #FEF3C7;
+    .atc-create-btn:active { transform: scale(0.96); }
+    .atc-create-btn--empty {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.48);
+      color: #BAE6FD;
+    }
+
+    /* 5 wierszy poszczególnych elementów stylu (LED / Poświaty / Ramka / Tło / Dół) */
+    .atc-mods-note {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #94A3B8;
+      padding: 0 2px;
+      line-height: 1.28;
+    }
+    .atc-mods-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5.5px;
+    }
+    .atc-mod-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      padding: 6.5px 8px;
+      border-radius: 10.5px;
+      background: rgba(8, 12, 21, 0.90);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      transition: border-color 0.14s ease, opacity 0.14s ease;
+    }
+    .atc-mod-row.is-enabled {
+      border-color: rgba(56, 189, 248, 0.36);
+      background: rgba(13, 21, 36, 0.94);
+    }
+    .atc-mod-row.is-skipped {
+      opacity: 0.72;
+    }
+    .atc-mod-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1 1 auto;
+      cursor: pointer;
+    }
+    .atc-mod-chk {
+      width: 17px;
+      height: 17px;
+      margin: 0;
+      accent-color: #38BDF8;
+      flex: 0 0 17px;
+      cursor: pointer;
+    }
+    .atc-mod-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4.5px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      flex: 0 0 14px;
+    }
+    .atc-mod-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.16;
+    }
+    .atc-mod-title {
       font-size: 11.8px;
+      font-weight: 700;
+      color: #F1F5F9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .atc-mod-sub {
+      font-size: 9.8px;
+      font-weight: 600;
+      color: #7DD3FC;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .atc-mod-row.is-skipped .atc-mod-sub {
+      color: #64748B;
+    }
+    .atc-mod-actions {
+      display: flex;
+      align-items: center;
+      gap: 4.5px;
+      flex: 0 0 auto;
+    }
+    .atc-m-btn {
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 7.5px;
+      border: 1px solid rgba(56, 189, 248, 0.40);
+      background: rgba(14, 116, 144, 0.22);
+      color: #E0F2FE;
+      font-size: 10.4px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .atc-m-btn:active { transform: scale(0.94); }
+    .atc-m-btn--save {
+      border-color: rgba(52, 211, 153, 0.46);
+      background: rgba(16, 185, 129, 0.18);
+      color: #A7F3D0;
+    }
+    .atc-m-btn:disabled {
+      opacity: 0.32;
+      pointer-events: none;
+    }
+
+    .atc-apply-sel-btn {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(56, 189, 248, 0.60);
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.34) 0%, rgba(3, 105, 161, 0.46) 100%);
+      color: #F0F9FF;
+      font-size: 12.4px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .atc-apply-sel-btn:active { transform: scale(0.98); }
+    .atc-apply-sel-btn:disabled { opacity: 0.38; pointer-events: none; }
+
+    /* Kompaktowa karta zapisu/wczytania TYLKO BIEŻĄCEJ ZAKŁADKI do profilu */
+    .tab-mod-card {
+      padding: 10px 11px;
+      border-radius: 13px;
+      background: linear-gradient(180deg, rgba(15, 27, 45, 0.94) 0%, rgba(9, 14, 24, 0.97) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.36);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .tmc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .tmc-title {
+      font-size: 10.4px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #6EE7B7;
+    }
+    .tmc-badge {
+      font-size: 10px;
+      font-weight: 700;
+      color: #94A3B8;
+      white-space: nowrap;
+    }
+    .tmc-badge.is-saved {
+      color: #A7F3D0;
+    }
+    .tmc-btns-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .tmc-btn {
+      height: 35px;
+      padding: 0 8px;
+      border-radius: 9px;
+      border: 1px solid rgba(56, 189, 248, 0.44);
+      background: rgba(14, 116, 144, 0.24);
+      color: #E0F2FE;
+      font-size: 11.2px;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .atc-overwrite-btn:active { transform: scale(0.98); }
-    .atc-overwrite-btn.hidden { display: none !important; }
+    .tmc-btn:active { transform: scale(0.96); }
+    .tmc-btn--save {
+      border-color: rgba(52, 211, 153, 0.54);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.28) 0%, rgba(5, 150, 105, 0.34) 100%);
+      color: #ECFDF5;
+    }
+    .tmc-btn:disabled {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .tmc-new-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px;
+      align-items: center;
+    }
+    .tmc-new-row.hidden { display: none !important; }
+
+    /* Rozwijana lista wzorów pojedynczej diody LED (w 1. LED) */
+    .diode-lib-card {
+      padding: 10px 11px;
+      border-radius: 13px;
+      background: #090D16;
+      border: 1px solid rgba(148, 163, 184, 0.20);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .dlc-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dlc-save-box {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px;
+      align-items: center;
+    }
+    .dlc-save-box.hidden { display: none !important; }
+
     .led-sync-bar {
       display: flex;
       align-items: center;
@@ -3791,24 +3957,38 @@
 
       <!-- KOMPLETNE STUDIO SVG v4 POD ⚙ (4 ZAKŁADKI, SZEROKIE SUWAKI POD PALEC) -->
       <div class="pref-drawer hidden" id="prefDrawer">
-        <!-- MENEDŻER WŁASNYCH STYLÓW CAŁEJ APLIKACJI (ZAPISZ / WYBIERZ / NADPISZ / USUŃ) -->
+        <!-- MODUŁOWY MENEDŻER STYLÓW I PROFILI (ROZWIJANA LISTA + ZAPIS POSZCZEGÓLNYCH ELEMENTÓW) -->
         <div class="app-themes-card" id="appThemesCard">
           <div class="atc-head">
             <div class="atc-head-left">
-              <span class="atc-kicker">Style aplikacji</span>
+              <span class="atc-kicker">Profile stylów</span>
               <span class="atc-active-badge" id="atcActiveName">Nocny Szafir (Fabr.)</span>
             </div>
             <button type="button" class="atc-collapse-btn" id="atcToggleCollapseBtn" aria-expanded="true">Zwiń ▴</button>
           </div>
 
           <div class="atc-body" id="atcBody">
-            <div class="atc-list" id="appThemesList"></div>
-
-            <div class="atc-save-bar">
-              <input type="text" class="atc-name-input" id="newThemeNameInput" placeholder="Nazwa stylu (np. Mój Czerwony, Dark 2)..." maxlength="32" autocomplete="off" autocorrect="off" spellcheck="false">
-              <button type="button" class="atc-save-btn" id="saveNewThemeBtn">+ Zapisz styl</button>
+            <div class="atc-picker-row">
+              <div class="ios-select-wrap">
+                <select class="ios-select-ctrl" id="themeProfileSelect" aria-label="Wybierz profil stylu"></select>
+              </div>
+              <button type="button" class="atc-top-mini-btn" id="atcToggleNewBtn">+ Nowy</button>
+              <button type="button" class="atc-top-mini-btn atc-top-mini-btn--del" id="atcDeleteProfileBtn">Usuń</button>
             </div>
-            <button type="button" class="atc-overwrite-btn hidden" id="overwriteActiveThemeBtn">✓ Zapisz zmiany w aktywnym stylu</button>
+
+            <div class="atc-new-box hidden" id="atcNewProfileBox">
+              <span class="atc-new-hint">Wpisz nazwę nowego stylu. Możesz utworzyć pusty profil (i dodawać do niego pojedyncze sekcje, np. sam LED) albo zapisać elementy zaznaczone poniżej:</span>
+              <input type="text" class="atc-name-input" id="newThemeNameInput" placeholder="Nazwa stylu (np. Tylko Zielone LED, Dark 2)..." maxlength="34" autocomplete="off" autocorrect="off" spellcheck="false">
+              <div class="atc-new-btns">
+                <button type="button" class="atc-create-btn atc-create-btn--empty" id="createEmptyProfileBtn">+ Pusty profil (0/5)</button>
+                <button type="button" class="atc-create-btn" id="saveNewThemeBtn">+ Zapisz zaznaczone</button>
+              </div>
+            </div>
+
+            <div class="atc-mods-note">Wybór stylu z listy powyżej nie zmienia ekranu od razu — wczytaj lub zapisz pojedynczy element albo kliknij przycisk na dole:</div>
+            <div class="atc-mods-list" id="profileModulesList"></div>
+
+            <button type="button" class="atc-apply-sel-btn" id="applyCheckedModulesBtn">▶ Wczytaj zaznaczone ze stylu</button>
           </div>
         </div>
 
@@ -3830,6 +4010,27 @@
 
         <!-- ZAKŁADKA 1: ŚWIATŁO LED, STATUSY, WYMIARY, SOCZEWKA 3D I STRUMIEŃ -->
         <div class="drawer-pane" id="paneLed">
+          <div class="tab-mod-card" data-mod-card="led">
+            <div class="tmc-head">
+              <span class="tmc-title">Styl tej sekcji • Tylko Diody LED</span>
+              <span class="tmc-badge" id="tmcBadge_led">bez zmiany reszty</span>
+            </div>
+            <div class="ios-select-wrap">
+              <select class="ios-select-ctrl tab-mod-select" id="tmcSelect_led" data-mod-sel="led" aria-label="Wybierz profil dla sekcji Tylko Diody LED"></select>
+            </div>
+            <div class="tmc-btns-row" id="tmcBtns_led">
+              <button type="button" class="tmc-btn" data-mod-load="led">⬇ Wczytaj: LED</button>
+              <button type="button" class="tmc-btn tmc-btn--save" data-mod-save="led">💾 Zapisz LED w stylu</button>
+            </div>
+            <div class="tmc-new-row hidden" id="tmcNewRow_led">
+              <input type="text" class="atc-name-input" id="tmcNewInp_led" placeholder="Nazwa stylu (tylko LED)..." maxlength="34" autocomplete="off" autocorrect="off" spellcheck="false">
+              <button type="button" class="atc-create-btn" data-mod-create="led">+ Zapisz LED</button>
+            </div>
+            <label class="v4-check-row" style="font-size:11px;padding:1px 0 0;">
+              <input type="checkbox" id="chkLedSaveWithPulse" checked style="width:16px;height:16px;">
+              <span>Zapisuj / wczytuj LED razem z trybem pulsowania (z zakł. 2)</span>
+            </label>
+          </div>
           <div class="pref-block">
             <span class="pref-lbl">Źródło kafelków na ekranie</span>
             <div class="mini-seg" id="tileSourceSeg">
@@ -3889,7 +4090,23 @@
             </div>
           </div>
 
-          <span class="studio-sec-tag">Presety statusów i kolory LED</span>
+          <span class="studio-sec-tag">Wzory pojedynczej diody LED (rozwijana lista)</span>
+          <div class="diode-lib-card" id="diodeLibCard">
+            <div class="dlc-row">
+              <div class="ios-select-wrap">
+                <select class="ios-select-ctrl" id="singleDiodeSelect" aria-label="Wybierz wzór pojedynczej diody LED"></select>
+              </div>
+              <button type="button" class="atc-top-mini-btn" id="applySingleDiodeBtn" title="Nałóż wybrany wzór tylko na aktualnie edytowany status powyżej">Nałóż</button>
+              <button type="button" class="atc-top-mini-btn" id="toggleSaveDiodeBoxBtn" style="border-color:rgba(56,189,248,0.45);background:rgba(56,189,248,0.16);color:#BAE6FD;">+ Wzór</button>
+              <button type="button" class="atc-top-mini-btn atc-top-mini-btn--del hidden" id="delSingleDiodeBtn">✕</button>
+            </div>
+            <div class="dlc-save-box hidden" id="saveSingleDiodeBox">
+              <input type="text" class="atc-name-input" id="newSingleDiodeNameInp" placeholder="Opisz diodę (np. Zielony migający dynamicznie)..." maxlength="36" autocomplete="off" autocorrect="off" spellcheck="false">
+              <button type="button" class="atc-create-btn" id="confirmSaveSingleDiodeBtn">Zapisz wzór</button>
+            </div>
+          </div>
+
+          <span class="studio-sec-tag">Szybkie kolory bazowe LED</span>
           <div class="v4-preset-grid" id="v4LedPresets"></div>
 
           <div class="v4-color-row">
@@ -3975,6 +4192,23 @@
 
         <!-- ZAKŁADKA 2: PULSOWANIE I CZĘSTOTLIWOŚĆ + 3 STREFY POŚWIAT -->
         <div class="drawer-pane hidden" id="paneGlow">
+          <div class="tab-mod-card" data-mod-card="glow">
+            <div class="tmc-head">
+              <span class="tmc-title">Styl tej sekcji • Tylko Poświaty i Puls</span>
+              <span class="tmc-badge" id="tmcBadge_glow">bez zmiany reszty</span>
+            </div>
+            <div class="ios-select-wrap">
+              <select class="ios-select-ctrl tab-mod-select" id="tmcSelect_glow" data-mod-sel="glow" aria-label="Wybierz profil dla sekcji Tylko Poświaty i Puls"></select>
+            </div>
+            <div class="tmc-btns-row" id="tmcBtns_glow">
+              <button type="button" class="tmc-btn" data-mod-load="glow">⬇ Wczytaj: Poświaty</button>
+              <button type="button" class="tmc-btn tmc-btn--save" data-mod-save="glow">💾 Zapisz Poświaty w stylu</button>
+            </div>
+            <div class="tmc-new-row hidden" id="tmcNewRow_glow">
+              <input type="text" class="atc-name-input" id="tmcNewInp_glow" placeholder="Nazwa stylu (tylko Poświaty)..." maxlength="34" autocomplete="off" autocorrect="off" spellcheck="false">
+              <button type="button" class="atc-create-btn" data-mod-create="glow">+ Zapisz Poświaty</button>
+            </div>
+          </div>
           <span class="studio-sec-tag studio-sec-tag--green">D. Pulsowanie i częstotliwość (SVG)</span>
           <div class="mini-seg" id="v4PulseModeSeg">
             <button type="button" data-pm="none">Stałe</button>
@@ -4047,6 +4281,23 @@
 
         <!-- ZAKŁADKA 3: ZEWNĘTRZNA RAMKA 3D + WNĘTRZE KAFELKA -->
         <div class="drawer-pane hidden" id="paneFrame">
+          <div class="tab-mod-card" data-mod-card="frame">
+            <div class="tmc-head">
+              <span class="tmc-title">Styl tej sekcji • Tylko Ramka i Wnętrze</span>
+              <span class="tmc-badge" id="tmcBadge_frame">bez zmiany reszty</span>
+            </div>
+            <div class="ios-select-wrap">
+              <select class="ios-select-ctrl tab-mod-select" id="tmcSelect_frame" data-mod-sel="frame" aria-label="Wybierz profil dla sekcji Tylko Ramka i Wnętrze"></select>
+            </div>
+            <div class="tmc-btns-row" id="tmcBtns_frame">
+              <button type="button" class="tmc-btn" data-mod-load="frame">⬇ Wczytaj: Ramkę</button>
+              <button type="button" class="tmc-btn tmc-btn--save" data-mod-save="frame">💾 Zapisz Ramkę w stylu</button>
+            </div>
+            <div class="tmc-new-row hidden" id="tmcNewRow_frame">
+              <input type="text" class="atc-name-input" id="tmcNewInp_frame" placeholder="Nazwa stylu (tylko Ramkę)..." maxlength="34" autocomplete="off" autocorrect="off" spellcheck="false">
+              <button type="button" class="atc-create-btn" data-mod-create="frame">+ Zapisz Ramkę</button>
+            </div>
+          </div>
           <div class="pref-block">
             <span class="pref-lbl">Edytowana obudowa metaliczna</span>
             <div class="mini-seg" id="frameTargetSeg">
@@ -4158,6 +4409,23 @@
 
         <!-- ZAKŁADKA 4: TYLNE TŁO CAŁEJ APLIKACJI (PŁYTA BAZOWA 3D, ŁUNY, TEKSTURA I FASKA OBWODOWA) -->
         <div class="drawer-pane hidden" id="paneBg">
+          <div class="tab-mod-card" data-mod-card="bg">
+            <div class="tmc-head">
+              <span class="tmc-title">Styl tej sekcji • Tylko Tylne Tło</span>
+              <span class="tmc-badge" id="tmcBadge_bg">bez zmiany reszty</span>
+            </div>
+            <div class="ios-select-wrap">
+              <select class="ios-select-ctrl tab-mod-select" id="tmcSelect_bg" data-mod-sel="bg" aria-label="Wybierz profil dla sekcji Tylko Tylne Tło"></select>
+            </div>
+            <div class="tmc-btns-row" id="tmcBtns_bg">
+              <button type="button" class="tmc-btn" data-mod-load="bg">⬇ Wczytaj: Tło</button>
+              <button type="button" class="tmc-btn tmc-btn--save" data-mod-save="bg">💾 Zapisz Tło w stylu</button>
+            </div>
+            <div class="tmc-new-row hidden" id="tmcNewRow_bg">
+              <input type="text" class="atc-name-input" id="tmcNewInp_bg" placeholder="Nazwa stylu (tylko Tło)..." maxlength="34" autocomplete="off" autocorrect="off" spellcheck="false">
+              <button type="button" class="atc-create-btn" data-mod-create="bg">+ Zapisz Tło</button>
+            </div>
+          </div>
           <!-- GŁÓWNY ŚCIEMNIACZ / JASNOŚĆ TYLNEGO TŁA (0% OLED – 150%) -->
           <div class="lc-dimmer-card" id="bgDimmerCard">
             <div class="br-head">
@@ -4352,6 +4620,23 @@
 
         <!-- ZAKŁADKA 5: DÓŁ / DŹWIĘK / UKŁAD / EKSPORT SVG I PARAMETRÓW -->
         <div class="drawer-pane hidden" id="paneLayout">
+          <div class="tab-mod-card" data-mod-card="dock">
+            <div class="tmc-head">
+              <span class="tmc-title">Styl tej sekcji • Tylko Dolny Pasek</span>
+              <span class="tmc-badge" id="tmcBadge_dock">bez zmiany reszty</span>
+            </div>
+            <div class="ios-select-wrap">
+              <select class="ios-select-ctrl tab-mod-select" id="tmcSelect_dock" data-mod-sel="dock" aria-label="Wybierz profil dla sekcji Tylko Dolny Pasek"></select>
+            </div>
+            <div class="tmc-btns-row" id="tmcBtns_dock">
+              <button type="button" class="tmc-btn" data-mod-load="dock">⬇ Wczytaj: Dół</button>
+              <button type="button" class="tmc-btn tmc-btn--save" data-mod-save="dock">💾 Zapisz Dół w stylu</button>
+            </div>
+            <div class="tmc-new-row hidden" id="tmcNewRow_dock">
+              <input type="text" class="atc-name-input" id="tmcNewInp_dock" placeholder="Nazwa stylu (tylko Dół)..." maxlength="34" autocomplete="off" autocorrect="off" spellcheck="false">
+              <button type="button" class="atc-create-btn" data-mod-create="dock">+ Zapisz Dół</button>
+            </div>
+          </div>
           <div class="scaler-top-toggle-bar">
             <span class="scaler-top-toggle-lbl">Panel skali pod zdjęciem</span>
             <button type="button" class="onoff-pill" id="toggleBottomScalerTabBtn">WIDOCZNY</button>
@@ -5681,61 +5966,112 @@
 
       var PHOTO_CALIB_KEYS = { showBottomScaler: 1, photoDefW: 1, photoDefH: 1, photoCalib: 1 };
 
+      // 5 w pełni niezależnych modułów stylu odpowiadających 5 zakładkom Studia
+      var STYLE_MOD_DEFS = [
+        {
+          key: "led",
+          num: "1",
+          title: "1. Diody LED",
+          short: "LED",
+          keys: ["tileSource", "ghGreenMode", "lampPos", "lamps", "dimLinkGlow", "ledWidthPct", "ledHeight", "alphaDeg", "ledSharpness", "coreHotspot", "coreSpan", "lensBevel", "beamPower", "beamLength", "beamSpread", "beamCone"]
+        },
+        {
+          key: "glow",
+          num: "2",
+          title: "2. Poświaty i Puls",
+          short: "Poświaty",
+          keys: ["pulseMode", "pulseHz", "pulseMinPct", "pulseTargetCore", "pulseTargetBeam", "pulseTargetFrames", "animPlaying", "pulseOnlySel", "ledHaloIntensity", "ledHaloRadius", "outerGlowIntensity", "outerGlowBlur", "outerGlowSpread", "outerMetalReflect", "innerGlowIntensity", "innerGlowBlur", "innerGlowReach"]
+        },
+        {
+          key: "frame",
+          num: "3",
+          title: "3. Ramka kafelka",
+          short: "Ramkę",
+          keys: ["frameNormal", "frameSel", "frameBevelMode", "frameBevelPct", "frameContrast", "frameT", "rOut", "gap", "innerPresetId", "innerBezelC", "innerRecessDepth", "innerGlassSheen", "innerTexture", "innerBezelColor", "innerTopColor", "innerBotColor"]
+        },
+        {
+          key: "bg",
+          num: "4",
+          title: "4. Tylne tło",
+          short: "Tło",
+          keys: ["bgPresetId", "bgBri", "bgApplyAll", "bgTopColor", "bgMidColor", "bgBotColor", "bgGradDepth", "bgMidPos", "bgGlowOn", "bgGlowLeft", "bgGlowRight", "bgGlowBottom", "bgSyncLed", "bgGlowTopPow", "bgGlowTopReach", "bgGlowSpread", "bgGlowBotPow", "bgTexture", "bgTexOpacity", "bgTexScale", "bgVignette", "bgTopSheen", "bgEdgeLayer", "bgEdgeHi", "bgEdgeBase", "bgEdgeSh", "bgEdgeT", "bgEdgeR", "bgHeaderAlpha"]
+        },
+        {
+          key: "dock",
+          num: "5",
+          title: "5. Dolny pasek",
+          short: "Dół",
+          keys: ["dockPreset", "dockGlow", "dockPlate", "soundGlow"]
+        }
+      ];
+
+      function getModDef(modKey) {
+        for (var i = 0; i < STYLE_MOD_DEFS.length; i++) {
+          if (STYLE_MOD_DEFS[i].key === modKey) return STYLE_MOD_DEFS[i];
+        }
+        return STYLE_MOD_DEFS[0];
+      }
+
       function extractThemeSnapshotFromVis(visObj) {
         var copy = JSON.parse(JSON.stringify(visObj || defaultVisualConfig()));
         Object.keys(PHOTO_CALIB_KEYS).forEach(function (k) { delete copy[k]; });
         return copy;
       }
 
-      function mergeThemeSnapshotIntoVis(targetVis, snap) {
+      function copyModuleKeysBetweenVis(targetVis, sourceVis, modKey) {
+        var mDef = getModDef(modKey);
+        if (!mDef || !sourceVis || !targetVis) return;
         var base = defaultVisualConfig();
-        var preserved = {
-          showBottomScaler: targetVis.showBottomScaler,
-          photoDefW: targetVis.photoDefW,
-          photoDefH: targetVis.photoDefH,
-          photoCalib: JSON.parse(JSON.stringify(targetVis.photoCalib || {}))
-        };
-        Object.keys(base).forEach(function (k) {
-          if (PHOTO_CALIB_KEYS[k]) return;
+        mDef.keys.forEach(function (k) {
           if (k === "lamps") {
-            targetVis.lamps = JSON.parse(JSON.stringify(base.lamps));
-            if (snap && snap.lamps) {
+            if (!targetVis.lamps) targetVis.lamps = JSON.parse(JSON.stringify(base.lamps));
+            if (sourceVis.lamps) {
               ["init", "read", "done", "sel"].forEach(function (lk) {
-                if (snap.lamps[lk]) Object.assign(targetVis.lamps[lk], JSON.parse(JSON.stringify(snap.lamps[lk])));
+                if (sourceVis.lamps[lk]) {
+                  targetVis.lamps[lk] = Object.assign({}, base.lamps[lk], JSON.parse(JSON.stringify(sourceVis.lamps[lk])));
+                }
               });
             }
           } else if (k === "frameNormal" || k === "frameSel") {
-            targetVis[k] = JSON.parse(JSON.stringify(base[k]));
-            if (snap && snap[k]) Object.assign(targetVis[k], JSON.parse(JSON.stringify(snap[k])));
-          } else if (snap && snap[k] !== undefined && typeof snap[k] === typeof base[k]) {
-            targetVis[k] = snap[k];
-          } else {
-            targetVis[k] = base[k];
+            targetVis[k] = Object.assign({}, base[k], sourceVis[k] ? JSON.parse(JSON.stringify(sourceVis[k])) : {});
+          } else if (sourceVis[k] !== undefined && typeof sourceVis[k] === typeof base[k]) {
+            targetVis[k] = sourceVis[k];
           }
         });
-        targetVis.showBottomScaler = preserved.showBottomScaler;
-        targetVis.photoDefW = preserved.photoDefW;
-        targetVis.photoDefH = preserved.photoDefH;
-        targetVis.photoCalib = preserved.photoCalib;
+      }
+
+      function normalizeProfileMods(modsObj, fallbackVal) {
+        var fb = fallbackVal !== undefined ? Boolean(fallbackVal) : true;
+        var m = (modsObj && typeof modsObj === "object") ? modsObj : {};
+        return {
+          led:   m.led   !== undefined ? Boolean(m.led)   : fb,
+          glow:  m.glow  !== undefined ? Boolean(m.glow)  : fb,
+          frame: m.frame !== undefined ? Boolean(m.frame) : fb,
+          bg:    m.bg    !== undefined ? Boolean(m.bg)    : fb,
+          dock:  m.dock  !== undefined ? Boolean(m.dock)  : fb
+        };
       }
 
       function buildSeedCustomThemes() {
-        // 1. Styl przykładowy „Czerwony” (czerwone tło + czerwone podświetlenie LED + rubinowy dock)
-        var redVis = extractThemeSnapshotFromVis(defaultVisualConfig());
-        redVis.tileSource = "v4";
-        redVis.lampPos = "top";
-        redVis.lamps.init = { on: false, bri: 100, presetId: "standby_off", ledColor: "#573a3e", coreColor: "#9e7b80", glowColor: "#2b181b", syncGlow: true };
-        redVis.lamps.read = { on: true,  bri: 105, presetId: "alarm_red",   ledColor: "#ef4444", coreColor: "#fee2e2", glowColor: "#dc2626", syncGlow: true };
-        redVis.lamps.done = { on: true,  bri: 95,  presetId: "custom",      ledColor: "#be123c", coreColor: "#ffe4e6", glowColor: "#9f1239", syncGlow: true };
-        redVis.lamps.sel  = { on: true,  bri: 118, presetId: "alarm_red",   ledColor: "#ff2a4b", coreColor: "#fff1f2", glowColor: "#e11d48", syncGlow: true };
+        // 1. Przykładowy styl modułowy TYLKO DIODY LED (nie zmienia tylnego tła, ramki ani dołu!)
+        var redLedOnlyVis = extractThemeSnapshotFromVis(defaultVisualConfig());
+        redLedOnlyVis.tileSource = "v4";
+        redLedOnlyVis.lampPos = "top";
+        redLedOnlyVis.lamps.init = { on: false, bri: 100, presetId: "standby_off", ledColor: "#573a3e", coreColor: "#9e7b80", glowColor: "#2b181b", syncGlow: true };
+        redLedOnlyVis.lamps.read = { on: true,  bri: 105, presetId: "alarm_red",   ledColor: "#ef4444", coreColor: "#fee2e2", glowColor: "#dc2626", syncGlow: true };
+        redLedOnlyVis.lamps.done = { on: true,  bri: 95,  presetId: "custom",      ledColor: "#be123c", coreColor: "#ffe4e6", glowColor: "#9f1239", syncGlow: true };
+        redLedOnlyVis.lamps.sel  = { on: true,  bri: 118, presetId: "alarm_red",   ledColor: "#ff2a4b", coreColor: "#fff1f2", glowColor: "#e11d48", syncGlow: true };
+        redLedOnlyVis.pulseMode = "dynamic";
+        redLedOnlyVis.pulseHz = 0.85;
+
+        // 2. Styl pełny „Czerwony” (wszystkie 5 elementów zapisane, można wczytać całość lub pojedyncze opcje)
+        var redVis = JSON.parse(JSON.stringify(redLedOnlyVis));
         redVis.frameNormal = { presetId: "custom", hi: "#fca5a5", base: "#472025", sh: "#17090b" };
         redVis.frameSel    = { presetId: "custom", hi: "#ffe4e6", base: "#dc2626", sh: "#450a0a" };
         redVis.innerPresetId = "custom";
         redVis.innerBezelColor = "#4f2329";
         redVis.innerTopColor = "#1f1014";
         redVis.innerBotColor = "#0d0608";
-        redVis.pulseMode = "dynamic";
-        redVis.pulseHz = 0.75;
         redVis.dockPreset = "crimson_red";
         redVis.dockGlow = 35;
         redVis.dockPlate = 10;
@@ -5763,7 +6099,7 @@
         redVis.bgEdgeSh = "#1c0608";
         redVis.bgHeaderAlpha = 80;
 
-        // 2. Styl przykładowy „Dark” (czysta czerń OLED + fioletowa poświata tła i fioletowe LED)
+        // 3. Styl „Dark” (czarne tło OLED + fioletowa poświata tła i fioletowe LED)
         var darkVis = extractThemeSnapshotFromVis(defaultVisualConfig());
         darkVis.tileSource = "v4";
         darkVis.lampPos = "top";
@@ -5807,40 +6143,115 @@
         darkVis.bgHeaderAlpha = 86;
 
         return [
-          { id: "thm_red_mood", name: "Czerwony", vis: redVis },
-          { id: "thm_dark_violet", name: "Dark", vis: darkVis }
+          {
+            id: "thm_only_red_led",
+            name: "Tylko Czerwone Diody (bez tła)",
+            mods: { led: true, glow: true, frame: false, bg: false, dock: false },
+            vis: redLedOnlyVis
+          },
+          {
+            id: "thm_red_mood",
+            name: "Czerwony (pełny profil)",
+            mods: { led: true, glow: true, frame: true, bg: true, dock: true },
+            vis: redVis
+          },
+          {
+            id: "thm_dark_violet",
+            name: "Dark (czerń + fiolet)",
+            mods: { led: true, glow: true, frame: true, bg: true, dock: true },
+            vis: darkVis
+          }
         ];
       }
 
       function loadSavedThemesList() {
         try {
-          var raw = localStorage.getItem("lc_v4_saved_themes_v1");
-          if (!raw) {
-            var seeded = buildSeedCustomThemes();
-            try { localStorage.setItem("lc_v4_saved_themes_v1", JSON.stringify(seeded)); } catch (e2) {}
-            return seeded;
+          var rawV2 = localStorage.getItem("lc_v4_saved_themes_v2");
+          if (rawV2) {
+            var arr2 = JSON.parse(rawV2);
+            if (Array.isArray(arr2)) {
+              return arr2
+                .filter(function (x) { return x && typeof x.id === "string" && typeof x.name === "string" && x.vis; })
+                .map(function (x) {
+                  x.mods = normalizeProfileMods(x.mods, true);
+                  return x;
+                });
+            }
           }
-          var arr = JSON.parse(raw);
-          if (Array.isArray(arr)) {
-            return arr.filter(function (x) { return x && typeof x.id === "string" && typeof x.name === "string" && x.vis; });
+          // Migracja z v1 jeśli użytkownik zdążył coś zapisać wcześniej
+          var rawV1 = localStorage.getItem("lc_v4_saved_themes_v1");
+          var seeded = buildSeedCustomThemes();
+          if (rawV1) {
+            var arr1 = JSON.parse(rawV1);
+            if (Array.isArray(arr1)) {
+              arr1.forEach(function (oldT) {
+                if (!oldT || !oldT.id || !oldT.name || !oldT.vis) return;
+                if (oldT.id === "thm_red_mood" || oldT.id === "thm_dark_violet") return;
+                seeded.push({
+                  id: oldT.id,
+                  name: oldT.name,
+                  mods: normalizeProfileMods(oldT.mods, true),
+                  vis: oldT.vis
+                });
+              });
+            }
           }
+          try { localStorage.setItem("lc_v4_saved_themes_v2", JSON.stringify(seeded)); } catch (e2) {}
+          return seeded;
         } catch (e) {}
         return buildSeedCustomThemes();
       }
 
       function persistSavedThemesList() {
         try {
-          localStorage.setItem("lc_v4_saved_themes_v1", JSON.stringify(state.savedThemes || []));
-          localStorage.setItem("lc_v4_active_theme_id_v1", String(state.activeThemeId || "factory_sapphire"));
+          localStorage.setItem("lc_v4_saved_themes_v2", JSON.stringify(state.savedThemes || []));
+          localStorage.setItem("lc_v4_selected_profile_id_v2", String(state.selectedProfileId || "factory_sapphire"));
         } catch (e) {}
       }
 
-      function loadActiveThemeId() {
+      function loadSelectedProfileId() {
         try {
-          return localStorage.getItem("lc_v4_active_theme_id_v1") || "factory_sapphire";
+          return localStorage.getItem("lc_v4_selected_profile_id_v2") || "factory_sapphire";
         } catch (e) {
           return "factory_sapphire";
         }
+      }
+
+      function buildSeedSingleDiodes() {
+        return [
+          {
+            id: "dio_green_dyn",
+            name: "Zielony migający dynamicznie",
+            on: true, bri: 115, led: "#22c55e", core: "#ecfdf5", glow: "#10b981", syncGlow: true,
+            pulseMode: "dynamic", pulseHz: 1.05, ledSharpness: 86, coreHotspot: 90
+          },
+          {
+            id: "dio_red_pulse",
+            name: "Czerwony neon dynamiczny",
+            on: true, bri: 115, led: "#ff2a4b", core: "#fff1f2", glow: "#e11d48", syncGlow: true,
+            pulseMode: "dynamic", pulseHz: 0.95, ledSharpness: 88, coreHotspot: 90
+          }
+        ];
+      }
+
+      function loadSavedSingleDiodes() {
+        try {
+          var raw = localStorage.getItem("lc_v4_saved_diodes_v1");
+          if (!raw) {
+            var sd = buildSeedSingleDiodes();
+            try { localStorage.setItem("lc_v4_saved_diodes_v1", JSON.stringify(sd)); } catch (e2) {}
+            return sd;
+          }
+          var arr = JSON.parse(raw);
+          if (Array.isArray(arr)) return arr.filter(function (x) { return x && x.id && x.name; });
+        } catch (e) {}
+        return buildSeedSingleDiodes();
+      }
+
+      function persistSavedSingleDiodes() {
+        try {
+          localStorage.setItem("lc_v4_saved_diodes_v1", JSON.stringify(state.savedDiodes || []));
+        } catch (e) {}
       }
 
       function v4f2(n) { return String(Number(n.toFixed(2))); }
@@ -6381,14 +6792,16 @@
         var bx = v4f2(W * 0.25), by = v4f2(H * 0.24), br = v4f2(Math.max(W, H) * 0.62);
 
         var v = (state && state.vis) ? state.vis : null;
-        var isFactory = !v || (v.bgPresetId === "night_sapphire" && v.tileSource === "github");
+        var isFactory = !v || (v.bgPresetId === "night_sapphire" && !v.bgSyncLed);
         var acc = "#38BDF8";
         if (!isFactory && v) {
           var selCol = (v.lamps && v.lamps.sel && v.lamps.sel.on) ? v.lamps.sel.ledColor : "#38BDF8";
-          if (v.bgGlowOn && Number(v.bgGlowTopPow) >= 8) {
-            acc = v.bgSyncLed ? selCol : mixHex(v.bgGlowLeft || selCol, (v.tileSource === "v4") ? selCol : (v.bgGlowLeft || selCol), 0.42);
-          } else if (v.tileSource === "v4") {
+          if (v.bgSyncLed) {
             acc = selCol;
+          } else if (v.bgGlowOn && Number(v.bgGlowTopPow) >= 6) {
+            acc = v.bgGlowLeft || "#38BDF8";
+          } else {
+            acc = mixHex(v.bgTopColor || "#1E293B", "#94A3B8", 0.45);
           }
         }
         var bgT = (v && v.bgTopColor) ? v.bgTopColor : "#090B10";
@@ -7059,8 +7472,8 @@
 
         refreshAppBgPerimeterSvgs();
 
-        // 0b. Harmonizacja akcentów motywu (linia pod logo, data, górne ikony, poświata wybranego kafelka)
-        var isFactoryTheme = (v.bgPresetId === "night_sapphire" && v.tileSource === "github");
+        // 0b. Ścisła izolacja modułów: LED steruje tylko poświatą kafelka, a Tło steruje górą i atmosferą tła
+        var isFactoryBg = (v.bgPresetId === "night_sapphire" && !v.bgSyncLed);
         var selLamp = (v.lamps && v.lamps.sel) ? v.lamps.sel : { on: true, ledColor: "#34D399" };
         var selLedHex = (v.tileSource === "github")
           ? "#34D399"
@@ -7071,7 +7484,7 @@
         rs.setProperty("--sel-tile-drop", v.tileSource === "github" ? "rgba(46, 209, 126, 0.30)" : rgbaHex(selLedHex, 0.34));
         rs.setProperty("--sel-title-glow", v.tileSource === "github" ? "rgba(52, 211, 153, 0.35)" : rgbaHex(selLedHex, 0.38));
 
-        if (isFactoryTheme) {
+        if (isFactoryBg) {
           rs.setProperty("--theme-accent", "#38BDF8");
           rs.setProperty("--theme-accent-soft", "#93C5FD");
           rs.setProperty("--theme-accent-kicker", "#7DD3FC");
@@ -7082,10 +7495,12 @@
           rs.setProperty("--hdr-btn-bd", "rgba(125, 172, 232, 0.34)");
         } else {
           var thAcc = "#38BDF8";
-          if (v.bgGlowOn && Number(v.bgGlowTopPow) >= 8) {
-            thAcc = v.bgSyncLed ? selLedHex : mixHex(v.bgGlowLeft || selLedHex, v.tileSource === "v4" ? selLedHex : (v.bgGlowLeft || selLedHex), 0.42);
-          } else if (v.tileSource === "v4") {
+          if (v.bgSyncLed) {
             thAcc = selLedHex;
+          } else if (v.bgGlowOn && Number(v.bgGlowTopPow) >= 6) {
+            thAcc = v.bgGlowLeft || "#38BDF8";
+          } else {
+            thAcc = mixHex(v.bgTopColor || "#1E293B", "#94A3B8", 0.45);
           }
           var btnTop = mixHex(mixHex("#1A2232", bgRes.effTop, 0.50), thAcc, 0.18);
           var btnBot = mixHex("#0D121C", bgRes.effBot, 0.55);
@@ -7148,7 +7563,6 @@
         syncBottomPhotoScalerUi();
 
         refreshTileFramesOnly();
-        if (typeof renderAppThemesManager === "function") renderAppThemesManager();
         try { localStorage.setItem("lc_v4_studio_v5", JSON.stringify(v)); } catch (e) {}
       }
 
@@ -7301,9 +7715,15 @@
         statusFilter: null,
         bnLayout: "top",
         savedThemes: loadSavedThemesList(),
-        activeThemeId: loadActiveThemeId(),
+        selectedProfileId: loadSelectedProfileId(),
+        factoryCheckMods: { led: true, glow: true, frame: true, bg: true, dock: true },
         themesCardCollapsed: false,
-        pendingDeleteThemeId: null,
+        newProfileBoxOpen: false,
+        pendingDeleteProfile: false,
+        inTabNewMode: {},
+        savedDiodes: loadSavedSingleDiodes(),
+        selectedDiodePresetId: "custom_dio_green_dyn",
+        saveDiodeBoxOpen: false,
         prefsOpen: false,
         prefsLivePreview: false,
         bgPreviewManuallyClosed: false,
@@ -8461,6 +8881,9 @@
         setIn("pickBgEdgeHi", v.bgEdgeHi);     setTx("hexBgEdgeHi", String(v.bgEdgeHi || "#D8E6FA").toUpperCase());
         setIn("pickBgEdgeBase", v.bgEdgeBase); setTx("hexBgEdgeBase", String(v.bgEdgeBase || "#495A74").toUpperCase());
         setIn("pickBgEdgeSh", v.bgEdgeSh);     setTx("hexBgEdgeSh", String(v.bgEdgeSh || "#141D2E").toUpperCase());
+
+        if (typeof renderAppThemesManager === "function") renderAppThemesManager();
+        if (typeof renderSingleDiodeLibrary === "function") renderSingleDiodeLibrary();
       }
 
       function applyBgPresetToVis(bp) {
@@ -10819,172 +11242,510 @@
         applyVisualStudio();
       });
 
-      /* ===== OBSŁUGA MENEDŻERA WŁASNYCH STYLÓW CAŁEJ APLIKACJI (MOJE STYLE) ===== */
+      /* ===== OBSŁUGA MODUŁOWEGO MENEDŻERA STYLÓW (ROZWIJANA LISTA + POSZCZEGÓLNE ELEMENTY + WZORY DIOD) ===== */
       function getAllThemesCatalog() {
         var factorySnap = extractThemeSnapshotFromVis(defaultVisualConfig());
         var list = [{
           id: "factory_sapphire",
-          name: "Nocny Szafir (Fabr.)",
+          name: "Nocny Szafir (Fabryczny)",
           locked: true,
+          mods: normalizeProfileMods(state.factoryCheckMods, true),
           vis: factorySnap
         }];
         (state.savedThemes || []).forEach(function (t) {
-          list.push({ id: t.id, name: t.name, locked: false, vis: t.vis });
+          t.mods = normalizeProfileMods(t.mods, true);
+          list.push({ id: t.id, name: t.name, locked: false, mods: t.mods, vis: t.vis });
         });
         return list;
       }
 
-      function isVisDifferentFromTheme(thm) {
-        if (!thm || !thm.vis) return true;
-        try {
-          var curSnap = extractThemeSnapshotFromVis(state.vis);
-          return JSON.stringify(curSnap) !== JSON.stringify(thm.vis);
-        } catch (e) {
-          return false;
+      function getSelectedProfileObj() {
+        var catalog = getAllThemesCatalog();
+        var found = catalog.find(function (x) { return x.id === state.selectedProfileId; });
+        if (!found) {
+          found = catalog[0];
+          state.selectedProfileId = found.id;
         }
+        return found;
       }
 
-      function describeThemeShort(tv, locked) {
-        if (locked) return "Fabryczny • Szafir + Model 30";
-        var srcTxt = tv.tileSource === "github" ? "Model 30" : "Własne LED";
-        var glowTxt = tv.bgGlowOn ? "Tło z łuną" : "Czyste tło";
-        return glowTxt + " • " + srcTxt;
+      function countEnabledMods(mods) {
+        var c = 0;
+        STYLE_MOD_DEFS.forEach(function (md) { if (mods && mods[md.key]) c++; });
+        return c;
+      }
+
+      function getModulePreviewDotStyle(tv, modKey, isEnabled) {
+        if (!isEnabled || !tv) {
+          return "background:rgba(100,116,139,0.18);border-color:rgba(148,163,184,0.25);";
+        }
+        if (modKey === "led") {
+          var lc = tv.tileSource === "github"
+            ? "#34D399"
+            : ((tv.lamps && tv.lamps.sel && tv.lamps.sel.on) ? tv.lamps.sel.ledColor : "#64748B");
+          return "background:" + lc + ";box-shadow:0 0 6px " + lc + ";";
+        }
+        if (modKey === "glow") {
+          var gc = (tv.lamps && tv.lamps.read && tv.lamps.read.ledColor) || "#38BDF8";
+          return "background:radial-gradient(circle," + gc + " 15%,#090d16 90%);";
+        }
+        if (modKey === "frame") {
+          var fh = (tv.frameSel && tv.frameSel.hi) || "#e3e5e0";
+          var fb = (tv.frameNormal && tv.frameNormal.base) || "#475569";
+          return "background:linear-gradient(135deg," + fh + " 0%," + fb + " 100%);";
+        }
+        if (modKey === "bg") {
+          var bt = tv.bgTopColor || "#090b10";
+          var bb = tv.bgBotColor || "#070b13";
+          var bgL = (tv.bgGlowOn && Number(tv.bgGlowTopPow) > 0) ? (tv.bgGlowLeft || "#2a6ee2") : bt;
+          return "background:radial-gradient(circle at 30% 20%," + bgL + " 0%," + bb + " 85%);";
+        }
+        var dp = getDockPreset(tv.dockPreset || "classic");
+        return "background:linear-gradient(90deg," + dp.dots[0] + " 0%," + dp.dots[1] + " 50%," + dp.dots[2] + " 100%);";
+      }
+
+      function describeModuleInProfile(tv, modKey, isEnabled, isLocked) {
+        if (!isEnabled) return "Pominięte — nie zmienia wyglądu";
+        if (!tv) return "Zapisane w stylu";
+        if (modKey === "led") {
+          return tv.tileSource === "github" ? "Zapisane • Model 30" : ("Zapisane • Własne diody LED");
+        }
+        if (modKey === "glow") {
+          var pmNames = { none: "Stałe", breath: "Oddech", dynamic: "Puls dyn.", double: "2x Błysk", wave: "Fala" };
+          return "Zapisane • " + (pmNames[tv.pulseMode] || "Oddech") + " " + Number(tv.pulseHz || 0.65).toFixed(2) + " Hz";
+        }
+        if (modKey === "frame") {
+          return "Zapisane • Ramka 3D + wnętrze";
+        }
+        if (modKey === "bg") {
+          return isLocked ? "Zapisane • Nocny Szafir" : ("Zapisane • " + (tv.bgGlowOn ? "Tło z łuną" : "Czysta tafla"));
+        }
+        return "Zapisane • " + getDockPreset(tv.dockPreset || "classic").name.split(" ")[0];
+      }
+
+      function loadModulesFromProfile(prof, modKeysArray, toastMsg) {
+        if (!prof || !prof.vis || !modKeysArray || !modKeysArray.length) return;
+        modKeysArray.forEach(function (mk) {
+          copyModuleKeysBetweenVis(state.vis, prof.vis, mk);
+        });
+        if (state.vis.tileSource === "github") preloadGithubSvgs();
+        applyVisualStudio();
+        renderSelectScreen();
+        showToast(toastMsg || ("✓ Wczytano z profilu: " + prof.name));
+      }
+
+      function saveModulesToExistingProfile(profId, modKeysArray, toastMsg) {
+        var target = (state.savedThemes || []).find(function (x) { return x.id === profId; });
+        if (!target) return false;
+        if (!target.vis) target.vis = extractThemeSnapshotFromVis(defaultVisualConfig());
+        target.mods = normalizeProfileMods(target.mods, false);
+        var curSnap = extractThemeSnapshotFromVis(state.vis);
+        modKeysArray.forEach(function (mk) {
+          copyModuleKeysBetweenVis(target.vis, curSnap, mk);
+          target.mods[mk] = true;
+        });
+        state.selectedProfileId = target.id;
+        persistSavedThemesList();
+        renderAppThemesManager();
+        showToast(toastMsg || ("✓ Zapisano w stylu „" + target.name + "”"));
+        return true;
+      }
+
+      function createNewModularProfile(rawName, enabledModKeysArray) {
+        var nameClean = String(rawName || "").trim();
+        if (!nameClean) {
+          var nextNr = (state.savedThemes ? state.savedThemes.length : 0) + 1;
+          nameClean = "Mój styl " + nextNr;
+        }
+        var modsObj = { led: false, glow: false, frame: false, bg: false, dock: false };
+        (enabledModKeysArray || []).forEach(function (mk) { modsObj[mk] = true; });
+        var newId = "thm_" + Date.now() + "_" + Math.floor(Math.random() * 999);
+        var snap = extractThemeSnapshotFromVis(state.vis);
+        state.savedThemes.push({
+          id: newId,
+          name: nameClean,
+          mods: modsObj,
+          vis: snap
+        });
+        state.selectedProfileId = newId;
+        state.newProfileBoxOpen = false;
+        state.pendingDeleteProfile = false;
+        state.inTabNewMode = {};
+        persistSavedThemesList();
+        renderAppThemesManager();
+        return nameClean;
+      }
+
+      function syncInTabModuleBars(catalog, activeProf) {
+        STYLE_MOD_DEFS.forEach(function (md) {
+          var mk = md.key;
+          var selEl = document.getElementById("tmcSelect_" + mk);
+          var badgeEl = document.getElementById("tmcBadge_" + mk);
+          var btnsRow = document.getElementById("tmcBtns_" + mk);
+          var newRow = document.getElementById("tmcNewRow_" + mk);
+          if (!selEl) return;
+
+          var isNewMode = Boolean(state.inTabNewMode && state.inTabNewMode[mk]);
+          var optsHtml = catalog.map(function (p) {
+            var hasIt = p.mods && p.mods[mk];
+            var tag = p.locked ? " (Fabryczny)" : (hasIt ? " • " + md.short + ": ✓" : " • brak " + md.short);
+            return '<option value="' + esc(p.id) + '">' + esc(p.name + tag) + '</option>';
+          }).join("");
+          optsHtml += '<option value="__new__">+ Utwórz nowy styl (tylko ' + esc(md.short) + ')...</option>';
+          selEl.innerHTML = optsHtml;
+          selEl.value = isNewMode ? "__new__" : activeProf.id;
+
+          if (newRow) newRow.classList.toggle("hidden", !isNewMode);
+          if (btnsRow) btnsRow.classList.toggle("hidden", isNewMode);
+
+          var loadBtn = document.querySelector('[data-mod-load="' + mk + '"]');
+          var saveBtn = document.querySelector('[data-mod-save="' + mk + '"]');
+          var hasModSaved = Boolean(activeProf.mods && activeProf.mods[mk]);
+
+          if (badgeEl) {
+            if (isNewMode) {
+              badgeEl.textContent = "nowy styl (bez zmiany reszty)";
+              badgeEl.classList.remove("is-saved");
+            } else if (activeProf.locked) {
+              badgeEl.textContent = "wzorzec fabryczny";
+              badgeEl.classList.add("is-saved");
+            } else {
+              badgeEl.textContent = hasModSaved ? ("✓ zapisane w „" + activeProf.name + "”") : "niezapisane w tym stylu";
+              badgeEl.classList.toggle("is-saved", hasModSaved);
+            }
+          }
+
+          if (loadBtn) {
+            loadBtn.disabled = !activeProf.locked && !hasModSaved;
+            loadBtn.textContent = "⬇ Wczytaj: " + md.short;
+          }
+          if (saveBtn) {
+            saveBtn.textContent = activeProf.locked
+              ? ("+ Nowy styl (" + md.short + ")")
+              : ("💾 Zapisz " + md.short + " tu");
+          }
+        });
       }
 
       function renderAppThemesManager() {
-        var listEl = document.getElementById("appThemesList");
+        var selEl = document.getElementById("themeProfileSelect");
         var badgeEl = document.getElementById("atcActiveName");
         var bodyEl = document.getElementById("atcBody");
         var colBtn = document.getElementById("atcToggleCollapseBtn");
-        var ovBtn = document.getElementById("overwriteActiveThemeBtn");
-        if (!listEl) return;
+        var newBox = document.getElementById("atcNewProfileBox");
+        var delBtn = document.getElementById("atcDeleteProfileBtn");
+        var modsBox = document.getElementById("profileModulesList");
+        var applyBtn = document.getElementById("applyCheckedModulesBtn");
+        var saveNewBtn = document.getElementById("saveNewThemeBtn");
+        if (!selEl || !modsBox) return;
 
         if (bodyEl) bodyEl.classList.toggle("hidden", Boolean(state.themesCardCollapsed));
         if (colBtn) {
           colBtn.textContent = state.themesCardCollapsed ? "Rozwiń ▾" : "Zwiń ▴";
           colBtn.setAttribute("aria-expanded", state.themesCardCollapsed ? "false" : "true");
         }
+        if (newBox) newBox.classList.toggle("hidden", !state.newProfileBoxOpen);
 
         var catalog = getAllThemesCatalog();
-        var activeObj = catalog.find(function (x) { return x.id === state.activeThemeId; }) || null;
-        var modified = activeObj ? isVisDifferentFromTheme(activeObj) : true;
+        var activeProf = getSelectedProfileObj();
+        var enabledCnt = countEnabledMods(activeProf.mods);
+
+        selEl.innerHTML = catalog.map(function (p) {
+          var cnt = countEnabledMods(p.mods);
+          var suffix = p.locked ? "" : (" (" + cnt + "/5 elem.)");
+          return '<option value="' + esc(p.id) + '">' + esc(p.name + suffix) + '</option>';
+        }).join("") + '<option value="__new__">+ Utwórz nowy profil stylu...</option>';
+        selEl.value = activeProf.id;
 
         if (badgeEl) {
-          if (activeObj) {
-            badgeEl.textContent = activeObj.name + (modified ? " • zmieniono" : "");
-            badgeEl.classList.toggle("is-modified", modified);
-          } else {
-            badgeEl.textContent = "Własny (niezapisany)";
-            badgeEl.classList.add("is-modified");
-          }
+          badgeEl.textContent = activeProf.name + " • " + enabledCnt + "/5";
         }
 
-        if (ovBtn) {
-          if (activeObj && !activeObj.locked && modified) {
-            ovBtn.classList.remove("hidden");
-            ovBtn.textContent = "✓ Zapisz zmiany w stylu „" + activeObj.name + "”";
-          } else {
-            ovBtn.classList.add("hidden");
-          }
+        if (delBtn) {
+          delBtn.disabled = Boolean(activeProf.locked);
+          delBtn.classList.toggle("is-confirm", Boolean(!activeProf.locked && state.pendingDeleteProfile));
+          delBtn.textContent = (!activeProf.locked && state.pendingDeleteProfile) ? "Usuń?" : "Usuń";
         }
 
-        listEl.innerHTML = catalog.map(function (thm) {
-          var tv = thm.vis || {};
-          var isAct = thm.id === state.activeThemeId;
-          var topC = tv.bgTopColor || "#090b10";
-          var botC = tv.bgBotColor || "#070b13";
-          var glowC = (tv.bgGlowOn && Number(tv.bgGlowTopPow) > 0) ? rgbaHex(tv.bgGlowLeft || "#2a6ee2", 0.55) : "transparent";
-          var ledC = (tv.tileSource === "github")
-            ? "#34D399"
-            : ((tv.lamps && tv.lamps.sel && tv.lamps.sel.on) ? tv.lamps.sel.ledColor : "#64748B");
-          var rimC = (tv.tileSource === "github")
-            ? "rgba(147, 197, 253, 0.45)"
-            : rgbaHex((tv.frameSel && tv.frameSel.base) || ledC, 0.72);
-          var swatchStyle = "background:radial-gradient(90% 65% at 25% 0%," + glowC + " 0%,transparent 75%),linear-gradient(180deg," + topC + " 0%," + botC + " 100%);border-color:" + rimC + ";";
-          var ledStyle = "background:" + ledC + ";box-shadow:0 0 6px " + ledC + ";";
-          var stateTxt = isAct ? (modified ? "Zmieniono" : "✓ Aktywny") : "Wybierz";
-          var isConfirmDel = state.pendingDeleteThemeId === thm.id;
+        if (saveNewBtn) {
+          saveNewBtn.textContent = "+ Zapisz zaznaczone (" + enabledCnt + "/5)";
+        }
 
-          return '<div class="atc-item">' +
-            '<button type="button" class="atc-select-btn' + (isAct ? " is-active" : "") + '" data-select-thm="' + esc(thm.id) + '">' +
-              '<span class="atc-sel-left">' +
-                '<span class="atc-swatch" style="' + swatchStyle + '"><span class="atc-swatch-led" style="' + ledStyle + '"></span></span>' +
-                '<span class="atc-txt">' +
-                  '<span class="atc-name">' + esc(thm.name) + '</span>' +
-                  '<span class="atc-meta">' + esc(describeThemeShort(tv, thm.locked)) + '</span>' +
-                '</span>' +
+        modsBox.innerHTML = STYLE_MOD_DEFS.map(function (md) {
+          var mk = md.key;
+          var isOn = Boolean(activeProf.mods && activeProf.mods[mk]);
+          var dotStyle = getModulePreviewDotStyle(activeProf.vis, mk, isOn);
+          var subTxt = describeModuleInProfile(activeProf.vis, mk, isOn, activeProf.locked);
+
+          return '<div class="atc-mod-row ' + (isOn ? "is-enabled" : "is-skipped") + '">' +
+            '<label class="atc-mod-left">' +
+              '<input type="checkbox" class="atc-mod-chk" data-toggle-pmod="' + mk + '"' + (isOn ? " checked" : "") + '>' +
+              '<span class="atc-mod-dot" style="' + dotStyle + '"></span>' +
+              '<span class="atc-mod-info">' +
+                '<span class="atc-mod-title">' + esc(md.title) + '</span>' +
+                '<span class="atc-mod-sub">' + esc(subTxt) + '</span>' +
               '</span>' +
-              '<span class="atc-state-tag">' + stateTxt + '</span>' +
-            '</button>' +
-            (thm.locked ? '' : '<button type="button" class="atc-del-btn' + (isConfirmDel ? " is-confirm" : "") + '" data-del-thm="' + esc(thm.id) + '" aria-label="Usuń styl">' + (isConfirmDel ? "Usuń?" : "✕") + '</button>') +
+            '</label>' +
+            '<div class="atc-mod-actions">' +
+              '<button type="button" class="atc-m-btn" data-pload-mod="' + mk + '" title="Wczytaj z tego profilu wyłącznie ' + esc(md.title) + '">Wczytaj</button>' +
+              (activeProf.locked
+                ? ''
+                : '<button type="button" class="atc-m-btn atc-m-btn--save" data-psave-mod="' + mk + '" title="Zapisz bieżące ustawienie ' + esc(md.title) + ' do tego profilu">Zapisz tu</button>') +
+            '</div>' +
           '</div>';
         }).join("");
 
-        listEl.querySelectorAll("[data-select-thm]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var id = btn.getAttribute("data-select-thm");
-            var target = getAllThemesCatalog().find(function (x) { return x.id === id; });
-            if (!target) return;
-            playClick(205);
-            state.pendingDeleteThemeId = null;
-            state.activeThemeId = target.id;
-            mergeThemeSnapshotIntoVis(state.vis, target.vis);
-            if (state.vis.tileSource === "github") preloadGithubSvgs();
-            persistSavedThemesList();
-            applyVisualStudio();
-            renderSelectScreen();
-            showToast("✓ Włączono styl: " + target.name);
+        modsBox.querySelectorAll("[data-toggle-pmod]").forEach(function (chk) {
+          chk.addEventListener("change", function () {
+            var mk = chk.getAttribute("data-toggle-pmod");
+            playClick(180);
+            if (activeProf.locked) {
+              state.factoryCheckMods[mk] = Boolean(chk.checked);
+            } else {
+              var real = (state.savedThemes || []).find(function (x) { return x.id === activeProf.id; });
+              if (real) {
+                real.mods = normalizeProfileMods(real.mods, true);
+                real.mods[mk] = Boolean(chk.checked);
+                persistSavedThemesList();
+              }
+            }
+            renderAppThemesManager();
           });
         });
 
-        listEl.querySelectorAll("[data-del-thm]").forEach(function (dbtn) {
-          dbtn.addEventListener("click", function (ev) {
+        modsBox.querySelectorAll("[data-pload-mod]").forEach(function (btn) {
+          btn.addEventListener("click", function (ev) {
             ev.stopPropagation();
-            var id = dbtn.getAttribute("data-del-thm");
-            if (state.pendingDeleteThemeId !== id) {
-              playClick(150);
-              state.pendingDeleteThemeId = id;
-              renderAppThemesManager();
-              return;
-            }
-            var idx = (state.savedThemes || []).findIndex(function (x) { return x.id === id; });
-            if (idx === -1) return;
-            var removed = state.savedThemes.splice(idx, 1)[0];
-            state.pendingDeleteThemeId = null;
-            if (state.activeThemeId === id) {
-              state.activeThemeId = "custom_unsaved";
-            }
-            playClick(165);
-            persistSavedThemesList();
-            renderAppThemesManager();
-            showToast("Usunięto styl: " + removed.name);
+            var mk = btn.getAttribute("data-pload-mod");
+            var md = getModDef(mk);
+            playClick(205);
+            loadModulesFromProfile(activeProf, [mk], "✓ Wczytano tylko: " + md.title + " („" + activeProf.name + "”)");
           });
         });
+
+        modsBox.querySelectorAll("[data-psave-mod]").forEach(function (btn) {
+          btn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            var mk = btn.getAttribute("data-psave-mod");
+            var md = getModDef(mk);
+            playClick(215);
+            saveModulesToExistingProfile(activeProf.id, [mk], "✓ Zapisano tylko " + md.title + " w „" + activeProf.name + "”");
+          });
+        });
+
+        if (applyBtn) {
+          applyBtn.disabled = enabledCnt === 0;
+          applyBtn.textContent = enabledCnt > 0
+            ? ("▶ Wczytaj zaznaczone ze stylu (" + enabledCnt + "/5)")
+            : "Brak zaznaczonych elementów w stylu (0/5)";
+        }
+
+        syncInTabModuleBars(catalog, activeProf);
       }
 
+      /* ===== ROZWIJANA LISTA WZORÓW POJEDYNCZEJ DIODY LED W ZAKŁADCE 1. LED ===== */
+      function renderSingleDiodeLibrary() {
+        var selEl = document.getElementById("singleDiodeSelect");
+        var delBtn = document.getElementById("delSingleDiodeBtn");
+        var saveBox = document.getElementById("saveSingleDiodeBox");
+        var applyBtn = document.getElementById("applySingleDiodeBtn");
+        if (!selEl) return;
+
+        var stNames = { init: "Start", read: "Odczytaj", done: "Gotowe", sel: "Zazn." };
+        if (applyBtn) applyBtn.textContent = "Nałóż → " + (stNames[state.editLampKey] || "LED");
+        if (saveBox) saveBox.classList.toggle("hidden", !state.saveDiodeBoxOpen);
+
+        var customOpts = (state.savedDiodes || []).map(function (d) {
+          return '<option value="custom_' + esc(d.id) + '">★ ' + esc(d.name) + '</option>';
+        }).join("");
+        var factoryOpts = V4_LED_PRESETS.map(function (p) {
+          return '<option value="fac_' + esc(p.id) + '">• ' + esc(p.name) + '</option>';
+        }).join("");
+
+        selEl.innerHTML =
+          (customOpts ? ('<optgroup label="Moje zapisane wzory diod">' + customOpts + '</optgroup>') : '') +
+          '<optgroup label="Wzory fabryczne diod">' + factoryOpts + '</optgroup>';
+
+        var validValues = Array.from(selEl.options).map(function (o) { return o.value; });
+        if (validValues.indexOf(state.selectedDiodePresetId) !== -1) {
+          selEl.value = state.selectedDiodePresetId;
+        } else if (validValues.length) {
+          state.selectedDiodePresetId = validValues[0];
+          selEl.value = state.selectedDiodePresetId;
+        }
+
+        var isCustomSelected = String(state.selectedDiodePresetId || "").indexOf("custom_") === 0;
+        if (delBtn) delBtn.classList.toggle("hidden", !isCustomSelected);
+      }
+
+      document.getElementById("singleDiodeSelect").addEventListener("change", function (ev) {
+        playClick(180);
+        state.selectedDiodePresetId = ev.target.value;
+        renderSingleDiodeLibrary();
+      });
+
+      document.getElementById("applySingleDiodeBtn").addEventListener("click", function () {
+        var val = state.selectedDiodePresetId || "";
+        var curLamp = state.vis.lamps[state.editLampKey];
+        if (!curLamp) return;
+        playClick(205);
+        var stNames = { init: "Start", read: "Odczytaj", done: "Gotowe", sel: "Zaznaczony" };
+        var stLbl = stNames[state.editLampKey] || "LED";
+
+        if (val.indexOf("custom_") === 0) {
+          var cid = val.slice(7);
+          var cd = (state.savedDiodes || []).find(function (x) { return x.id === cid; });
+          if (!cd) return;
+          curLamp.on = cd.on !== false;
+          curLamp.bri = cd.bri !== undefined ? cd.bri : 100;
+          curLamp.presetId = "custom";
+          curLamp.ledColor = cd.led;
+          curLamp.coreColor = cd.core;
+          curLamp.glowColor = cd.glow;
+          curLamp.syncGlow = cd.syncGlow !== false;
+          if (cd.ledSharpness !== undefined) state.vis.ledSharpness = cd.ledSharpness;
+          if (cd.coreHotspot !== undefined) state.vis.coreHotspot = cd.coreHotspot;
+          if (cd.pulseMode) state.vis.pulseMode = cd.pulseMode;
+          if (cd.pulseHz) state.vis.pulseHz = cd.pulseHz;
+          state.vis.tileSource = "v4";
+          applyVisualStudio();
+          syncV4DrawerControls();
+          showToast("✓ Nałożono „" + cd.name + "” na: " + stLbl);
+        } else if (val.indexOf("fac_") === 0) {
+          var fid = val.slice(4);
+          var fp = V4_LED_PRESETS.find(function (x) { return x.id === fid; });
+          if (!fp) return;
+          curLamp.on = !fp.off;
+          curLamp.presetId = fp.id;
+          curLamp.ledColor = fp.led;
+          curLamp.coreColor = fp.core;
+          curLamp.glowColor = fp.glow;
+          state.vis.tileSource = "v4";
+          applyVisualStudio();
+          syncV4DrawerControls();
+          showToast("✓ Nałożono „" + fp.name + "” na: " + stLbl);
+        }
+      });
+
+      document.getElementById("toggleSaveDiodeBoxBtn").addEventListener("click", function () {
+        playClick(185);
+        state.saveDiodeBoxOpen = !state.saveDiodeBoxOpen;
+        renderSingleDiodeLibrary();
+        if (state.saveDiodeBoxOpen) {
+          var inp = document.getElementById("newSingleDiodeNameInp");
+          if (inp) { try { inp.focus(); } catch (e) {} }
+        }
+      });
+
+      document.getElementById("confirmSaveSingleDiodeBtn").addEventListener("click", function () {
+        var inp = document.getElementById("newSingleDiodeNameInp");
+        var nm = (inp && inp.value ? inp.value : "").trim();
+        if (!nm) {
+          nm = "Własna dioda " + ((state.savedDiodes ? state.savedDiodes.length : 0) + 1);
+        }
+        var curLamp = state.vis.lamps[state.editLampKey] || state.vis.lamps.sel;
+        var newId = "dio_" + Date.now();
+        state.savedDiodes.unshift({
+          id: newId,
+          name: nm,
+          on: Boolean(curLamp.on),
+          bri: curLamp.bri !== undefined ? curLamp.bri : 100,
+          led: curLamp.ledColor,
+          core: curLamp.coreColor,
+          glow: curLamp.glowColor,
+          syncGlow: Boolean(curLamp.syncGlow),
+          pulseMode: state.vis.pulseMode,
+          pulseHz: state.vis.pulseHz,
+          ledSharpness: state.vis.ledSharpness,
+          coreHotspot: state.vis.coreHotspot
+        });
+        state.selectedDiodePresetId = "custom_" + newId;
+        state.saveDiodeBoxOpen = false;
+        if (inp) { inp.value = ""; inp.blur(); }
+        playClick(220);
+        persistSavedSingleDiodes();
+        renderSingleDiodeLibrary();
+        showToast("✓ Zapisano wzór diody: " + nm);
+      });
+
+      document.getElementById("newSingleDiodeNameInp").addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          document.getElementById("confirmSaveSingleDiodeBtn").click();
+        }
+      });
+
+      document.getElementById("delSingleDiodeBtn").addEventListener("click", function () {
+        var val = String(state.selectedDiodePresetId || "");
+        if (val.indexOf("custom_") !== 0) return;
+        var cid = val.slice(7);
+        var idx = (state.savedDiodes || []).findIndex(function (x) { return x.id === cid; });
+        if (idx === -1) return;
+        var removed = state.savedDiodes.splice(idx, 1)[0];
+        state.selectedDiodePresetId = state.savedDiodes[0] ? ("custom_" + state.savedDiodes[0].id) : ("fac_" + V4_LED_PRESETS[0].id);
+        playClick(165);
+        persistSavedSingleDiodes();
+        renderSingleDiodeLibrary();
+        showToast("Usunięto wzór diody: " + removed.name);
+      });
+
+      /* ===== ZDARZENIA GÓRNEJ ROZWIJANEJ LISTY STYLÓW I PASKÓW W 5 ZAKŁADKACH ===== */
       document.getElementById("atcToggleCollapseBtn").addEventListener("click", function () {
         playClick(175);
         state.themesCardCollapsed = !state.themesCardCollapsed;
         renderAppThemesManager();
       });
 
-      document.getElementById("saveNewThemeBtn").addEventListener("click", function () {
-        var inp = document.getElementById("newThemeNameInput");
-        var rawName = (inp && inp.value ? inp.value : "").trim();
-        if (!rawName) {
-          var nextNr = (state.savedThemes ? state.savedThemes.length : 0) + 1;
-          rawName = "Mój styl " + nextNr;
+      document.getElementById("themeProfileSelect").addEventListener("change", function (ev) {
+        var val = ev.target.value;
+        playClick(185);
+        state.pendingDeleteProfile = false;
+        if (val === "__new__") {
+          state.newProfileBoxOpen = true;
+          renderAppThemesManager();
+          var inp = document.getElementById("newThemeNameInput");
+          if (inp) { try { inp.focus(); } catch (e) {} }
+          return;
         }
-        var newId = "thm_" + Date.now() + "_" + Math.floor(Math.random() * 999);
-        var snap = extractThemeSnapshotFromVis(state.vis);
-        state.savedThemes.push({ id: newId, name: rawName, vis: snap });
-        state.activeThemeId = newId;
-        state.pendingDeleteThemeId = null;
-        if (inp) { inp.value = ""; inp.blur(); }
-        playClick(220);
+        // Wybór profilu z rozwijanej listy NIE nadpisuje ekranu — wybiera tylko profil do pracy!
+        state.selectedProfileId = val;
+        state.inTabNewMode = {};
         persistSavedThemesList();
         renderAppThemesManager();
-        showToast("✓ Zapisano nowy styl: " + rawName);
+        var prof = getSelectedProfileObj();
+        showToast("Wybrano profil: " + prof.name + " (wybierz co wczytać lub zapisać)");
+      });
+
+      document.getElementById("atcToggleNewBtn").addEventListener("click", function () {
+        playClick(185);
+        state.newProfileBoxOpen = !state.newProfileBoxOpen;
+        state.pendingDeleteProfile = false;
+        renderAppThemesManager();
+        if (state.newProfileBoxOpen) {
+          var inp = document.getElementById("newThemeNameInput");
+          if (inp) { try { inp.focus(); } catch (e) {} }
+        }
+      });
+
+      document.getElementById("createEmptyProfileBtn").addEventListener("click", function () {
+        var inp = document.getElementById("newThemeNameInput");
+        var nm = createNewModularProfile(inp ? inp.value : "", []);
+        if (inp) { inp.value = ""; inp.blur(); }
+        playClick(215);
+        showToast("✓ Utworzono pusty profil „" + nm + "” — dodaj wybrane sekcje");
+      });
+
+      document.getElementById("saveNewThemeBtn").addEventListener("click", function () {
+        var inp = document.getElementById("newThemeNameInput");
+        var activeProf = getSelectedProfileObj();
+        var checkedKeys = [];
+        STYLE_MOD_DEFS.forEach(function (md) {
+          if (activeProf.mods && activeProf.mods[md.key]) checkedKeys.push(md.key);
+        });
+        var nm = createNewModularProfile(inp ? inp.value : "", checkedKeys);
+        if (inp) { inp.value = ""; inp.blur(); }
+        playClick(220);
+        showToast("✓ Zapisano nowy profil „" + nm + "” (" + checkedKeys.length + "/5 elem.)");
       });
 
       document.getElementById("newThemeNameInput").addEventListener("keydown", function (ev) {
@@ -10994,15 +11755,137 @@
         }
       });
 
-      document.getElementById("overwriteActiveThemeBtn").addEventListener("click", function () {
-        var cur = (state.savedThemes || []).find(function (x) { return x.id === state.activeThemeId; });
-        if (!cur) return;
-        cur.vis = extractThemeSnapshotFromVis(state.vis);
-        state.pendingDeleteThemeId = null;
-        playClick(215);
+      document.getElementById("atcDeleteProfileBtn").addEventListener("click", function () {
+        var activeProf = getSelectedProfileObj();
+        if (activeProf.locked) return;
+        if (!state.pendingDeleteProfile) {
+          playClick(150);
+          state.pendingDeleteProfile = true;
+          renderAppThemesManager();
+          return;
+        }
+        var idx = (state.savedThemes || []).findIndex(function (x) { return x.id === activeProf.id; });
+        if (idx === -1) return;
+        var removed = state.savedThemes.splice(idx, 1)[0];
+        state.pendingDeleteProfile = false;
+        state.selectedProfileId = state.savedThemes[0] ? state.savedThemes[0].id : "factory_sapphire";
+        playClick(165);
         persistSavedThemesList();
         renderAppThemesManager();
-        showToast("✓ Zaktualizowano styl: " + cur.name);
+        showToast("Usunięto profil: " + removed.name);
+      });
+
+      document.getElementById("applyCheckedModulesBtn").addEventListener("click", function () {
+        var activeProf = getSelectedProfileObj();
+        var keysToLoad = [];
+        STYLE_MOD_DEFS.forEach(function (md) {
+          if (activeProf.mods && activeProf.mods[md.key]) keysToLoad.push(md.key);
+        });
+        if (!keysToLoad.length) {
+          playClick(145);
+          showToast("Zaznacz przynajmniej 1 element w profilu");
+          return;
+        }
+        playClick(215);
+        loadModulesFromProfile(
+          activeProf,
+          keysToLoad,
+          "✓ Wczytano " + keysToLoad.length + "/5 elem. ze stylu „" + activeProf.name + "”"
+        );
+      });
+
+      // Zdarzenia pasków modułowych na szczycie każdej z 5 zakładek (1. LED / 2. Poświaty / 3. Ramka / 4. Tło / 5. Dół)
+      function getEffectiveModKeysForTabAction(mk) {
+        if (mk === "led") {
+          var chkP = document.getElementById("chkLedSaveWithPulse");
+          if (chkP && chkP.checked) return ["led", "glow"];
+        }
+        return [mk];
+      }
+
+      document.querySelectorAll("[data-mod-sel]").forEach(function (sel) {
+        sel.addEventListener("change", function (ev) {
+          var mk = sel.getAttribute("data-mod-sel");
+          var val = ev.target.value;
+          playClick(180);
+          if (val === "__new__") {
+            state.inTabNewMode[mk] = true;
+            renderAppThemesManager();
+            var ninp = document.getElementById("tmcNewInp_" + mk);
+            if (ninp) { try { ninp.focus(); } catch (e) {} }
+            return;
+          }
+          state.inTabNewMode[mk] = false;
+          state.selectedProfileId = val;
+          state.pendingDeleteProfile = false;
+          persistSavedThemesList();
+          renderAppThemesManager();
+        });
+      });
+
+      document.querySelectorAll("[data-mod-load]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var mk = btn.getAttribute("data-mod-load");
+          var md = getModDef(mk);
+          var prof = getSelectedProfileObj();
+          var keys = getEffectiveModKeysForTabAction(mk);
+          if (!prof.locked) {
+            keys = keys.filter(function (k) { return prof.mods && prof.mods[k]; });
+            if (!keys.length) keys = [mk];
+          }
+          playClick(205);
+          loadModulesFromProfile(prof, keys, "✓ Wczytano tylko " + md.short + " ze stylu „" + prof.name + "”");
+        });
+      });
+
+      document.querySelectorAll("[data-mod-save]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var mk = btn.getAttribute("data-mod-save");
+          var md = getModDef(mk);
+          var prof = getSelectedProfileObj();
+          if (prof.locked) {
+            playClick(185);
+            state.inTabNewMode[mk] = true;
+            renderAppThemesManager();
+            var ninp = document.getElementById("tmcNewInp_" + mk);
+            if (ninp) { try { ninp.focus(); } catch (e) {} }
+            showToast("Wpisz nazwę nowego stylu dla: " + md.short);
+            return;
+          }
+          var keys = getEffectiveModKeysForTabAction(mk);
+          playClick(215);
+          saveModulesToExistingProfile(
+            prof.id,
+            keys,
+            "✓ Zapisano tylko " + md.short + " w stylu „" + prof.name + "” (reszta bez zmian)"
+          );
+        });
+      });
+
+      document.querySelectorAll("[data-mod-create]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var mk = btn.getAttribute("data-mod-create");
+          var md = getModDef(mk);
+          var ninp = document.getElementById("tmcNewInp_" + mk);
+          var keys = getEffectiveModKeysForTabAction(mk);
+          var nm = createNewModularProfile(ninp ? ninp.value : "", keys);
+          if (ninp) { ninp.value = ""; ninp.blur(); }
+          playClick(220);
+          showToast("✓ Nowy styl „" + nm + "” (zapisano tylko " + md.short + ", tło bez zmian)");
+        });
+      });
+
+      STYLE_MOD_DEFS.forEach(function (md) {
+        var ninp = document.getElementById("tmcNewInp_" + md.key);
+        if (ninp) {
+          ninp.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter") {
+              ev.preventDefault();
+              var cbtn = document.querySelector('[data-mod-create="' + md.key + '"]');
+              if (cbtn) cbtn.click();
+            }
+          });
+        }
       });
 
       document.getElementById("applyLedColorAllBtn").addEventListener("click", function () {
@@ -11026,12 +11909,15 @@
 
       document.getElementById("resetVisualBtn").addEventListener("click", function () {
         playClick(170);
-        state.activeThemeId = "factory_sapphire";
-        mergeThemeSnapshotIntoVis(state.vis, extractThemeSnapshotFromVis(defaultVisualConfig()));
+        state.selectedProfileId = "factory_sapphire";
+        var fac = extractThemeSnapshotFromVis(defaultVisualConfig());
+        STYLE_MOD_DEFS.forEach(function (md) {
+          copyModuleKeysBetweenVis(state.vis, fac, md.key);
+        });
         persistSavedThemesList();
         applyVisualStudio();
         renderSelectScreen();
-        showToast("Przywrócono fabryczny styl (Twoje zapisane style zostały na liście)");
+        showToast("Przywrócono fabryczny wygląd (zapisane profile zostały na liście)");
       });
 
       function copyTextSafe(txt, okMsg) {
@@ -11053,11 +11939,12 @@
       document.getElementById("copyVisualBtn").addEventListener("click", function () {
         playClick(210);
         var exportBundle = {
-          activeThemeId: state.activeThemeId,
+          selectedProfileId: state.selectedProfileId,
           vis: state.vis,
-          savedThemes: state.savedThemes
+          savedThemes: state.savedThemes,
+          savedDiodes: state.savedDiodes
         };
-        copyTextSafe("Lucky Cash v4 — JSON ustawień i zapisanych stylów:\n" + JSON.stringify(exportBundle, null, 2), "✓ Skopiowano parametry i zapisane style");
+        copyTextSafe("Lucky Cash v4 — JSON ustawień i profili modułowych:\n" + JSON.stringify(exportBundle, null, 2), "✓ Skopiowano parametry i zapisane profile");
       });
 
       document.getElementById("copyTileSvgBtn").addEventListener("click", function () {
