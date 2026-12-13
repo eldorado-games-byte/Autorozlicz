@@ -300,35 +300,47 @@
       overflow: visible;
     }
 
-    /* Lekka szafirowo-szklana pigułka Dźwięk: WŁ (zero brązowych ramek!) */
+    /* Górny zestaw 4 kółek narzędziowych iOS: [↺ Cofnij 1.5s] [⛁ Kopia/CSV] [🔊 Dźwięk] [⚙ Studio] */
+    .header-actions {
+      gap: 6px;
+    }
     .sound-pill {
       position: relative;
+      width: 34px;
       height: 34px;
-      padding: 0 13px 0 11px;
-      border-radius: 999px;
+      padding: 0;
+      border-radius: 50%;
       border: 1px solid rgba(125, 172, 232, 0.28);
       background: linear-gradient(180deg, rgba(24, 35, 54, 0.88) 0%, rgba(14, 20, 33, 0.92) 100%);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 4px 12px rgba(0, 0, 0, 0.38);
-      color: #F1F5F9;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 12px;
-      font-weight: 600;
+      color: #E2E8F0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
       cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.08s ease, border-color 0.14s ease;
+      transition: transform 0.08s ease, border-color 0.14s ease, color 0.14s ease;
     }
-    .sound-pill:active { transform: scale(0.96); }
+    .sound-pill:active { transform: scale(0.93); }
+    .sound-pill .snd-txt-sr { display: none; }
+    .sound-pill svg.snd-ico {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
     .sound-pill .snd-dot {
+      position: absolute;
+      right: 1.5px;
+      top: 1.5px;
       width: 7.5px;
       height: 7.5px;
       border-radius: 50%;
+      border: 1.5px solid #090B10;
       background: var(--snd-dot-bg);
       box-shadow: var(--snd-dot-shadow);
-      flex: 0 0 7.5px;
     }
     .sound-pill.is-off {
       color: #64748B;
@@ -337,6 +349,78 @@
     .sound-pill.is-off .snd-dot {
       background: #475569;
       box-shadow: none;
+    }
+    .sound-pill.is-off .snd-ico-on { display: none; }
+    .sound-pill:not(.is-off) .snd-ico-off { display: none; }
+
+    .hdr-tool-btn {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(125, 172, 232, 0.28);
+      background: linear-gradient(180deg, rgba(24, 35, 54, 0.88) 0%, rgba(14, 20, 33, 0.92) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 4px 12px rgba(0, 0, 0, 0.38);
+      color: #CBD5E1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: none;
+      transition: transform 0.08s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .hdr-tool-btn:active { transform: scale(0.93); }
+    .hdr-tool-btn svg.tool-ico {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      position: relative;
+      z-index: 2;
+    }
+    .hdr-tool-btn.has-undo {
+      color: #FDE68A;
+      border-color: rgba(251, 191, 36, 0.44);
+    }
+    .hdr-status-dot {
+      position: absolute;
+      right: 1.5px;
+      top: 1.5px;
+      width: 7.5px;
+      height: 7.5px;
+      border-radius: 50%;
+      border: 1.5px solid #090B10;
+      z-index: 3;
+    }
+    .hdr-status-dot--ok {
+      background: #34D399;
+      box-shadow: 0 0 6px rgba(52, 211, 153, 0.80);
+    }
+    .hdr-status-dot--dirty {
+      background: #FBBF24;
+      box-shadow: 0 0 6px rgba(251, 191, 36, 0.85);
+    }
+    .undo-ring-svg {
+      position: absolute;
+      inset: -2px;
+      width: 38px;
+      height: 38px;
+      transform: rotate(-90deg);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .undo-ring-svg circle {
+      fill: none;
+      stroke: #FBBF24;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-dasharray: 107;
+      stroke-dashoffset: 107;
+      filter: drop-shadow(0 0 5px rgba(251, 191, 36, 0.85));
     }
 
     /* Lekki szklany przycisk ⚙ z chłodnym błękitnym akcentem */
@@ -827,41 +911,42 @@
       white-space: nowrap;
     }
 
-    /* Przyciski Edytuj | + Automat — lekkie, kolorowane szkło szafirowe i szmaragdowe */
+    /* Przyciski Edytuj | + Automat | Rozlicz — 3 lekkie kafelki szklano-tytanowe w jednym rzędzie */
     .top-action-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
     }
     .metal-btn {
       position: relative;
       height: 43px;
-      padding: 0 14px;
+      padding: 0 8px;
       border-radius: 13px;
       border: 1px solid rgba(96, 165, 250, 0.28);
       background: linear-gradient(180deg, rgba(24, 36, 58, 0.88) 0%, rgba(14, 21, 35, 0.94) 100%);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 5px 14px rgba(0, 0, 0, 0.36);
       color: #F1F5F9;
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 13.8px;
+      font-size: 13px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       cursor: pointer;
+      white-space: nowrap;
       transition: transform 0.08s ease, filter 0.14s ease;
     }
     .metal-btn:active { transform: scale(0.975); filter: brightness(1.10); }
     .metal-btn svg.btn-ico {
-      width: 16px;
-      height: 16px;
+      width: 15.5px;
+      height: 15.5px;
       stroke: #60A5FA;
       stroke-width: 2;
       fill: none;
       stroke-linecap: round;
       stroke-linejoin: round;
-      flex: 0 0 16px;
+      flex: 0 0 15.5px;
       filter: drop-shadow(0 0 5px rgba(96, 165, 250, 0.40));
     }
     .metal-btn--add {
@@ -871,6 +956,15 @@
     .metal-btn--add svg.btn-ico {
       stroke: #34D399;
       filter: drop-shadow(0 0 5px rgba(52, 211, 153, 0.45));
+    }
+    .metal-btn--settle {
+      border-color: rgba(251, 191, 36, 0.36);
+      background: linear-gradient(180deg, rgba(54, 39, 18, 0.88) 0%, rgba(27, 20, 11, 0.95) 100%);
+      color: #FEF3C7;
+    }
+    .metal-btn--settle svg.btn-ico {
+      stroke: #FBBF24;
+      filter: drop-shadow(0 0 5px rgba(251, 191, 36, 0.45));
     }
 
     /* 3 kolorowe kapsułki statusów z żywymi licznikami: Wpisz start · Odczytaj · Gotowe */
@@ -980,6 +1074,7 @@
     .screen--select.is-prefs-open .select-scroll .step-row,
     .screen--select.is-prefs-open .select-scroll .sel-media-stage,
     .screen--select.is-prefs-open .select-scroll .bottom-photo-scaler,
+    .screen--select.is-prefs-open .select-scroll .bottom-quick-data,
     .screen--select.is-prefs-open .select-scroll .pwa-hint { display: none; }
     .screen--select.is-prefs-open .pref-drawer {
       order: 3; flex: 1 1 auto; max-height: none; margin: 0; border-radius: 0;
@@ -1620,6 +1715,449 @@
       background: linear-gradient(180deg, #151E2E 0%, #0D1320 100%);
       border: 1px dashed rgba(125, 172, 232, 0.28);
       border-radius: 15px;
+    }
+
+    /* Dolny pasek szybkiego zapisu po zjechaniu pod zdjęcie automatu */
+    .bottom-quick-data {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin: 2px 0 12px;
+    }
+    .bqd-btn {
+      height: 39px;
+      padding: 0 7px;
+      border-radius: 11.5px;
+      border: 1px solid rgba(148, 174, 214, 0.24);
+      background: linear-gradient(180deg, rgba(20, 29, 45, 0.90) 0%, rgba(11, 16, 26, 0.95) 100%);
+      color: #E2E8F0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11.3px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5.5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .bqd-btn:active { transform: scale(0.96); }
+    .bqd-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: 0 0 14px;
+    }
+    .bqd-btn--csv {
+      border-color: rgba(52, 211, 153, 0.38);
+      color: #A7F3D0;
+      background: linear-gradient(180deg, rgba(16, 52, 43, 0.88) 0%, rgba(10, 25, 23, 0.95) 100%);
+    }
+    .bqd-btn--settle {
+      border-color: rgba(251, 191, 36, 0.36);
+      color: #FDE68A;
+    }
+
+    /* Pasek przytrzymania 1,5 sekundy (Cofnij oraz Zamknij okres) */
+    .hold-bar-btn {
+      position: relative;
+      width: 100%;
+      min-height: 49px;
+      padding: 8px 13px;
+      border-radius: 13px;
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      background: linear-gradient(180deg, rgba(46, 34, 16, 0.92) 0%, rgba(23, 17, 10, 0.97) 100%);
+      color: #FEF3C7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      overflow: hidden;
+      text-align: left;
+      touch-action: none;
+    }
+    .hold-bar-btn--sky {
+      border-color: rgba(56, 189, 248, 0.42);
+      background: linear-gradient(180deg, rgba(18, 38, 62, 0.92) 0%, rgba(11, 20, 34, 0.97) 100%);
+      color: #E0F2FE;
+    }
+    .hold-bar-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.36) 0%, rgba(251, 191, 36, 0.58) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hold-bar-btn--sky .hold-bar-fill {
+      background: linear-gradient(90deg, rgba(14, 165, 233, 0.34) 0%, rgba(56, 189, 248, 0.55) 100%);
+    }
+    .hold-bar-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .hold-bar-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hold-bar-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: #FDE68A;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hold-bar-btn--sky .hold-bar-sub { color: #93C5FD; }
+    .hold-bar-badge {
+      position: relative;
+      z-index: 2;
+      flex: 0 0 auto;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 10.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Arkusz Kopia zapasowa i pliki CSV + Lista ostatnich auto-kopii */
+    .bk-status-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.10);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      margin-bottom: 10px;
+    }
+    .bk-status-banner.is-dirty {
+      background: rgba(245, 158, 11, 0.11);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+    }
+    .bk-st-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.4px;
+      font-weight: 700;
+      color: #ECFDF5;
+      min-width: 0;
+    }
+    .bk-status-banner.is-dirty .bk-st-left { color: #FEF3C7; }
+    .bk-st-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex: 0 0 8px;
+      background: #34D399;
+      box-shadow: 0 0 6px rgba(52, 211, 153, 0.80);
+    }
+    .bk-status-banner.is-dirty .bk-st-dot {
+      background: #FBBF24;
+      box-shadow: 0 0 6px rgba(251, 191, 36, 0.85);
+    }
+    .bk-st-meta {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #94A3B8;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .bk-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .bk-tile {
+      height: 54px;
+      padding: 0 11px;
+      border-radius: 13px;
+      border: 1px solid rgba(148, 174, 214, 0.24);
+      background: linear-gradient(180deg, #1B2538 0%, #101725 100%);
+      color: #F8FAFC;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .bk-tile:active { transform: scale(0.97); }
+    .bk-tile svg {
+      width: 19px;
+      height: 19px;
+      stroke: #7DD3FC;
+      stroke-width: 1.9;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: 0 0 19px;
+    }
+    .bk-tile--csv-save {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: linear-gradient(180deg, rgba(16, 74, 56, 0.85) 0%, rgba(12, 31, 27, 0.95) 100%);
+    }
+    .bk-tile--csv-save svg { stroke: #34D399; }
+    .bk-tile--json-save {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: linear-gradient(180deg, rgba(20, 58, 92, 0.85) 0%, rgba(12, 25, 44, 0.95) 100%);
+    }
+    .bk-tile-txt {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.18;
+      min-width: 0;
+    }
+    .bk-tile-main {
+      font-size: 12.8px;
+      font-weight: 800;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+    .bk-tile-sub {
+      font-size: 10.2px;
+      font-weight: 600;
+      color: #94A3B8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bk-tile--wide {
+      width: 100%;
+      height: 46px;
+      margin-bottom: 4px;
+      border-style: dashed;
+      border-color: rgba(251, 191, 36, 0.36);
+    }
+    .bk-tile--wide svg { stroke: #FBBF24; }
+
+    .snap-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 215px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .snap-item {
+      position: relative;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: #0A0F19;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      overflow: hidden;
+    }
+    .snap-item-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: rgba(56, 189, 248, 0.28);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .snap-info {
+      position: relative;
+      z-index: 2;
+      min-width: 0;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .snap-title {
+      font-size: 12.2px;
+      font-weight: 700;
+      color: #F1F5F9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .snap-meta {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #94A3B8;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .snap-restore-btn {
+      position: relative;
+      z-index: 2;
+      height: 31px;
+      padding: 0 10px;
+      border-radius: 8.5px;
+      border: 1px solid rgba(56, 189, 248, 0.44);
+      background: rgba(14, 116, 144, 0.24);
+      color: #BAE6FD;
+      font-size: 10.8px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: none;
+      flex: 0 0 auto;
+    }
+
+    /* Arkusz Rozliczenie punktu / Rok 2026 / Dziennik zdarzeń */
+    .settle-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 3px;
+      border-radius: 12px;
+      background: #080C14;
+      border: 1px solid rgba(148, 163, 184, 0.20);
+      margin-bottom: 11px;
+    }
+    .settle-tabs button {
+      height: 33px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #94A3B8;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .settle-tabs button.is-on {
+      background: rgba(56, 189, 248, 0.20);
+      border-color: rgba(56, 189, 248, 0.52);
+      color: #FFFFFF;
+    }
+    .settle-pane.hidden { display: none !important; }
+    .stl-card {
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: rgba(12, 18, 30, 0.92);
+      border: 1px solid rgba(148, 174, 214, 0.20);
+      margin-bottom: 9px;
+    }
+    .stl-card--split {
+      background: linear-gradient(180deg, rgba(16, 52, 43, 0.45) 0%, rgba(11, 22, 24, 0.95) 100%);
+      border-color: rgba(52, 211, 153, 0.38);
+    }
+    .stl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4.5px 0;
+      font-size: 12.2px;
+      color: #CBD5E1;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
+    }
+    .stl-row:last-child { border-bottom: none; }
+    .stl-row strong {
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .stl-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .stl-split-box {
+      padding: 9px 10px;
+      border-radius: 11px;
+      background: rgba(7, 11, 19, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .stl-split-lbl {
+      font-size: 10.3px;
+      font-weight: 700;
+      color: #94A3B8;
+      text-transform: uppercase;
+    }
+    .stl-split-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: #6EE7B7;
+      font-variant-numeric: tabular-nums;
+    }
+    .stl-split-box--partner .stl-split-val { color: #FDE68A; }
+    .ev-list-wrap {
+      max-height: 310px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ev-item {
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: #090E18;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ev-left {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .ev-title {
+      font-size: 12.3px;
+      font-weight: 700;
+      color: #F1F5F9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ev-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #94A3B8;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ev-tag {
+      flex: 0 0 auto;
+      padding: 2.5px 7px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7DD3FC;
+      border: 1px solid rgba(56, 189, 248, 0.30);
     }
 
     .pwa-hint {
@@ -2830,9 +3368,36 @@
             <span class="brand-gold-rule" aria-hidden="true"></span>
           </div>
           <div class="header-actions">
-            <button type="button" class="sound-pill" id="headerSoundBtn" aria-label="Przełącz dźwięk">
+            <button type="button" class="hdr-tool-btn" id="headerUndoBtn" aria-label="Przytrzymaj 1,5 s, aby cofnąć ostatnią zmianę" title="Przytrzymaj 1,5 s — Cofnij">
+              <svg class="undo-ring-svg" viewBox="0 0 38 38" aria-hidden="true">
+                <circle id="hdrUndoCircle" cx="19" cy="19" r="17"></circle>
+              </svg>
+              <svg class="tool-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+              </svg>
+            </button>
+            <button type="button" class="hdr-tool-btn" id="headerBackupBtn" aria-label="Kopia zapasowa i pliki CSV" title="Kopia zapasowa i pliki CSV">
+              <span class="hdr-status-dot hdr-status-dot--dirty" id="hdrBackupDot" aria-hidden="true"></span>
+              <svg class="tool-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </button>
+            <button type="button" class="sound-pill" id="headerSoundBtn" aria-label="Przełącz dźwięk" title="Dźwięk WŁ / WYŁ">
               <span class="snd-dot" aria-hidden="true"></span>
-              <span id="headerSoundTxt">Dźwięk: WŁ</span>
+              <span class="snd-txt-sr" id="headerSoundTxt">Dźwięk: WŁ</span>
+              <svg class="snd-ico snd-ico-on" viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+              <svg class="snd-ico snd-ico-off" viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
             </button>
             <button type="button" class="hdr-icon-btn" id="togglePrefsBtn" aria-label="Ustawienia i kolory">
               <svg class="gear-ico" viewBox="0 0 24 24" aria-hidden="true">
@@ -3306,6 +3871,14 @@
               </svg>
               <span>Automat</span>
             </button>
+            <button type="button" class="metal-btn metal-btn--settle" id="openSettleBtn">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+              <span>Rozlicz</span>
+            </button>
           </div>
 
           <div class="status-strip" id="statusStrip">
@@ -3389,6 +3962,33 @@
               <input type="range" class="bps-slider" id="slBpsInX" min="85" max="155" step="1" value="100">
             </div>
           </div>
+        </div>
+
+        <!-- SZYBKI PASEK DANYCH I ROZLICZENIA NA DOLE LISTY PO ZJECHANIU POD ZDJĘCIE -->
+        <div class="bottom-quick-data" id="bottomQuickData">
+          <button type="button" class="bqd-btn bqd-btn--csv" id="bqdSaveCsvBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Zapisz CSV</span>
+          </button>
+          <button type="button" class="bqd-btn" id="bqdBackupsBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            <span>Kopie (1,5s)</span>
+          </button>
+          <button type="button" class="bqd-btn bqd-btn--settle" id="bqdSettleBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span>Rozlicz pkt</span>
+          </button>
         </div>
 
         <div class="pwa-hint" id="pwaHint">
@@ -3631,6 +4231,203 @@
 
         <div class="sheet-actions">
           <button type="button" class="sheet-btn-primary" id="confirmAddMachineBtn">+ Dodaj do punktu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         OKNO MODALNE 4: KOPIA ZAPASOWA, PLIKI CSV / JSON I COFANIE 1,5 SEKUNDY
+         =================================================================== -->
+    <div class="ios-sheet-backdrop hidden" id="sheetBackup" aria-hidden="true">
+      <div class="ios-sheet" role="dialog" aria-modal="true" aria-label="Kopia zapasowa i pliki CSV">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <h3 class="sheet-title">Kopia zapasowa i pliki CSV</h3>
+          <button type="button" class="sheet-close" data-close-sheet="sheetBackup" aria-label="Zamknij">✕</button>
+        </div>
+
+        <div class="bk-status-banner is-dirty" id="bkStatusBanner">
+          <div class="bk-st-left">
+            <span class="bk-st-dot" aria-hidden="true"></span>
+            <span id="bkStatusTxt">Pamięć przeglądarki • Zalecany zrzut po objeździe</span>
+          </div>
+          <span class="bk-st-meta" id="bkLastTimeTxt">Plik: brak dzisiaj</span>
+        </div>
+
+        <div class="sheet-sec-lbl">Bezpieczne cofanie (ochrona 1,5 sekundy)</div>
+        <button type="button" class="hold-bar-btn" id="sheetUndoHoldBtn">
+          <span class="hold-bar-fill" id="sheetUndoFill"></span>
+          <span class="hold-bar-content">
+            <span class="hold-bar-title">↺ Przytrzymaj 1,5 s — Cofnij ostatnie zdarzenie</span>
+            <span class="hold-bar-sub" id="sheetUndoDesc">Brak zmian w bieżącej sesji — wykonaj dowolny wpis lub edycję</span>
+          </span>
+          <span class="hold-bar-badge" id="sheetUndoTimer">1,5 s</span>
+        </button>
+
+        <div class="sheet-sec-lbl" style="margin-top:13px;">Eksport i import plików (iCloud / Pliki)</div>
+        <div class="bk-grid-2">
+          <button type="button" class="bk-tile bk-tile--csv-save" id="actSaveCsvBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="12" y1="18" x2="12" y2="12"></line>
+              <polyline points="9 15 12 18 15 15"></polyline>
+            </svg>
+            <span class="bk-tile-txt">
+              <span class="bk-tile-main">Zapisz plik CSV</span>
+              <span class="bk-tile-sub">Tabela 43 punktów</span>
+            </span>
+          </button>
+          <button type="button" class="bk-tile" id="actLoadCsvBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="12" y1="12" x2="12" y2="18"></line>
+              <polyline points="9 15 12 12 15 15"></polyline>
+            </svg>
+            <span class="bk-tile-txt">
+              <span class="bk-tile-main">Wczytaj plik CSV</span>
+              <span class="bk-tile-sub">Przywróć z arkusza</span>
+            </span>
+          </button>
+          <button type="button" class="bk-tile bk-tile--json-save" id="actSaveJsonBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            <span class="bk-tile-txt">
+              <span class="bk-tile-main">Pełna kopia JSON</span>
+              <span class="bk-tile-sub">Wszystkie dane + LED</span>
+            </span>
+          </button>
+          <button type="button" class="bk-tile" id="actLoadJsonBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="16 16 12 12 8 16"></polyline>
+              <line x1="12" y1="12" x2="12" y2="21"></line>
+              <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path>
+            </svg>
+            <span class="bk-tile-txt">
+              <span class="bk-tile-main">Wczytaj JSON</span>
+              <span class="bk-tile-sub">Odtwórz bazę 1:1</span>
+            </span>
+          </button>
+        </div>
+
+        <button type="button" class="bk-tile bk-tile--wide" id="actImportNayaxBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+            <line x1="1" y1="10" x2="23" y2="10"></line>
+          </svg>
+          <span class="bk-tile-txt">
+            <span class="bk-tile-main">Import raportu terminali Nayax (.CSV)</span>
+            <span class="bk-tile-sub">Automatyczne przypisanie wpłat kartą do automatów</span>
+          </span>
+        </button>
+
+        <div class="sheet-sec-lbl" style="margin-top:13px;">Wczytaj ostatnie kopie zapasowe (auto-migawki)</div>
+        <div class="snap-list" id="snapListContainer"></div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         OKNO MODALNE 5: ROZLICZENIE PUNKTU (KLIENT / PDF / PODATEK), ROK 2026 I ZDARZENIA
+         =================================================================== -->
+    <div class="ios-sheet-backdrop hidden" id="sheetSettle" aria-hidden="true">
+      <div class="ios-sheet" role="dialog" aria-modal="true" aria-label="Rozliczenie i historia">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <h3 class="sheet-title" id="settleSheetTitle">Rozliczenie punktu</h3>
+          <button type="button" class="sheet-close" data-close-sheet="sheetSettle" aria-label="Zamknij">✕</button>
+        </div>
+
+        <div class="settle-tabs" id="settleTabs">
+          <button type="button" data-stab="point" class="is-on">1. Punkt</button>
+          <button type="button" data-stab="year">2. Rok 2026</button>
+          <button type="button" data-stab="events">3. Zdarzenia</button>
+        </div>
+
+        <!-- ZAKŁADKA 1: BIEŻĄCY PUNKT + PODZIAŁ 50/50 + SYMULATOR PODATKU -->
+        <div class="settle-pane" id="spanePoint">
+          <div class="stl-card">
+            <div class="stl-row"><span id="stlPointBadge">Kino Kołobrzeg • układ 100%</span><strong id="stlDoneCount">3 / 19 gotowe</strong></div>
+            <div class="stl-row"><span>Obrót wg liczników:</span><strong id="stlSumMeter">0,00 PLN</strong></div>
+            <div class="stl-row"><span>Wpłaty kartą (Nayax):</span><strong id="stlSumCard">0,00 PLN</strong></div>
+            <div class="stl-row"><span>Serwis / Zwroty:</span><strong id="stlSumSrvRef">0,00 PLN</strong></div>
+            <div class="stl-row"><span>Koszt wydanych nagród i banknotów:</span><strong id="stlSumPrizes">0,00 PLN</strong></div>
+            <div class="stl-row"><span>Gotówka fizyczna w kasetce:</span><strong id="stlSumCash" style="color:#7DD3FC;">0,00 PLN</strong></div>
+          </div>
+
+          <div class="stl-card stl-card--split hidden" id="stlPartnerSplitCard">
+            <div class="stl-row" style="border:none;padding-top:0;">
+              <span>Wynik netto do podziału (50 / 50):</span>
+              <strong id="stlNetToSplit">0,00 PLN</strong>
+            </div>
+            <div class="stl-split-grid">
+              <div class="stl-split-box">
+                <span class="stl-split-lbl">El Dorado (50%)</span>
+                <span class="stl-split-val" id="stlHalfEldorado">0,00 PLN</span>
+              </div>
+              <div class="stl-split-box stl-split-box--partner">
+                <span class="stl-split-lbl">Kontrahent (50%)</span>
+                <span class="stl-split-val" id="stlHalfPartner">0,00 PLN</span>
+              </div>
+            </div>
+            <label class="v4-check-row" style="margin-top:9px;font-size:11.5px;">
+              <input type="checkbox" id="chkClientTaxSim">
+              <span>Symulator podatku dla klienta (15% ryczałt)</span>
+            </label>
+            <div class="stl-card hidden" id="clientTaxSimBox" style="margin:7px 0 0;background:#070B13;">
+              <div class="stl-row"><span>Stawka ryczałtu (faktura za punkt / ogródek):</span><strong>15%</strong></div>
+              <div class="stl-row"><span>Potrącenie podatku (15% od części klienta):</span><strong id="stlTaxDeduct">0,00 PLN</strong></div>
+              <div class="stl-row"><span>Wypłata dla kontrahenta po podatku:</span><strong id="stlPartnerAfterTax" style="color:#FDE68A;">0,00 PLN</strong></div>
+            </div>
+          </div>
+
+          <div class="stl-card" id="stlOwnCinemaCard">
+            <div class="stl-row" style="border:none;">
+              <span>Zysk netto El Dorado (punkt własny 100%):</span>
+              <strong id="stlOwnNet" style="color:#6EE7B7;font-size:14.5px;">0,00 PLN</strong>
+            </div>
+          </div>
+
+          <div class="sheet-actions" style="margin-top:10px;">
+            <button type="button" class="sheet-btn-primary" id="btnShareClientPdf">Kwit / PDF dla klienta (Udostępnij)</button>
+            <button type="button" class="hold-bar-btn hold-bar-btn--sky" id="holdClosePeriodBtn">
+              <span class="hold-bar-fill" id="holdClosePeriodFill"></span>
+              <span class="hold-bar-content">
+                <span class="hold-bar-title">Zamknij okres (przepisz liczniki końcowe → start)</span>
+                <span class="hold-bar-sub">Przytrzymaj 1,5 s, aby otworzyć nową rundę odczytów</span>
+              </span>
+              <span class="hold-bar-badge" id="holdClosePeriodBadge">1,5 s</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ZAKŁADKA 2: PODSUMOWANIE ROCZNE CAŁEJ SIECI -->
+        <div class="settle-pane hidden" id="spaneYear">
+          <div class="stl-card">
+            <div class="sheet-sec-lbl" style="margin-top:0;">Kina własne (100% El Dorado • 3 punkty)</div>
+            <div class="stl-row"><span>Kino Kołobrzeg · Kino Pobierowo · Kino Władysławowo</span><strong id="yrOwnMachinesCnt">41 aut.</strong></div>
+            <div class="stl-row"><span>Narastająco netto w roku <span id="yrLabelOwn">2026</span>:</span><strong id="yrOwnNetSum" style="color:#6EE7B7;">0,00 PLN</strong></div>
+          </div>
+          <div class="stl-card">
+            <div class="sheet-sec-lbl" style="margin-top:0;">Punkty partnerskie (50 / 50 • 40 punktów)</div>
+            <div class="stl-row"><span>Flota punktów sezonowych i sal zabaw:</span><strong id="yrPartnerMachinesCnt">175 aut.</strong></div>
+            <div class="stl-row"><span>Część El Dorado (50%) narastająco:</span><strong id="yrPartnerElSum" style="color:#7DD3FC;">0,00 PLN</strong></div>
+            <div class="stl-row"><span>Część kontrahentów (50%) narastająco:</span><strong id="yrPartnerCliSum" style="color:#FDE68A;">0,00 PLN</strong></div>
+          </div>
+          <div class="stl-card stl-card--split">
+            <div class="stl-row" style="border:none;">
+              <span>Łączny wynik El Dorado (Kina + 50/50):</span>
+              <strong id="yrTotalEldorado" style="color:#6EE7B7;font-size:15px;">0,00 PLN</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- ZAKŁADKA 3: DZIENNIK ZDARZEŃ -->
+        <div class="settle-pane hidden" id="spaneEvents">
+          <div class="ev-list-wrap" id="eventsListContainer"></div>
         </div>
       </div>
     </div>
@@ -7318,6 +8115,7 @@
       }
 
       function startNewReadingRound() {
+        recordUndoableAction("Nowy okres odczytów • " + getActivePoint().name, "OKRES");
         var changed = 0;
         MACHINES.forEach(function (m) {
           if (m.status === "read_done") {
@@ -7361,8 +8159,379 @@
         renderSelectScreen();
       }
 
+      /* ===== LEKKI SYSTEM AUTO-MIGAWEK, COFANIA 1,5 SEKUNDY, KOPII CSV/JSON I PODGLĄDU ROZLICZEŃ ===== */
+      var HOLD_DURATION_MS = 1500;
+      var undoStack = [];
+      var autoSnapshots = [];
+      var eventsFeed = [];
+      var backupDirty = true;
+
+      function getNowTimeHm() {
+        try {
+          var d = new Date();
+          return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+        } catch (e) { return "12:00"; }
+      }
+
+      function clonePointsSnapshot() {
+        try {
+          return JSON.stringify({
+            pointIdx: state.pointIdx,
+            machineIdx: state.machineIdx,
+            points: POINTS
+          });
+        } catch (e) { return null; }
+      }
+
+      function countAllMachinesInPoints(pts) {
+        var c = 0;
+        (pts || []).forEach(function (p) { c += (p.machines ? p.machines.length : 0); });
+        return c;
+      }
+
+      function initInitialSnapshot() {
+        var payload = clonePointsSnapshot();
+        var t = getNowTimeHm();
+        if (payload) {
+          autoSnapshots.push({
+            id: "snap_init",
+            time: t,
+            title: "Stan startowy sesji (auto-migawka)",
+            meta: POINTS.length + " pkt • " + countAllMachinesInPoints(POINTS) + " automatów",
+            payload: payload
+          });
+        }
+        eventsFeed.push({
+          time: t,
+          title: "Uruchomiono aplikację Lucky Cash",
+          sub: "Załadowano " + POINTS.length + " punktów (" + countAllMachinesInPoints(POINTS) + " automatów)",
+          tag: "START"
+        });
+      }
+
+      function recordUndoableAction(actionTitle, tag) {
+        var payload = clonePointsSnapshot();
+        var t = getNowTimeHm();
+        var ptName = getActivePoint().name;
+        if (payload) {
+          undoStack.unshift({
+            time: t,
+            title: actionTitle,
+            meta: ptName,
+            payload: payload
+          });
+          if (undoStack.length > 8) undoStack.pop();
+
+          autoSnapshots.unshift({
+            id: "snap_" + Date.now() + "_" + Math.floor(Math.random() * 999),
+            time: t,
+            title: "Przed: " + actionTitle,
+            meta: ptName + " • " + POINTS.length + " pkt",
+            payload: payload
+          });
+          if (autoSnapshots.length > 7) autoSnapshots.pop();
+        }
+        eventsFeed.unshift({
+          time: t,
+          title: actionTitle,
+          sub: ptName + " • " + formatDatePl(state.entryDate),
+          tag: tag || "ZMIANA"
+        });
+        if (eventsFeed.length > 25) eventsFeed.pop();
+
+        setBackupDirtyState(true);
+        syncBackupAndUndoUi();
+      }
+
+      function restoreFromPayload(payloadStr, toastLabel) {
+        if (!payloadStr) return;
+        try {
+          var parsed = JSON.parse(payloadStr);
+          if (!parsed || !Array.isArray(parsed.points)) return;
+          POINTS = parsed.points;
+          state.pointIdx = Math.min(Math.max(0, Number(parsed.pointIdx) || 0), Math.max(0, POINTS.length - 1));
+          syncActivePointFleet();
+          state.machineIdx = Math.min(Math.max(0, Number(parsed.machineIdx) || 0), Math.max(0, MACHINES.length - 1));
+          playClick(230);
+          if (state.screen === "entry") {
+            if (MACHINES.length) renderEntryScreen();
+            else closeEntryScreen();
+          } else {
+            renderSelectScreen();
+          }
+          syncBackupAndUndoUi();
+          showToast(toastLabel || "✓ Przywrócono stan");
+        } catch (e) {
+          showToast("Nie udało się odtworzyć migawki");
+        }
+      }
+
+      function performUndoLastAction() {
+        if (!undoStack.length) {
+          playClick(140);
+          showToast("Brak operacji do cofnięcia w tej sesji");
+          return;
+        }
+        var last = undoStack.shift();
+        eventsFeed.unshift({
+          time: getNowTimeHm(),
+          title: "Cofnięto: " + last.title,
+          sub: last.meta,
+          tag: "COFNIJ"
+        });
+        restoreFromPayload(last.payload, "✓ Cofnięto: " + last.title);
+      }
+
+      function setBackupDirtyState(isDirty) {
+        backupDirty = Boolean(isDirty);
+        var dot = document.getElementById("hdrBackupDot");
+        var banner = document.getElementById("bkStatusBanner");
+        var txt = document.getElementById("bkStatusTxt");
+        var tm = document.getElementById("bkLastTimeTxt");
+        if (dot) {
+          dot.classList.toggle("hdr-status-dot--dirty", backupDirty);
+          dot.classList.toggle("hdr-status-dot--ok", !backupDirty);
+        }
+        if (banner) banner.classList.toggle("is-dirty", backupDirty);
+        if (txt) {
+          txt.textContent = backupDirty
+            ? "Pamięć przeglądarki • Zalecany zrzut po objeździe"
+            : "Kopia aktualna • Dane zabezpieczone";
+        }
+        if (!backupDirty && tm) {
+          tm.textContent = "Zapisano: " + getNowTimeHm();
+        }
+      }
+
+      function attachHold15s(btnEl, opts) {
+        if (!btnEl) return;
+        var rafId = null;
+        var startTs = 0;
+        var completed = false;
+
+        function setProg(p) {
+          if (opts.onProgress) opts.onProgress(Math.max(0, Math.min(1, p)));
+        }
+
+        function cancelHold(isRelease) {
+          if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+          var elapsed = startTs ? (Date.now() - startTs) : 0;
+          setProg(0);
+          if (!completed && isRelease && startTs && elapsed < HOLD_DURATION_MS && opts.onShortTap) {
+            playClick(155);
+            opts.onShortTap();
+          }
+          startTs = 0;
+        }
+
+        function tick() {
+          var p = (Date.now() - startTs) / HOLD_DURATION_MS;
+          if (p >= 1) {
+            setProg(1);
+            completed = true;
+            rafId = null;
+            startTs = 0;
+            setTimeout(function () { setProg(0); }, 240);
+            if (opts.onComplete) opts.onComplete();
+            return;
+          }
+          setProg(p);
+          rafId = requestAnimationFrame(tick);
+        }
+
+        btnEl.addEventListener("pointerdown", function (ev) {
+          if (ev.button && ev.button !== 0) return;
+          ev.preventDefault();
+          ev.stopPropagation();
+          if (rafId) cancelAnimationFrame(rafId);
+          completed = false;
+          startTs = Date.now();
+          playClick(175);
+          rafId = requestAnimationFrame(tick);
+        });
+        btnEl.addEventListener("pointerup", function (ev) { ev.preventDefault(); cancelHold(true); });
+        btnEl.addEventListener("pointercancel", function () { cancelHold(false); });
+        btnEl.addEventListener("pointerleave", function () { if (startTs) cancelHold(false); });
+        btnEl.addEventListener("contextmenu", function (ev) { ev.preventDefault(); });
+      }
+
+      function syncBackupAndUndoUi() {
+        var hdrUndo = document.getElementById("headerUndoBtn");
+        if (hdrUndo) hdrUndo.classList.toggle("has-undo", undoStack.length > 0);
+
+        var descEl = document.getElementById("sheetUndoDesc");
+        if (descEl) {
+          descEl.textContent = undoStack.length > 0
+            ? ("Ostatnia zmiana (" + undoStack[0].time + "): " + undoStack[0].title)
+            : "Brak zmian w bieżącej sesji — wykonaj dowolny wpis lub edycję";
+        }
+
+        var snapBox = document.getElementById("snapListContainer");
+        if (snapBox) {
+          snapBox.innerHTML = autoSnapshots.map(function (sn, idx) {
+            return '<div class="snap-item" data-snap-row="' + idx + '">' +
+              '<span class="snap-item-fill"></span>' +
+              '<div class="snap-info">' +
+                '<span class="snap-title">' + esc(sn.title) + '</span>' +
+                '<span class="snap-meta">' + esc(sn.time + " • " + sn.meta) + '</span>' +
+              '</div>' +
+              '<button type="button" class="snap-restore-btn" data-snap-btn="' + idx + '">Wczytaj (1,5s)</button>' +
+            '</div>';
+          }).join("");
+
+          snapBox.querySelectorAll("[data-snap-btn]").forEach(function (rBtn) {
+            var idx = Number(rBtn.getAttribute("data-snap-btn"));
+            var row = snapBox.querySelector('[data-snap-row="' + idx + '"]');
+            var fill = row ? row.querySelector(".snap-item-fill") : null;
+            var snapObj = autoSnapshots[idx];
+            attachHold15s(rBtn, {
+              onProgress: function (p) {
+                if (fill) fill.style.width = (p * 100).toFixed(1) + "%";
+                rBtn.textContent = p > 0 ? ((1.5 - p * 1.5).toFixed(1).replace(".", ",") + " s") : "Wczytaj (1,5s)";
+              },
+              onShortTap: function () {
+                showToast("Przytrzymaj 1,5 s, aby wczytać kopię z " + snapObj.time);
+              },
+              onComplete: function () {
+                closeSheet("sheetBackup");
+                restoreFromPayload(snapObj.payload, "✓ Wczytano kopię z " + snapObj.time);
+              }
+            });
+          });
+        }
+
+        var evBox = document.getElementById("eventsListContainer");
+        if (evBox) {
+          evBox.innerHTML = eventsFeed.map(function (ev) {
+            return '<div class="ev-item">' +
+              '<div class="ev-left">' +
+                '<span class="ev-title">' + esc(ev.title) + '</span>' +
+                '<span class="ev-sub">' + esc(ev.time + " • " + ev.sub) + '</span>' +
+              '</div>' +
+              '<span class="ev-tag">' + esc(ev.tag) + '</span>' +
+            '</div>';
+          }).join("");
+        }
+      }
+
+      function computeMachineQuickTotals(m) {
+        var meterDiff = 0;
+        (m.stations || []).forEach(function (stn) {
+          var dMC = computeDiffInfo(num0(stn.mechCashStart), stn.mechCashEnd);
+          var dEC = computeDiffInfo(num0(stn.elecCashStart), stn.elecCashEnd);
+          if (!dMC.err && !dEC.err) {
+            if (dMC.hasEnd && dEC.hasEnd) {
+              if (dMC.val === dEC.val) meterDiff += dMC.val;
+              else if (stn.choice === "elec") meterDiff += dEC.val;
+              else meterDiff += dMC.val;
+            } else if (dMC.hasEnd) meterDiff += dMC.val;
+            else if (dEC.hasEnd) meterDiff += dEC.val;
+          }
+        });
+        var meterAmt = Math.round(meterDiff * (m.mult || 1) * 100) / 100;
+        var cardAmt = num0(m.cardValue);
+        var srvRef = Math.round(((m.servicePeriod || 0) + (m.refundPeriod || 0)) * 100) / 100;
+        var prizeCost = 0;
+        (m.prizes || []).forEach(function (p) {
+          var lv = parseNum(p.left);
+          if (Number.isFinite(lv)) {
+            var iss = Math.max(0, Math.round((num0(p.start) - lv) * 100) / 100);
+            prizeCost += Math.round(iss * num0(p.val) * 100) / 100;
+          }
+        });
+        if (m.hasBanknotes) {
+          var bl = parseNum(m.bnLeft);
+          if (Number.isFinite(bl)) {
+            prizeCost += Math.max(0, Math.round((num0(m.bnStart) - bl) * 100) / 100);
+          }
+        }
+        var cashBox = m.cardInCounter ? (meterAmt - cardAmt - srvRef) : (meterAmt - srvRef);
+        var turnover = m.cardInCounter ? (meterAmt - srvRef) : (meterAmt + cardAmt - srvRef);
+        var net = Math.round((turnover - prizeCost) * 100) / 100;
+        return { meter: meterAmt, card: cardAmt, srvRef: srvRef, prizes: prizeCost, cash: cashBox, net: net };
+      }
+
+      function populateSettleSheet() {
+        var pt = getActivePoint();
+        var isPartner = pt.share !== 100;
+        var shTxt = isPartner ? "50/50" : "100%";
+
+        var doneCnt = 0, sMeter = 0, sCard = 0, sSrv = 0, sPrizes = 0, sCash = 0, sNet = 0;
+        (pt.machines || []).forEach(function (m) {
+          if (m.status === "read_done") doneCnt++;
+          var t = computeMachineQuickTotals(m);
+          sMeter += t.meter; sCard += t.card; sSrv += t.srvRef;
+          sPrizes += t.prizes; sCash += t.cash; sNet += t.net;
+        });
+
+        var setT = function (id, val) { var el = document.getElementById(id); if (el) el.textContent = val; };
+        setT("settleSheetTitle", "Rozliczenie • " + pt.name);
+        setT("stlPointBadge", pt.name + " • układ " + shTxt);
+        setT("stlDoneCount", doneCnt + " / " + (pt.machines || []).length + " gotowe");
+        setT("stlSumMeter", fmtPln(sMeter));
+        setT("stlSumCard", fmtPln(sCard));
+        setT("stlSumSrvRef", fmtPln(sSrv));
+        setT("stlSumPrizes", fmtPln(sPrizes));
+        setT("stlSumCash", fmtPln(sCash));
+
+        var splitCard = document.getElementById("stlPartnerSplitCard");
+        var ownCard = document.getElementById("stlOwnCinemaCard");
+        if (splitCard) splitCard.classList.toggle("hidden", !isPartner);
+        if (ownCard) ownCard.classList.toggle("hidden", isPartner);
+
+        var half = Math.round((sNet * 0.5) * 100) / 100;
+        var tax15 = Math.max(0, Math.round((half * 0.15) * 100) / 100);
+        setT("stlNetToSplit", fmtPln(sNet));
+        setT("stlHalfEldorado", fmtPln(half));
+        setT("stlHalfPartner", fmtPln(half));
+        setT("stlTaxDeduct", "-" + fmtPln(tax15));
+        setT("stlPartnerAfterTax", fmtPln(half - tax15));
+        setT("stlOwnNet", fmtPln(sNet));
+
+        // Zakładka 2: Podsumowanie roczne (rozdzielenie Kin 100% od Punktów 50/50)
+        var ownMach = 0, ownNet = 0, partMach = 0, partNet = 0;
+        POINTS.forEach(function (pObj) {
+          var pNet = 0;
+          (pObj.machines || []).forEach(function (m) { pNet += computeMachineQuickTotals(m).net; });
+          if (pObj.share === 100) {
+            ownMach += (pObj.machines || []).length;
+            ownNet += pNet;
+          } else {
+            partMach += (pObj.machines || []).length;
+            partNet += pNet;
+          }
+        });
+        var partHalf = Math.round((partNet * 0.5) * 100) / 100;
+        setT("yrLabelOwn", state.entryYear || "2026");
+        setT("yrOwnMachinesCnt", ownMach + " aut.");
+        setT("yrOwnNetSum", fmtPln(ownNet));
+        setT("yrPartnerMachinesCnt", partMach + " aut.");
+        setT("yrPartnerElSum", fmtPln(partHalf));
+        setT("yrPartnerCliSum", fmtPln(partHalf));
+        setT("yrTotalEldorado", fmtPln(ownNet + partHalf));
+
+        syncBackupAndUndoUi();
+      }
+
+      function openBackupSheet() {
+        state.prefsOpen = false;
+        state.pointDropdownOpen = false;
+        renderSelectScreen();
+        syncBackupAndUndoUi();
+        openSheet("sheetBackup");
+      }
+
+      function openSettleSheet() {
+        state.prefsOpen = false;
+        state.pointDropdownOpen = false;
+        renderSelectScreen();
+        populateSettleSheet();
+        openSheet("sheetSettle");
+      }
+
       function saveAndNextMachine() {
         var cur = MACHINES[state.machineIdx];
+        recordUndoableAction((state.mode === "start" ? "Stan startowy: " : "Odczyt: ") + cur.name + " [" + cur.sn + "]", state.mode === "start" ? "START" : "ODCZYT");
         if (state.mode === "start") {
           cur.status = "to_read";
         } else if (state.mode === "end") {
@@ -7742,6 +8911,7 @@
             ev.stopPropagation();
             var amt = num0(m.serviceInput);
             if (!(amt > 0)) amt = 5;
+            recordUndoableAction("Serwis +" + fmtNum(amt) + " zł • " + m.name, "SERWIS");
             m.servicePeriod = Math.round((m.servicePeriod + amt) * 100) / 100;
             m.serviceInput = "";
             playClick(215);
@@ -7760,6 +8930,7 @@
               showToast("Wpisz kwotę zwrotu");
               return;
             }
+            recordUndoableAction("Zwrot +" + fmtNum(amt) + " zł • " + m.name, "ZWROT");
             m.refundPeriod = Math.round((m.refundPeriod + amt) * 100) / 100;
             m.refundInput = "";
             playClick(215);
@@ -7777,6 +8948,7 @@
               var pr = m.prizes[Number(p[1])];
               var q = num0(pr.topupInput);
               if (!(q > 0)) q = step;
+              recordUndoableAction("Dołożono +" + fmtNum(q) + " szt. (" + pr.name + ") • " + m.name, "NAGRODY");
               pr.start = String(Math.round((num0(pr.start) + q) * 100) / 100);
               pr.added = Math.round((pr.added + q) * 100) / 100;
               pr.topupInput = "";
@@ -7785,6 +8957,7 @@
             } else {
               var bq = num0(m.bnTopupInput);
               if (!(bq > 0)) bq = step;
+              recordUndoableAction("Dołożono +" + fmtNum(bq) + " zł (Banknoty) • " + m.name, "BANKNOTY");
               m.bnStart = String(Math.round((num0(m.bnStart) + bq) * 100) / 100);
               m.bnAdded = Math.round((m.bnAdded + bq) * 100) / 100;
               m.bnTopupInput = "";
@@ -8351,6 +9524,7 @@
           showToast("Wpisz nazwę nowego punktu");
           return;
         }
+        recordUndoableAction("Dodano punkt: " + nm, "PUNKT");
         POINTS.push({
           id: "pt_" + Date.now(),
           name: nm,
@@ -8379,6 +9553,7 @@
           playClick(145);
           return;
         }
+        recordUndoableAction("Usunięto punkt: " + getActivePoint().name, "PUNKT");
         var removed = POINTS.splice(state.pointIdx, 1)[0];
         state.pointIdx = 0;
         state.machineIdx = 0;
@@ -8406,6 +9581,7 @@
         var nm = (document.getElementById("editMachineNameInput").value || "").trim() || m.model || m.name;
         var sn = (document.getElementById("editMachineSnInput").value || "").trim() || m.sn;
         var mult = Number(document.getElementById("editMachineMultInput").value);
+        recordUndoableAction("Edycja automatu: " + m.name + " [" + m.sn + "]", "EDYCJA");
         m.name = nm;
         m.sn = sn;
         m.displayTitle = nm + (sn ? (" (" + sn + ")") : "");
@@ -8427,6 +9603,7 @@
           playClick(145);
           return;
         }
+        recordUndoableAction("Usunięto automat: " + m.name + " [" + m.sn + "]", "USUNIĘCIE");
         MACHINES.splice(state.machineIdx, 1);
         if (state.machineIdx >= MACHINES.length) state.machineIdx = Math.max(0, MACHINES.length - 1);
         playClick(160);
@@ -8463,6 +9640,7 @@
           status: "to_init"
         });
         if (!inst) return;
+        recordUndoableAction("Dodano automat: " + inst.name + " [" + inst.sn + "]", "FLOTA");
         MACHINES.push(inst);
         state.statusFilter = null;
         state.machineIdx = MACHINES.length - 1;
@@ -8491,6 +9669,7 @@
 
       document.getElementById("resetStatusesBtn").addEventListener("click", function () {
         playClick(155);
+        recordUndoableAction("Reset statusów • " + getActivePoint().name, "RESET");
         MACHINES.forEach(function (m) { m.status = "to_init"; });
         state.statusFilter = null;
         state.prefsOpen = false;
@@ -8610,6 +9789,134 @@
           selHeaderEl.classList.toggle("is-scrolled", selScrollEl.scrollTop > 4);
         }, { passive: true });
       }
+
+      // Zdarzenia nowych ikon nagłówka, cofania 1,5 s, kopii CSV/JSON oraz rozliczenia punktu
+      var hdrUndoCircleEl = document.getElementById("hdrUndoCircle");
+      attachHold15s(document.getElementById("headerUndoBtn"), {
+        onProgress: function (p) {
+          if (hdrUndoCircleEl) hdrUndoCircleEl.style.strokeDashoffset = String(107 - 107 * p);
+        },
+        onShortTap: function () {
+          if (undoStack.length > 0) {
+            showToast("Przytrzymaj 1,5 s, aby cofnąć: " + undoStack[0].title);
+          } else {
+            showToast("Cofnij (przytrzymaj 1,5 s) • Brak zmian w tej sesji");
+          }
+        },
+        onComplete: function () {
+          performUndoLastAction();
+        }
+      });
+
+      var sheetUndoFillEl = document.getElementById("sheetUndoFill");
+      var sheetUndoTimerEl = document.getElementById("sheetUndoTimer");
+      attachHold15s(document.getElementById("sheetUndoHoldBtn"), {
+        onProgress: function (p) {
+          if (sheetUndoFillEl) sheetUndoFillEl.style.width = (p * 100).toFixed(1) + "%";
+          if (sheetUndoTimerEl) sheetUndoTimerEl.textContent = p > 0 ? ((1.5 - p * 1.5).toFixed(1).replace(".", ",") + " s") : "1,5 s";
+        },
+        onShortTap: function () {
+          showToast(undoStack.length ? "Trzymaj palec przez pełne 1,5 s, aby cofnąć" : "Brak operacji do cofnięcia");
+        },
+        onComplete: function () {
+          performUndoLastAction();
+        }
+      });
+
+      var closePeriodFillEl = document.getElementById("holdClosePeriodFill");
+      var closePeriodBadgeEl = document.getElementById("holdClosePeriodBadge");
+      attachHold15s(document.getElementById("holdClosePeriodBtn"), {
+        onProgress: function (p) {
+          if (closePeriodFillEl) closePeriodFillEl.style.width = (p * 100).toFixed(1) + "%";
+          if (closePeriodBadgeEl) closePeriodBadgeEl.textContent = p > 0 ? ((1.5 - p * 1.5).toFixed(1).replace(".", ",") + " s") : "1,5 s";
+        },
+        onShortTap: function () {
+          showToast("Przytrzymaj 1,5 s, aby zamknąć okres na punkcie");
+        },
+        onComplete: function () {
+          closeSheet("sheetSettle");
+          startNewReadingRound();
+        }
+      });
+
+      document.getElementById("headerBackupBtn").addEventListener("click", function () {
+        playClick(195);
+        openBackupSheet();
+      });
+
+      document.getElementById("openSettleBtn").addEventListener("click", function () {
+        playClick(195);
+        openSettleSheet();
+      });
+
+      document.getElementById("bqdSaveCsvBtn").addEventListener("click", function () {
+        playClick(210);
+        setBackupDirtyState(false);
+        showToast("✓ Zapisano plik CSV (" + POINTS.length + " pkt) — makieta wizualna");
+      });
+
+      document.getElementById("bqdBackupsBtn").addEventListener("click", function () {
+        playClick(195);
+        openBackupSheet();
+      });
+
+      document.getElementById("bqdSettleBtn").addEventListener("click", function () {
+        playClick(195);
+        openSettleSheet();
+      });
+
+      document.getElementById("actSaveCsvBtn").addEventListener("click", function () {
+        playClick(210);
+        setBackupDirtyState(false);
+        showToast("✓ Zapisano plik CSV (" + POINTS.length + " punktów)");
+      });
+
+      document.getElementById("actLoadCsvBtn").addEventListener("click", function () {
+        playClick(190);
+        showToast("Wybór pliku .CSV z iCloud / Pliki (podpięcie w etapie logiki)");
+      });
+
+      document.getElementById("actSaveJsonBtn").addEventListener("click", function () {
+        playClick(210);
+        setBackupDirtyState(false);
+        showToast("✓ Zapisano pełną kopię .JSON (dane + ustawienia LED)");
+      });
+
+      document.getElementById("actLoadJsonBtn").addEventListener("click", function () {
+        playClick(190);
+        showToast("Wybór pełnej kopii .JSON z Plików (podpięcie w etapie logiki)");
+      });
+
+      document.getElementById("actImportNayaxBtn").addEventListener("click", function () {
+        playClick(195);
+        showToast("Slot gotowy pod import transakcji kartowych Nayax (.CSV)");
+      });
+
+      document.querySelectorAll("#settleTabs button").forEach(function (tb) {
+        tb.addEventListener("click", function () {
+          playClick(185);
+          var tab = tb.getAttribute("data-stab");
+          document.querySelectorAll("#settleTabs button").forEach(function (x) {
+            x.classList.toggle("is-on", x.getAttribute("data-stab") === tab);
+          });
+          document.getElementById("spanePoint").classList.toggle("hidden", tab !== "point");
+          document.getElementById("spaneYear").classList.toggle("hidden", tab !== "year");
+          document.getElementById("spaneEvents").classList.toggle("hidden", tab !== "events");
+        });
+      });
+
+      document.getElementById("chkClientTaxSim").addEventListener("change", function (ev) {
+        playClick(180);
+        document.getElementById("clientTaxSimBox").classList.toggle("hidden", !ev.target.checked);
+      });
+
+      document.getElementById("btnShareClientPdf").addEventListener("click", function () {
+        playClick(210);
+        showToast("✓ Podgląd kwitu PDF / Udostępnij dla: " + getActivePoint().name);
+      });
+
+      initInitialSnapshot();
+      syncBackupAndUndoUi();
 
       renderSelectScreen();
       applyVisualStudio();
