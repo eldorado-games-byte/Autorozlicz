@@ -655,9 +655,9 @@
       padding: 6px 15px 8px; border-bottom: 1.5px solid rgba(56, 189, 248, 0.32); background: #060910;
     }
     .screen--select.is-prefs-open .select-scroll .step-row,
-    .screen--select.is-prefs-open .select-scroll .sel-media-wrap,
+    .screen--select.is-prefs-open .select-scroll .sel-media-stage,
+    .screen--select.is-prefs-open .select-scroll .bottom-photo-scaler,
     .screen--select.is-prefs-open .select-scroll .pwa-hint { display: none; }
-    .screen--select.is-prefs-open.is-tab-layout .select-scroll .sel-media-wrap { display: block; }
     .screen--select.is-prefs-open .pref-drawer {
       order: 3; flex: 1 1 auto; max-height: none; margin: 0; border-radius: 0;
       border-left: none; border-right: none; border-bottom: none;
@@ -775,9 +775,10 @@
 
     .select-scroll {
       flex: 1 1 auto;
+      overflow-x: hidden;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 8px 15px 24px;
+      padding: 8px 15px 26px;
     }
 
     .step-row {
@@ -980,54 +981,237 @@
       color: var(--sel-sn-color);
     }
 
-    /* ===== PROPORCJONALNE ZDJĘCIE WYBRANEGO AUTOMATU W POJEDYNCZEJ RAMCE NA NEUTRALNYM TLE ===== */
+    /* ===== SKLEJONY CO DO PIKSELA OBRAZ [ZDJĘCIE + RAMKA] ZE SWOBODNYM ROZCIĄGANIEM >100% + PANEL SUWAKÓW NA DOLE ===== */
+    .scaler-top-toggle-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: rgba(15, 23, 38, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.30);
+      flex: 0 0 auto;
+    }
+    .scaler-top-toggle-lbl {
+      font-size: 11.8px;
+      font-weight: 700;
+      color: #E2E8F0;
+    }
+
+    .sel-media-stage {
+      position: relative;
+      width: calc(100% + 30px);
+      margin: 2px -15px 8px;
+      padding: 6px 0 12px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+    }
+    .sel-media-stage.hidden { display: none !important; }
+
+    .sel-media-track {
+      width: calc(100% - 30px);
+      display: flex;
+      justify-content: center;
+      overflow: visible;
+    }
+
     .sel-media-wrap {
       position: relative;
-      width: min(79%, var(--photo-size, 284px));
-      aspect-ratio: 1 / 1;
-      margin: 6px auto 16px;
       flex: 0 0 auto;
-      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.74));
+      width: calc(var(--sm-w, 100) * 1%);
+      max-width: none;
+      aspect-ratio: var(--sm-w, 100) / var(--sm-h, 88);
+      margin: 0;
+      cursor: pointer;
+      filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.76));
+      transition: filter 0.16s ease;
     }
-    .sel-media-viewport {
+    .sel-media-wrap.is-photo-hover {
+      filter: drop-shadow(0 0 14px rgba(52, 211, 153, 0.28)) drop-shadow(0 14px 26px rgba(0, 0, 0, 0.78));
+    }
+
+    /* W trybie Canvas ukrywamy surowe warstwy DOM i pokazujemy sklejony obraz 960x960 bez prześwitów i bez wystających rogów */
+    .sel-media-viewport,
+    .sel-media-frame {
+      opacity: 0;
+      pointer-events: none;
       position: absolute;
-      inset: 6.69%;
-      border-radius: 10.77%;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 44%, #24272D 0%, #15171B 70%, #0C0D10 100%);
-      z-index: 1;
+      inset: 0;
     }
     .sel-media-viewport img {
-      position: absolute;
-      left: -7.7234%;
-      top: -7.7234%;
-      width: 115.4468%;
-      height: 115.4468%;
-      object-fit: contain;
-      transform-origin: 50% 50%;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
-      pointer-events: none;
     }
-    .sel-media-viewport img.is-contained-fit {
-      left: 3.5%;
-      top: 3.5%;
-      width: 93%;
-      height: 93%;
-      object-fit: contain;
-    }
-    .sel-media-frame {
+    #selMediaCanvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      pointer-events: none;
-      z-index: 3;
       display: block;
+      pointer-events: none;
+      z-index: 6;
     }
-    .sel-media-wrap.is-fallback-frame .sel-media-viewport {
-      border: 3px solid rgba(190, 198, 210, 0.40);
-      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+    /* Awaryjny fallback CSS tylko gdyby otwarto lokalnie przez file:// bez serwera */
+    .sel-media-wrap.is-canvas-fallback #selMediaCanvas { display: none !important; }
+    .sel-media-wrap.is-canvas-fallback { overflow: hidden; border-radius: 11%; }
+    .sel-media-wrap.is-canvas-fallback .sel-media-viewport {
+      opacity: 1;
+      inset: 3.2%;
+      border-radius: 10.5%;
+      overflow: hidden;
+      background: #0E1015;
+      z-index: 1;
+    }
+    .sel-media-wrap.is-canvas-fallback .sel-media-frame {
+      opacity: 1;
+      left: -7.72%;
+      top: -7.72%;
+      width: 115.44%;
+      height: 115.44%;
+      object-fit: fill;
+      z-index: 3;
+    }
+
+    /* Kompaktowy panel suwaków skali bezpośrednio pod zdjęciem na samym dole listy */
+    .bottom-photo-scaler {
+      margin: 0 0 14px;
+      padding: 11px 12px 12px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(19, 27, 42, 0.94) 0%, rgba(11, 16, 26, 0.97) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.30);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 24px rgba(0, 0, 0, 0.52);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .bottom-photo-scaler.is-active-target {
+      border-color: rgba(52, 211, 153, 0.58);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 0 16px rgba(52, 211, 153, 0.16), 0 10px 24px rgba(0, 0, 0, 0.55);
+    }
+    .bottom-photo-scaler.hidden { display: none !important; }
+
+    .bps-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .bps-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #6EE7B7;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .bps-title::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34D399;
+      box-shadow: 0 0 7px rgba(52, 211, 153, 0.85);
+      flex: 0 0 7px;
+    }
+    .bps-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .bps-mini-btn {
+      height: 25px;
+      padding: 0 8px;
+      border-radius: 7px;
+      border: 1px solid rgba(148, 174, 214, 0.26);
+      background: rgba(15, 23, 38, 0.90);
+      color: #CBD5E1;
+      font-size: 10.2px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .bps-mini-btn:active { transform: scale(0.95); }
+    .bps-mini-btn--accent {
+      border-color: rgba(56, 189, 248, 0.48);
+      background: rgba(14, 116, 144, 0.25);
+      color: #BAE6FD;
+    }
+    .bps-mini-btn--hide {
+      border-color: rgba(248, 113, 113, 0.34);
+      color: #FCA5A5;
+    }
+
+    .bps-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .bps-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .bps-lbl {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #E2E8F0;
+    }
+    .bps-lbl small {
+      color: #94A3B8;
+      font-weight: 500;
+      font-size: 10.2px;
+    }
+    .bps-val {
+      font-size: 11.8px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #7DD3FC;
+      min-width: 44px;
+      text-align: right;
+    }
+    .bps-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .bps-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 28px;
+      background: transparent;
+      outline: none;
+      margin: 0;
+      cursor: pointer;
+    }
+    .bps-slider::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #1E293B;
+    }
+    .bps-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      margin-top: -9px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #FFFFFF 0%, #BAE6FD 100%);
+      border: 2px solid #070B13;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.72);
+      cursor: pointer;
     }
 
     .grid-empty-note {
@@ -2265,6 +2449,10 @@
 
       <!-- KOMPLETNE STUDIO SVG v4 POD ⚙ (4 ZAKŁADKI, SZEROKIE SUWAKI POD PALEC) -->
       <div class="pref-drawer hidden" id="prefDrawer">
+        <div class="scaler-top-toggle-bar">
+          <span class="scaler-top-toggle-lbl">Suwak skali pod zdjęciem na dole</span>
+          <button type="button" class="onoff-pill" id="toggleBottomScalerTopBtn">WIDOCZNY</button>
+        </div>
         <div class="drawer-tabs" id="drawerTabs">
           <button type="button" data-dtab="led" class="is-on">1. LED</button>
           <button type="button" data-dtab="glow">2. Poświaty</button>
@@ -2576,9 +2764,9 @@
 
         <!-- ZAKŁADKA 4: DÓŁ / DŹWIĘK / UKŁAD / EKSPORT SVG I PARAMETRÓW -->
         <div class="drawer-pane hidden" id="paneLayout">
-          <div class="br-card">
-            <div class="br-head"><span class="br-lbl">Wielkość zdjęcia na dole</span><span class="br-val" id="valPhotoSize">284 px</span></div>
-            <input type="range" class="br-slider" id="slPhotoSize" min="190" max="358" step="4" value="284">
+          <div class="scaler-top-toggle-bar">
+            <span class="scaler-top-toggle-lbl">Panel skali pod zdjęciem</span>
+            <button type="button" class="onoff-pill" id="toggleBottomScalerTabBtn">WIDOCZNY</button>
           </div>
           <div class="br-card">
             <div class="br-head"><span class="br-lbl">Dolna tacka (szkło → tytan)</span><span class="br-val" id="valDockPlate">15%</span></div>
@@ -2688,12 +2876,63 @@
         </div>
         <div class="machine-grid" id="machineGrid"></div>
 
-        <!-- DUŻE ZDJĘCIE WYBRANEGO AUTOMATU W POJEDYNCZEJ RAMCE NA NEUTRALNYM TLE -->
-        <div class="sel-media-wrap hidden" id="selMediaWrap">
-          <div class="sel-media-viewport">
-            <img id="selMediaImg" alt="Zdjęcie wybranego automatu">
+        <!-- SKLEJONY CO DO PIKSELA OBRAZ [ZDJĘCIE + RAMKA] + SUWAKI SKALI NA SAMYM DOLE -->
+        <div class="sel-media-stage hidden" id="selMediaStage">
+          <div class="sel-media-track">
+            <div class="sel-media-wrap" id="selMediaWrap" title="Najedź lub dotknij, aby skalować to zdjęcie">
+              <div class="sel-media-viewport">
+                <img id="selMediaImg" alt="Zdjęcie wybranego automatu">
+              </div>
+              <img class="sel-media-frame" id="selMediaFrame" src="./ramka.png?v=1" alt="" aria-hidden="true">
+              <canvas id="selMediaCanvas" width="960" height="960"></canvas>
+            </div>
           </div>
-          <img class="sel-media-frame" id="selMediaFrame" src="./ramka.png?v=1" alt="" aria-hidden="true" onerror="this.parentElement.classList.add('is-fallback-frame');this.style.display='none';">
+        </div>
+
+        <!-- SUWAKI SKALI I ROZCIĄGANIA OBRAZU Z RAMKĄ (DOMYŚLNIE WIDOCZNE NA DOLE, UKRYWANE POD ⚙) -->
+        <div class="bottom-photo-scaler" id="bottomPhotoScaler">
+          <div class="bps-head">
+            <span class="bps-title" id="bpsMachineTitle">SKALA • WINNER TIME</span>
+            <div class="bps-actions">
+              <button type="button" class="bps-mini-btn" id="bpsSquareBtn" title="Wyrównaj wysokość 1:1 do szerokości">1:1</button>
+              <button type="button" class="bps-mini-btn bps-mini-btn--accent" id="bpsApplyAllBtn" title="Zastosuj tę szerokość i wysokość do wszystkich automatów">Na wszystkie</button>
+              <button type="button" class="bps-mini-btn" id="bpsResetBtn">Reset</button>
+              <button type="button" class="bps-mini-btn bps-mini-btn--hide" id="bpsHideBtn" title="Ukryj panel (włączysz ponownie pod ⚙)">Ukryj</button>
+            </div>
+          </div>
+
+          <div class="bps-row">
+            <div class="bps-row-top">
+              <span class="bps-lbl">Szerokość z ramką (X) <small>· 100% siatka · 108% ekran</small></span>
+              <span class="bps-val" id="valBpsW">100%</span>
+            </div>
+            <input type="range" class="bps-slider" id="slBpsW" min="55" max="140" step="1" value="100">
+          </div>
+
+          <div class="bps-row">
+            <div class="bps-row-top">
+              <span class="bps-lbl">Wysokość z ramką (Y) <small>· swobodna proporcja</small></span>
+              <span class="bps-val" id="valBpsH">88%</span>
+            </div>
+            <input type="range" class="bps-slider" id="slBpsH" min="45" max="140" step="1" value="88">
+          </div>
+
+          <div class="bps-grid-2">
+            <div class="bps-row">
+              <div class="bps-row-top">
+                <span class="bps-lbl">Naciąg w ramce</span>
+                <span class="bps-val" id="valBpsInZ">100%</span>
+              </div>
+              <input type="range" class="bps-slider" id="slBpsInZ" min="92" max="165" step="1" value="100">
+            </div>
+            <div class="bps-row">
+              <div class="bps-row-top">
+                <span class="bps-lbl">Boki X w ramce</span>
+                <span class="bps-val" id="valBpsInX">100%</span>
+              </div>
+              <input type="range" class="bps-slider" id="slBpsInX" min="85" max="155" step="1" value="100">
+            </div>
+          </div>
         </div>
 
         <div class="pwa-hint" id="pwaHint">
@@ -3302,7 +3541,10 @@
           dockGlow: 20,
           dockPlate: 12,
           soundGlow: 25,
-          photoSize: 284
+          showBottomScaler: true,
+          photoDefW: 100,
+          photoDefH: 88,
+          photoCalib: {}
         };
       }
 
@@ -3318,6 +3560,8 @@
               ["init", "read", "done", "sel"].forEach(function (lk) {
                 if (p.lamps[lk]) Object.assign(def.lamps[lk], p.lamps[lk]);
               });
+            } else if (k === "photoCalib" && p.photoCalib && typeof p.photoCalib === "object") {
+              def.photoCalib = Object.assign({}, p.photoCalib);
             } else if ((k === "frameNormal" || k === "frameSel") && p[k]) {
               Object.assign(def[k], p[k]);
             } else if (p[k] !== undefined && typeof p[k] === typeof def[k]) {
@@ -4324,8 +4568,7 @@
           }
         });
 
-        var pSz = Math.max(180, Math.min(360, Number(v.photoSize) || 284));
-        rs.setProperty("--photo-size", pSz + "px");
+        syncBottomPhotoScalerUi();
 
         refreshTileFramesOnly();
         try { localStorage.setItem("lc_v4_studio_v5", JSON.stringify(v)); } catch (e) {}
@@ -4697,41 +4940,556 @@
           '</div>';
       }
 
-      /* ===== PROPORCJONALNE ZDJĘCIE WYBRANEGO AUTOMATU W POJEDYNCZEJ RAMCE NA DOLE EKRANU 1 ===== */
+      /* ===== SILNIK SKLEJANIA CO DO PIKSELA [ZDJĘCIE + RAMKA.PNG] + SWOBODNE SKALOWANIE >100% DLA KAŻDEGO ZDJĘCIA ===== */
+      var PF_N = 512;
+      var PF_OUT = 960;
+      var pfRamkaImg = new Image();
+      var pfRamkaReady = false;
+      var pfRamkaInfo = null;
+      var pfMasterCanvas = null;
+      var pfFitCache = {};
+      var pfCurrentKey = "winnertime1";
+      var pfHoverActive = false;
+
+      var PF_FALLBACK_24 = {
+        "winnertime1":  [1.062, -2.17, -0.99], "gift1":        [1.062, -2.19, -0.99],
+        "luckystar1":   [1.062, -2.17, -0.99], "cute1":        [1.062, -2.17, -0.99],
+        "cuteparty1":   [1.062, -1.50, -1.00], "skycarnival1": [1.062, -2.19, -0.99],
+        "spinw1":       [1.044, -0.63, -1.13], "fancy1":       [1.044, -0.64, -0.99],
+        "luckyseven1":  [1.045, -0.65, -0.97], "minilapka1":   [1.045, -0.87, -0.95],
+        "moment1":      [1.045, -0.70, -1.02], "zbijak1":      [1.046, -0.70, -1.61],
+        "boxer3":       [1.040, -1.37, -1.27], "tresure1":     [1.068, -1.90, -1.40],
+        "mlot1":        [1.068, -1.90, -1.40], "pink1":        [1.068, -1.90, -1.40],
+        "tedy1":        [1.068, -1.90, -1.40], "buldozer1":    [1.068, -1.86, -1.39],
+        "starry1":      [1.068, -1.90, -1.40], "duzalapka1":   [0.982,  1.62,  1.67],
+        "cymberduzy3":  [1.065,  0.00,  0.00], "malycymber1":  [1.065,  0.00,  0.00],
+        "supershop":    [1.065,  0.00,  0.00], "bujak5":       [1.065,  0.00,  0.00]
+      };
+
+      function pfPctPick(arr, q) {
+        if (!arr || !arr.length) return 0;
+        var a = arr.slice().sort(function (x, y) { return x - y; });
+        return a[Math.min(a.length - 1, Math.max(0, Math.floor(a.length * q)))];
+      }
+
+      function getPhotoCalibForKey(key) {
+        var v = state.vis;
+        if (!v.photoCalib || typeof v.photoCalib !== "object") v.photoCalib = {};
+        var defW = Number(v.photoDefW) || 100;
+        var defH = Number(v.photoDefH) || 88;
+        var k = key || pfCurrentKey || "default";
+        if (!v.photoCalib[k]) {
+          v.photoCalib[k] = { w: defW, h: defH, inZ: 100, inX: 100 };
+        }
+        var c = v.photoCalib[k];
+        return {
+          w: Math.max(55, Math.min(140, Number(c.w) || defW)),
+          h: Math.max(45, Math.min(140, Number(c.h) || defH)),
+          inZ: Math.max(92, Math.min(165, Number(c.inZ) || 100)),
+          inX: Math.max(85, Math.min(155, Number(c.inX) || 100))
+        };
+      }
+
+      function savePhotoCalib() {
+        try { localStorage.setItem("lc_v4_studio_v5", JSON.stringify(state.vis)); } catch (e) {}
+      }
+
+      function applyOuterFrameDimensions(cal) {
+        var wrap = document.getElementById("selMediaWrap");
+        if (!wrap) return;
+        wrap.style.setProperty("--sm-w", String(cal.w));
+        wrap.style.setProperty("--sm-h", String(cal.h));
+      }
+
+      function syncBottomPhotoScalerUi() {
+        var v = state.vis;
+        var show = v.showBottomScaler !== false;
+        var stage = document.getElementById("selMediaStage");
+        var panel = document.getElementById("bottomPhotoScaler");
+        var hasPhoto = Boolean(stage && !stage.classList.contains("hidden"));
+
+        if (panel) {
+          panel.classList.toggle("hidden", !show || !hasPhoto);
+          panel.classList.toggle("is-active-target", pfHoverActive);
+        }
+
+        ["toggleBottomScalerTopBtn", "toggleBottomScalerTabBtn"].forEach(function (btnId) {
+          var b = document.getElementById(btnId);
+          if (b) {
+            b.classList.toggle("is-off", !show);
+            b.textContent = show ? "WIDOCZNY" : "UKRYTY";
+          }
+        });
+
+        var m = MACHINES[state.machineIdx];
+        var titleEl = document.getElementById("bpsMachineTitle");
+        if (titleEl && m) {
+          titleEl.textContent = "SKALA • " + m.name.toUpperCase();
+        }
+
+        var cal = getPhotoCalibForKey(pfCurrentKey);
+        applyOuterFrameDimensions(cal);
+
+        var setS = function (sId, vId, num) {
+          var sEl = document.getElementById(sId);
+          var vEl = document.getElementById(vId);
+          if (sEl) sEl.value = String(num);
+          if (vEl) vEl.textContent = num + "%";
+        };
+        setS("slBpsW", "valBpsW", cal.w);
+        setS("slBpsH", "valBpsH", cal.h);
+        setS("slBpsInZ", "valBpsInZ", cal.inZ);
+        setS("slBpsInX", "valBpsInX", cal.inX);
+      }
+
+      function pfAnalyzeRamka(rImg) {
+        var N = PF_N;
+        var rc = document.createElement("canvas");
+        rc.width = N;
+        rc.height = N;
+        var rctx = rc.getContext("2d", { willReadFrequently: true });
+        rctx.clearRect(0, 0, N, N);
+        rctx.drawImage(rImg, 0, 0, N, N);
+        var rdata = rctx.getImageData(0, 0, N, N).data;
+
+        var total = N * N;
+        var ext = new Uint8Array(total);
+        var distExt = new Int16Array(total);
+        for (var k = 0; k < total; k++) distExt[k] = -1;
+
+        var q = new Int32Array(total);
+        var head = 0, tail = 0;
+        function seedExt(idx) {
+          if (ext[idx] === 0 && rdata[idx * 4 + 3] < 236) {
+            ext[idx] = 1; distExt[idx] = 0; q[tail++] = idx;
+          }
+        }
+        for (var x = 0; x < N; x++) { seedExt(x); seedExt((N - 1) * N + x); }
+        for (var y = 1; y < N - 1; y++) { seedExt(y * N); seedExt(y * N + (N - 1)); }
+
+        while (head < tail) {
+          var cur = q[head++];
+          var cx = cur % N, cy = (cur / N) | 0;
+          if (cx > 0)     { var n1 = cur - 1; if (!ext[n1] && rdata[n1 * 4 + 3] < 236) { ext[n1] = 1; distExt[n1] = 0; q[tail++] = n1; } }
+          if (cx < N - 1) { var n2 = cur + 1; if (!ext[n2] && rdata[n2 * 4 + 3] < 236) { ext[n2] = 1; distExt[n2] = 0; q[tail++] = n2; } }
+          if (cy > 0)     { var n3 = cur - N; if (!ext[n3] && rdata[n3 * 4 + 3] < 236) { ext[n3] = 1; distExt[n3] = 0; q[tail++] = n3; } }
+          if (cy < N - 1) { var n4 = cur + N; if (!ext[n4] && rdata[n4 * 4 + 3] < 236) { ext[n4] = 1; distExt[n4] = 0; q[tail++] = n4; } }
+        }
+
+        if (tail === 0) {
+          for (var bx = 0; bx < N; bx++) {
+            distExt[bx] = 0; q[tail++] = bx;
+            var bi = (N - 1) * N + bx; distExt[bi] = 0; q[tail++] = bi;
+          }
+        }
+
+        head = 0;
+        while (head < tail) {
+          var c = q[head++];
+          var dn = distExt[c] + 1;
+          var px = c % N, py = (c / N) | 0;
+          if (px > 0     && distExt[c - 1] === -1) { distExt[c - 1] = dn; q[tail++] = c - 1; }
+          if (px < N - 1 && distExt[c + 1] === -1) { distExt[c + 1] = dn; q[tail++] = c + 1; }
+          if (py > 0     && distExt[c - N] === -1) { distExt[c - N] = dn; q[tail++] = c - N; }
+          if (py < N - 1 && distExt[c + N] === -1) { distExt[c + N] = dn; q[tail++] = c + N; }
+        }
+
+        var hole = new Uint8Array(total);
+        var q2 = new Int32Array(total);
+        var h2 = 0, t2 = 0, mid = N >> 1;
+        for (var sy = mid - 12; sy <= mid + 12; sy++) {
+          for (var sx = mid - 12; sx <= mid + 12; sx++) {
+            var si = sy * N + sx;
+            if (!ext[si] && !hole[si] && rdata[si * 4 + 3] < 236) {
+              hole[si] = 1; q2[t2++] = si;
+            }
+          }
+        }
+        while (h2 < t2) {
+          var hc = q2[h2++];
+          var hx = hc % N, hy = (hc / N) | 0;
+          if (hx > 0)     { var m1 = hc - 1; if (!ext[m1] && !hole[m1] && rdata[m1 * 4 + 3] < 236) { hole[m1] = 1; q2[t2++] = m1; } }
+          if (hx < N - 1) { var m2 = hc + 1; if (!ext[m2] && !hole[m2] && rdata[m2 * 4 + 3] < 236) { hole[m2] = 1; q2[t2++] = m2; } }
+          if (hy > 0)     { var m3 = hc - N; if (!ext[m3] && !hole[m3] && rdata[m3 * 4 + 3] < 236) { hole[m3] = 1; q2[t2++] = m3; } }
+          if (hy < N - 1) { var m4 = hc + N; if (!ext[m4] && !hole[m4] && rdata[m4 * 4 + 3] < 236) { hole[m4] = 1; q2[t2++] = m4; } }
+        }
+
+        var b0 = Math.floor(N * 0.39), b1 = Math.ceil(N * 0.61);
+        var oL = [], oR = [], iL = [], iR = [], oT = [], oB = [], iT = [], iB = [];
+        for (var row = b0; row <= b1; row++) {
+          var rOff = row * N;
+          for (var lx = 0; lx < N; lx++) { if (!ext[rOff + lx]) { oL.push(lx); break; } }
+          for (var rx = N - 1; rx >= 0; rx--) { if (!ext[rOff + rx]) { oR.push(rx); break; } }
+          if (t2 > 0) {
+            for (var hlx = 0; hlx < N; hlx++) { if (hole[rOff + hlx]) { iL.push(hlx); break; } }
+            for (var hrx = N - 1; hrx >= 0; hrx--) { if (hole[rOff + hrx]) { iR.push(hrx); break; } }
+          }
+        }
+        for (var col = b0; col <= b1; col++) {
+          for (var ty = 0; ty < N; ty++) { if (!ext[ty * N + col]) { oT.push(ty); break; } }
+          for (var by = N - 1; by >= 0; by--) { if (!ext[by * N + col]) { oB.push(by); break; } }
+          if (t2 > 0) {
+            for (var hty = 0; hty < N; hty++) { if (hole[hty * N + col]) { iT.push(hty); break; } }
+            for (var hby = N - 1; hby >= 0; hby--) { if (hole[hby * N + col]) { iB.push(hby); break; } }
+          }
+        }
+
+        var outX0 = oL.length ? pfPctPick(oL, 0.5) : 34;
+        var outX1 = oR.length ? pfPctPick(oR, 0.5) : N - 35;
+        var outY0 = oT.length ? pfPctPick(oT, 0.5) : 34;
+        var outY1 = oB.length ? pfPctPick(oB, 0.5) : N - 35;
+
+        var inX0 = iL.length ? pfPctPick(iL, 0.5) : outX0 + 22;
+        var inX1 = iR.length ? pfPctPick(iR, 0.5) : outX1 - 22;
+        var inY0 = iT.length ? pfPctPick(iT, 0.5) : outY0 + 22;
+        var inY1 = iB.length ? pfPctPick(iB, 0.5) : outY1 - 22;
+
+        var minBar = Math.max(4, Math.min(inX0 - outX0, outX1 - inX1, inY0 - outY0, outY1 - inY1));
+
+        var checkPts = [];
+        if (t2 > 0) {
+          for (var py2 = 1; py2 < N - 1; py2++) {
+            var ro = py2 * N;
+            for (var px2 = 1; px2 < N - 1; px2++) {
+              var id2 = ro + px2;
+              if (hole[id2] && (!hole[id2 - 1] || !hole[id2 + 1] || !hole[id2 - N] || !hole[id2 + N])) {
+                var vx = px2 - mid, vy = py2 - mid;
+                var vLen = Math.hypot(vx, vy) || 1;
+                checkPts.push([px2 + (vx / vLen) * 2.8, py2 + (vy / vLen) * 2.8]);
+              }
+            }
+          }
+        }
+
+        var maskCanvas = document.createElement("canvas");
+        maskCanvas.width = N;
+        maskCanvas.height = N;
+        var mctx = maskCanvas.getContext("2d");
+        var mImg = mctx.createImageData(N, N);
+        var md = mImg.data;
+        var cutDist = Math.max(2, Math.floor(minBar * 0.46));
+
+        for (var p = 0; p < total; p++) {
+          var a = 255;
+          if (!hole[p]) {
+            if (distExt[p] >= 0 && distExt[p] <= cutDist) a = 0;
+            else if (distExt[p] === cutDist + 1) a = 128;
+          }
+          var p4 = p * 4;
+          md[p4] = 255; md[p4 + 1] = 255; md[p4 + 2] = 255; md[p4 + 3] = a;
+        }
+        mctx.putImageData(mImg, 0, 0);
+
+        // Ciasny kadr samej widocznej ramki metalowej (usuwa puste przezroczyste powietrze dookoła ramka.png!)
+        var cropX0 = Math.max(0, outX0 - 2);
+        var cropY0 = Math.max(0, outY0 - 2);
+        var cropX1 = Math.min(N, outX1 + 3);
+        var cropY1 = Math.min(N, outY1 + 3);
+
+        return {
+          outX0: outX0, outX1: outX1, outY0: outY0, outY1: outY1,
+          inX0: inX0, inX1: inX1, inY0: inY0, inY1: inY1,
+          winCx: (inX0 + inX1) * 0.5,
+          winCy: (inY0 + inY1) * 0.5,
+          cropX: cropX0, cropY: cropY0,
+          cropW: Math.max(32, cropX1 - cropX0),
+          cropH: Math.max(32, cropY1 - cropY0),
+          checkPts: checkPts,
+          maskCanvas: maskCanvas
+        };
+      }
+
+      function pfComputePhotoFit(mImg, rInfo) {
+        var N = PF_N;
+        var nw = mImg.naturalWidth || N;
+        var nh = mImg.naturalHeight || N;
+        var sc = N / Math.max(nw, nh);
+        var mw = Math.max(24, Math.round(nw * sc));
+        var mh = Math.max(24, Math.round(nh * sc));
+
+        var mc = document.createElement("canvas");
+        mc.width = mw;
+        mc.height = mh;
+        var mctx = mc.getContext("2d", { willReadFrequently: true });
+        mctx.clearRect(0, 0, mw, mh);
+        mctx.drawImage(mImg, 0, 0, mw, mh);
+        var mdata = mctx.getImageData(0, 0, mw, mh).data;
+
+        function pxIdx(x, y) {
+          var ix = Math.max(0, Math.min(mw - 1, Math.round(x)));
+          var iy = Math.max(0, Math.min(mh - 1, Math.round(y)));
+          return (iy * mw + ix) * 4;
+        }
+
+        // 8 próbek obwodu — wykrywa zarówno przezroczyste marginesy jak i jednolite ciemne/jasne tła dowolnej jasności!
+        var bCoords = [
+          [1, 1], [mw - 2, 1], [1, mh - 2], [mw - 2, mh - 2],
+          [mw >> 1, 1], [mw >> 1, mh - 2], [1, mh >> 1], [mw - 2, mh >> 1]
+        ];
+        var sumA = 0, rs = [], gs = [], bs = [];
+        for (var bi = 0; bi < bCoords.length; bi++) {
+          var o4 = pxIdx(bCoords[bi][0], bCoords[bi][1]);
+          rs.push(mdata[o4]); gs.push(mdata[o4 + 1]); bs.push(mdata[o4 + 2]);
+          sumA += mdata[o4 + 3];
+        }
+        var avgA = sumA / bCoords.length;
+        var bgR = pfPctPick(rs, 0.5), bgG = pfPctPick(gs, 0.5), bgB = pfPctPick(bs, 0.5);
+        var maxSpread = 0;
+        for (var bj = 0; bj < bCoords.length; bj++) {
+          var sp = Math.abs(rs[bj] - bgR) + Math.abs(gs[bj] - bgG) + Math.abs(bs[bj] - bgB);
+          if (sp > maxSpread) maxSpread = sp;
+        }
+        var uniformOpaqueBg = (avgA >= 230) && (maxSpread < 36);
+
+        function isCardSolid(x, y) {
+          if (x < 0 || x >= mw || y < 0 || y >= mh) return false;
+          var i4 = pxIdx(x, y);
+          if (avgA < 230) return mdata[i4 + 3] >= 238;
+          if (uniformOpaqueBg) {
+            return (Math.abs(mdata[i4] - bgR) + Math.abs(mdata[i4 + 1] - bgG) + Math.abs(mdata[i4 + 2] - bgB)) > 26;
+          }
+          return true;
+        }
+
+        var yStart = Math.floor(mh * 0.28), yEnd = Math.ceil(mh * 0.72);
+        var xStart = Math.floor(mw * 0.28), xEnd = Math.ceil(mw * 0.72);
+        var arrL = [], arrR = [], arrT = [], arrB = [];
+
+        for (var ry = yStart; ry <= yEnd; ry++) {
+          for (var lx = 0; lx < mw; lx++) { if (isCardSolid(lx, ry)) { arrL.push(lx); break; } }
+          for (var rx = mw - 1; rx >= 0; rx--) { if (isCardSolid(rx, ry)) { arrR.push(rx); break; } }
+        }
+        for (var cx = xStart; cx <= xEnd; cx++) {
+          for (var ty = 0; ty < mh; ty++) { if (isCardSolid(cx, ty)) { arrT.push(ty); break; } }
+          for (var by = mh - 1; by >= 0; by--) { if (isCardSolid(cx, by)) { arrB.push(by); break; } }
+        }
+
+        var cX0 = arrL.length ? pfPctPick(arrL, 0.65) : 0;
+        var cX1 = arrR.length ? pfPctPick(arrR, 0.35) : mw - 1;
+        var cY0 = arrT.length ? pfPctPick(arrT, 0.65) : 0;
+        var cY1 = arrB.length ? pfPctPick(arrB, 0.35) : mh - 1;
+        var cW = Math.max(8, cX1 - cX0);
+        var cH = Math.max(8, cY1 - cY0);
+
+        var sc1 = isCardSolid(cX0 + cW * 0.16, cY0 + cH * 0.16) ? 1 : 0;
+        var sc2 = isCardSolid(cX0 + cW * 0.84, cY0 + cH * 0.16) ? 1 : 0;
+        var sc3 = isCardSolid(cX0 + cW * 0.16, cY0 + cH * 0.84) ? 1 : 0;
+        var sc4 = isCardSolid(cX0 + cW * 0.84, cY0 + cH * 0.84) ? 1 : 0;
+
+        if (avgA < 230 && ((sc1 + sc2 + sc3 + sc4) <= 1 || cW < mw * 0.50)) {
+          var bx0 = mw, bx1 = 0, by0 = mh, by1 = 0;
+          for (var yy = 0; yy < mh; yy++) {
+            for (var xx = 0; xx < mw; xx++) {
+              if (mdata[(yy * mw + xx) * 4 + 3] >= 35) {
+                if (xx < bx0) bx0 = xx;
+                if (xx > bx1) bx1 = xx;
+                if (yy < by0) by0 = yy;
+                if (yy > by1) by1 = yy;
+              }
+            }
+          }
+          if (bx1 <= bx0 || by1 <= by0) { bx0 = 0; bx1 = mw - 1; by0 = 0; by1 = mh - 1; }
+          var bw = Math.max(8, bx1 - bx0), bh = Math.max(8, by1 - by0);
+          var inW = rInfo.inX1 - rInfo.inX0, inH = rInfo.inY1 - rInfo.inY0;
+          var fitS = Math.min((inW * 0.82) / bw, (inH * 0.80) / bh);
+          return {
+            dx: rInfo.winCx - ((bx0 + bx1) * 0.5) * fitS,
+            dy: rInfo.winCy - ((by0 + by1) * 0.5) * fitS,
+            dw: mw * fitS,
+            dh: mh * fitS
+          };
+        }
+
+        var pad = 3.8;
+        var tX0 = rInfo.outX0 - pad, tX1 = rInfo.outX1 + pad;
+        var tY0 = rInfo.outY0 - pad, tY1 = rInfo.outY1 + pad;
+        var sx = (tX1 - tX0) / cW;
+        var sy = (tY1 - tY0) / cH;
+
+        if (Math.abs(sx - sy) / Math.max(sx, sy) > 0.18) {
+          var sCov = Math.max(sx, sy);
+          sx = sCov; sy = sCov;
+        }
+
+        var dw = mw * sx;
+        var dh = mh * sy;
+        var dx = (tX0 + tX1) * 0.5 - ((cX0 + cX1) * 0.5) * sx;
+        var dy = (tY0 + tY1) * 0.5 - ((cY0 + cY1) * 0.5) * sy;
+
+        // 36 kroków weryfikacji co do piksela wokół całego okna i 4 wewnętrznych narożników ramka.png
+        if (rInfo.checkPts.length > 0 && (avgA < 230 || uniformOpaqueBg)) {
+          var cxW = rInfo.winCx, cyW = rInfo.winCy;
+          for (var step = 0; step < 36; step++) {
+            var gapX = false, gapY = false, gapCorner = false;
+            for (var i = 0; i < rInfo.checkPts.length; i++) {
+              var pt = rInfo.checkPts[i];
+              var mx = ((pt[0] - dx) / dw) * mw;
+              var my = ((pt[1] - dy) / dh) * mh;
+              if (mx < 1 || mx >= mw - 1 || my < 1 || my >= mh - 1 || !isCardSolid(mx, my)) {
+                var ax = Math.abs(pt[0] - cxW), ay = Math.abs(pt[1] - cyW);
+                if (ax > ay * 1.25) gapX = true;
+                else if (ay > ax * 1.25) gapY = true;
+                else gapCorner = true;
+              }
+            }
+            if (!gapX && !gapY && !gapCorner) break;
+            var gx = (gapX || gapCorner) ? 1.008 : 1.0;
+            var gy = (gapY || gapCorner) ? 1.008 : 1.0;
+            dx = cxW - (cxW - dx) * gx;
+            dy = cyW - (cyW - dy) * gy;
+            dw *= gx;
+            dh *= gy;
+          }
+        }
+
+        return { dx: dx, dy: dy, dw: dw, dh: dh };
+      }
+
+      function renderBondedPhotoCanvas() {
+        var wrap = document.getElementById("selMediaWrap");
+        var mediaImg = document.getElementById("selMediaImg");
+        var outCanvas = document.getElementById("selMediaCanvas");
+        if (!wrap || !mediaImg || !outCanvas) return;
+
+        var cal = getPhotoCalibForKey(pfCurrentKey);
+        applyOuterFrameDimensions(cal);
+
+        if (!mediaImg.complete || !mediaImg.naturalWidth) return;
+        if (!pfRamkaReady || !pfRamkaImg.naturalWidth) return;
+
+        try {
+          if (!pfRamkaInfo) {
+            pfRamkaInfo = pfAnalyzeRamka(pfRamkaImg);
+          }
+          var cacheKey = (mediaImg.currentSrc || mediaImg.src || "") + "|" + mediaImg.naturalWidth + "x" + mediaImg.naturalHeight;
+          var fit = pfFitCache[cacheKey];
+          if (!fit) {
+            fit = pfComputePhotoFit(mediaImg, pfRamkaInfo);
+            pfFitCache[cacheKey] = fit;
+          }
+
+          wrap.classList.remove("is-canvas-fallback");
+
+          if (!pfMasterCanvas) {
+            pfMasterCanvas = document.createElement("canvas");
+            pfMasterCanvas.width = PF_OUT;
+            pfMasterCanvas.height = PF_OUT;
+          }
+          var mctx = pfMasterCanvas.getContext("2d");
+          var k = PF_OUT / PF_N;
+
+          mctx.save();
+          mctx.clearRect(0, 0, PF_OUT, PF_OUT);
+
+          // 1. Studyjne tło bezpieczeństwa pod zdjęciem
+          var grd = mctx.createRadialGradient(PF_OUT * 0.5, PF_OUT * 0.44, PF_OUT * 0.05, PF_OUT * 0.5, PF_OUT * 0.5, PF_OUT * 0.52);
+          grd.addColorStop(0, "#20232A");
+          grd.addColorStop(0.7, "#121419");
+          grd.addColorStop(1, "#0B0D10");
+          mctx.fillStyle = grd;
+          mctx.fillRect(0, 0, PF_OUT, PF_OUT);
+
+          // 2. Zdjęcie automatu z uwzględnieniem indywidualnego naciągu w ramce (inZ i inX)
+          var zx = (cal.inZ / 100) * (cal.inX / 100);
+          var zy = (cal.inZ / 100);
+          var zDw = fit.dw * zx;
+          var zDh = fit.dh * zy;
+          var zDx = pfRamkaInfo.winCx - (pfRamkaInfo.winCx - fit.dx) * zx;
+          var zDy = pfRamkaInfo.winCy - (pfRamkaInfo.winCy - fit.dy) * zy;
+
+          mctx.imageSmoothingEnabled = true;
+          if ("imageSmoothingQuality" in mctx) mctx.imageSmoothingQuality = "high";
+          mctx.drawImage(mediaImg, zDx * k, zDy * k, zDw * k, zDh * k);
+
+          // 3. Maska alfa ze środka litej ścianki ramka.png (0.000 px wystawania na rogach!)
+          mctx.globalCompositeOperation = "destination-in";
+          mctx.drawImage(pfRamkaInfo.maskCanvas, 0, 0, PF_OUT, PF_OUT);
+          mctx.globalCompositeOperation = "source-over";
+
+          // 4. Ostra ramka.png na samym wierzchu
+          mctx.drawImage(pfRamkaImg, 0, 0, PF_OUT, PF_OUT);
+          mctx.restore();
+
+          // 5. Wycięcie pustych przezroczystych marginesów zewnętrznych ramka.png, aby 100% szerokości = 100% widocznego metalu!
+          var octx = outCanvas.getContext("2d");
+          octx.clearRect(0, 0, PF_OUT, PF_OUT);
+          octx.imageSmoothingEnabled = true;
+          if ("imageSmoothingQuality" in octx) octx.imageSmoothingQuality = "high";
+          octx.drawImage(
+            pfMasterCanvas,
+            pfRamkaInfo.cropX * k, pfRamkaInfo.cropY * k,
+            pfRamkaInfo.cropW * k, pfRamkaInfo.cropH * k,
+            0, 0, PF_OUT, PF_OUT
+          );
+        } catch (err) {
+          wrap.classList.add("is-canvas-fallback");
+          var fb = PF_FALLBACK_24[pfCurrentKey];
+          var zf = (cal.inZ / 100);
+          var xf = zf * (cal.inX / 100);
+          if (fb) {
+            mediaImg.style.transform = "translate(" + fb[1] + "%, " + fb[2] + "%) scale(" + (fb[0] * xf).toFixed(4) + ", " + (fb[0] * zf).toFixed(4) + ")";
+          } else {
+            mediaImg.style.transform = "scale(" + (1.065 * xf).toFixed(4) + ", " + (1.065 * zf).toFixed(4) + ")";
+          }
+        }
+      }
+
+      pfRamkaImg.onload = function () {
+        pfRamkaReady = true;
+        renderBondedPhotoCanvas();
+      };
+      pfRamkaImg.onerror = function () {
+        var wrap = document.getElementById("selMediaWrap");
+        if (wrap) wrap.classList.add("is-canvas-fallback");
+      };
+      pfRamkaImg.src = "./ramka.png?v=1";
+
       function updateSelectedMachinePhoto(m) {
+        var stage = document.getElementById("selMediaStage");
         var wrap = document.getElementById("selMediaWrap");
         var img = document.getElementById("selMediaImg");
-        if (!wrap || !img) return;
+        if (!stage || !wrap || !img) return;
         if (!m || !MACHINES.length) {
-          wrap.classList.add("hidden");
+          stage.classList.add("hidden");
+          syncBottomPhotoScalerUi();
           return;
         }
         var raw = MACHINE_PNG[m.model || m.name];
         var list = Array.isArray(raw) ? raw.slice() : (raw ? [raw] : []);
         if (!list.length) {
-          wrap.classList.add("hidden");
+          stage.classList.add("hidden");
+          syncBottomPhotoScalerUi();
           return;
         }
 
         var idx = 0;
+        pfCurrentKey = list[0];
+        syncBottomPhotoScalerUi();
+
         img.onerror = function () {
           idx++;
           if (idx < list.length) {
+            pfCurrentKey = list[idx];
             img.src = "./" + list[idx] + ".png";
           } else {
-            wrap.classList.add("hidden");
+            stage.classList.add("hidden");
+            syncBottomPhotoScalerUi();
           }
         };
         img.onload = function () {
-          var key = list[idx];
-          var f = MACHINE_PNG_FIT[key];
-          var nonSquare = img.naturalWidth > 0 && img.naturalHeight > 0 &&
-            Math.abs((img.naturalWidth / img.naturalHeight) - 1) > 0.04;
-          img.classList.toggle("is-contained-fit", !f && nonSquare);
-          img.style.transform = f ? ("translate(" + f[1] + "%, " + f[2] + "%) scale(" + f[0] + ")") : "";
-          wrap.classList.remove("hidden");
+          pfCurrentKey = list[idx];
+          stage.classList.remove("hidden");
+          syncBottomPhotoScalerUi();
+          renderBondedPhotoCanvas();
         };
-        img.src = "./" + list[0] + ".png";
+        var targetSrc = "./" + list[0] + ".png";
+        if (img.getAttribute("src") === targetSrc && img.complete && img.naturalWidth > 0) {
+          stage.classList.remove("hidden");
+          syncBottomPhotoScalerUi();
+          renderBondedPhotoCanvas();
+        } else {
+          img.src = targetSrc;
+        }
       }
 
       /* ===== EKRAN 1: SIATKA AUTOMATÓW + PEŁNA SYNCHRONIZACJA STUDIA v4 ===== */
@@ -4900,8 +5658,7 @@
         setIn("pickInBot", v.innerBotColor); setTx("hexInBot", v.innerBotColor.toUpperCase());
 
         // Zakładka 4: Dół / Układ
-        var pSzVal = Math.max(180, Math.min(360, Number(v.photoSize) || 284));
-        setIn("slPhotoSize", String(pSzVal)); setTx("valPhotoSize", pSzVal + " px");
+        syncBottomPhotoScalerUi();
         setIn("slDockPlate", String(v.dockPlate)); setTx("valDockPlate", v.dockPlate + "%");
         setIn("slDockGlow", String(v.dockGlow)); setTx("valDockGlow", v.dockGlow + "%");
         setIn("slSoundGlow", String(v.soundGlow)); setTx("valSoundGlow", v.soundGlow + "%");
@@ -6386,15 +7143,143 @@
         document.getElementById("valDockGlow").textContent = state.vis.dockGlow + "%";
         applyVisualStudio();
       });
-      document.getElementById("slPhotoSize").addEventListener("input", function (ev) {
-        state.vis.photoSize = Number(ev.target.value);
-        document.getElementById("valPhotoSize").textContent = state.vis.photoSize + " px";
-        applyVisualStudio();
-        var mw = document.getElementById("selMediaWrap");
-        if (mw && !mw.classList.contains("hidden") && mw.scrollIntoView) {
-          try { mw.scrollIntoView({ block: "center" }); } catch (e) {}
-        }
+      // Zdarzenia panelu skali pod zdjęciem + aktywacja po najechaniu/dotknięciu zdjęcia + ukrywanie pod ⚙
+      function toggleBottomScalerVisibility() {
+        playClick(185);
+        state.vis.showBottomScaler = !(state.vis.showBottomScaler !== false);
+        syncBottomPhotoScalerUi();
+        savePhotoCalib();
+        showToast(state.vis.showBottomScaler ? "Suwaki skali pod zdjęciem: WIDOCZNE" : "Ukryto suwaki skali pod zdjęciem");
+      }
+      document.getElementById("toggleBottomScalerTopBtn").addEventListener("click", toggleBottomScalerVisibility);
+      document.getElementById("toggleBottomScalerTabBtn").addEventListener("click", toggleBottomScalerVisibility);
+      document.getElementById("bpsHideBtn").addEventListener("click", function () {
+        playClick(170);
+        state.vis.showBottomScaler = false;
+        syncBottomPhotoScalerUi();
+        savePhotoCalib();
+        showToast("Ukryto suwaki — włączysz je ponownie pod ⚙ u góry");
       });
+
+      var selWrapEl = document.getElementById("selMediaWrap");
+      var bpsPanelEl = document.getElementById("bottomPhotoScaler");
+      if (selWrapEl) {
+        selWrapEl.addEventListener("mouseenter", function () {
+          pfHoverActive = true;
+          selWrapEl.classList.add("is-photo-hover");
+          if (bpsPanelEl) bpsPanelEl.classList.add("is-active-target");
+        });
+        selWrapEl.addEventListener("mouseleave", function () {
+          pfHoverActive = false;
+          selWrapEl.classList.remove("is-photo-hover");
+          if (bpsPanelEl) bpsPanelEl.classList.remove("is-active-target");
+        });
+        selWrapEl.addEventListener("click", function () {
+          playClick(190);
+          pfHoverActive = true;
+          selWrapEl.classList.add("is-photo-hover");
+          if (bpsPanelEl) {
+            bpsPanelEl.classList.add("is-active-target");
+            if (!bpsPanelEl.classList.contains("hidden") && bpsPanelEl.scrollIntoView) {
+              try { bpsPanelEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+            }
+          }
+        });
+        // Na komputerze po najechaniu na zdjęcie: Shift+kółko rozciąga szerokość X, Alt+kółko dociąga środek
+        selWrapEl.addEventListener("wheel", function (ev) {
+          if (!ev.shiftKey && !ev.altKey) return;
+          ev.preventDefault();
+          var cal = getPhotoCalibForKey(pfCurrentKey);
+          var dir = ev.deltaY < 0 ? 2 : -2;
+          if (ev.altKey) {
+            cal.inZ = Math.max(92, Math.min(165, cal.inZ + dir));
+            state.vis.photoCalib[pfCurrentKey] = cal;
+            syncBottomPhotoScalerUi();
+            renderBondedPhotoCanvas();
+          } else {
+            cal.w = Math.max(55, Math.min(140, cal.w + dir));
+            state.vis.photoCalib[pfCurrentKey] = cal;
+            syncBottomPhotoScalerUi();
+          }
+          savePhotoCalib();
+        }, { passive: false });
+      }
+
+      document.getElementById("slBpsW").addEventListener("input", function (ev) {
+        var cal = getPhotoCalibForKey(pfCurrentKey);
+        cal.w = Number(ev.target.value);
+        state.vis.photoCalib[pfCurrentKey] = cal;
+        document.getElementById("valBpsW").textContent = cal.w + "%";
+        applyOuterFrameDimensions(cal);
+        savePhotoCalib();
+      });
+
+      document.getElementById("slBpsH").addEventListener("input", function (ev) {
+        var cal = getPhotoCalibForKey(pfCurrentKey);
+        cal.h = Number(ev.target.value);
+        state.vis.photoCalib[pfCurrentKey] = cal;
+        document.getElementById("valBpsH").textContent = cal.h + "%";
+        applyOuterFrameDimensions(cal);
+        savePhotoCalib();
+      });
+
+      document.getElementById("slBpsInZ").addEventListener("input", function (ev) {
+        var cal = getPhotoCalibForKey(pfCurrentKey);
+        cal.inZ = Number(ev.target.value);
+        state.vis.photoCalib[pfCurrentKey] = cal;
+        document.getElementById("valBpsInZ").textContent = cal.inZ + "%";
+        renderBondedPhotoCanvas();
+        savePhotoCalib();
+      });
+
+      document.getElementById("slBpsInX").addEventListener("input", function (ev) {
+        var cal = getPhotoCalibForKey(pfCurrentKey);
+        cal.inX = Number(ev.target.value);
+        state.vis.photoCalib[pfCurrentKey] = cal;
+        document.getElementById("valBpsInX").textContent = cal.inX + "%";
+        renderBondedPhotoCanvas();
+        savePhotoCalib();
+      });
+
+      document.getElementById("bpsSquareBtn").addEventListener("click", function () {
+        playClick(190);
+        var cal = getPhotoCalibForKey(pfCurrentKey);
+        cal.h = cal.w;
+        state.vis.photoCalib[pfCurrentKey] = cal;
+        syncBottomPhotoScalerUi();
+        savePhotoCalib();
+        showToast("Proporcja 1:1 (" + cal.w + "% × " + cal.h + "%)");
+      });
+
+      document.getElementById("bpsApplyAllBtn").addEventListener("click", function () {
+        playClick(210);
+        var cur = getPhotoCalibForKey(pfCurrentKey);
+        state.vis.photoDefW = cur.w;
+        state.vis.photoDefH = cur.h;
+        Object.keys(MACHINE_PNG).forEach(function (mName) {
+          var r = MACHINE_PNG[mName];
+          var keys = Array.isArray(r) ? r : [r];
+          keys.forEach(function (k) {
+            var existing = getPhotoCalibForKey(k);
+            existing.w = cur.w;
+            existing.h = cur.h;
+            state.vis.photoCalib[k] = existing;
+          });
+        });
+        syncBottomPhotoScalerUi();
+        savePhotoCalib();
+        showToast("✓ Zastosowano " + cur.w + "% × " + cur.h + "% na wszystkie zdjęcia");
+      });
+
+      document.getElementById("bpsResetBtn").addEventListener("click", function () {
+        playClick(175);
+        state.vis.photoCalib[pfCurrentKey] = { w: 100, h: 88, inZ: 100, inX: 100 };
+        syncBottomPhotoScalerUi();
+        renderBondedPhotoCanvas();
+        savePhotoCalib();
+        showToast("Zresetowano skalę tego zdjęcia");
+      });
+
       document.getElementById("slSoundGlow").addEventListener("input", function (ev) {
         state.vis.soundGlow = Number(ev.target.value);
         document.getElementById("valSoundGlow").textContent = state.vis.soundGlow + "%";
