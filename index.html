@@ -7053,7 +7053,7 @@
           ghSlotFiles: { init: "", read: "", done: "", sel: "" },
           svgFolderMode: "slots", // "all" (1 plik na wszystkie kafelki) | "slots" (Start / Odczytaj / Gotowe / Zaznaczony)
           svgFolderAllId: "builtin_gotowy",
-          svgFolderSlots: { init: "builtin_doodczytu", read: "builtin_odczytaj", done: "builtin_gotowy", sel: "builtin_zaznaczony" },
+          svgFolderSlots: { init: "", read: "", done: "", sel: "" },
           svgFitMode: "auto",     // "auto" (dopasuj ramkę 1:1 do siatki) | "raw" (pełny viewBox pliku)
           svgSelBehavior: "slot", // "slot" (kliknięty kafelek używa zaznaczone.svg) | "keep"
           tileTextStyle: "auto",  // "auto" | "white_cnc" | "laser_dark" | "nameplate_duo" | "emboss_3d" | "smoked_pill" | "gold_cnc" | "white_soft"
@@ -7170,12 +7170,7 @@
           cfg.tileSource = "github";
           cfg.ghDoneVariant = "v1";
           cfg.svgFolderMode = "slots";
-          cfg.svgFolderSlots = {
-            init: "builtin_doodczytu",
-            read: "builtin_odczytaj",
-            done: "builtin_gotowy",
-            sel:  "builtin_zaznaczony"
-          };
+          cfg.svgFolderSlots = { init: "", read: "", done: "", sel: "" };
           cfg.ghSlotFiles = { init: "", read: "", done: "", sel: "" };
           cfg.svgSelBehavior = "slot";
           cfg.ghGreenMode = "native";
@@ -7196,6 +7191,7 @@
               localStorage.setItem("lc_gh_4icons_test1_mig_v1", "1");
               localStorage.setItem("lc_clean_4gh_final_v1", "1");
               localStorage.setItem("lc_embedded_archiwum_1to1_v1", "1");
+              localStorage.setItem("lc_github_live_priority_v2", "1");
             } catch (e0) {}
             return def;
           }
@@ -7238,13 +7234,22 @@
           if (!localStorage.getItem("lc_gh_4icons_test1_mig_v1")) {
             try { localStorage.setItem("lc_gh_4icons_test1_mig_v1", "1"); } catch (e4) {}
           }
-          if (!localStorage.getItem("lc_embedded_archiwum_1to1_v1")) {
+          if (!localStorage.getItem("lc_github_live_priority_v2")) {
             enforceClean4GhFinal(def);
             try {
               localStorage.setItem("lc_v4_studio_v5", JSON.stringify(def));
               localStorage.setItem("lc_clean_4gh_final_v1", "1");
               localStorage.setItem("lc_embedded_archiwum_1to1_v1", "1");
+              localStorage.setItem("lc_github_live_priority_v2", "1");
             } catch (e5) {}
+          }
+          if (def.svgFolderSlots) {
+            ["init", "read", "done", "sel"].forEach(function (sk) {
+              var sv = String(def.svgFolderSlots[sk] || "");
+              if (sv.indexOf("builtin_") === 0 || sv.indexOf("gh_repo_") === 0) {
+                def.svgFolderSlots[sk] = "";
+              }
+            });
           }
           if (def.svgFolderMode === "all") {
             def.svgFolderMode = "slots";
@@ -8198,10 +8203,10 @@
         donePulse:    "zaznaczony.svg"
       };
       var GITHUB_SVG_ALT_CHAIN = {
-        "doodczytu.svg":  ["doodczytu.svg", "Doodczytu.svg", "dospisania.svg"],
+        "doodczytu.svg":  ["doodczytu.svg", "Doodczytu.svg"],
         "odczytaj.svg":   ["odczytaj.svg", "Odczytaj.svg"],
         "gotowy.svg":     ["gotowy.svg", "Gotowy.svg"],
-        "zaznaczony.svg": ["zaznaczony.svg", "Zaznaczony.svg", "zaznaczone.svg"]
+        "zaznaczony.svg": ["zaznaczony.svg", "Zaznaczony.svg"]
       };
       var EMBEDDED_USER_SVGS = {
         "doodczytu.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"33 104.5 614 311\" class=\"w-full h-full max-h-full block mx-auto\">\n  <desc id=\"spinwin-v15-state\">{&quot;factoryId&quot;:&quot;custom&quot;,&quot;applySampleTextOnTemplate&quot;:false,&quot;shape&quot;:{&quot;id&quot;:&quot;spinwin&quot;,&quot;w&quot;:560,&quot;h&quot;:257,&quot;r&quot;:42,&quot;chamfer45&quot;:false,&quot;cornerStyle&quot;:&quot;round&quot;,&quot;cornerMask&quot;:&quot;all&quot;,&quot;chamferPct&quot;:78,&quot;indepCorners&quot;:false,&quot;rTL&quot;:42,&quot;rTR&quot;:42,&quot;rBR&quot;:42,&quot;rBL&quot;:42},&quot;ring360&quot;:false,&quot;ringH&quot;:11,&quot;sideSync&quot;:&quot;single&quot;,&quot;activeSide&quot;:&quot;top&quot;,&quot;sides&quot;:{&quot;top&quot;:{&quot;on&quot;:true,&quot;wPct&quot;:38,&quot;hPx&quot;:12.5,&quot;offsetPct&quot;:0,&quot;gapAdj&quot;:0,&quot;angle&quot;:45,&quot;count&quot;:1,&quot;useHex&quot;:false,&quot;hex&quot;:&quot;#1cb892&quot;,&quot;pwrPct&quot;:100},&quot;bottom&quot;:{&quot;on&quot;:false,&quot;wPct&quot;:44,&quot;hPx&quot;:13.5,&quot;offsetPct&quot;:0,&quot;gapAdj&quot;:0,&quot;angle&quot;:45,&quot;count&quot;:1,&quot;useHex&quot;:false,&quot;hex&quot;:&quot;#f08c18&quot;,&quot;pwrPct&quot;:100},&quot;left&quot;:{&quot;on&quot;:false,&quot;wPct&quot;:58,&quot;hPx&quot;:12.5,&quot;offsetPct&quot;:0,&quot;gapAdj&quot;:0,&quot;angle&quot;:45,&quot;count&quot;:1,&quot;useHex&quot;:false,&quot;hex&quot;:&quot;#247bf0&quot;,&quot;pwrPct&quot;:100},&quot;right&quot;:{&quot;on&quot;:false,&quot;wPct&quot;:58,&quot;hPx&quot;:12.5,&quot;offsetPct&quot;:0,&quot;gapAdj&quot;:0,&quot;angle&quot;:45,&quot;count&quot;:1,&quot;useHex&quot;:false,&quot;hex&quot;:&quot;#e02850&quot;,&quot;pwrPct&quot;:100}},&quot;ledLayers&quot;:{&quot;masterOn&quot;:true,&quot;activeIdx&quot;:0,&quot;items&quot;:[]},&quot;led&quot;:{&quot;mainOn&quot;:true,&quot;wallOn&quot;:true,&quot;hotOn&quot;:true,&quot;haloOn&quot;:true,&quot;beamOn&quot;:true,&quot;_lastBeamMode&quot;:&quot;cone&quot;,&quot;burnOn&quot;:true,&quot;frameGlowOn&quot;:true,&quot;plateEdgeOn&quot;:true,&quot;outerGlowOn&quot;:true,&quot;hex&quot;:&quot;#333333&quot;,&quot;h&quot;:0,&quot;s&quot;:0,&quot;l&quot;:20,&quot;power&quot;:10,&quot;wallBounce&quot;:116,&quot;hotSize&quot;:81,&quot;hotPower&quot;:44,&quot;hotTint&quot;:&quot;gold&quot;,&quot;halo&quot;:34,&quot;haloBlur&quot;:15,&quot;diffuser&quot;:&quot;akryl30&quot;,&quot;ribsOp&quot;:90,&quot;darkEnds&quot;:85,&quot;flashlightMode&quot;:&quot;mist&quot;,&quot;flashlightPower&quot;:22,&quot;flashlightDepth&quot;:34,&quot;flashlightSpread&quot;:18,&quot;frameBurnZone&quot;:&quot;led&quot;,&quot;frameBurn&quot;:38,&quot;opticsPreset&quot;:&quot;classic30&quot;,&quot;frameLightMode&quot;:&quot;bothRims&quot;,&quot;frameGlow&quot;:0,&quot;frameSpread&quot;:68,&quot;frameBlur&quot;:8,&quot;frameInnerRim&quot;:100,&quot;frameOuterRim&quot;:85,&quot;frameTintMode&quot;:&quot;led&quot;,&quot;frameTintHex&quot;:&quot;#ff9d2e&quot;,&quot;plateBlur&quot;:16,&quot;plateWidthPct&quot;:105,&quot;plateCore&quot;:75,&quot;plateEdgeGlow&quot;:0,&quot;plateEdgeSpread&quot;:72,&quot;outerGlowMode&quot;:&quot;wrap&quot;,&quot;outerGlow&quot;:0,&quot;outerSpread&quot;:16,&quot;outerBlur&quot;:24,&quot;outerColorMode&quot;:&quot;led&quot;,&quot;outerHex&quot;:&quot;#1cb892&quot;},&quot;pulse&quot;:{&quot;pulseOn&quot;:false,&quot;_lastPulseMode&quot;:&quot;sine&quot;,&quot;id&quot;:&quot;calm30&quot;,&quot;mode&quot;:&quot;sine&quot;,&quot;hz&quot;:0.31,&quot;minGlow&quot;:45},&quot;steel&quot;:{&quot;texId&quot;:&quot;matteSlate&quot;,&quot;customUri&quot;:&quot;&quot;,&quot;customName&quot;:&quot;&quot;,&quot;texOp&quot;:94,&quot;texScale&quot;:100,&quot;texRot&quot;:0,&quot;dark&quot;:74,&quot;alpha&quot;:100,&quot;vignette&quot;:22,&quot;pvdId&quot;:&quot;none&quot;,&quot;pvdHex&quot;:&quot;#0c3828&quot;,&quot;pvdOp&quot;:0,&quot;pvdBlend&quot;:&quot;pvd&quot;,&quot;pvdAuto&quot;:false},&quot;reflex&quot;:{&quot;presetId&quot;:&quot;matte&quot;,&quot;activeSlot&quot;:0,&quot;slots&quot;:[{&quot;on&quot;:true,&quot;shape&quot;:&quot;soft&quot;,&quot;op&quot;:5,&quot;ang&quot;:0,&quot;x&quot;:0,&quot;y&quot;:-28,&quot;w&quot;:55,&quot;sh&quot;:10},{&quot;on&quot;:false,&quot;shape&quot;:&quot;cut&quot;,&quot;op&quot;:0,&quot;ang&quot;:124,&quot;x&quot;:0,&quot;y&quot;:0,&quot;w&quot;:28,&quot;sh&quot;:85},{&quot;on&quot;:false,&quot;shape&quot;:&quot;soft&quot;,&quot;op&quot;:0,&quot;ang&quot;:45,&quot;x&quot;:0,&quot;y&quot;:0,&quot;w&quot;:48,&quot;sh&quot;:15}]},&quot;frame&quot;:{&quot;w&quot;:10.5,&quot;bevelId&quot;:&quot;ipChr&quot;,&quot;outerBevelW&quot;:2.6,&quot;outerRidgeW&quot;:1.1,&quot;contrast&quot;:92,&quot;lightAng&quot;:175,&quot;matId&quot;:&quot;blackAn&quot;,&quot;cHi&quot;:&quot;#6b7280&quot;,&quot;cMid&quot;:&quot;#262a30&quot;,&quot;cLo&quot;:&quot;#090b0e&quot;,&quot;autoSync&quot;:false,&quot;gap&quot;:4,&quot;ledMoatGap&quot;:0,&quot;innerOn&quot;:true,&quot;innerStyle&quot;:&quot;classic30&quot;,&quot;collarW&quot;:1.2,&quot;innerGrooveW&quot;:1.35,&quot;innerBevel2W&quot;:1.75,&quot;innerSplitPct&quot;:68,&quot;innerContrast&quot;:116,&quot;innerLightAng&quot;:138,&quot;innerColorMode&quot;:&quot;custom&quot;,&quot;inHi&quot;:&quot;#b8b2ab&quot;,&quot;inMid&quot;:&quot;#54504c&quot;,&quot;inLo&quot;:&quot;#161512&quot;,&quot;inGrooveHex&quot;:&quot;#0b0a08&quot;,&quot;gapMode&quot;:&quot;black&quot;,&quot;gapHex&quot;:&quot;#110b08&quot;,&quot;rimGlowOn&quot;:true,&quot;rimPulseSync&quot;:true,&quot;rimGlow&quot;:134,&quot;rimWidth&quot;:1.4,&quot;rimColorMode&quot;:&quot;led&quot;,&quot;rimHex&quot;:&quot;#ff7816&quot;,&quot;plateRimHi&quot;:28,&quot;plateRimSyncLed&quot;:false},&quot;typo&quot;:{&quot;presetId&quot;:&quot;ios&quot;,&quot;on&quot;:true,&quot;style&quot;:&quot;balloonGold&quot;,&quot;l1&quot;:&quot;Lucky Star&quot;,&quot;l2&quot;:&quot;SN: LS-01&quot;,&quot;badge&quot;:&quot;&quot;,&quot;fontId&quot;:&quot;montserrat&quot;,&quot;align&quot;:&quot;left&quot;,&quot;s1&quot;:27,&quot;s2&quot;:14.5,&quot;ox&quot;:-1,&quot;oy&quot;:16,&quot;color&quot;:&quot;#f8fafc&quot;,&quot;metalId&quot;:&quot;champTit&quot;,&quot;tracking&quot;:1.5,&quot;scaleX&quot;:100,&quot;weight&quot;:700,&quot;uppercase&quot;:false,&quot;bevelW&quot;:100,&quot;depth3d&quot;:105,&quot;shadow3d&quot;:110,&quot;ledReflect&quot;:145,&quot;glintPower&quot;:95,&quot;sheenAng&quot;:128,&quot;apply3dSub&quot;:false,&quot;cakeMulti&quot;:false,&quot;balloonRim&quot;:100,&quot;domeGloss&quot;:100,&quot;fxSubOn&quot;:false,&quot;fxGlowOn&quot;:false,&quot;fxGlowPwr&quot;:95,&quot;fxGlowBlur&quot;:10,&quot;fxGlowSpread&quot;:2.8,&quot;fxGlowColorMode&quot;:&quot;gold&quot;,&quot;fxGlowHex&quot;:&quot;#1cb892&quot;,&quot;fxGlowPulse&quot;:true,&quot;fxShadowOn&quot;:false,&quot;fxShadowOp&quot;:88,&quot;fxShadowBlur&quot;:8,&quot;fxShadowX&quot;:0,&quot;fxShadowY&quot;:6.5,&quot;fxShadowSpread&quot;:2.2,&quot;fxShadowHex&quot;:&quot;#000000&quot;,&quot;fxBacklightOn&quot;:false,&quot;fxBacklightMode&quot;:&quot;plateWash&quot;,&quot;fxBacklightPwr&quot;:95,&quot;fxBacklightBlur&quot;:26,&quot;fxBacklightColorMode&quot;:&quot;gold&quot;,&quot;fxBacklightHex&quot;:&quot;#5a1c00&quot;,&quot;fxBacklightPulse&quot;:true,&quot;catalogStyleId&quot;:&quot;&quot;,&quot;fxTexOn&quot;:false,&quot;fxTexId&quot;:&quot;inoxFine&quot;,&quot;fxTexOp&quot;:80,&quot;fxTexScale&quot;:100,&quot;fxTexRot&quot;:0,&quot;fxTexRim&quot;:58,&quot;align2&quot;:&quot;left&quot;,&quot;ox2&quot;:3,&quot;oy2&quot;:19,&quot;snDotOn&quot;:true,&quot;snDotSide&quot;:&quot;left&quot;,&quot;snDotSize&quot;:5.6,&quot;snDotGap&quot;:6.5,&quot;snDotOy&quot;:0,&quot;snDotColorMode&quot;:&quot;custom&quot;,&quot;snDotHex&quot;:&quot;#333333&quot;,&quot;snDotGlowOn&quot;:true,&quot;snDotGlowPwr&quot;:55,&quot;snDotGlowSpread&quot;:11,&quot;snDotBlinkMode&quot;:&quot;static&quot;,&quot;snDotBlinkHz&quot;:0.65,&quot;snDotBlinkMin&quot;:14}}</desc><defs><style>@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600..800&display=swap');</style><clipPath id=\"sw15-cframe\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M 102 131.5 H 578 A 42 42 0 0 1 620 173.5 V 346.5 A 42 42 0 0 1 578 388.5 H 102 A 42 42 0 0 1 60 346.5 V 173.5 A 42 42 0 0 1 102 131.5 Z M 102 142 H 578 A 31.5 31.5 0 0 1 609.5 173.5 V 346.5 A 31.5 31.5 0 0 1 578 378 H 102 A 31.5 31.5 0 0 1 70.5 346.5 V 173.5 A 31.5 31.5 0 0 1 102 142 Z\"/></clipPath><clipPath id=\"sw15-cplate\"><path d=\"M 102 148.4 L 229.51 148.4 Q 232.91 148.4 235.32 150.8 L 246.26 161.75 Q 249.09 164.58 253.09 164.58 L 426.91 164.58 Q 430.91 164.58 433.74 161.75 L 444.68 150.8 Q 447.09 148.4 450.49 148.4 L 578 148.4 A 25.1 25.1 0 0 1 603.1 173.5 L 603.1 173.5 L 603.1 346.5 A 25.1 25.1 0 0 1 578 371.6 L 578 371.6 L 102 371.6 A 25.1 25.1 0 0 1 76.9 346.5 L 76.9 346.5 L 76.9 173.5 A 25.1 25.1 0 0 1 102 148.4 Z\"/></clipPath><clipPath id=\"sw15-cmoat\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M 102 142 H 578 A 31.5 31.5 0 0 1 609.5 173.5 V 346.5 A 31.5 31.5 0 0 1 578 378 H 102 A 31.5 31.5 0 0 1 70.5 346.5 V 173.5 A 31.5 31.5 0 0 1 102 142 Z M 102 146 L 230.51 146 Q 233.91 146 236.31 148.4 L 247.26 159.35 Q 250.09 162.18 254.09 162.18 L 425.91 162.18 Q 429.91 162.18 432.74 159.35 L 443.69 148.4 Q 446.09 146 449.49 146 L 578 146 A 27.5 27.5 0 0 1 605.5 173.5 L 605.5 173.5 L 605.5 346.5 A 27.5 27.5 0 0 1 578 374 L 578 374 L 102 374 A 27.5 27.5 0 0 1 74.5 346.5 L 74.5 346.5 L 74.5 173.5 A 27.5 27.5 0 0 1 102 146 Z\"/></clipPath><pattern id=\"sw15-ptex\" patternUnits=\"userSpaceOnUse\" x=\"76.9\" y=\"148.4\" width=\"256\" height=\"128\"><image href=\"data:image/jpeg;base64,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\" x=\"0\" y=\"0\" width=\"256\" height=\"128\" preserveAspectRatio=\"none\"/></pattern><linearGradient id=\"sw15-gfr-rim\" x1=\"46.08%\" y1=\"5.17%\" x2=\"53.92%\" y2=\"94.83%\"><stop offset=\"0%\" stop-color=\"#656c7a\"/><stop offset=\"55%\" stop-color=\"#262a30\"/><stop offset=\"100%\" stop-color=\"#0b0d11\"/></linearGradient><linearGradient id=\"sw15-gfr-body\" x1=\"46.08%\" y1=\"5.17%\" x2=\"53.92%\" y2=\"94.83%\"><stop offset=\"0%\" stop-color=\"#4f5560\"/><stop offset=\"52%\" stop-color=\"#262a30\"/><stop offset=\"100%\" stop-color=\"#171a1f\"/></linearGradient><linearGradient id=\"sw15-gfr-slope\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#07080b\"/><stop offset=\"100%\" stop-color=\"#191c21\"/></linearGradient><linearGradient id=\"sw15-gcol\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#4f5154\"/><stop offset=\"100%\" stop-color=\"#1c1e20\"/></linearGradient><radialGradient id=\"sw15-gvig\" cx=\"50%\" cy=\"48%\" r=\"68%\"><stop offset=\"52%\" stop-color=\"#000000\" stop-opacity=\"0\"/><stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0.22\"/></radialGradient><linearGradient id=\"sw15-gpb-1\" gradientUnits=\"userSpaceOnUse\" x1=\"133.37\" y1=\"0\" x2=\"546.63\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#333333\" stop-opacity=\"0\"/><stop offset=\"6.64%\" stop-color=\"#333333\" stop-opacity=\"0.42\"/><stop offset=\"15.08%\" stop-color=\"#fff6cc\" stop-opacity=\"0.96\"/><stop offset=\"50%\" stop-color=\"#fff6cc\" stop-opacity=\"1\"/><stop offset=\"84.92%\" stop-color=\"#fff6cc\" stop-opacity=\"0.96\"/><stop offset=\"93.36%\" stop-color=\"#333333\" stop-opacity=\"0.42\"/><stop offset=\"100%\" stop-color=\"#333333\" stop-opacity=\"0\"/></linearGradient><clipPath id=\"sw15-cpb-1\"><rect x=\"0\" y=\"71.5\" width=\"680\" height=\"146.95\"/></clipPath><radialGradient id=\"sw15-gh0\" gradientUnits=\"userSpaceOnUse\" cx=\"0\" cy=\"0\" r=\"140.67\" gradientTransform=\"translate(269.5,-6.3) scale(1,0.21)\"><stop offset=\"0%\" stop-color=\"#817d6d\" stop-opacity=\"0.02\"/><stop offset=\"46%\" stop-color=\"#333333\" stop-opacity=\"0.01\"/><stop offset=\"100%\" stop-color=\"#333333\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"sw15-gm0\" gradientUnits=\"userSpaceOnUse\" cx=\"0\" cy=\"0\" r=\"126.11\" gradientTransform=\"translate(269.5,9.63) scale(1,0.22)\"><stop offset=\"0%\" stop-color=\"#333333\" stop-opacity=\"0.04\"/><stop offset=\"62%\" stop-color=\"#333333\" stop-opacity=\"0.01\"/><stop offset=\"100%\" stop-color=\"#333333\" stop-opacity=\"0\"/></radialGradient><linearGradient id=\"sw15-grim0\" gradientUnits=\"userSpaceOnUse\" x1=\"150.45\" y1=\"0\" x2=\"388.55\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#333333\" stop-opacity=\"0\"/><stop offset=\"22%\" stop-color=\"#333333\" stop-opacity=\"0.05\"/><stop offset=\"50%\" stop-color=\"#a2923e\" stop-opacity=\"0.11\"/><stop offset=\"78%\" stop-color=\"#333333\" stop-opacity=\"0.05\"/><stop offset=\"100%\" stop-color=\"#333333\" stop-opacity=\"0\"/></linearGradient><linearGradient id=\"sw15-gws0\" gradientUnits=\"userSpaceOnUse\" x1=\"155.18\" y1=\"0\" x2=\"383.82\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#333333\" stop-opacity=\"0\"/><stop offset=\"14%\" stop-color=\"#333333\" stop-opacity=\"0.03\"/><stop offset=\"50%\" stop-color=\"#a2923e\" stop-opacity=\"0.07\"/><stop offset=\"86%\" stop-color=\"#333333\" stop-opacity=\"0.03\"/><stop offset=\"100%\" stop-color=\"#333333\" stop-opacity=\"0\"/></linearGradient><linearGradient id=\"sw15-gwc0\" gradientUnits=\"userSpaceOnUse\" x1=\"155.18\" y1=\"0\" x2=\"383.82\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#333333\" stop-opacity=\"0\"/><stop offset=\"12%\" stop-color=\"#333333\" stop-opacity=\"0.05\"/><stop offset=\"50%\" stop-color=\"#fff6cc\" stop-opacity=\"0.11\"/><stop offset=\"88%\" stop-color=\"#333333\" stop-opacity=\"0.05\"/><stop offset=\"100%\" stop-color=\"#333333\" stop-opacity=\"0\"/></linearGradient><radialGradient id=\"sw15-gfl0\" gradientUnits=\"userSpaceOnUse\" cx=\"0\" cy=\"0\" r=\"103.82\" gradientTransform=\"translate(269.5,21.58) scale(1,0.73)\"><stop offset=\"0%\" stop-color=\"#fff6cc\" stop-opacity=\"0.01\"/><stop offset=\"38%\" stop-color=\"#a2923e\" stop-opacity=\"0.01\"/><stop offset=\"72%\" stop-color=\"#333333\" stop-opacity=\"0\"/><stop offset=\"100%\" stop-color=\"#333333\" stop-opacity=\"0\"/></radialGradient><clipPath id=\"sw15-cln0\"><path d=\"M 169.78 5.17 Q 168.61 4 170.26 4 L 368.74 4 Q 370.39 4 369.22 5.17 L 359.06 15.33 Q 357.89 16.5 356.24 16.5 L 182.76 16.5 Q 181.11 16.5 179.94 15.33 Z\"/></clipPath><linearGradient id=\"sw15-gst0\" gradientUnits=\"userSpaceOnUse\" x1=\"168.61\" y1=\"0\" x2=\"370.39\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#110b08\"/><stop offset=\"50%\" stop-color=\"#2a160f\"/><stop offset=\"100%\" stop-color=\"#110b08\"/></linearGradient><linearGradient id=\"sw15-gbd0\" gradientUnits=\"userSpaceOnUse\" x1=\"168.61\" y1=\"0\" x2=\"370.39\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#1a0f0b\"/><stop offset=\"15%\" stop-color=\"#392b27\"/><stop offset=\"35%\" stop-color=\"#333333\"/><stop offset=\"50%\" stop-color=\"#787151\"/><stop offset=\"65%\" stop-color=\"#333333\"/><stop offset=\"85%\" stop-color=\"#392b27\"/><stop offset=\"100%\" stop-color=\"#1a0f0b\"/></linearGradient><linearGradient id=\"sw15-gch0\" gradientUnits=\"userSpaceOnUse\" x1=\"168.61\" y1=\"0\" x2=\"370.39\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#372018\"/><stop offset=\"28%\" stop-color=\"#7a7057\"/><stop offset=\"50%\" stop-color=\"#fff6cc\"/><stop offset=\"72%\" stop-color=\"#7a7057\"/><stop offset=\"100%\" stop-color=\"#372018\"/></linearGradient><radialGradient id=\"sw15-ght0\" gradientUnits=\"userSpaceOnUse\" cx=\"0\" cy=\"0\" r=\"94.8\" gradientTransform=\"translate(269.5,10.5) scale(1,0.06)\"><stop offset=\"0%\" stop-color=\"#fff6cc\" stop-opacity=\"0.04\"/><stop offset=\"36%\" stop-color=\"#a2923e\" stop-opacity=\"0.03\"/><stop offset=\"72%\" stop-color=\"#333333\" stop-opacity=\"0.01\"/><stop offset=\"100%\" stop-color=\"#333333\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"sw15-gsoft0\" gradientUnits=\"userSpaceOnUse\" cx=\"340\" cy=\"197.5\" r=\"303.88\"><stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0.05\"/><stop offset=\"100%\" stop-color=\"#ffffff\" stop-opacity=\"0\"/></radialGradient><linearGradient id=\"sw15-grim360\" x1=\"50%\" y1=\"0%\" x2=\"50%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#fff6cc\"/><stop offset=\"35%\" stop-color=\"#333333\"/><stop offset=\"78%\" stop-color=\"#1e2423\"/><stop offset=\"100%\" stop-color=\"#747164\"/></linearGradient><linearGradient id=\"sw15-gpshade\" x1=\"18%\" y1=\"0%\" x2=\"82%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0.12\"/><stop offset=\"46%\" stop-color=\"#ffffff\" stop-opacity=\"0\"/><stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0.26\"/></linearGradient><linearGradient id=\"sw15-gprim\" x1=\"50%\" y1=\"0%\" x2=\"50%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0.17\"/><stop offset=\"38%\" stop-color=\"#cbd5e1\" stop-opacity=\"0.05\"/><stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0.13\"/></linearGradient><radialGradient id=\"sw15-gsnd-gl\" gradientUnits=\"userSpaceOnUse\" cx=\"123.05\" cy=\"301.22\" r=\"18.15\"><stop offset=\"0%\" stop-color=\"#c6c6c6\" stop-opacity=\"0.43\"/><stop offset=\"28%\" stop-color=\"#333333\" stop-opacity=\"0.25\"/><stop offset=\"62%\" stop-color=\"#333333\" stop-opacity=\"0.09\"/><stop offset=\"100%\" stop-color=\"#333333\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"sw15-gsnd-dm\" gradientUnits=\"userSpaceOnUse\" cx=\"123.05\" cy=\"301.22\" r=\"3.68\" fx=\"122.09\" fy=\"300.19\"><stop offset=\"0%\" stop-color=\"#ffffff\"/><stop offset=\"34%\" stop-color=\"#c6c6c6\"/><stop offset=\"76%\" stop-color=\"#333333\"/><stop offset=\"100%\" stop-color=\"#1e2122\"/></radialGradient><linearGradient id=\"sw15-gbg-rm-l1\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"-27.7\" x2=\"0\" y2=\"2.84\"><stop offset=\"0%\" stop-color=\"#736e67\"/><stop offset=\"45%\" stop-color=\"#443e34\"/><stop offset=\"85%\" stop-color=\"#837763\"/><stop offset=\"100%\" stop-color=\"#120b01\"/></linearGradient><linearGradient id=\"sw15-gbg-sp-l1\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"-27.7\" x2=\"0\" y2=\"2.84\"><stop offset=\"0%\" stop-color=\"#ffffff\"/><stop offset=\"28%\" stop-color=\"#fdfefe\"/><stop offset=\"68%\" stop-color=\"#bba787\"/><stop offset=\"92%\" stop-color=\"#fdfefe\"/><stop offset=\"100%\" stop-color=\"#443e34\"/></linearGradient><linearGradient id=\"sw15-gbg-fc-l1\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"-27.7\" x2=\"0\" y2=\"2.84\"><stop offset=\"0%\" stop-color=\"#fcfbee\"/><stop offset=\"38%\" stop-color=\"#f8fafc\"/><stop offset=\"80%\" stop-color=\"#cec4b1\"/><stop offset=\"95%\" stop-color=\"#fcfbee\"/><stop offset=\"100%\" stop-color=\"#ab9874\"/></linearGradient><filter id=\"sw15-fbg-dm-l1\" filterUnits=\"userSpaceOnUse\" primitiveUnits=\"userSpaceOnUse\" x=\"-620\" y=\"-220\" width=\"1240\" height=\"300\" color-interpolation-filters=\"sRGB\"><feGaussianBlur in=\"SourceAlpha\" stdDeviation=\"0.92\" result=\"b\"/><feSpecularLighting in=\"b\" surfaceScale=\"2\" specularConstant=\"1.22\" specularExponent=\"26\" lighting-color=\"#fffef2\" result=\"s\"><fePointLight x=\"0\" y=\"-51.75\" z=\"42.55\"/></feSpecularLighting><feComposite in=\"s\" in2=\"SourceAlpha\" operator=\"in\"/></filter><filter id=\"sw15-fpl-blur\" filterUnits=\"userSpaceOnUse\" x=\"0\" y=\"71.5\" width=\"680\" height=\"377\" color-interpolation-filters=\"sRGB\"><feGaussianBlur stdDeviation=\"9.28\"/></filter></defs><path fill=\"#000000\" opacity=\"0.045\" transform=\"translate(0,4.58)\" d=\"M 102 120.5 H 578 A 53 53 0 0 1 631 173.5 V 346.5 A 53 53 0 0 1 578 399.5 H 102 A 53 53 0 0 1 49 346.5 V 173.5 A 53 53 0 0 1 102 120.5 Z\"/><path fill=\"#000000\" opacity=\"0.08\" transform=\"translate(0,3.6)\" d=\"M 102 124 H 578 A 49.5 49.5 0 0 1 627.5 173.5 V 346.5 A 49.5 49.5 0 0 1 578 396 H 102 A 49.5 49.5 0 0 1 52.5 346.5 V 173.5 A 49.5 49.5 0 0 1 102 124 Z\"/><path fill=\"#000000\" opacity=\"0.13\" transform=\"translate(0,2.76)\" d=\"M 102 127 H 578 A 46.5 46.5 0 0 1 624.5 173.5 V 346.5 A 46.5 46.5 0 0 1 578 393 H 102 A 46.5 46.5 0 0 1 55.5 346.5 V 173.5 A 46.5 46.5 0 0 1 102 127 Z\"/><path fill=\"#000000\" opacity=\"0.2\" transform=\"translate(0,2.06)\" d=\"M 102 129.5 H 578 A 44 44 0 0 1 622 173.5 V 346.5 A 44 44 0 0 1 578 390.5 H 102 A 44 44 0 0 1 58 346.5 V 173.5 A 44 44 0 0 1 102 129.5 Z\"/><g transform=\"translate(70.5,142) rotate(0)\"><ellipse cx=\"269.5\" cy=\"-6.3\" rx=\"140.67\" ry=\"29.25\" fill=\"url(#sw15-gh0)\"/></g><!-- Ramka Zewnętrzna CNC --><path fill-rule=\"evenodd\" fill=\"#25231f\" d=\"M 102 131.5 H 578 A 42 42 0 0 1 620 173.5 V 346.5 A 42 42 0 0 1 578 388.5 H 102 A 42 42 0 0 1 60 346.5 V 173.5 A 42 42 0 0 1 102 131.5 Z M 102 142 H 578 A 31.5 31.5 0 0 1 609.5 173.5 V 346.5 A 31.5 31.5 0 0 1 578 378 H 102 A 31.5 31.5 0 0 1 70.5 346.5 V 173.5 A 31.5 31.5 0 0 1 102 142 Z\"/><path fill-rule=\"evenodd\" fill=\"url(#sw15-gfr-rim)\" d=\"M 102 132.2 H 578 A 41.3 41.3 0 0 1 619.3 173.5 V 346.5 A 41.3 41.3 0 0 1 578 387.8 H 102 A 41.3 41.3 0 0 1 60.7 346.5 V 173.5 A 41.3 41.3 0 0 1 102 132.2 Z M 102 142 H 578 A 31.5 31.5 0 0 1 609.5 173.5 V 346.5 A 31.5 31.5 0 0 1 578 378 H 102 A 31.5 31.5 0 0 1 70.5 346.5 V 173.5 A 31.5 31.5 0 0 1 102 142 Z\"/><path fill-rule=\"evenodd\" fill=\"url(#sw15-gfr-body)\" d=\"M 102 132.85 H 578 A 40.65 40.65 0 0 1 618.65 173.5 V 346.5 A 40.65 40.65 0 0 1 578 387.15 H 102 A 40.65 40.65 0 0 1 61.35 346.5 V 173.5 A 40.65 40.65 0 0 1 102 132.85 Z M 102 142 H 578 A 31.5 31.5 0 0 1 609.5 173.5 V 346.5 A 31.5 31.5 0 0 1 578 378 H 102 A 31.5 31.5 0 0 1 70.5 346.5 V 173.5 A 31.5 31.5 0 0 1 102 142 Z\"/><path fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.49\" opacity=\"0.64\" d=\"M 102 135.01 H 578 A 38.49 38.49 0 0 1 616.49 173.5 V 346.5 A 38.49 38.49 0 0 1 578 384.99 H 102 A 38.49 38.49 0 0 1 63.51 346.5 V 173.5 A 38.49 38.49 0 0 1 102 135.01 Z\"/><path fill-rule=\"evenodd\" fill=\"url(#sw15-gfr-slope)\" d=\"M 102 139.4 H 578 A 34.1 34.1 0 0 1 612.1 173.5 V 346.5 A 34.1 34.1 0 0 1 578 380.6 H 102 A 34.1 34.1 0 0 1 67.9 346.5 V 173.5 A 34.1 34.1 0 0 1 102 139.4 Z M 102 142 H 578 A 31.5 31.5 0 0 1 609.5 173.5 V 346.5 A 31.5 31.5 0 0 1 578 378 H 102 A 31.5 31.5 0 0 1 70.5 346.5 V 173.5 A 31.5 31.5 0 0 1 102 142 Z\"/><g clip-path=\"url(#sw15-cframe)\"><g clip-path=\"url(#sw15-cpb-1)\"><path fill=\"none\" stroke=\"url(#sw15-gpb-1)\" stroke-width=\"14.18\" opacity=\"0.02\" d=\"M 102 136.75 H 578 A 36.75 36.75 0 0 1 614.75 173.5 V 346.5 A 36.75 36.75 0 0 1 578 383.25 H 102 A 36.75 36.75 0 0 1 65.25 346.5 V 173.5 A 36.75 36.75 0 0 1 102 136.75 Z\"/><path fill=\"none\" stroke=\"url(#sw15-gpb-1)\" stroke-width=\"5.78\" opacity=\"0.03\" d=\"M 102 142 H 578 A 31.5 31.5 0 0 1 609.5 173.5 V 346.5 A 31.5 31.5 0 0 1 578 378 H 102 A 31.5 31.5 0 0 1 70.5 346.5 V 173.5 A 31.5 31.5 0 0 1 102 142 Z\"/></g></g><!-- Szczelina Obwodowa CAD + Odblask pod Rantem + Poświata Konturu 360° --><path fill-rule=\"evenodd\" fill=\"#07090b\" d=\"M 102 142 H 578 A 31.5 31.5 0 0 1 609.5 173.5 V 346.5 A 31.5 31.5 0 0 1 578 378 H 102 A 31.5 31.5 0 0 1 70.5 346.5 V 173.5 A 31.5 31.5 0 0 1 102 142 Z M 102 148.4 L 229.51 148.4 Q 232.91 148.4 235.32 150.8 L 246.26 161.75 Q 249.09 164.58 253.09 164.58 L 426.91 164.58 Q 430.91 164.58 433.74 161.75 L 444.68 150.8 Q 447.09 148.4 450.49 148.4 L 578 148.4 A 25.1 25.1 0 0 1 603.1 173.5 L 603.1 173.5 L 603.1 346.5 A 25.1 25.1 0 0 1 578 371.6 L 578 371.6 L 102 371.6 A 25.1 25.1 0 0 1 76.9 346.5 L 76.9 346.5 L 76.9 173.5 A 25.1 25.1 0 0 1 102 148.4 Z\"/><g clip-path=\"url(#sw15-cmoat)\"><g transform=\"translate(70.5,142) rotate(0)\"><ellipse cx=\"269.5\" cy=\"9.63\" rx=\"126.11\" ry=\"27.5\" fill=\"url(#sw15-gm0)\"/></g></g><g clip-path=\"url(#sw15-cmoat)\"><path fill=\"none\" stroke=\"#333333\" stroke-width=\"5.32\" stroke-opacity=\"0.16\" stroke-linejoin=\"round\" d=\"M 102 146 L 230.51 146 Q 233.91 146 236.31 148.4 L 247.26 159.35 Q 250.09 162.18 254.09 162.18 L 425.91 162.18 Q 429.91 162.18 432.74 159.35 L 443.69 148.4 Q 446.09 146 449.49 146 L 578 146 A 27.5 27.5 0 0 1 605.5 173.5 L 605.5 173.5 L 605.5 346.5 A 27.5 27.5 0 0 1 578 374 L 578 374 L 102 374 A 27.5 27.5 0 0 1 74.5 346.5 L 74.5 346.5 L 74.5 173.5 A 27.5 27.5 0 0 1 102 146 Z\"/><path fill=\"none\" stroke=\"#333333\" stroke-width=\"2.94\" stroke-opacity=\"0.31\" stroke-linejoin=\"round\" d=\"M 102 146 L 230.51 146 Q 233.91 146 236.31 148.4 L 247.26 159.35 Q 250.09 162.18 254.09 162.18 L 425.91 162.18 Q 429.91 162.18 432.74 159.35 L 443.69 148.4 Q 446.09 146 449.49 146 L 578 146 A 27.5 27.5 0 0 1 605.5 173.5 L 605.5 173.5 L 605.5 346.5 A 27.5 27.5 0 0 1 578 374 L 578 374 L 102 374 A 27.5 27.5 0 0 1 74.5 346.5 L 74.5 346.5 L 74.5 173.5 A 27.5 27.5 0 0 1 102 146 Z\"/></g><path fill=\"none\" stroke=\"#020304\" stroke-width=\"1.1\" opacity=\"0.86\" d=\"M 102 142 H 578 A 31.5 31.5 0 0 1 609.5 173.5 V 346.5 A 31.5 31.5 0 0 1 578 378 H 102 A 31.5 31.5 0 0 1 70.5 346.5 V 173.5 A 31.5 31.5 0 0 1 102 142 Z\"/><g transform=\"translate(70.5,142) rotate(0)\"><line x1=\"150.45\" y1=\"-0.35\" x2=\"388.55\" y2=\"-0.35\" stroke=\"url(#sw15-grim0)\" stroke-width=\"1.65\" stroke-linecap=\"round\"/></g><!-- Ramka Wewnętrzna (Klasyczna #30 lub Podwójna z Faską CNC Foto #5/#6) + Kontur 360° + Odbicie Światła --><path fill-rule=\"evenodd\" fill=\"url(#sw15-gcol)\" d=\"M 102 146 L 230.51 146 Q 233.91 146 236.31 148.4 L 247.26 159.35 Q 250.09 162.18 254.09 162.18 L 425.91 162.18 Q 429.91 162.18 432.74 159.35 L 443.69 148.4 Q 446.09 146 449.49 146 L 578 146 A 27.5 27.5 0 0 1 605.5 173.5 L 605.5 173.5 L 605.5 346.5 A 27.5 27.5 0 0 1 578 374 L 578 374 L 102 374 A 27.5 27.5 0 0 1 74.5 346.5 L 74.5 346.5 L 74.5 173.5 A 27.5 27.5 0 0 1 102 146 Z M 102 147.2 L 230.01 147.2 Q 233.41 147.2 235.81 149.6 L 246.76 160.55 Q 249.59 163.38 253.59 163.38 L 426.41 163.38 Q 430.41 163.38 433.24 160.55 L 444.19 149.6 Q 446.59 147.2 449.99 147.2 L 578 147.2 A 26.3 26.3 0 0 1 604.3 173.5 L 604.3 173.5 L 604.3 346.5 A 26.3 26.3 0 0 1 578 372.8 L 578 372.8 L 102 372.8 A 26.3 26.3 0 0 1 75.7 346.5 L 75.7 346.5 L 75.7 173.5 A 26.3 26.3 0 0 1 102 147.2 Z\"/><path fill-rule=\"evenodd\" fill=\"#0f1214\" d=\"M 102 147.2 L 230.01 147.2 Q 233.41 147.2 235.81 149.6 L 246.76 160.55 Q 249.59 163.38 253.59 163.38 L 426.41 163.38 Q 430.41 163.38 433.24 160.55 L 444.19 149.6 Q 446.59 147.2 449.99 147.2 L 578 147.2 A 26.3 26.3 0 0 1 604.3 173.5 L 604.3 173.5 L 604.3 346.5 A 26.3 26.3 0 0 1 578 372.8 L 578 372.8 L 102 372.8 A 26.3 26.3 0 0 1 75.7 346.5 L 75.7 346.5 L 75.7 173.5 A 26.3 26.3 0 0 1 102 147.2 Z M 102 148.4 L 229.51 148.4 Q 232.91 148.4 235.32 150.8 L 246.26 161.75 Q 249.09 164.58 253.09 164.58 L 426.91 164.58 Q 430.91 164.58 433.74 161.75 L 444.68 150.8 Q 447.09 148.4 450.49 148.4 L 578 148.4 A 25.1 25.1 0 0 1 603.1 173.5 L 603.1 173.5 L 603.1 346.5 A 25.1 25.1 0 0 1 578 371.6 L 578 371.6 L 102 371.6 A 25.1 25.1 0 0 1 76.9 346.5 L 76.9 346.5 L 76.9 173.5 A 25.1 25.1 0 0 1 102 148.4 Z\"/><path fill=\"none\" stroke=\"url(#sw15-grim360)\" stroke-width=\"1.4\" stroke-opacity=\"0.53\" stroke-linejoin=\"round\" d=\"M 102 146 L 230.51 146 Q 233.91 146 236.31 148.4 L 247.26 159.35 Q 250.09 162.18 254.09 162.18 L 425.91 162.18 Q 429.91 162.18 432.74 159.35 L 443.69 148.4 Q 446.09 146 449.49 146 L 578 146 A 27.5 27.5 0 0 1 605.5 173.5 L 605.5 173.5 L 605.5 346.5 A 27.5 27.5 0 0 1 578 374 L 578 374 L 102 374 A 27.5 27.5 0 0 1 74.5 346.5 L 74.5 346.5 L 74.5 173.5 A 27.5 27.5 0 0 1 102 146 Z\"/><g transform=\"translate(70.5,142) rotate(0)\"><path fill=\"none\" stroke=\"url(#sw15-gws0)\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M 155.18 4.55 L 163.18 4.55 L 179.36 20.73 L 359.64 20.73 L 375.82 4.55 L 383.82 4.55\"/><path fill=\"none\" stroke=\"url(#sw15-gwc0)\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M 155.18 4.55 L 163.18 4.55 L 179.36 20.73 L 359.64 20.73 L 375.82 4.55 L 383.82 4.55\"/></g><!-- Tafla Stali + Własna Tekstura / 12 Tekstur + Maski PVD + Refleksy --><g opacity=\"1\"><path fill=\"#232423\" d=\"M 102 148.4 L 229.51 148.4 Q 232.91 148.4 235.32 150.8 L 246.26 161.75 Q 249.09 164.58 253.09 164.58 L 426.91 164.58 Q 430.91 164.58 433.74 161.75 L 444.68 150.8 Q 447.09 148.4 450.49 148.4 L 578 148.4 A 25.1 25.1 0 0 1 603.1 173.5 L 603.1 173.5 L 603.1 346.5 A 25.1 25.1 0 0 1 578 371.6 L 578 371.6 L 102 371.6 A 25.1 25.1 0 0 1 76.9 346.5 L 76.9 346.5 L 76.9 173.5 A 25.1 25.1 0 0 1 102 148.4 Z\"/><path fill=\"url(#sw15-ptex)\" opacity=\"0.94\" d=\"M 102 148.4 L 229.51 148.4 Q 232.91 148.4 235.32 150.8 L 246.26 161.75 Q 249.09 164.58 253.09 164.58 L 426.91 164.58 Q 430.91 164.58 433.74 161.75 L 444.68 150.8 Q 447.09 148.4 450.49 148.4 L 578 148.4 A 25.1 25.1 0 0 1 603.1 173.5 L 603.1 173.5 L 603.1 346.5 A 25.1 25.1 0 0 1 578 371.6 L 578 371.6 L 102 371.6 A 25.1 25.1 0 0 1 76.9 346.5 L 76.9 346.5 L 76.9 173.5 A 25.1 25.1 0 0 1 102 148.4 Z\"/><path fill=\"url(#sw15-gpshade)\" d=\"M 102 148.4 L 229.51 148.4 Q 232.91 148.4 235.32 150.8 L 246.26 161.75 Q 249.09 164.58 253.09 164.58 L 426.91 164.58 Q 430.91 164.58 433.74 161.75 L 444.68 150.8 Q 447.09 148.4 450.49 148.4 L 578 148.4 A 25.1 25.1 0 0 1 603.1 173.5 L 603.1 173.5 L 603.1 346.5 A 25.1 25.1 0 0 1 578 371.6 L 578 371.6 L 102 371.6 A 25.1 25.1 0 0 1 76.9 346.5 L 76.9 346.5 L 76.9 173.5 A 25.1 25.1 0 0 1 102 148.4 Z\"/><path fill=\"url(#sw15-gvig)\" d=\"M 102 148.4 L 229.51 148.4 Q 232.91 148.4 235.32 150.8 L 246.26 161.75 Q 249.09 164.58 253.09 164.58 L 426.91 164.58 Q 430.91 164.58 433.74 161.75 L 444.68 150.8 Q 447.09 148.4 450.49 148.4 L 578 148.4 A 25.1 25.1 0 0 1 603.1 173.5 L 603.1 173.5 L 603.1 346.5 A 25.1 25.1 0 0 1 578 371.6 L 578 371.6 L 102 371.6 A 25.1 25.1 0 0 1 76.9 346.5 L 76.9 346.5 L 76.9 173.5 A 25.1 25.1 0 0 1 102 148.4 Z\"/><g clip-path=\"url(#sw15-cplate)\"><rect x=\"76.9\" y=\"148.4\" width=\"526.2\" height=\"223.2\" fill=\"url(#sw15-gsoft0)\"/><g><g filter=\"url(#sw15-fpl-blur)\"><g transform=\"translate(70.5,142) rotate(0)\"><ellipse cx=\"269.5\" cy=\"21.58\" rx=\"103.82\" ry=\"75.89\" fill=\"url(#sw15-gfl0)\"/></g></g></g></g><path fill=\"none\" stroke=\"#ffffff\" stroke-opacity=\"0.10\" stroke-width=\"0.7\" d=\"M 102 148.4 L 229.51 148.4 Q 232.91 148.4 235.32 150.8 L 246.26 161.75 Q 249.09 164.58 253.09 164.58 L 426.91 164.58 Q 430.91 164.58 433.74 161.75 L 444.68 150.8 Q 447.09 148.4 450.49 148.4 L 578 148.4 A 25.1 25.1 0 0 1 603.1 173.5 L 603.1 173.5 L 603.1 346.5 A 25.1 25.1 0 0 1 578 371.6 L 578 371.6 L 102 371.6 A 25.1 25.1 0 0 1 76.9 346.5 L 76.9 346.5 L 76.9 173.5 A 25.1 25.1 0 0 1 102 148.4 Z\"/><path fill=\"none\" stroke=\"url(#sw15-gprim)\" stroke-width=\"1.15\" d=\"M 102 148.4 L 229.51 148.4 Q 232.91 148.4 235.32 150.8 L 246.26 161.75 Q 249.09 164.58 253.09 164.58 L 426.91 164.58 Q 430.91 164.58 433.74 161.75 L 444.68 150.8 Q 447.09 148.4 450.49 148.4 L 578 148.4 A 25.1 25.1 0 0 1 603.1 173.5 L 603.1 173.5 L 603.1 346.5 A 25.1 25.1 0 0 1 578 371.6 L 578 371.6 L 102 371.6 A 25.1 25.1 0 0 1 76.9 346.5 L 76.9 346.5 L 76.9 173.5 A 25.1 25.1 0 0 1 102 148.4 Z\"/></g><g id=\"sw15-napisy\" clip-path=\"url(#sw15-cplate)\" pointer-events=\"none\"><g transform=\"translate(115.36,273.42)\"><text x=\"0\" y=\"2.27\" text-anchor=\"start\" font-family=\"'Montserrat', sans-serif\" font-size=\"35.52\" font-weight=\"700\" letter-spacing=\"1.97\" fill=\"#000000\" stroke=\"#000000\" stroke-width=\"3.14\" stroke-linejoin=\"round\" opacity=\"0.24\">Lucky Star</text><text x=\"0\" y=\"1.28\" text-anchor=\"start\" font-family=\"'Montserrat', sans-serif\" font-size=\"35.52\" font-weight=\"700\" letter-spacing=\"1.97\" fill=\"#050302\" stroke=\"#050302\" stroke-width=\"1.48\" stroke-linejoin=\"round\" opacity=\"0.59\">Lucky Star</text><text x=\"0\" y=\"0.26\" text-anchor=\"start\" font-family=\"'Montserrat', sans-serif\" font-size=\"35.52\" font-weight=\"700\" letter-spacing=\"1.97\" fill=\"url(#sw15-gbg-rm-l1)\" stroke=\"url(#sw15-gbg-rm-l1)\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\">Lucky Star</text><text x=\"0\" y=\"0\" text-anchor=\"start\" font-family=\"'Montserrat', sans-serif\" font-size=\"35.52\" font-weight=\"700\" letter-spacing=\"1.97\" fill=\"none\" stroke=\"url(#sw15-gbg-sp-l1)\" stroke-width=\"1.18\" stroke-linejoin=\"round\" stroke-linecap=\"round\">Lucky Star</text><text x=\"0\" y=\"0.09\" text-anchor=\"start\" font-family=\"'Montserrat', sans-serif\" font-size=\"35.52\" font-weight=\"700\" letter-spacing=\"1.97\" fill=\"none\" stroke=\"#443e34\" stroke-opacity=\"0.72\" stroke-width=\"0.52\" stroke-linejoin=\"round\">Lucky Star</text><text x=\"0\" y=\"0\" text-anchor=\"start\" font-family=\"'Montserrat', sans-serif\" font-size=\"35.52\" font-weight=\"700\" letter-spacing=\"1.97\" fill=\"url(#sw15-gbg-fc-l1)\">Lucky Star</text><text x=\"0\" y=\"0\" text-anchor=\"start\" font-family=\"'Montserrat', sans-serif\" font-size=\"35.52\" font-weight=\"700\" letter-spacing=\"1.97\" fill=\"#000000\" filter=\"url(#sw15-fbg-dm-l1)\" opacity=\"0.78\">Lucky Star</text></g><g transform=\"translate(135.28,307.99)\"><text x=\"0\" y=\"1.4\" text-anchor=\"start\" font-family=\"'Montserrat', sans-serif\" font-size=\"19.07\" font-weight=\"600\" letter-spacing=\"1.09\" fill=\"#000000\" opacity=\"0.65\">SN: LS-01</text><text x=\"0\" y=\"0\" text-anchor=\"start\" font-family=\"'Montserrat', sans-serif\" font-size=\"19.07\" font-weight=\"600\" letter-spacing=\"1.09\" fill=\"#fafcfd\" opacity=\"0.92\">SN: LS-01</text></g><g id=\"sw15-sn-dioda\"><circle cx=\"123.05\" cy=\"301.81\" r=\"5.06\" fill=\"#ffffff\" opacity=\"0.13\"/><circle cx=\"123.05\" cy=\"301.22\" r=\"4.89\" fill=\"#05080c\" opacity=\"0.92\"/><circle cx=\"123.05\" cy=\"301.22\" r=\"3.68\" fill=\"#0f1216\"/><circle cx=\"123.05\" cy=\"301.22\" r=\"18.15\" fill=\"url(#sw15-gsnd-gl)\"/><g><circle cx=\"123.05\" cy=\"301.22\" r=\"3.68\" fill=\"url(#sw15-gsnd-dm)\"/><circle cx=\"122.02\" cy=\"300.12\" r=\"0.99\" fill=\"#ffffff\" opacity=\"0.65\"/></g><circle cx=\"122.02\" cy=\"300.12\" r=\"0.81\" fill=\"#ffffff\" opacity=\"0.16\"/></g></g><g transform=\"translate(70.5,142) rotate(0)\"><path fill=\"#050403\" d=\"M 168.3 4.59 Q 166.91 3.15 168.91 3.15 L 370.09 3.15 Q 372.09 3.15 370.7 4.59 L 359.75 15.91 Q 358.36 17.35 356.36 17.35 L 182.64 17.35 Q 180.64 17.35 179.25 15.91 Z\"/><path id=\"led-housing-0\" fill=\"url(#sw15-gst0)\" d=\"M 169.78 5.17 Q 168.61 4 170.26 4 L 368.74 4 Q 370.39 4 369.22 5.17 L 359.06 15.33 Q 357.89 16.5 356.24 16.5 L 182.76 16.5 Q 181.11 16.5 179.94 15.33 Z\"/><path fill=\"url(#sw15-gbd0)\" opacity=\"0.1\" d=\"M 169.78 5.17 Q 168.61 4 170.26 4 L 368.74 4 Q 370.39 4 369.22 5.17 L 359.06 15.33 Q 357.89 16.5 356.24 16.5 L 182.76 16.5 Q 181.11 16.5 179.94 15.33 Z\"/><g clip-path=\"url(#sw15-cln0)\"><ellipse cx=\"269.5\" cy=\"10.5\" rx=\"94.8\" ry=\"6\" fill=\"url(#sw15-ght0)\"/></g><line x1=\"174.03\" y1=\"7.13\" x2=\"364.97\" y2=\"7.13\" stroke=\"#1c0700\" stroke-opacity=\"0.41\" stroke-width=\"0.65\"/><line x1=\"174.03\" y1=\"7.78\" x2=\"364.97\" y2=\"7.78\" stroke=\"#ffeab8\" stroke-opacity=\"0.2\" stroke-width=\"0.48\"/><line x1=\"177.16\" y1=\"10.25\" x2=\"361.84\" y2=\"10.25\" stroke=\"#1c0700\" stroke-opacity=\"0.41\" stroke-width=\"0.65\"/><line x1=\"177.16\" y1=\"10.9\" x2=\"361.84\" y2=\"10.9\" stroke=\"#ffeab8\" stroke-opacity=\"0.2\" stroke-width=\"0.48\"/><line x1=\"180.28\" y1=\"13.38\" x2=\"358.72\" y2=\"13.38\" stroke=\"#1c0700\" stroke-opacity=\"0.41\" stroke-width=\"0.65\"/><line x1=\"180.28\" y1=\"14.03\" x2=\"358.72\" y2=\"14.03\" stroke=\"#ffeab8\" stroke-opacity=\"0.2\" stroke-width=\"0.48\"/><path fill=\"none\" stroke=\"url(#sw15-gch0)\" stroke-width=\"0.85\" opacity=\"0.08\" d=\"M 173.73 6.88 Q 172.86 6.13 174.01 6.13 L 364.99 6.13 Q 366.14 6.13 365.27 6.88 L 357.59 13.62 Q 356.72 14.38 355.57 14.38 L 183.43 14.38 Q 182.28 14.38 181.41 13.62 Z\"/><path fill=\"none\" stroke=\"#2b1a14\" stroke-width=\"0.7\" d=\"M 169.78 5.17 Q 168.61 4 170.26 4 L 368.74 4 Q 370.39 4 369.22 5.17 L 359.06 15.33 Q 357.89 16.5 356.24 16.5 L 182.76 16.5 Q 181.11 16.5 179.94 15.33 Z\"/></g></svg>",
@@ -8244,7 +8249,28 @@
         return !isGeneratorOrBrightSteelSvg(raw) && raw.indexOf("64.361") !== -1 && /viewBox\s*=\s*["']0\s+0\s+210\s+100["']/i.test(raw);
       }
 
-      // Wyciąga dokładny prostokąt ramki zewnętrznej (fx, fy, fw, fh) i orientację LED z dowolnego pliku SVG
+      var LOADED_SVG_FONT_URLS = {};
+      function ensureSvgGoogleFontsLoaded(svgStr) {
+        if (typeof document === "undefined" || !document.head || !svgStr) return;
+        svgStr.replace(/@import\s+url\(\s*['"]?(https:\/\/fonts\.googleapis\.com\/[^'")\s]+)['"]?\s*\)/gi, function (_, rawUrl) {
+          var cleanUrl = String(rawUrl || "").replace(/&amp;/g, "&").trim();
+          if (!cleanUrl || LOADED_SVG_FONT_URLS[cleanUrl]) return _;
+          LOADED_SVG_FONT_URLS[cleanUrl] = true;
+          try {
+            var existingLinks = document.head.querySelectorAll('link[rel="stylesheet"]');
+            for (var i = 0; i < existingLinks.length; i++) {
+              if (existingLinks[i].href === cleanUrl) return _;
+            }
+            var lnk = document.createElement("link");
+            lnk.rel = "stylesheet";
+            lnk.href = cleanUrl;
+            document.head.appendChild(lnk);
+          } catch (e) {}
+          return _;
+        });
+      }
+
+      // Wyciąga dokładny prostokąt ramki zewnętrznej (fx, fy, fw, fh), czcionki Google Fonts i warstwę napisów z dowolnego pliku SVG
       function normalizeIncomingSvgText(rawSvg) {
         var s = String(rawSvg || "").replace(/^\uFEFF/, "").trim();
         var idx = s.indexOf("<svg");
@@ -8252,10 +8278,12 @@
         var endIdx = s.lastIndexOf("</svg>");
         if (endIdx !== -1) s = s.slice(0, endIdx + 6);
 
+        ensureSvgGoogleFontsLoaded(s);
+
         var isGen = isGeneratorOrBrightSteelSvg(s);
         var shW = 0, shH = 0, fx = NaN, fy = NaN, side = "top", swDark = NaN;
-        var tplL1 = "", tplL2 = "";
-        var hasNativeTypo = /id\s*=\s*["'][^"']*napisy["']/i.test(s) && /<text\b/i.test(s);
+        var tplL1 = "", tplL2 = "", tplUp = false;
+        var hasNativeTypo = /id\s*=\s*["'][^"']*napisy["']/i.test(s) && /<text[\s>]/i.test(s);
 
         var mDkIn = s.match(/data-sw15-dark="([0-9.]+)"/);
         if (mDkIn) swDark = Number(mDkIn[1]);
@@ -8264,7 +8292,8 @@
         if (mTpl1) tplL1 = mTpl1[1].replace(/&quot;/g, '"').replace(/&amp;/g, "&");
         var mTpl2 = s.match(/data-lc-tpl-l2="([^"]*)"/);
         if (mTpl2) tplL2 = mTpl2[1].replace(/&quot;/g, '"').replace(/&amp;/g, "&");
-        if (s.indexOf('data-lc-native-typo="1"') !== -1) hasNativeTypo = true;
+        if (s.indexOf('data-lc-tpl-up="1"') !== -1) tplUp = true;
+        if (s.indexOf('data-lc-native-typo="1"') !== -1 && /<text[\s>]/i.test(s)) hasNativeTypo = true;
 
         var mShAttr = s.match(/data-sw15-shape="([0-9.]+),([0-9.]+)"/);
         if (mShAttr) {
@@ -8281,10 +8310,11 @@
         var mSdAttr = s.match(/data-sw15-side="(top|left)"/);
         if (mSdAttr) side = mSdAttr[1];
 
-        // 1. Odczyt JSON z <desc> (zachowuje wzorcowe teksty l1 i l2 do podmiany 1:1 na nazwy automatów)
-        var mDesc = s.match(/<desc\b[^>]*>([\s\S]*?)<\/desc>/i);
+        // 1. Odczyt JSON z <desc> (zachowuje wzorcowe teksty l1, l2 i uppercase do podmiany 1:1 na nazwy automatów)
+        var mDesc = s.match(/<desc[\s>][\s\S]*?<\/desc>/i);
         if (mDesc) {
-          var dRaw = mDesc[1];
+          var dInnerM = mDesc[0].match(/<desc[^>]*>([\s\S]*?)<\/desc>/i);
+          var dRaw = dInnerM ? dInnerM[1] : "";
           if (dRaw.indexOf("shape") !== -1 || dRaw.indexOf("steel") !== -1 || dRaw.indexOf("led") !== -1) {
             isGen = true;
           }
@@ -8304,20 +8334,21 @@
             if (meta && meta.typo) {
               if (meta.typo.l1 !== undefined) tplL1 = String(meta.typo.l1 || "");
               if (meta.typo.l2 !== undefined) tplL2 = String(meta.typo.l2 || "");
-              if (meta.typo.on && /<text\b/i.test(s)) hasNativeTypo = true;
+              if (meta.typo.uppercase) tplUp = true;
+              if (meta.typo.on && /<text[\s>]/i.test(s)) hasNativeTypo = true;
             }
           } catch (e) {
             var mw2 = dRaw.match(/(?:&quot;|")w(?:&quot;|")\s*:\s*([0-9.]+)/);
             var mh2 = dRaw.match(/(?:&quot;|")h(?:&quot;|")\s*:\s*([0-9.]+)/);
             if (mw2 && mh2) { shW = Number(mw2[1]) || shW; shH = Number(mh2[1]) || shH; }
           }
-          s = s.replace(/\s*<desc\b[^>]*>[\s\S]*?<\/desc>\s*/i, "");
+          s = s.replace(/\s*<desc[^>]*>[\s\S]*?<\/desc>\s*/i, "");
         }
 
         if (hasNativeTypo && (!tplL1 || !tplL2)) {
           var foundTx = [];
-          s.replace(/<text\b[^>]*>([\s\S]*?)<\/text>/gi, function (_, innerT) {
-            var cleanT = innerT.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").trim();
+          s.replace(/<text(?:[\s>][^>]*)?>([\s\S]*?)<\/text>/gi, function (_, innerT) {
+            var cleanT = innerT.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").trim();
             if (cleanT && foundTx.indexOf(cleanT) === -1) foundTx.push(cleanT);
             return _;
           });
@@ -8326,7 +8357,7 @@
         }
 
         // 2. Dokładny odczyt zewnętrznego obrysu ramki CNC ze ścieżki SVG
-        var cncMatch = s.match(/<!--\s*Ramka Zewn[^>]*-->\s*<path\b[^>]*\bd="M\s*([0-9.-]+)\s+([0-9.-]+)\s+H\s*([0-9.-]+)\s+A\s*([0-9.-]+)\s+[0-9.-]+\s+0\s+0\s+1\s+([0-9.-]+)\s+([0-9.-]+)\s+V\s*([0-9.-]+)\s+A\s*[0-9.-]+\s+[0-9.-]+\s+0\s+0\s+1\s+[0-9.-]+\s+([0-9.-]+)\s+H\s*[0-9.-]+\s+A\s*[0-9.-]+\s+[0-9.-]+\s+0\s+0\s+1\s+([0-9.-]+)/i);
+        var cncMatch = s.match(/<!--\s*Ramka Zewn[^>]*-->\s*<path[^>]*\sd="M\s*([0-9.-]+)\s+([0-9.-]+)\s+H\s*([0-9.-]+)\s+A\s*([0-9.-]+)\s+[0-9.-]+\s+0\s+0\s+1\s+([0-9.-]+)\s+([0-9.-]+)\s+V\s*([0-9.-]+)\s+A\s*[0-9.-]+\s+[0-9.-]+\s+0\s+0\s+1\s+[0-9.-]+\s+([0-9.-]+)\s+H\s*[0-9.-]+\s+A\s*[0-9.-]+\s+[0-9.-]+\s+0\s+0\s+1\s+([0-9.-]+)/i);
         if (cncMatch) {
           var yTop = Number(cncMatch[2]), xRight = Number(cncMatch[5]), yBot = Number(cncMatch[8]), xLeft = Number(cncMatch[9]);
           if (Number.isFinite(xLeft) && Number.isFinite(xRight) && Number.isFinite(yTop) && Number.isFinite(yBot) && xRight > xLeft && yBot > yTop) {
@@ -8343,18 +8374,17 @@
         }
 
         // 3. Zachowujemy 100% oryginalnych napisów 3D, czcionek i diody SN z pliku SVG!
-
         var escAttr = function (vStr) {
           return String(vStr || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
         };
 
-        s = s.replace(/<svg\b([^>]*)>/, function (m, attrs) {
+        s = s.replace(/<svg(\s[^>]*)>/, function (m, attrs) {
           var clean = attrs
             .replace(/\s*data-sw15(?:-[a-z]+)?="[^"]*"/gi, "")
-            .replace(/\s*data-lc-(?:gen|fbox|ext|native-typo|tpl-l1|tpl-l2)="[^"]*"/gi, "");
-          var extra = ' data-lc-ext="3"';
+            .replace(/\s*data-lc-(?:gen|fbox|ext|native-typo|tpl-l1|tpl-l2|tpl-up)="[^"]*"/gi, "");
+          var extra = ' data-lc-ext="4"';
           if (hasNativeTypo) {
-            extra += ' data-lc-native-typo="1" data-lc-tpl-l1="' + escAttr(tplL1 || "Lucky Star") + '" data-lc-tpl-l2="' + escAttr(tplL2 || "SN: LS-01") + '"';
+            extra += ' data-lc-native-typo="1" data-lc-tpl-l1="' + escAttr(tplL1 || "Lucky Star") + '" data-lc-tpl-l2="' + escAttr(tplL2 || "SN: LS-01") + '"' + (tplUp ? ' data-lc-tpl-up="1"' : '');
           }
           if (isGen) {
             extra += ' data-sw15="1" data-lc-gen="1" data-sw15-shape="' + (shW || 560) + "," + (shH || 257) + '" data-sw15-side="' + side + '"' + (Number.isFinite(swDark) ? (' data-sw15-dark="' + swDark + '"') : "");
@@ -8366,7 +8396,6 @@
         });
         return s;
       }
-
       // ===== BAZA INDEXEDDB DLA FOLDERU KAFELKÓW SVG =====
       function openSvgFolderIdb(cb) {
         if (svgIdbInstance) { cb(svgIdbInstance); return; }
@@ -8448,7 +8477,7 @@
               updatedAt: def.ts,
               builtIn: true
             });
-          } else {
+          } else if (!ex.fromGithub) {
             ex.svg = norm;
             ex.name = def.name;
             ex.builtIn = true;
@@ -8769,12 +8798,14 @@
         }
       }
 
+      var LAST_GITHUB_SVG_FETCH_TS = 0;
+
       function fetchGithubSvgWithChain(canonicalName, chain, idx, bustTag) {
         if (idx >= chain.length) {
           if (GITHUB_SVG_CACHE[canonicalName]) {
-            GITHUB_SVG_STATUS[canonicalName] = (canonicalName === "zielonystatycyv1.svg") ? "embedded" : "offline_gh";
-          } else if (canonicalName === "zielonystatycyv1.svg" && EMBEDDED_ZIELONY_V1_SVG) {
-            GITHUB_SVG_CACHE[canonicalName] = normalizeIncomingSvgText(EMBEDDED_ZIELONY_V1_SVG);
+            GITHUB_SVG_STATUS[canonicalName] = EMBEDDED_USER_SVGS[canonicalName] ? "embedded" : "offline_gh";
+          } else if (EMBEDDED_USER_SVGS[canonicalName]) {
+            GITHUB_SVG_CACHE[canonicalName] = normalizeIncomingSvgText(EMBEDDED_USER_SVGS[canonicalName]);
             GITHUB_SVG_STATUS[canonicalName] = "embedded";
           } else {
             GITHUB_SVG_STATUS[canonicalName] = "error";
@@ -8794,29 +8825,35 @@
             GITHUB_SVG_CACHE[canonicalName] = norm;
             GITHUB_SVG_STATUS[canonicalName] = "ok";
             GITHUB_SVG_RESOLVED[canonicalName] = cleanCand;
-            var ghRepoId = "gh_repo_" + canonicalName;
-            var exGhItem = getSvgFolderItemById(ghRepoId);
+            LAST_GITHUB_SVG_FETCH_TS = Date.now();
+
+            var builtinMap = {
+              "doodczytu.svg":  "builtin_doodczytu",
+              "odczytaj.svg":   "builtin_odczytaj",
+              "gotowy.svg":     "builtin_gotowy",
+              "zaznaczony.svg": "builtin_zaznaczony"
+            };
             var szKb = Math.max(1, Math.round(txt.length / 1024));
-            if (exGhItem) {
-              exGhItem.name = cleanCand;
-              exGhItem.svg = norm;
-              exGhItem.isGenerator = isGeneratorOrBrightSteelSvg(norm);
-              exGhItem.sizeKb = szKb;
+            var bId = builtinMap[canonicalName];
+            var exItem = bId ? getSvgFolderItemById(bId) : getSvgFolderItemById("gh_repo_" + canonicalName);
+            if (exItem) {
+              exItem.name = cleanCand;
+              exItem.svg = norm;
+              exItem.isGenerator = isGeneratorOrBrightSteelSvg(norm);
+              exItem.sizeKb = szKb;
+              exItem.fromGithub = true;
             } else {
-              var orderMap = { "gotowy.svg": 40, "odczytaj.svg": 30, "dospisania.svg": 20, "zaznaczone.svg": 10 };
               SVG_FOLDER_ITEMS.unshift({
-                id: ghRepoId,
+                id: "gh_repo_" + canonicalName,
                 name: cleanCand,
                 svg: norm,
                 isGenerator: isGeneratorOrBrightSteelSvg(norm),
                 sizeKb: szKb,
-                updatedAt: 1800000000000 + (orderMap[canonicalName] || 1),
-                builtIn: true
+                updatedAt: 1850000000050,
+                builtIn: true,
+                fromGithub: true
               });
               sortSvgFolderItems();
-            }
-            if (state && canonicalName === "gotowy.svg" && (!state.sfgPreviewId || state.sfgPreviewId === "builtin_zielonystatycyv1")) {
-              state.sfgPreviewId = ghRepoId;
             }
             refreshTileFramesOnly();
             syncGhFileStatusUi();
@@ -8946,7 +8983,7 @@
         if (svgIdx > 0) s = s.slice(svgIdx);
         var rootId = uid + "-svgroot";
 
-        if (s.indexOf('data-lc-ext="3"') === -1 || s.indexOf("<desc") !== -1) {
+        if (s.indexOf('data-lc-ext="4"') === -1 || s.indexOf("<desc") !== -1) {
           s = normalizeIncomingSvgText(s);
         }
 
@@ -8954,20 +8991,26 @@
         if (s.indexOf('data-lc-native-typo="1"') !== -1 && (o.labelL1 !== undefined || o.labelL2 !== undefined)) {
           var mT1 = s.match(/data-lc-tpl-l1="([^"]*)"/);
           var mT2 = s.match(/data-lc-tpl-l2="([^"]*)"/);
+          var isUp = s.indexOf('data-lc-tpl-up="1"') !== -1;
           var unescA = function (x) { return String(x || "").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&"); };
           var escXml = function (x) { return String(x == null ? "" : x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
-          var t1Raw = mT1 ? unescA(mT1[1]) : "Lucky Star";
-          var t2Raw = mT2 ? unescA(mT2[1]) : "SN: LS-01";
-          var newL1 = o.labelL1 !== undefined ? escXml(o.labelL1) : escXml(t1Raw);
-          var newL2 = o.labelL2 !== undefined ? escXml(o.labelL2) : escXml(t2Raw);
-          var needFit1 = (o.labelL1 && String(o.labelL1).length > 24);
-          s = s.replace(/<text([^>]*)>([\s\S]*?)<\/text>/gi, function (fullTx, txAttrs, txInner) {
+          var t1Raw = mT1 ? unescA(mT1[1]).trim() : "Lucky Star";
+          var t2Raw = mT2 ? unescA(mT2[1]).trim() : "SN: LS-01";
+          var t1Up = t1Raw.toUpperCase();
+          var t2Up = t2Raw.toUpperCase();
+          var rawL1Str = o.labelL1 !== undefined ? (isUp ? String(o.labelL1).toUpperCase() : String(o.labelL1)) : t1Raw;
+          var rawL2Str = o.labelL2 !== undefined ? (isUp ? String(o.labelL2).toUpperCase() : String(o.labelL2)) : t2Raw;
+          var newL1 = escXml(rawL1Str);
+          var newL2 = escXml(rawL2Str);
+          var needFit1 = rawL1Str.length > 21;
+          s = s.replace(/<text([\s>][^>]*)>([\s\S]*?)<\/text>/gi, function (fullTx, txAttrs, txInner) {
+            if (txInner.indexOf("<") !== -1) return fullTx;
             var plain = unescA(txInner).trim();
-            if (t1Raw && plain === t1Raw) {
-              var extraFit = (needFit1 && txAttrs.indexOf("textLength=") === -1) ? ' textLength="465" lengthAdjust="spacingAndGlyphs"' : "";
+            if (t1Raw && (plain === t1Raw || (isUp && plain === t1Up))) {
+              var extraFit = (needFit1 && txAttrs.indexOf("textLength=") === -1) ? ' textLength="458" lengthAdjust="spacingAndGlyphs"' : "";
               return "<text" + txAttrs + extraFit + ">" + newL1 + "</text>";
             }
-            if (t2Raw && plain === t2Raw) {
+            if (t2Raw && (plain === t2Raw || (isUp && plain === t2Up))) {
               return "<text" + txAttrs + ">" + newL2 + "</text>";
             }
             return fullTx;
@@ -9269,7 +9312,7 @@
         var bri = (lCfg.bri !== undefined && Number.isFinite(Number(lCfg.bri))) ? Math.max(0, Math.min(140, Number(lCfg.bri))) : 100;
         var effMode = (isGen && chosenRaw.indexOf('data-sw15-side="left"') !== -1) ? "left" : "top";
         var mObj = machineObj || (MACHINES && MACHINES[idx]) || null;
-        var hasNativeTypo = /data-lc-native-typo="1"/i.test(chosenRaw) || (/id\s*=\s*["'][^"']*napisy["']/i.test(chosenRaw) && /<text/i.test(chosenRaw));
+        var hasNativeTypo = /data-lc-native-typo="1"/i.test(chosenRaw) || (/id\s*=\s*["'][^"']*napisy["']/i.test(chosenRaw) && /<text[\s>]/i.test(chosenRaw));
         var plateTier = hasNativeTypo ? "dark" : getPlateBrightnessTier(chosenRaw, v);
         var bright = hasNativeTypo ? false : (plateTier !== "dark");
         var tstyleCls = hasNativeTypo ? "" : resolveTileTextStyleClass(plateTier, v);
@@ -11290,7 +11333,7 @@
           var isGhV1Act = (v.tileSource === "github" && (v.ghDoneVariant || "v1") === "v1");
           var ghV1BtnHtml = '<button type="button" class="v4-preset-btn' + (isGhV1Act ? " is-on" : "") + '" data-gh-v1-preset="1" style="grid-column:1 / -1;border-color:' + (isGhV1Act ? "rgba(52,211,153,0.72)" : "rgba(52,211,153,0.34)") + ';">' +
             '<span class="v4-preset-dot" style="background:#22c55e;box-shadow:0 0 9px #22c55e;"></span>' +
-            '<span>Zestaw 4 ikon GitHub (dospisania / odczytaj / gotowy / zaznaczone)</span>' +
+            '<span>Zestaw 4 ikon GitHub (doodczytu / odczytaj / gotowy / zaznaczony)</span>' +
           '</button>';
           lpGrid.innerHTML = ghV1BtnHtml + V4_LED_PRESETS.map(function (p) {
             var act = (v.tileSource === "v4") && (lCfg.presetId === p.id);
@@ -11306,13 +11349,14 @@
               state.vis.tileSource = "github";
               state.vis.ghDoneVariant = "v1";
               state.vis.svgFolderMode = "slots";
-              state.vis.svgFolderSlots = { init: "builtin_doodczytu", read: "builtin_odczytaj", done: "builtin_gotowy", sel: "builtin_zaznaczony" };
+              state.vis.svgFolderSlots = { init: "", read: "", done: "", sel: "" };
               state.vis.ghSlotFiles = { init: "", read: "", done: "", sel: "" };
               state.vis.svgSelBehavior = "slot";
               state.vis.ghGreenMode = "native";
+              preloadGithubSvgs(true);
               applyVisualStudio();
               syncV4DrawerControls();
-              showToast("✓ Aktywowano 4 ikony z GitHuba");
+              showToast("↻ Pobieram 4 pliki SVG z GitHuba...");
             });
           }
           lpGrid.querySelectorAll("[data-v4-lp]").forEach(function (b) {
@@ -16076,6 +16120,14 @@
 
       renderSelectScreen();
       applyVisualStudio();
+      preloadGithubSvgs(true);
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible" && state.vis && state.vis.tileSource === "github") {
+          if (Date.now() - LAST_GITHUB_SVG_FETCH_TS > 5000) {
+            preloadGithubSvgs(true);
+          }
+        }
+      });
       window.addEventListener("resize", function () {
         if (state.screen === "select") refreshAllUpperModel30Frames();
         refreshAppBgPerimeterSvgs();
