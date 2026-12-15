@@ -5225,6 +5225,285 @@
     .machine-tile.is-native-svg .mt-meta-row {
       display: none !important;
     }
+  
+    /* ===== MENEDŻER STYLÓW 1–5 (GITHUB *N.SVG + TŁO) ===== */
+    .lns-card {
+      padding: 12px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(16, 28, 46, 0.96) 0%, rgba(9, 14, 24, 0.99) 100%);
+      border: 1.3px solid rgba(52, 211, 153, 0.48);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 10px 24px rgba(0, 0, 0, 0.52);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+    .lns-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .lns-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .lns-kicker {
+      font-size: 10.6px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #6EE7B7;
+      white-space: nowrap;
+    }
+    .lns-unsaved-pill {
+      display: none;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.20);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #FDE68A;
+      font-size: 9.8px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .lns-card.is-dirty .lns-unsaved-pill,
+    .lns-bg-tab-bar.is-dirty .lns-unsaved-pill {
+      display: inline-block;
+    }
+    .lns-gh-refresh {
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.44);
+      background: rgba(14, 116, 144, 0.24);
+      color: #E0F2FE;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .lns-gh-refresh:active { transform: scale(0.95); }
+
+    .lns-slots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .lns-slot-btn {
+      height: 40px;
+      padding: 0 7px;
+      border-radius: 10.5px;
+      border: 1.2px solid rgba(148, 163, 184, 0.22);
+      background: rgba(8, 12, 20, 0.90);
+      color: #CBD5E1;
+      font-family: inherit;
+      font-size: 11.6px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.08s ease;
+    }
+    .lns-slot-btn:active { transform: scale(0.96); }
+    .lns-slot-btn.is-active {
+      border-color: #38BDF8;
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.24) 0%, rgba(14, 116, 144, 0.26) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
+    }
+    .lns-slot-btn.is-saved-active {
+      border-color: #34D399;
+    }
+    .lns-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1.3px solid rgba(255, 255, 255, 0.42);
+      flex: 0 0 11px;
+      background: #080B12;
+      opacity: 0.35;
+    }
+    .lns-slot-btn.has-saved-data .lns-swatch {
+      opacity: 1;
+    }
+
+    .lns-bg-quick-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 11px;
+      background: rgba(7, 11, 19, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .lns-bg-lbl {
+      font-size: 11.3px;
+      font-weight: 700;
+      color: #CBD5E1;
+    }
+    .lns-bg-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .lns-color-pick {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 30px;
+      height: 26px;
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .lns-color-pick::-webkit-color-swatch-wrapper { padding: 0; }
+    .lns-color-pick::-webkit-color-swatch {
+      border: 1.5px solid rgba(255, 255, 255, 0.36);
+      border-radius: 6px;
+    }
+    .lns-hex-txt {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #E2E8F0;
+      min-width: 58px;
+    }
+    .lns-go-bg-btn {
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 7px;
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      background: rgba(30, 41, 59, 0.65);
+      color: #BAE6FD;
+      font-size: 10.2px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .lns-icons-box {
+      padding: 7px 9px;
+      border-radius: 10.5px;
+      background: rgba(5, 8, 15, 0.90);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .lns-icons-summary {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #94A3B8;
+    }
+    .lns-icons-pills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .lns-ico-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 9.8px;
+      font-weight: 700;
+      padding: 3px 6px;
+      border-radius: 6px;
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: #CBD5E1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lns-ico-pill.is-gh-ok {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(52, 211, 153, 0.42);
+      color: #A7F3D0;
+    }
+    .lns-ico-pill.is-fallback {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(251, 191, 36, 0.34);
+      color: #FDE68A;
+    }
+
+    .lns-actions {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 7px;
+    }
+    .lns-revert-btn {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 10.5px;
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      background: rgba(15, 23, 38, 0.90);
+      color: #CBD5E1;
+      font-size: 11.8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .lns-revert-btn:active { transform: scale(0.96); }
+    .lns-save-btn {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 10.5px;
+      border: 1.2px solid rgba(110, 231, 183, 0.72);
+      background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+      color: #031B12;
+      font-size: 12.6px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 5px 14px rgba(0, 0, 0, 0.38);
+    }
+    .lns-save-btn:active { transform: scale(0.97); }
+    .lns-save-btn.is-flash-ok,
+    .lns-bg-tab-save.is-flash-ok {
+      background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%) !important;
+      border-color: #BAE6FD !important;
+      color: #041322 !important;
+    }
+
+    .lns-bg-tab-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(6, 18, 16, 0.88);
+      border: 1px solid rgba(52, 211, 153, 0.44);
+    }
+    .lns-bg-tab-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .lns-bg-tab-sel {
+      height: 34px;
+      padding: 0 24px 0 9px;
+      font-size: 12.2px;
+    }
+    .lns-bg-tab-save {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(110, 231, 183, 0.68);
+      background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+      color: #031B12;
+      font-size: 11.4px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .lns-bg-tab-save:active { transform: scale(0.96); }
   </style>
 </head>
 <body class="mode-end">
@@ -5342,6 +5621,34 @@
 
       <!-- KOMPLETNE STUDIO SVG v4 POD ⚙ (4 ZAKŁADKI, SZEROKIE SUWAKI POD PALEC) -->
       <div class="pref-drawer hidden" id="prefDrawer">
+        <!-- MENEDŻER STYLÓW APLIKACJI (DOMYŚLNY + STYLE 1–5 Z AUTOMATYCZNYM POBIERANIEM IKONEK Z GITHUBA) -->
+        <div class="lns-card" id="lcNumberedStylesCard">
+          <div class="lns-head">
+            <div class="lns-title-wrap">
+              <span class="lns-kicker">Style aplikacji (1–5)</span>
+              <span class="lns-unsaved-pill">Niezapisane</span>
+            </div>
+            <button type="button" class="lns-gh-refresh" id="lnsRefreshGhBtn" title="Pobierz świeże pliki SVG wybranego stylu z GitHuba">↻ GitHub</button>
+          </div>
+          <div class="lns-slots-grid" id="lnsSlotsGrid"></div>
+          <div class="lns-bg-quick-row">
+            <span class="lns-bg-lbl">Kolor tła stylu</span>
+            <div class="lns-bg-controls">
+              <input type="color" class="lns-color-pick" id="lnsQuickBgPicker" value="#080b12" aria-label="Kolor tła stylu">
+              <span class="lns-hex-txt" id="lnsQuickBgHex">#080B12</span>
+              <button type="button" class="lns-go-bg-btn" id="lnsGoToBgTabBtn">4. Tło ▸</button>
+            </div>
+          </div>
+          <div class="lns-icons-box">
+            <div class="lns-icons-summary" id="lnsIconsSummary">Ikonki GitHub: zestaw domyślny (*.svg)</div>
+            <div class="lns-icons-pills" id="lnsIconsPills"></div>
+          </div>
+          <div class="lns-actions">
+            <button type="button" class="lns-revert-btn" id="lnsRevertBtn">Cofnij</button>
+            <button type="button" class="lns-save-btn" id="lnsSaveMainBtn">💾 Zapisz Domyślny</button>
+          </div>
+        </div>
+
         <!-- MODUŁOWY MENEDŻER STYLÓW I PROFILI (ROZWIJANA LISTA + ZAPIS POSZCZEGÓLNYCH ELEMENTÓW) -->
         <div class="app-themes-card" id="appThemesCard">
           <div class="atc-head">
@@ -5856,6 +6163,15 @@
 
           <!-- KREATOR TŁA I DESENI POD CIEŃ LEWITACJI (1:1 ZE STUDIEM SVG) -->
           <div class="bg-creator-shell">
+            <div class="lns-bg-tab-bar" id="lnsBgTabBar">
+              <div class="lns-bg-tab-left">
+                <div class="ios-select-wrap">
+                  <select class="ios-select-ctrl lns-bg-tab-sel" id="lnsBgTabSelect" aria-label="Wybierz styl 1-5"></select>
+                </div>
+                <span class="lns-unsaved-pill">Niezapisane</span>
+              </div>
+              <button type="button" class="lns-bg-tab-save" id="lnsBgTabSaveBtn">💾 Zapisz Domyślny</button>
+            </div>
             <div class="bg-mode-duo">
               <button type="button" class="bg-mode-pill is-on" id="bgModeDesenBtn">🎛 Deseń iOS</button>
               <button type="button" class="bg-mode-pill" id="bgModeSolidBtn">🖌 Własny Kolor</button>
@@ -7759,7 +8075,26 @@
           bgBaseSwatch: "#1c3f3a",
           bgEdgeT: 0,
           bgEdgeR: 26,
-          bgHeaderAlpha: 78
+          bgHeaderAlpha: 78,
+          rslStyleId: "night_sapphire",
+          brandMetalId: "gold",
+          brandTop: "#FFFFFF",
+          brandMid: "#F5DFA6",
+          brandBot: "#C89E52",
+          ruleStart: "#F3D58D",
+          heroCustomOn: false,
+          heroTop: "#1C283D",
+          heroBot: "#0C121E",
+          heroRim: "#89A4C7",
+          heroBloomR: "#1E3A5F",
+          buttonsSyncOn: false,
+          dotsSyncOn: false,
+          act1: "#60A5FA",
+          act2: "#34D399",
+          act3: "#FBBF24",
+          stInit: "#94A3B8",
+          stRead: "#FBBF24",
+          stDone: "#34D399"
         };
       }
 
@@ -7887,7 +8222,7 @@
           num: "4",
           title: "4. Tylne tło",
           short: "Tło",
-          keys: ["bgPresetId", "bgBri", "bgApplyAll", "bgTopColor", "bgMidColor", "bgBotColor", "bgGradDepth", "bgMidPos", "bgGlowOn", "bgGlowLeft", "bgGlowRight", "bgGlowBottom", "bgSyncLed", "bgGlowTopPow", "bgGlowTopReach", "bgGlowSpread", "bgGlowBotPow", "bgTexture", "bgTexOpacity", "bgTexScale", "bgVignette", "bgTopSheen", "bgStageLift", "bgTileShadow", "bgLastPattern", "bgBaseSwatch", "bgEdgeLayer", "bgEdgeHi", "bgEdgeBase", "bgEdgeSh", "bgEdgeT", "bgEdgeR", "bgHeaderAlpha"]
+          keys: ["rslStyleId", "brandMetalId", "brandTop", "brandMid", "brandBot", "ruleStart", "heroCustomOn", "heroTop", "heroBot", "heroRim", "heroBloomR", "buttonsSyncOn", "dotsSyncOn", "act1", "act2", "act3", "stInit", "stRead", "stDone", "bgPresetId", "bgBri", "bgApplyAll", "bgTopColor", "bgMidColor", "bgBotColor", "bgGradDepth", "bgMidPos", "bgGlowOn", "bgGlowLeft", "bgGlowRight", "bgGlowBottom", "bgSyncLed", "bgGlowTopPow", "bgGlowTopReach", "bgGlowSpread", "bgGlowBotPow", "bgTexture", "bgTexOpacity", "bgTexScale", "bgVignette", "bgTopSheen", "bgStageLift", "bgTileShadow", "bgLastPattern", "bgBaseSwatch", "bgEdgeLayer", "bgEdgeHi", "bgEdgeBase", "bgEdgeSh", "bgEdgeT", "bgEdgeR", "bgHeaderAlpha"]
         },
         {
           key: "dock",
@@ -7929,6 +8264,8 @@
             targetVis[k] = Object.assign({}, base[k], sourceVis[k] ? JSON.parse(JSON.stringify(sourceVis[k])) : {});
           } else if (sourceVis[k] !== undefined && typeof sourceVis[k] === typeof base[k]) {
             targetVis[k] = sourceVis[k];
+          } else if (base[k] !== undefined && (k === "rslStyleId" || k === "brandMetalId" || k === "brandTop" || k === "brandMid" || k === "brandBot" || k === "ruleStart" || k === "heroCustomOn" || k === "heroTop" || k === "heroBot" || k === "heroRim" || k === "heroBloomR" || k === "buttonsSyncOn" || k === "dotsSyncOn" || k === "act1" || k === "act2" || k === "act3" || k === "stInit" || k === "stRead" || k === "stDone")) {
+            targetVis[k] = base[k];
           }
         });
       }
@@ -8807,6 +9144,9 @@
         var h = (parent && parent.clientHeight > 16) ? parent.clientHeight : 98;
         el.setAttribute("viewBox", "0 0 " + w + " " + h);
         el.innerHTML = buildCoolHeroFrameSvgContent("ven", w, h, 17.0);
+        if (typeof window.__lcRecolorVenueFrameFromVis === "function") {
+          window.__lcRecolorVenueFrameFromVis(state && state.vis ? state.vis : null);
+        }
       }
 
       // ===== LOKALNY FOLDER KAFELKÓW SVG (INDEXEDDB BEZ LIMITU ROZMIARU) + UNIWERSALNY SILNIK SVG 1:1 =====
@@ -9182,6 +9522,17 @@
               if (Array.isArray(rows) && rows.length) {
                 rows.forEach(function (r) {
                   if (!r || !r.id || !r.svg || r.svg.indexOf("<svg") === -1) return;
+                  if (String(r.id).indexOf("gh_num_cache_") === 0) {
+                    var cKey = r.canonicalName || String(r.id).slice("gh_num_cache_".length);
+                    if (cKey && !GITHUB_SVG_CACHE[cKey]) {
+                      GITHUB_SVG_CACHE[cKey] = normalizeIncomingSvgText(r.svg);
+                      if (!GITHUB_SVG_STATUS[cKey] || GITHUB_SVG_STATUS[cKey] === "error") {
+                        GITHUB_SVG_STATUS[cKey] = "offline_gh";
+                      }
+                      GITHUB_SVG_RESOLVED[cKey] = r.name || cKey;
+                    }
+                    return;
+                  }
                   var ex = getSvgFolderItemById(r.id);
                   if (ex && ex.builtIn) return;
                   if (ex) {
@@ -9215,6 +9566,7 @@
                 }
                 refreshTileFramesOnly();
                 syncSvgFolderHeaderAndBar();
+                if (typeof renderNumberedStylesUi === "function") renderNumberedStylesUi();
                 if (typeof renderSvgFolderSheet === "function") {
                   var sh = document.getElementById("sheetSvgFolder");
                   if (sh && !sh.classList.contains("hidden")) renderSvgFolderSheet();
@@ -9297,7 +9649,9 @@
         var fItem = getFolderItemForSlot(slot, vObj);
         if (fItem && fItem.svg) return fItem.svg;
         var fname = getActiveSlotFilename(slot, vObj);
-        return GITHUB_SVG_CACHE[fname] || null;
+        if (GITHUB_SVG_CACHE[fname]) return GITHUB_SVG_CACHE[fname];
+        var defFname = getDefaultSlotFilename(slot, vObj);
+        return GITHUB_SVG_CACHE[defFname] || null;
       }
 
       function anySlotUsesSpinWinV15(vObj) {
@@ -9398,7 +9752,7 @@
         }
 
         var st = GITHUB_SVG_STATUS[targetFile] || "idle";
-        if (st === "ok") {
+        if (st === "ok" || st === "offline_gh") {
           var actual = GITHUB_SVG_RESOLVED[targetFile] || targetFile;
           stEl.textContent = "✓ Aktywny z GitHuba (" + sLbl + "): " + actual;
           stEl.classList.add("is-ok");
@@ -9415,6 +9769,22 @@
 
       var LAST_GITHUB_SVG_FETCH_TS = 0;
 
+      function buildGithubAltChainForFile(fname) {
+        if (GITHUB_SVG_ALT_CHAIN[fname]) return GITHUB_SVG_ALT_CHAIN[fname];
+        var m = String(fname || "").match(/^(doodczytu|odczytaj|gotowy|zaznaczony)([1-5])\.svg$/i);
+        if (m) {
+          var stem = m[1].toLowerCase();
+          var num = m[2];
+          var cap = stem.charAt(0).toUpperCase() + stem.slice(1);
+          var arr = [stem + num + ".svg", cap + num + ".svg"];
+          if (stem === "zaznaczony") arr.push("zaznaczone" + num + ".svg", "Zaznaczone" + num + ".svg");
+          if (stem === "gotowy") arr.push("gotowe" + num + ".svg", "Gotowe" + num + ".svg");
+          if (stem === "doodczytu") arr.push("dospisania" + num + ".svg", "Dospisania" + num + ".svg");
+          return arr;
+        }
+        return [fname];
+      }
+
       function fetchGithubSvgWithChain(canonicalName, chain, idx, bustTag) {
         if (idx >= chain.length) {
           if (GITHUB_SVG_CACHE[canonicalName]) {
@@ -9426,6 +9796,7 @@
             GITHUB_SVG_STATUS[canonicalName] = "error";
           }
           syncGhFileStatusUi();
+          if (typeof renderNumberedStylesUi === "function") renderNumberedStylesUi();
           return;
         }
         var candidate = chain[idx];
@@ -9441,6 +9812,15 @@
             GITHUB_SVG_STATUS[canonicalName] = "ok";
             GITHUB_SVG_RESOLVED[canonicalName] = cleanCand;
             LAST_GITHUB_SVG_FETCH_TS = Date.now();
+            if (/^(doodczytu|odczytaj|gotowy|zaznaczony)[1-5]\.svg$/i.test(canonicalName)) {
+              idbPutSvgItem({
+                id: "gh_num_cache_" + canonicalName,
+                canonicalName: canonicalName,
+                name: cleanCand,
+                svg: norm,
+                updatedAt: Date.now()
+              });
+            }
 
             var builtinMap = {
               "doodczytu.svg":  "builtin_doodczytu",
@@ -9473,6 +9853,7 @@
             refreshTileFramesOnly();
             syncGhFileStatusUi();
             syncSvgFolderHeaderAndBar();
+            if (typeof renderNumberedStylesUi === "function") renderNumberedStylesUi();
           } else {
             throw new Error("Brak znacznika SVG");
           }
@@ -9503,7 +9884,7 @@
         var names = collectAllActiveGithubFilenames();
         names.forEach(function (fname) {
           GITHUB_SVG_STATUS[fname] = "loading";
-          var chain = GITHUB_SVG_ALT_CHAIN[fname] || [fname];
+          var chain = buildGithubAltChainForFile(fname);
           fetchGithubSvgWithChain(fname, chain, 0, bust);
         });
         syncGhFileStatusUi();
@@ -10596,10 +10977,18 @@
           }
         });
 
+        if (typeof window.__lcApplyUpperStyleFromVis === "function") {
+          window.__lcApplyUpperStyleFromVis(v);
+        }
+
         syncBottomPhotoScalerUi();
 
         refreshTileFramesOnly();
-        try { localStorage.setItem("lc_v4_studio_v5", JSON.stringify(v)); } catch (e) {}
+        if (typeof onVisualStudioAppliedForNumberedStyles === "function") {
+          onVisualStudioAppliedForNumberedStyles(v);
+        } else {
+          try { localStorage.setItem("lc_v4_studio_v5", JSON.stringify(v)); } catch (e) {}
+        }
       }
 
       function wrapNodeInSvgGlowGroup(el) {
@@ -11213,7 +11602,13 @@
       }
 
       function savePhotoCalib() {
-        try { localStorage.setItem("lc_v4_studio_v5", JSON.stringify(state.vis)); } catch (e) {}
+        try {
+          if (typeof persistPhotoCalibOnlyIfStyleDirty === "function") {
+            persistPhotoCalibOnlyIfStyleDirty();
+          } else {
+            localStorage.setItem("lc_v4_studio_v5", JSON.stringify(state.vis));
+          }
+        } catch (e) {}
       }
 
       function applyOuterFrameDimensions(cal) {
@@ -17149,6 +17544,412 @@
         syncSvgFolderHeaderAndBar();
       });
 
+      // ===== MENEDŻER STYLÓW APLIKACJI (DOMYŚLNY + STYLE 1–5 Z AUTOMATYCZNYM POBIERANIEM IKONEK *N.SVG Z GITHUBA) =====
+      var LC_NUM_STYLES_KEY = "lc_numbered_styles_v1";
+      var LC_NUM_ACTIVE_KEY = "lc_numbered_active_v1";
+
+      var NUMBERED_STYLE_SLOTS = [
+        { id: "default", label: "Domyślny", suffix: ""  },
+        { id: "style1",  label: "Styl 1",   suffix: "1" },
+        { id: "style2",  label: "Styl 2",   suffix: "2" },
+        { id: "style3",  label: "Styl 3",   suffix: "3" },
+        { id: "style4",  label: "Styl 4",   suffix: "4" },
+        { id: "style5",  label: "Styl 5",   suffix: "5" }
+      ];
+
+      var NUMBERED_ICON_BASES = [
+        { slot: "init", stem: "doodczytu"  },
+        { slot: "read", stem: "odczytaj"   },
+        { slot: "done", stem: "gotowy"     },
+        { slot: "sel",  stem: "zaznaczony" }
+      ];
+
+      var savedNumberedStyles = {};
+      var savedNumberedActiveId = "default";
+      var previewNumberedSlotId = "default";
+      var numberedStyleDirty = false;
+      var isApplyingNumberedStyle = false;
+      var numberedStylesReady = false;
+
+      function getNumberedSlotMeta(slotId) {
+        for (var i = 0; i < NUMBERED_STYLE_SLOTS.length; i++) {
+          if (NUMBERED_STYLE_SLOTS[i].id === slotId) return NUMBERED_STYLE_SLOTS[i];
+        }
+        return NUMBERED_STYLE_SLOTS[0];
+      }
+
+      function buildGhSlotFilesForSuffix(suffix) {
+        if (!suffix) return { init: "", read: "", done: "", sel: "" };
+        return {
+          init: "doodczytu" + suffix + ".svg",
+          read: "odczytaj" + suffix + ".svg",
+          done: "gotowy" + suffix + ".svg",
+          sel:  "zaznaczony" + suffix + ".svg"
+        };
+      }
+
+      function swapStandaloneSvgElementsForSuffix(suffix) {
+        document.querySelectorAll("img, object").forEach(function (el) {
+          var attr = el.tagName === "OBJECT" ? "data" : "src";
+          var val = el.getAttribute(attr) || "";
+          if (!el.dataset.lnsBaseSvg) {
+            if (!val || val.indexOf("data:") === 0 || !/\.svg(\?|#|$)/i.test(val)) return;
+            el.dataset.lnsBaseSvg = val.split("#")[0].split("?")[0];
+          }
+          var base = el.dataset.lnsBaseSvg;
+          if (!suffix) {
+            el.setAttribute(attr, base);
+            return;
+          }
+          var cand = base.replace(/(\.svg)$/i, suffix + "$1") + "?t=" + Date.now();
+          var probe = new Image();
+          probe.onload = function () { el.setAttribute(attr, cand); };
+          probe.onerror = function () { el.setAttribute(attr, base); };
+          probe.src = cand;
+        });
+      }
+
+      function applySavedSlotSnapshotToVis(snapVis, suffix) {
+        if (snapVis && typeof snapVis === "object") {
+          STYLE_MOD_DEFS.forEach(function (md) {
+            copyModuleKeysBetweenVis(state.vis, snapVis, md.key);
+          });
+        }
+        state.vis.tileSource = "github";
+        state.vis.svgFolderMode = "slots";
+        state.vis.svgFolderSlots = { init: "", read: "", done: "", sel: "" };
+        state.vis.svgSelBehavior = "slot";
+        if (!suffix) state.vis.ghDoneVariant = "v1";
+        state.vis.ghSlotFiles = buildGhSlotFilesForSuffix(suffix);
+      }
+
+      function initNumberedStylesOnBoot() {
+        try {
+          var raw = localStorage.getItem(LC_NUM_STYLES_KEY);
+          savedNumberedStyles = raw ? JSON.parse(raw) : {};
+          if (!savedNumberedStyles || typeof savedNumberedStyles !== "object") savedNumberedStyles = {};
+        } catch (e) {
+          savedNumberedStyles = {};
+        }
+        try {
+          savedNumberedActiveId = localStorage.getItem(LC_NUM_ACTIVE_KEY) || "default";
+        } catch (e2) {
+          savedNumberedActiveId = "default";
+        }
+        if (!NUMBERED_STYLE_SLOTS.some(function (s) { return s.id === savedNumberedActiveId; })) {
+          savedNumberedActiveId = "default";
+        }
+
+        if (!savedNumberedStyles.default) {
+          var defSnap = extractThemeSnapshotFromVis(state.vis);
+          defSnap.tileSource = "github";
+          defSnap.svgFolderMode = "slots";
+          defSnap.svgFolderSlots = { init: "", read: "", done: "", sel: "" };
+          defSnap.ghSlotFiles = { init: "", read: "", done: "", sel: "" };
+          savedNumberedStyles.default = {
+            id: "default",
+            suffix: "",
+            vis: defSnap,
+            savedAt: new Date().toISOString()
+          };
+          try {
+            localStorage.setItem(LC_NUM_STYLES_KEY, JSON.stringify(savedNumberedStyles));
+          } catch (e3) {}
+        }
+
+        previewNumberedSlotId = savedNumberedActiveId;
+        var activeSlot = getNumberedSlotMeta(savedNumberedActiveId);
+        var activeSaved = savedNumberedStyles[savedNumberedActiveId];
+        isApplyingNumberedStyle = true;
+        applySavedSlotSnapshotToVis(activeSaved ? activeSaved.vis : null, activeSlot.suffix);
+        swapStandaloneSvgElementsForSuffix(activeSlot.suffix);
+        numberedStyleDirty = false;
+        isApplyingNumberedStyle = false;
+        numberedStylesReady = true;
+      }
+
+      function onVisualStudioAppliedForNumberedStyles(v) {
+        if (!numberedStylesReady) {
+          try { localStorage.setItem("lc_v4_studio_v5", JSON.stringify(v)); } catch (e0) {}
+          return;
+        }
+        if (!isApplyingNumberedStyle) {
+          numberedStyleDirty = true;
+        }
+        if (!numberedStyleDirty) {
+          try { localStorage.setItem("lc_v4_studio_v5", JSON.stringify(v)); } catch (e1) {}
+        }
+        renderNumberedStylesUi();
+      }
+
+      function persistPhotoCalibOnlyIfStyleDirty() {
+        if (!numberedStyleDirty) {
+          localStorage.setItem("lc_v4_studio_v5", JSON.stringify(state.vis));
+          return;
+        }
+        var raw = localStorage.getItem("lc_v4_studio_v5");
+        var stored = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(state.vis));
+        Object.keys(PHOTO_CALIB_KEYS).forEach(function (k) {
+          stored[k] = state.vis[k];
+        });
+        localStorage.setItem("lc_v4_studio_v5", JSON.stringify(stored));
+      }
+
+      function selectNumberedStyleSlot(slotId, forceGithubFetch) {
+        var meta = getNumberedSlotMeta(slotId);
+        var existingSaved = savedNumberedStyles[meta.id];
+        previewNumberedSlotId = meta.id;
+
+        isApplyingNumberedStyle = true;
+        if (existingSaved && existingSaved.vis) {
+          applySavedSlotSnapshotToVis(existingSaved.vis, meta.suffix);
+          savedNumberedActiveId = meta.id;
+          numberedStyleDirty = false;
+          try {
+            localStorage.setItem(LC_NUM_ACTIVE_KEY, savedNumberedActiveId);
+            localStorage.setItem("lc_v4_studio_v5", JSON.stringify(state.vis));
+          } catch (e) {}
+        } else if (meta.id === "default") {
+          applySavedSlotSnapshotToVis(defaultVisualConfig(), "");
+          numberedStyleDirty = (savedNumberedActiveId !== "default");
+        } else {
+          // Nowy, jeszcze niezapisany slot: zostaw bieżące tło do dopracowania i podepnij jego ikonki *N.svg z GitHuba
+          state.vis.tileSource = "github";
+          state.vis.svgFolderMode = "slots";
+          state.vis.svgFolderSlots = { init: "", read: "", done: "", sel: "" };
+          state.vis.svgSelBehavior = "slot";
+          state.vis.ghSlotFiles = buildGhSlotFilesForSuffix(meta.suffix);
+          numberedStyleDirty = true;
+        }
+
+        swapStandaloneSvgElementsForSuffix(meta.suffix);
+        applyVisualStudio();
+        isApplyingNumberedStyle = false;
+
+        if (forceGithubFetch !== false) {
+          preloadGithubSvgs(true);
+        }
+        syncV4DrawerControls();
+        renderSelectScreen();
+        renderNumberedStylesUi();
+
+        if (meta.suffix) {
+          showToast(existingSaved
+            ? ("✓ " + meta.label + " — odświeżam ikonki *" + meta.suffix + ".svg z GitHuba")
+            : ("↻ " + meta.label + " — pobieram ikonki *" + meta.suffix + ".svg z GitHuba"));
+        } else {
+          showToast("✓ Styl Domyślny — bazowe ikonki *.svg");
+        }
+      }
+
+      function saveCurrentNumberedStyle() {
+        var meta = getNumberedSlotMeta(previewNumberedSlotId);
+        playClick(220);
+
+        isApplyingNumberedStyle = true;
+        state.vis.tileSource = "github";
+        state.vis.svgFolderMode = "slots";
+        state.vis.svgFolderSlots = { init: "", read: "", done: "", sel: "" };
+        state.vis.svgSelBehavior = "slot";
+        if (!meta.suffix) state.vis.ghDoneVariant = "v1";
+        state.vis.ghSlotFiles = buildGhSlotFilesForSuffix(meta.suffix);
+
+        var snap = extractThemeSnapshotFromVis(state.vis);
+        savedNumberedStyles[meta.id] = {
+          id: meta.id,
+          suffix: meta.suffix,
+          vis: snap,
+          savedAt: new Date().toISOString()
+        };
+        savedNumberedActiveId = meta.id;
+        numberedStyleDirty = false;
+
+        if (meta.suffix) {
+          NUMBERED_ICON_BASES.forEach(function (it) {
+            var cKey = it.stem + meta.suffix + ".svg";
+            if (GITHUB_SVG_CACHE[cKey]) {
+              idbPutSvgItem({
+                id: "gh_num_cache_" + cKey,
+                canonicalName: cKey,
+                name: GITHUB_SVG_RESOLVED[cKey] || cKey,
+                svg: GITHUB_SVG_CACHE[cKey],
+                updatedAt: Date.now()
+              });
+            }
+          });
+        }
+
+        try {
+          localStorage.setItem(LC_NUM_STYLES_KEY, JSON.stringify(savedNumberedStyles));
+          localStorage.setItem(LC_NUM_ACTIVE_KEY, savedNumberedActiveId);
+          localStorage.setItem("lc_v4_studio_v5", JSON.stringify(state.vis));
+          localStorage.setItem("lc_github_live_priority_v2", "1");
+        } catch (e) {}
+
+        applyVisualStudio();
+        isApplyingNumberedStyle = false;
+        syncV4DrawerControls();
+        renderNumberedStylesUi();
+
+        ["lnsSaveMainBtn", "lnsBgTabSaveBtn"].forEach(function (btnId) {
+          var b = document.getElementById(btnId);
+          if (!b) return;
+          b.classList.add("is-flash-ok");
+          setTimeout(function () { b.classList.remove("is-flash-ok"); }, 1150);
+        });
+
+        showToast("✓ Zapisano na stałe: " + meta.label + (meta.suffix ? (" (tło + *" + meta.suffix + ".svg)") : " (tło + *.svg)"));
+      }
+
+      function revertNumberedStyleChanges() {
+        playClick(175);
+        var meta = getNumberedSlotMeta(savedNumberedActiveId);
+        var saved = savedNumberedStyles[meta.id];
+        previewNumberedSlotId = meta.id;
+        isApplyingNumberedStyle = true;
+        applySavedSlotSnapshotToVis(saved ? saved.vis : defaultVisualConfig(), meta.suffix);
+        swapStandaloneSvgElementsForSuffix(meta.suffix);
+        numberedStyleDirty = false;
+        applyVisualStudio();
+        isApplyingNumberedStyle = false;
+        preloadGithubSvgs(false);
+        syncV4DrawerControls();
+        renderSelectScreen();
+        renderNumberedStylesUi();
+        showToast("↺ Przywrócono zapisany: " + meta.label);
+      }
+
+      function renderNumberedStylesUi() {
+        var card = document.getElementById("lcNumberedStylesCard");
+        if (!card) return;
+
+        var meta = getNumberedSlotMeta(previewNumberedSlotId);
+        card.classList.toggle("is-dirty", Boolean(numberedStyleDirty));
+
+        var bgTabBar = document.getElementById("lnsBgTabBar");
+        if (bgTabBar) bgTabBar.classList.toggle("is-dirty", Boolean(numberedStyleDirty));
+
+        // 6 przycisków slotów (Domyślny + Styl 1..5)
+        var grid = document.getElementById("lnsSlotsGrid");
+        if (grid) {
+          grid.innerHTML = NUMBERED_STYLE_SLOTS.map(function (s) {
+            var sv = savedNumberedStyles[s.id];
+            var isPrev = (s.id === previewNumberedSlotId);
+            var isSavAct = (s.id === savedNumberedActiveId);
+            var bgTop = isPrev ? (state.vis.bgTopColor || "#090b10") : ((sv && sv.vis && sv.vis.bgTopColor) || "#090b10");
+            var bgBot = isPrev ? (state.vis.bgBotColor || "#070b13") : ((sv && sv.vis && sv.vis.bgBotColor) || "#070b13");
+            var cls = "lns-slot-btn" +
+              (isPrev ? " is-active" : "") +
+              (isSavAct ? " is-saved-active" : "") +
+              ((sv || isPrev) ? " has-saved-data" : "");
+            var check = (isSavAct && (!isPrev || !numberedStyleDirty)) ? " ✓" : "";
+            return '<button type="button" class="' + cls + '" data-lns-slot="' + s.id + '">' +
+              '<span class="lns-swatch" style="background:linear-gradient(180deg,' + bgTop + ' 0%,' + bgBot + ' 100%);"></span>' +
+              '<span>' + esc(s.label + check) + '</span>' +
+            '</button>';
+          }).join("");
+
+          grid.querySelectorAll("[data-lns-slot]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              playClick(195);
+              selectNumberedStyleSlot(btn.getAttribute("data-lns-slot"), true);
+            });
+          });
+        }
+
+        // Rozwijana lista stylów bezpośrednio w zakładce 4. Tło
+        var bgSel = document.getElementById("lnsBgTabSelect");
+        if (bgSel) {
+          bgSel.innerHTML = NUMBERED_STYLE_SLOTS.map(function (s) {
+            var sv = savedNumberedStyles[s.id];
+            var sufTxt = s.suffix ? (" (*" + s.suffix + ".svg)") : " (*.svg)";
+            var savTxt = (s.id === savedNumberedActiveId && !numberedStyleDirty) ? " • Aktywny ✓" : (sv ? " • zapisany" : "");
+            return '<option value="' + s.id + '">' + esc(s.label + sufTxt + savTxt) + '</option>';
+          }).join("");
+          bgSel.value = previewNumberedSlotId;
+        }
+
+        // Szybki podgląd koloru tła w karcie
+        var curHex = state.vis.bgMidColor || "#080b12";
+        var pickEl = document.getElementById("lnsQuickBgPicker");
+        var hexEl  = document.getElementById("lnsQuickBgHex");
+        if (pickEl && document.activeElement !== pickEl) pickEl.value = curHex;
+        if (hexEl) hexEl.textContent = String(curHex).toUpperCase();
+
+        // Status 4 ikonek SVG z GitHuba
+        var sumEl   = document.getElementById("lnsIconsSummary");
+        var pillsEl = document.getElementById("lnsIconsPills");
+        if (sumEl && pillsEl) {
+          if (!meta.suffix) {
+            sumEl.textContent = "Ikonki GitHub: zestaw domyślny (*.svg)";
+            pillsEl.innerHTML = NUMBERED_ICON_BASES.map(function (it) {
+              var fn = it.stem + ".svg";
+              var st = GITHUB_SVG_STATUS[fn];
+              var tag = (st === "ok") ? "✓ GitHub: " : "✓ ";
+              return '<span class="lns-ico-pill is-gh-ok">' + esc(tag + fn) + '</span>';
+            }).join("");
+          } else {
+            var okCnt = 0;
+            var loadCnt = 0;
+            var pillsHtml = NUMBERED_ICON_BASES.map(function (it) {
+              var fn = it.stem + meta.suffix + ".svg";
+              var st = GITHUB_SVG_STATUS[fn] || "idle";
+              if (st === "ok" || st === "offline_gh") {
+                okCnt++;
+                var resName = GITHUB_SVG_RESOLVED[fn] || fn;
+                return '<span class="lns-ico-pill is-gh-ok">✓ ' + esc(resName) + '</span>';
+              }
+              if (st === "loading") {
+                loadCnt++;
+                return '<span class="lns-ico-pill">⏳ ' + esc(fn) + '...</span>';
+              }
+              return '<span class="lns-ico-pill is-fallback" title="Brak ' + esc(fn) + ' na GitHubie — używam bazowego ' + esc(it.stem) + '.svg">↺ ' + esc(fn) + ' → baza</span>';
+            }).join("");
+            sumEl.textContent = loadCnt > 0
+              ? ("⏳ Pobieranie *" + meta.suffix + ".svg z GitHuba...")
+              : ("GitHub (*" + meta.suffix + ".svg): pobrano " + okCnt + "/4 dla „" + meta.label + "”");
+            pillsEl.innerHTML = pillsHtml;
+          }
+        }
+
+        var saveMainBtn = document.getElementById("lnsSaveMainBtn");
+        var saveBgBtn   = document.getElementById("lnsBgTabSaveBtn");
+        var saveTxt = (!numberedStyleDirty && previewNumberedSlotId === savedNumberedActiveId && savedNumberedStyles[previewNumberedSlotId])
+          ? ("💾 Zapisz " + meta.label + " ✓")
+          : ("💾 Zapisz " + meta.label);
+        if (saveMainBtn) saveMainBtn.textContent = saveTxt;
+        if (saveBgBtn)   saveBgBtn.textContent   = "💾 Zapisz " + meta.label;
+      }
+
+      document.getElementById("lnsSaveMainBtn").addEventListener("click", saveCurrentNumberedStyle);
+      document.getElementById("lnsBgTabSaveBtn").addEventListener("click", saveCurrentNumberedStyle);
+      document.getElementById("lnsRevertBtn").addEventListener("click", revertNumberedStyleChanges);
+
+      document.getElementById("lnsRefreshGhBtn").addEventListener("click", function () {
+        playClick(200);
+        var meta = getNumberedSlotMeta(previewNumberedSlotId);
+        preloadGithubSvgs(true);
+        renderNumberedStylesUi();
+        showToast("↻ Pobieram świeże ikonki " + (meta.suffix ? ("*" + meta.suffix + ".svg") : "*.svg") + " z GitHuba...");
+      });
+
+      document.getElementById("lnsQuickBgPicker").addEventListener("input", function (ev) {
+        applyQuickBaseColorToBg(ev.target.value);
+      });
+
+      document.getElementById("lnsGoToBgTabBtn").addEventListener("click", function () {
+        playClick(190);
+        var bgTabBtn = document.querySelector('#drawerTabs button[data-dtab="bg"]');
+        if (bgTabBtn) bgTabBtn.click();
+      });
+
+      document.getElementById("lnsBgTabSelect").addEventListener("change", function (ev) {
+        playClick(195);
+        selectNumberedStyleSlot(ev.target.value, true);
+      });
+
+      initNumberedStylesOnBoot();
+
       loadAllSvgFolderItemsFromIdb();
 
       initInitialSnapshot();
@@ -17156,6 +17957,7 @@
 
       renderSelectScreen();
       applyVisualStudio();
+      renderNumberedStylesUi();
       preloadGithubSvgs(true);
       document.addEventListener("visibilitychange", function () {
         if (document.visibilityState === "visible" && state.vis && state.vis.tileSource === "github") {
@@ -17168,7 +17970,1553 @@
         if (state.screen === "select") refreshAllUpperModel30Frames();
         refreshAppBgPerimeterSvgs();
       });
+
+      window.__lcStudioApi = {
+        getState: function () { return state; },
+        getVis: function () { return state.vis; },
+        applyBgPresetToVis: applyBgPresetToVis,
+        applyVisualStudio: applyVisualStudio,
+        syncV4DrawerControls: syncV4DrawerControls,
+        renderSelectScreen: renderSelectScreen,
+        renderNumberedStylesUi: renderNumberedStylesUi,
+        renderAppThemesManager: renderAppThemesManager,
+        showToast: showToast,
+        playClick: playClick
+      };
     })();
   </script>
+
+  <!-- ===== BIBLIOTEKA 18 GOTOWYCH STYLI TŁA, NAGŁÓWKA LUCKY CASH, KARTY KINO I PRZYCISKÓW ===== -->
+  <style id="lcReadyStyleLibraryCss">
+    :root {
+      --brand-title-grad: linear-gradient(180deg, #FFFFFF 0%, #F5DFA6 48%, #C89E52 100%);
+      --brand-title-fallback: #F4DFA8;
+      --brand-rule-grad: linear-gradient(90deg, #F3D58D 0%, var(--theme-accent) 68%, var(--theme-accent-fade) 100%);
+      --hdr-bottom-bd: rgba(125, 172, 232, 0.14);
+      --hdr-bottom-bd-scrolled: rgba(125, 172, 232, 0.28);
+      --hdr-bkp-col: #7DD3FC;
+      --hdr-bkp-bd: rgba(56, 189, 248, 0.38);
+      --hdr-fld-col: #6EE7B7;
+      --hdr-fld-bd: rgba(52, 211, 153, 0.42);
+      --hdr-fld-bg: linear-gradient(180deg, rgba(16, 56, 46, 0.90) 0%, rgba(11, 22, 30, 0.95) 100%);
+      --hdr-snd-bd: rgba(52, 211, 153, 0.34);
+      --hdr-snd-bg: linear-gradient(180deg, rgba(22, 42, 54, 0.90) 0%, rgba(13, 21, 33, 0.94) 100%);
+
+      --hero-arrow-bg: linear-gradient(180deg, rgba(28, 42, 66, 0.88) 0%, rgba(14, 21, 35, 0.94) 100%);
+      --hero-arrow-bd: rgba(125, 172, 232, 0.34);
+      --hero-arrow-col: #BAE6FD;
+      --hero-arrow-open-bg: linear-gradient(180deg, rgba(14, 116, 144, 0.50) 0%, rgba(15, 23, 42, 0.96) 100%);
+      --hero-share-bg: rgba(148, 163, 184, 0.12);
+      --hero-share-bd: rgba(148, 163, 184, 0.22);
+      --hero-share-col: rgba(203, 213, 225, 0.82);
+
+      --ph-seg-done-bg: linear-gradient(90deg, #10B981, #34D399);
+      --ph-seg-done-glow: rgba(52, 211, 153, 0.65);
+      --ph-seg-read-bg: linear-gradient(90deg, #D97706, #FBBF24);
+      --ph-seg-init-bg: rgba(100, 116, 139, 0.45);
+
+      --mbtn1-bg: linear-gradient(180deg, rgba(24, 36, 58, 0.88) 0%, rgba(14, 21, 35, 0.94) 100%);
+      --mbtn1-bd: rgba(96, 165, 250, 0.30);
+      --mbtn1-txt: #F1F5F9;
+      --mbtn1-ico: #60A5FA;
+      --mbtn1-glow: rgba(96, 165, 250, 0.42);
+
+      --mbtn2-bg: linear-gradient(180deg, rgba(18, 46, 44, 0.86) 0%, rgba(12, 26, 29, 0.94) 100%);
+      --mbtn2-bd: rgba(52, 211, 153, 0.34);
+      --mbtn2-txt: #F1F5F9;
+      --mbtn2-ico: #34D399;
+      --mbtn2-glow: rgba(52, 211, 153, 0.45);
+
+      --mbtn3-bg: linear-gradient(180deg, rgba(54, 39, 18, 0.88) 0%, rgba(27, 20, 11, 0.95) 100%);
+      --mbtn3-bd: rgba(251, 191, 36, 0.38);
+      --mbtn3-txt: #FEF3C7;
+      --mbtn3-ico: #FBBF24;
+      --mbtn3-glow: rgba(251, 191, 36, 0.45);
+
+      --st1-bg: linear-gradient(180deg, rgba(71, 85, 105, 0.22) 0%, rgba(15, 23, 38, 0.90) 100%);
+      --st1-bd: rgba(148, 163, 184, 0.28);
+      --st1-on-bg: rgba(100, 116, 139, 0.36);
+      --st1-on-bd: #CBD5E1;
+      --st1-on-glow: rgba(148, 163, 184, 0.28);
+      --st1-cnt-bg: rgba(255, 255, 255, 0.10);
+      --st1-cnt-txt: #F8FAFC;
+
+      --st2-bg: linear-gradient(180deg, rgba(245, 158, 11, 0.18) 0%, rgba(28, 21, 14, 0.90) 100%);
+      --st2-bd: rgba(251, 191, 36, 0.40);
+      --st2-on-bg: rgba(245, 158, 11, 0.30);
+      --st2-on-bd: #FBBF24;
+      --st2-on-glow: rgba(245, 158, 11, 0.32);
+      --st2-cnt-bg: rgba(251, 191, 36, 0.20);
+      --st2-cnt-txt: #FDE68A;
+
+      --st3-bg: linear-gradient(180deg, rgba(16, 185, 129, 0.18) 0%, rgba(12, 28, 24, 0.90) 100%);
+      --st3-bd: rgba(52, 211, 153, 0.42);
+      --st3-on-bg: rgba(16, 185, 129, 0.30);
+      --st3-on-bd: #34D399;
+      --st3-on-glow: rgba(16, 185, 129, 0.34);
+      --st3-cnt-bg: rgba(52, 211, 153, 0.22);
+      --st3-cnt-txt: #A7F3D0;
+    }
+
+    /* Dynamiczny napis LUCKY CASH i linia pod nim */
+    .brand-title {
+      color: var(--brand-title-fallback) !important;
+      background: var(--brand-title-grad) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+    }
+    .brand-gold-rule {
+      background: var(--brand-rule-grad) !important;
+    }
+    .select-header {
+      border-bottom: 1px solid var(--hdr-bottom-bd);
+    }
+    .select-header.is-scrolled {
+      border-bottom-color: var(--hdr-bottom-bd-scrolled) !important;
+    }
+    #headerBackupBtn {
+      color: var(--hdr-bkp-col) !important;
+      border-color: var(--hdr-bkp-bd) !important;
+    }
+    #headerSvgFolderBtn {
+      color: var(--hdr-fld-col) !important;
+      border-color: var(--hdr-fld-bd) !important;
+      background: var(--hdr-fld-bg) !important;
+    }
+    .sound-pill:not(.is-off) {
+      border-color: var(--hdr-snd-bd) !important;
+      background: var(--hdr-snd-bg) !important;
+    }
+
+    /* Karta punktu Kino Kołobrzeg — detale dopasowane do przejścia tonalnego */
+    .ph-arrows-pill {
+      background: var(--hero-arrow-bg) !important;
+      border-color: var(--hero-arrow-bd) !important;
+      color: var(--hero-arrow-col) !important;
+    }
+    .point-hero-btn.is-dropdown-open .ph-arrows-pill {
+      background: var(--hero-arrow-open-bg) !important;
+      border-color: var(--theme-accent) !important;
+      color: #FFFFFF !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 12px var(--theme-accent-line) !important;
+    }
+    .ph-meta-share:not(.is-partner) {
+      background: var(--hero-share-bg) !important;
+      border-color: var(--hero-share-bd) !important;
+      color: var(--hero-share-col) !important;
+    }
+    .ph-seg-done {
+      background: var(--ph-seg-done-bg) !important;
+      box-shadow: 0 0 8px var(--ph-seg-done-glow) !important;
+    }
+    .ph-seg-read {
+      background: var(--ph-seg-read-bg) !important;
+    }
+    .ph-seg-init {
+      background: var(--ph-seg-init-bg) !important;
+    }
+
+    /* Przyciski akcji: Edytuj | + Automat | Rozlicz */
+    .top-action-row .metal-btn:not(.metal-btn--add):not(.metal-btn--settle) {
+      background: var(--mbtn1-bg) !important;
+      border-color: var(--mbtn1-bd) !important;
+      color: var(--mbtn1-txt) !important;
+    }
+    .top-action-row .metal-btn:not(.metal-btn--add):not(.metal-btn--settle) svg.btn-ico {
+      stroke: var(--mbtn1-ico) !important;
+      filter: drop-shadow(0 0 5px var(--mbtn1-glow)) !important;
+    }
+    .top-action-row .metal-btn.metal-btn--add {
+      background: var(--mbtn2-bg) !important;
+      border-color: var(--mbtn2-bd) !important;
+      color: var(--mbtn2-txt) !important;
+    }
+    .top-action-row .metal-btn.metal-btn--add svg.btn-ico {
+      stroke: var(--mbtn2-ico) !important;
+      filter: drop-shadow(0 0 5px var(--mbtn2-glow)) !important;
+    }
+    .top-action-row .metal-btn.metal-btn--settle {
+      background: var(--mbtn3-bg) !important;
+      border-color: var(--mbtn3-bd) !important;
+      color: var(--mbtn3-txt) !important;
+    }
+    .top-action-row .metal-btn.metal-btn--settle svg.btn-ico {
+      stroke: var(--mbtn3-ico) !important;
+      filter: drop-shadow(0 0 5px var(--mbtn3-glow)) !important;
+    }
+
+    /* Przyciski statusów: Wpisz start | Odczytaj | Gotowe */
+    .st-chip[data-filter="to_init"] {
+      background: var(--st1-bg) !important;
+      border-color: var(--st1-bd) !important;
+    }
+    .st-chip[data-filter="to_read"] {
+      background: var(--st2-bg) !important;
+      border-color: var(--st2-bd) !important;
+    }
+    .st-chip[data-filter="read_done"] {
+      background: var(--st3-bg) !important;
+      border-color: var(--st3-bd) !important;
+    }
+    .st-chip.is-filter-on[data-filter="to_init"] {
+      background: var(--st1-on-bg) !important;
+      border-color: var(--st1-on-bd) !important;
+      box-shadow: 0 0 12px var(--st1-on-glow) !important;
+    }
+    .st-chip.is-filter-on[data-filter="to_read"] {
+      background: var(--st2-on-bg) !important;
+      border-color: var(--st2-on-bd) !important;
+      box-shadow: 0 0 12px var(--st2-on-glow) !important;
+    }
+    .st-chip.is-filter-on[data-filter="read_done"] {
+      background: var(--st3-on-bg) !important;
+      border-color: var(--st3-on-bd) !important;
+      box-shadow: 0 0 12px var(--st3-on-glow) !important;
+    }
+    .st-chip[data-filter="to_init"] .st-cnt {
+      background: var(--st1-cnt-bg) !important;
+      color: var(--st1-cnt-txt) !important;
+    }
+    .st-chip[data-filter="to_read"] .st-cnt {
+      background: var(--st2-cnt-bg) !important;
+      color: var(--st2-cnt-txt) !important;
+    }
+    .st-chip[data-filter="read_done"] .st-cnt {
+      background: var(--st3-cnt-bg) !important;
+      color: var(--st3-cnt-txt) !important;
+    }
+
+    /* Pełny podgląd góry ekranu (LUCKY CASH + Kino Kołobrzeg + Przyciski + Statusy + Kafelki) w 4. Tło i przy przeglądaniu styli */
+    .screen--select.is-prefs-open.is-tab-bg.has-live-preview .select-scroll,
+    .screen--select.is-prefs-open.lc-upper-preview.has-live-preview .select-scroll {
+      position: relative;
+      display: block !important;
+      height: 248px !important;
+      max-height: 36dvh !important;
+      padding: 9px 15px 18px !important;
+      background: var(--app-bg-main) !important;
+      border-bottom: 1.5px solid var(--theme-accent-line, rgba(56, 189, 248, 0.38)) !important;
+      box-shadow: inset 0 -10px 22px rgba(0, 0, 0, 0.42);
+      overflow-y: auto;
+    }
+    .screen--select.is-prefs-open.lc-upper-preview.has-live-preview .select-scroll::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image: var(--app-bg-tex-img);
+      background-repeat: repeat;
+      background-size: var(--app-bg-tex-size);
+      opacity: var(--app-bg-tex-op);
+    }
+    .screen--select.is-prefs-open.lc-upper-preview.has-live-preview .select-scroll .machine-grid {
+      position: relative;
+      z-index: 3;
+      padding-top: 2px;
+      margin-bottom: 14px;
+    }
+    .screen--select.is-prefs-open.is-tab-bg.has-live-preview .select-top-controls,
+    .screen--select.is-prefs-open.lc-upper-preview.has-live-preview .select-top-controls {
+      display: flex !important;
+      position: relative;
+      z-index: 4;
+      margin-bottom: 10px;
+    }
+
+    /* Karty UI Biblioteki 18 Styli i Edytora Góry */
+    .rsl-lib-card {
+      border-radius: 15px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      background: linear-gradient(180deg, rgba(20, 29, 46, 0.96) 0%, rgba(11, 16, 26, 0.98) 100%);
+      border: 1.2px solid rgba(96, 165, 250, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 20px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .rsl-lib-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .rsl-lib-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #E2E8F0;
+    }
+    .rsl-lib-count {
+      font-size: 10.2px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      color: #BAE6FD;
+      white-space: nowrap;
+    }
+    .rsl-picker-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .rsl-step-btn {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      border-radius: 11px;
+      border: 1px solid rgba(148, 163, 184, 0.30);
+      background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%);
+      color: #F8FAFC;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .rsl-step-btn:active { transform: scale(0.94); filter: brightness(1.15); }
+    .rsl-select-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .rsl-select {
+      width: 100%;
+      height: 38px;
+      border-radius: 11px;
+      padding: 0 28px 0 11px;
+      border: 1.2px solid rgba(125, 172, 232, 0.38);
+      background: #0B111D;
+      color: #F8FAFC;
+      font-family: inherit;
+      font-size: 12.6px;
+      font-weight: 700;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .rsl-select-wrap::after {
+      content: "▾";
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #93C5FD;
+      font-size: 12px;
+      pointer-events: none;
+    }
+    .rsl-sub-preview {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: #94A3B8;
+    }
+    .rsl-swatches-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex: 0 0 auto;
+    }
+    .rsl-sw-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .rsl-open-tune-btn {
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      background: rgba(15, 23, 42, 0.78);
+      color: #E2E8F0;
+      font-family: inherit;
+      font-size: 11.2px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .rsl-open-tune-btn.is-open {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(14, 116, 144, 0.22);
+      color: #BAE6FD;
+    }
+    .rsl-tune-card {
+      border-radius: 14px;
+      padding: 11px 11px 12px;
+      background: linear-gradient(180deg, rgba(16, 23, 37, 0.96) 0%, rgba(9, 13, 22, 0.98) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .rsl-tune-card.is-hidden {
+      display: none !important;
+    }
+    .rsl-sec-lbl {
+      font-size: 10.6px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #CBD5E1;
+    }
+    .rsl-metal-chips {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .rsl-mchip {
+      height: 30px;
+      padding: 0 5px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: #0D1320;
+      color: #E2E8F0;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .rsl-mchip.is-on {
+      border-color: #38BDF8;
+      background: rgba(56, 189, 248, 0.16);
+      color: #FFFFFF;
+    }
+    .rsl-mchip-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex: 0 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .rsl-pick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .rsl-pick-box {
+      border-radius: 10px;
+      padding: 6px 7px;
+      background: #0A0F1A;
+      border: 1px solid rgba(148, 163, 184, 0.20);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .rsl-pick-box span {
+      font-size: 9.6px;
+      font-weight: 700;
+      color: #94A3B8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rsl-pick-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .rsl-pick-row input[type="color"] {
+      width: 24px;
+      height: 22px;
+      padding: 0;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .rsl-pick-hex {
+      font-size: 10px;
+      font-weight: 700;
+      color: #E2E8F0;
+      font-variant-numeric: tabular-nums;
+    }
+    .rsl-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 2px;
+    }
+    .rsl-toggle-row span {
+      font-size: 11px;
+      font-weight: 600;
+      color: #CBD5E1;
+    }
+    .rsl-pill-toggle {
+      height: 27px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      background: rgba(16, 185, 129, 0.18);
+      color: #A7F3D0;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .rsl-pill-toggle.is-classic {
+      border-color: rgba(148, 163, 184, 0.32);
+      background: rgba(51, 65, 85, 0.35);
+      color: #CBD5E1;
+    }
+  </style>
+
+  <script id="lcReadyStyleLibraryJs">
+  (function () {
+    "use strict";
+
+    // 8 szybkich szlifów metalicznych dla górnego napisu LUCKY CASH
+    var BRAND_METAL_PRESETS = [
+      { id: "plat",    name: "Platyna",   top: "#FFFFFF", mid: "#E2E8F0", bot: "#94A3B8", rule: "#CBD5E1" },
+      { id: "chrome",  name: "Srebro",    top: "#FFFFFF", mid: "#CBD5E1", bot: "#64748B", rule: "#E2E8F0" },
+      { id: "ice",     name: "Błękit",    top: "#FFFFFF", mid: "#BAE6FD", bot: "#0284C7", rule: "#7DD3FC" },
+      { id: "pink",    name: "Róż",       top: "#FFFFFF", mid: "#FBCFE8", bot: "#DB2777", rule: "#F472B6" },
+      { id: "orange",  name: "Pomarańcz", top: "#FFFFFF", mid: "#FED7AA", bot: "#EA580C", rule: "#FB923C" },
+      { id: "yellow",  name: "Żółty",     top: "#FFFFFF", mid: "#FEF08A", bot: "#CA8A04", rule: "#FACC15" },
+      { id: "crimson", name: "Karmazyn",  top: "#FFFFFF", mid: "#FECDD3", bot: "#E11D48", rule: "#FB7185" },
+      { id: "gold",    name: "Złoto",     top: "#FFFFFF", mid: "#F5DFA6", bot: "#C89E52", rule: "#F3D58D" }
+    ];
+
+    // BIBLIOTEKA 18 GOTOWYCH STYLI (TŁO + POŚWIATY + LUCKY CASH + PRZEJŚCIE KINO + PRZYCISKI I STATUSY)
+    var READY_STYLES = [
+      {
+        id: "st_steel_orange", group: "Stalowe i Szare",
+        name: "01. Stalowy CNC & Pomarańcz", sub: "Chłodna stal przechodząca w miedziano-pomarańczowy żar",
+        top: "#222c38", mid: "#171e27", bot: "#0b0f15", bri: 100,
+        glowOn: true, gL: "#64748b", gR: "#f97316", gB: "#ea580c", gTop: 38, gReach: 38, gBot: 14,
+        tex: "brushed", texOp: 46, texSc: 100, vig: 80, stageLift: 44, tileShad: 92, hdrA: 80,
+        brandTop: "#FFFFFF", brandMid: "#E2E8F0", brandBot: "#FB923C", ruleStart: "#FDBA74",
+        heroTop: "#243040", heroBot: "#2c1c13", heroRim: "#94A3B8", heroBloomR: "#F97316",
+        act1: "#94A3B8", act2: "#FB923C", act3: "#FDBA74",
+        stInit: "#94A3B8", stRead: "#FB923C", stDone: "#34D399", dock: "titanium_mono"
+      },
+      {
+        id: "st_navy_pink", group: "Granatowe i Niebieskie",
+        name: "02. Granatowy & Różowy Neon", sub: "Głęboki nocny granat z różowo-srebrnym przejściem",
+        top: "#13203d", mid: "#0d162c", bot: "#060b17", bri: 100,
+        glowOn: true, gL: "#2563eb", gR: "#ec4899", gB: "#db2777", gTop: 40, gReach: 38, gBot: 16,
+        tex: "ios_rib_45", texOp: 44, texSc: 100, vig: 82, stageLift: 42, tileShad: 90, hdrA: 80,
+        brandTop: "#FFFFFF", brandMid: "#FBCFE8", brandBot: "#EC4899", ruleStart: "#F472B6",
+        heroTop: "#162952", heroBot: "#341638", heroRim: "#60A5FA", heroBloomR: "#EC4899",
+        act1: "#60A5FA", act2: "#F472B6", act3: "#F9A8D4",
+        stInit: "#93C5FD", stRead: "#F472B6", stDone: "#2DD4BF", dock: "bottle_pink"
+      },
+      {
+        id: "st_grey_yellow", group: "Stalowe i Szare",
+        name: "03. Szary Tytan & Złocisty Żółty", sub: "Matowy szary grafit z ostrym żółtym kontrastem",
+        top: "#2a2e37", mid: "#1e2128", bot: "#101216", bri: 100,
+        glowOn: true, gL: "#9ca3af", gR: "#facc15", gB: "#eab308", gTop: 34, gReach: 36, gBot: 12,
+        tex: "knurl_diamond", texOp: 42, texSc: 100, vig: 84, stageLift: 46, tileShad: 96, hdrA: 82,
+        brandTop: "#FFFFFF", brandMid: "#FEF08A", brandBot: "#EAB308", ruleStart: "#FDE047",
+        heroTop: "#303540", heroBot: "#2c2614", heroRim: "#CBD5E1", heroBloomR: "#FACC15",
+        act1: "#CBD5E1", act2: "#34D399", act3: "#FACC15",
+        stInit: "#9CA3AF", stRead: "#FACC15", stDone: "#34D399", dock: "bottle_yellow"
+      },
+      {
+        id: "st_bottle_steel", group: "Butelkowe i Karmazynowe",
+        name: "04. Butelkowa Zieleń & Chłodna Stal", sub: "Szmaragdowa butelka ze srebrno-miętowym szlifem bez złota",
+        top: "#13382e", mid: "#0e2721", bot: "#071315", bri: 100,
+        glowOn: true, gL: "#10b981", gR: "#64748b", gB: "#059669", gTop: 36, gReach: 36, gBot: 14,
+        tex: "ios_rib_45", texOp: 48, texSc: 100, vig: 82, stageLift: 46, tileShad: 92, hdrA: 80,
+        brandTop: "#FFFFFF", brandMid: "#D1FAE5", brandBot: "#34D399", ruleStart: "#6EE7B7",
+        heroTop: "#164236", heroBot: "#152630", heroRim: "#34D399", heroBloomR: "#94A3B8",
+        act1: "#94A3B8", act2: "#34D399", act3: "#A7F3D0",
+        stInit: "#94A3B8", stRead: "#FBBF24", stDone: "#34D399", dock: "classic"
+      },
+      {
+        id: "st_violet_crimson", group: "Fioletowe",
+        name: "05. Fioletowy Ametyst & Karmazyn", sub: "Nocny fiolet przechodzący płynnie w głęboki karmazyn",
+        top: "#26163b", mid: "#1b102b", bot: "#0c0715", bri: 100,
+        glowOn: true, gL: "#9333ea", gR: "#e11d48", gB: "#be123c", gTop: 42, gReach: 38, gBot: 18,
+        tex: "satin", texOp: 40, texSc: 100, vig: 84, stageLift: 42, tileShad: 90, hdrA: 80,
+        brandTop: "#FFFFFF", brandMid: "#FECDD3", brandBot: "#E11D48", ruleStart: "#FB7185",
+        heroTop: "#2e1a4a", heroBot: "#3c1324", heroRim: "#C084FC", heroBloomR: "#F43F5E",
+        act1: "#C084FC", act2: "#FB7185", act3: "#FDA4AF",
+        stInit: "#A78BFA", stRead: "#FB7185", stDone: "#34D399", dock: "dark_violet"
+      },
+      {
+        id: "st_blue_ice_chrome", group: "Granatowe i Niebieskie",
+        name: "06. Lodowy Niebieski & Srebrny Chrom", sub: "Arktyczny błękit z czystym srebrno-lodowym napisem",
+        top: "#16304a", mid: "#102236", bot: "#08121e", bri: 100,
+        glowOn: true, gL: "#38bdf8", gR: "#3b82f6", gB: "#0284c7", gTop: 38, gReach: 36, gBot: 14,
+        tex: "wave_fluted", texOp: 44, texSc: 100, vig: 80, stageLift: 45, tileShad: 90, hdrA: 80,
+        brandTop: "#FFFFFF", brandMid: "#E0F2FE", brandBot: "#38BDF8", ruleStart: "#7DD3FC",
+        heroTop: "#1c3d5e", heroBot: "#12243b", heroRim: "#7DD3FC", heroBloomR: "#3B82F6",
+        act1: "#7DD3FC", act2: "#2DD4BF", act3: "#BAE6FD",
+        stInit: "#94A3B8", stRead: "#38BDF8", stDone: "#2DD4BF", dock: "titanium_mono"
+      },
+      {
+        id: "st_navy_orange", group: "Granatowe i Niebieskie",
+        name: "07. Granatowy & Ognisty Pomarańcz", sub: "Królewski granat łamany ciepłym bursztynowym pomarańczem",
+        top: "#12213b", mid: "#0c172a", bot: "#060c17", bri: 100,
+        glowOn: true, gL: "#2563eb", gR: "#f97316", gB: "#ea580c", gTop: 40, gReach: 38, gBot: 16,
+        tex: "chevron_3d", texOp: 42, texSc: 100, vig: 82, stageLift: 44, tileShad: 92, hdrA: 80,
+        brandTop: "#FFFFFF", brandMid: "#FED7AA", brandBot: "#EA580C", ruleStart: "#FB923C",
+        heroTop: "#172b4f", heroBot: "#361f16", heroRim: "#60A5FA", heroBloomR: "#F97316",
+        act1: "#60A5FA", act2: "#FB923C", act3: "#FDBA74",
+        stInit: "#93C5FD", stRead: "#FB923C", stDone: "#34D399", dock: "classic"
+      },
+      {
+        id: "st_crimson_steel", group: "Butelkowe i Karmazynowe",
+        name: "08. Głęboki Karmazyn & Szara Stal", sub: "Szlachetny karmazyn z chłodną stalową platyną",
+        top: "#361420", mid: "#231118", bot: "#0f0a0e", bri: 100,
+        glowOn: true, gL: "#e11d48", gR: "#94a3b8", gB: "#9f1239", gTop: 38, gReach: 36, gBot: 14,
+        tex: "ios_rib_fine", texOp: 46, texSc: 100, vig: 84, stageLift: 44, tileShad: 94, hdrA: 80,
+        brandTop: "#FFFFFF", brandMid: "#E2E8F0", brandBot: "#94A3B8", ruleStart: "#CBD5E1",
+        heroTop: "#451827", heroBot: "#20252e", heroRim: "#FB7185", heroBloomR: "#94A3B8",
+        act1: "#CBD5E1", act2: "#FB7185", act3: "#E2E8F0",
+        stInit: "#94A3B8", stRead: "#FB7185", stDone: "#34D399", dock: "crimson_red"
+      },
+      {
+        id: "st_violet_yellow", group: "Fioletowe",
+        name: "09. Królewski Fiolet & Cyber Żółty", sub: "Ciemny fiolet z kontrastowym żółto-złotym podświetleniem",
+        top: "#22173a", mid: "#171028", bot: "#0b0814", bri: 100,
+        glowOn: true, gL: "#8b5cf6", gR: "#facc15", gB: "#ca8a04", gTop: 38, gReach: 38, gBot: 14,
+        tex: "hex_honeycomb", texOp: 40, texSc: 100, vig: 84, stageLift: 42, tileShad: 90, hdrA: 80,
+        brandTop: "#FFFFFF", brandMid: "#FEF08A", brandBot: "#CA8A04", ruleStart: "#FACC15",
+        heroTop: "#2c1d4c", heroBot: "#2f2715", heroRim: "#A78BFA", heroBloomR: "#FACC15",
+        act1: "#A78BFA", act2: "#34D399", act3: "#FACC15",
+        stInit: "#A78BFA", stRead: "#FACC15", stDone: "#34D399", dock: "dark_violet"
+      },
+      {
+        id: "st_steel_crimson", group: "Stalowe i Szare",
+        name: "10. Surowa Stal & Karmazynowa Łuna", sub: "Rusznikarska stal przechodząca w karmazynowy rubin",
+        top: "#252c36", mid: "#1a1f27", bot: "#0d1015", bri: 100,
+        glowOn: true, gL: "#64748b", gR: "#e11d48", gB: "#be123c", gTop: 36, gReach: 38, gBot: 16,
+        tex: "stud_dimple", texOp: 42, texSc: 100, vig: 82, stageLift: 46, tileShad: 94, hdrA: 80,
+        brandTop: "#FFFFFF", brandMid: "#FFE4E6", brandBot: "#E11D48", ruleStart: "#FB7185",
+        heroTop: "#2c3542", heroBot: "#381823", heroRim: "#CBD5E1", heroBloomR: "#F43F5E",
+        act1: "#CBD5E1", act2: "#F43F5E", act3: "#FECDD3",
+        stInit: "#94A3B8", stRead: "#F43F5E", stDone: "#34D399", dock: "crimson_red"
+      },
+      {
+        id: "st_bottle_gold", group: "Butelkowe i Karmazynowe",
+        name: "11. Butelkowa Zieleń & Szampańskie Złoto", sub: "Klasyczna głęboka butelka ze szlachetnym złotym wykończeniem",
+        top: "#113328", mid: "#0c231c", bot: "#05110e", bri: 100,
+        glowOn: true, gL: "#10b981", gR: "#eab308", gB: "#059669", gTop: 36, gReach: 36, gBot: 14,
+        tex: "leather_grain", texOp: 44, texSc: 100, vig: 84, stageLift: 46, tileShad: 94, hdrA: 80,
+        brandTop: "#FFFFFF", brandMid: "#F5DFA6", brandBot: "#C89E52", ruleStart: "#F3D58D",
+        heroTop: "#153f31", heroBot: "#2a2414", heroRim: "#34D399", heroBloomR: "#EAB308",
+        act1: "#6EE7B7", act2: "#34D399", act3: "#FBBF24",
+        stInit: "#94A3B8", stRead: "#FBBF24", stDone: "#34D399", dock: "gold_noir"
+      },
+      {
+        id: "st_grey_pink", group: "Stalowe i Szare",
+        name: "12. Szary Grafit & Różowa Mgła", sub: "Neutralny szary grafit z subtelną różową poświatą",
+        top: "#292b32", mid: "#1d1f25", bot: "#0f1014", bri: 100,
+        glowOn: true, gL: "#94a3b8", gR: "#f472b6", gB: "#db2777", gTop: 36, gReach: 36, gBot: 14,
+        tex: "ios_rib_45", texOp: 44, texSc: 100, vig: 82, stageLift: 45, tileShad: 94, hdrA: 80,
+        brandTop: "#FFFFFF", brandMid: "#FCE7F3", brandBot: "#DB2777", ruleStart: "#F472B6",
+        heroTop: "#32353e", heroBot: "#361e2e", heroRim: "#CBD5E1", heroBloomR: "#F472B6",
+        act1: "#CBD5E1", act2: "#F472B6", act3: "#FBCFE8",
+        stInit: "#9CA3AF", stRead: "#F472B6", stDone: "#34D399", dock: "bottle_magenta"
+      },
+      {
+        id: "st_blue_orange", group: "Granatowe i Niebieskie",
+        name: "13. Niebieski Kobalt & Bursztyn", sub: "Nasycony niebieski przechodzący w ciepły bursztyn",
+        top: "#173152", mid: "#10223a", bot: "#08111e", bri: 100,
+        glowOn: true, gL: "#38bdf8", gR: "#f59e0b", gB: "#0284c7", gTop: 38, gReach: 38, gBot: 14,
+        tex: "brushed", texOp: 44, texSc: 100, vig: 80, stageLift: 44, tileShad: 90, hdrA: 80,
+        brandTop: "#FFFFFF", brandMid: "#FED7AA", brandBot: "#D97706", ruleStart: "#FBBF24",
+        heroTop: "#1d3d66", heroBot: "#302315", heroRim: "#38BDF8", heroBloomR: "#F59E0B",
+        act1: "#38BDF8", act2: "#F59E0B", act3: "#FDE68A",
+        stInit: "#93C5FD", stRead: "#F59E0B", stDone: "#34D399", dock: "classic"
+      },
+      {
+        id: "st_violet_pink", group: "Fioletowe",
+        name: "14. Nocny Fiolet & Różowa Fuksja", sub: "Klimat arcade: głęboki fiolet z gorącym różowym neonem",
+        top: "#241538", mid: "#180e28", bot: "#0b0714", bri: 100,
+        glowOn: true, gL: "#a855f7", gR: "#ec4899", gB: "#c026d3", gTop: 42, gReach: 38, gBot: 18,
+        tex: "carbon", texOp: 38, texSc: 100, vig: 84, stageLift: 42, tileShad: 90, hdrA: 80,
+        brandTop: "#FFFFFF", brandMid: "#F5D0FE", brandBot: "#D946EF", ruleStart: "#F0ABFC",
+        heroTop: "#2e1a4a", heroBot: "#3d1636", heroRim: "#C084FC", heroBloomR: "#EC4899",
+        act1: "#C084FC", act2: "#EC4899", act3: "#F5D0FE",
+        stInit: "#C4B5FD", stRead: "#F472B6", stDone: "#2DD4BF", dock: "bottle_magenta"
+      },
+      {
+        id: "st_steel_bottle", group: "Stalowe i Szare",
+        name: "15. Stalowy Szary & Butelkowy Szmaragd", sub: "Jasny półton stalowy pod mocny cień lewitacji z butelkowym akcentem",
+        top: "#2b333c", mid: "#1f252c", bot: "#101418", bri: 100,
+        glowOn: true, gL: "#94a3b8", gR: "#10b981", gB: "#059669", gTop: 34, gReach: 36, gBot: 14,
+        tex: "ios_rib_45", texOp: 46, texSc: 100, vig: 82, stageLift: 48, tileShad: 96, hdrA: 82,
+        brandTop: "#FFFFFF", brandMid: "#CBD5E1", brandBot: "#64748B", ruleStart: "#E2E8F0",
+        heroTop: "#343e48", heroBot: "#15332b", heroRim: "#CBD5E1", heroBloomR: "#10B981",
+        act1: "#CBD5E1", act2: "#34D399", act3: "#E2E8F0",
+        stInit: "#94A3B8", stRead: "#FBBF24", stDone: "#34D399", dock: "titanium_mono"
+      },
+      {
+        id: "st_navy_yellow", group: "Granatowe i Niebieskie",
+        name: "16. Głęboki Granat & Słoneczny Żółty", sub: "Ciemny marynistyczny granat z czystym żółtym akcentem",
+        top: "#10213d", mid: "#0b172c", bot: "#060b17", bri: 100,
+        glowOn: true, gL: "#2563eb", gR: "#facc15", gB: "#1d4ed8", gTop: 38, gReach: 38, gBot: 14,
+        tex: "mesh", texOp: 40, texSc: 100, vig: 82, stageLift: 44, tileShad: 90, hdrA: 80,
+        brandTop: "#FFFFFF", brandMid: "#FEF9C3", brandBot: "#EAB308", ruleStart: "#FDE047",
+        heroTop: "#162d54", heroBot: "#2e2816", heroRim: "#60A5FA", heroBloomR: "#FACC15",
+        act1: "#60A5FA", act2: "#34D399", act3: "#FACC15",
+        stInit: "#93C5FD", stRead: "#FACC15", stDone: "#34D399", dock: "bottle_yellow"
+      },
+      {
+        id: "st_crimson_orange", group: "Butelkowe i Karmazynowe",
+        name: "17. Karmazynowy Żar & Pomarańcz", sub: "Głęboki karmazyn przechodzący w ciepły miedziany pomarańcz",
+        top: "#36131a", mid: "#240d12", bot: "#110608", bri: 100,
+        glowOn: true, gL: "#e11d48", gR: "#f97316", gB: "#ea580c", gTop: 40, gReach: 38, gBot: 16,
+        tex: "leather_grain", texOp: 42, texSc: 100, vig: 84, stageLift: 44, tileShad: 92, hdrA: 80,
+        brandTop: "#FFFFFF", brandMid: "#FED7AA", brandBot: "#EA580C", ruleStart: "#FB923C",
+        heroTop: "#471721", heroBot: "#3b2013", heroRim: "#FB7185", heroBloomR: "#F97316",
+        act1: "#FB7185", act2: "#FB923C", act3: "#FED7AA",
+        stInit: "#FDA4AF", stRead: "#FB923C", stDone: "#34D399", dock: "crimson_red"
+      },
+      {
+        id: "night_sapphire", group: "Granatowe i Niebieskie",
+        name: "18. Nocny Szafir (Fabryczny)", sub: "Oryginalny ciemny szafir ze złotym napisem LUCKY CASH",
+        top: "#090b10", mid: "#080b12", bot: "#070b13", bri: 100,
+        glowOn: true, gL: "#2a6ee2", gR: "#10b981", gB: "#0ea5e9", gTop: 32, gReach: 32, gBot: 0,
+        tex: "smooth", texOp: 0, texSc: 100, vig: 0, stageLift: 0, tileShad: 75, hdrA: 78,
+        brandTop: "#FFFFFF", brandMid: "#F5DFA6", brandBot: "#C89E52", ruleStart: "#F3D58D",
+        heroTop: "#1C283D", heroBot: "#0C121E", heroRim: "#89A4C7", heroBloomR: "#1E3A5F",
+        act1: "#60A5FA", act2: "#34D399", act3: "#FBBF24",
+        stInit: "#94A3B8", stRead: "#FBBF24", stDone: "#34D399", dock: "classic",
+        isFactory: true
+      }
+    ];
+
+    var GROUPS_ORDER = [
+      "Stalowe i Szare",
+      "Granatowe i Niebieskie",
+      "Fioletowe",
+      "Butelkowe i Karmazynowe"
+    ];
+
+    var tunePanelOpen = false;
+    var isAugmentingSelects = false;
+
+    function normHex(h, fb) {
+      var s = String(h || "").trim();
+      if (/^#[0-9a-fA-F]{6}$/.test(s)) return s.toLowerCase();
+      if (/^#[0-9a-fA-F]{3}$/.test(s)) {
+        return ("#" + s[1] + s[1] + s[2] + s[2] + s[3] + s[3]).toLowerCase();
+      }
+      return fb || "#090b10";
+    }
+
+    function hexToRgb(h) {
+      var c = normHex(h, "#000000").slice(1);
+      return {
+        r: parseInt(c.slice(0, 2), 16),
+        g: parseInt(c.slice(2, 4), 16),
+        b: parseInt(c.slice(4, 6), 16)
+      };
+    }
+
+    function rgbToHex(r, g, b) {
+      var cl = function (v) {
+        var s = Math.round(Math.max(0, Math.min(255, v))).toString(16);
+        return s.length < 2 ? ("0" + s) : s;
+      };
+      return "#" + cl(r) + cl(g) + cl(b);
+    }
+
+    function mixHex(h1, h2, t) {
+      var a = hexToRgb(h1), b = hexToRgb(h2);
+      var k = Math.max(0, Math.min(1, Number(t) || 0));
+      return rgbToHex(a.r + (b.r - a.r) * k, a.g + (b.g - a.g) * k, a.b + (b.b - a.b) * k);
+    }
+
+    function rgbaHex(h, alpha) {
+      var c = hexToRgb(h);
+      return "rgba(" + c.r + ", " + c.g + ", " + c.b + ", " + Math.max(0, Math.min(1, Number(alpha))).toFixed(3) + ")";
+    }
+
+    function adjustBriHex(hex, briVal) {
+      var b = Number(briVal);
+      if (isNaN(b) || b === 100) return normHex(hex, "#090b10");
+      if (b < 100) return mixHex("#020306", hex, Math.max(0, b) / 100);
+      return mixHex(hex, "#64748b", Math.min(0.46, (b - 100) / 140));
+    }
+
+    function getReadyStyleById(id) {
+      for (var i = 0; i < READY_STYLES.length; i++) {
+        if (READY_STYLES[i].id === id) return READY_STYLES[i];
+      }
+      return READY_STYLES[READY_STYLES.length - 1];
+    }
+
+    // Przemalowanie ramki 3D karty punktu „Kino Kołobrzeg” (#venueFrameSvg) z płynnym dwukolorowym przejściem
+    function recolorVenueHeroSvgFrameFromVis(v) {
+      var svg = document.getElementById("venueFrameSvg");
+      if (!svg) return;
+      if (!v || !v.heroCustomOn) {
+        var oldExtra = svg.querySelector("#ven-blm-r-rect");
+        if (oldExtra && oldExtra.parentNode) oldExtra.parentNode.removeChild(oldExtra);
+        return;
+      }
+
+      var defs = svg.querySelector("defs");
+      var pltGrad = svg.querySelector("#ven-plt");
+      if (!defs || !pltGrad) return;
+
+      try {
+        var vb = (svg.getAttribute("viewBox") || "0 0 360 98").split(/\s+/);
+        var W = parseFloat(vb[2]) || 360;
+        var H = parseFloat(vb[3]) || 98;
+
+        var hTop  = normHex(v.heroTop, "#1C283D");
+        var hBot  = normHex(v.heroBot, "#0C121E");
+        var hRim  = normHex(v.heroRim, "#7DD3FC");
+        var hBlmR = normHex(v.heroBloomR, "#38BDF8");
+        var hMid  = mixHex(hTop, hBot, 0.50);
+
+        var setStops = function (gradId, colorsArr, opacitiesArr) {
+          var g = svg.querySelector("#" + gradId);
+          if (!g) return;
+          var stops = g.querySelectorAll("stop");
+          for (var i = 0; i < stops.length && i < colorsArr.length; i++) {
+            stops[i].setAttribute("stop-color", colorsArr[i]);
+            if (opacitiesArr && opacitiesArr[i] !== undefined) {
+              stops[i].setAttribute("stop-opacity", String(opacitiesArr[i]));
+            }
+          }
+        };
+
+        setStops("ven-rim", [
+          mixHex("#F1F5F9", hRim, 0.38),
+          mixHex("#94A3B8", hRim, 0.48),
+          mixHex("#334155", hMid, 0.42),
+          mixHex("#1E293B", hBlmR, 0.36),
+          mixHex("#94A3B8", hBlmR, 0.52)
+        ]);
+
+        setStops("ven-ti", [
+          mixHex("#475569", hRim, 0.34),
+          mixHex("#283244", hTop, 0.38),
+          mixHex("#18202E", hBot, 0.46),
+          mixHex("#3B475C", hBlmR, 0.36)
+        ]);
+
+        setStops("ven-und", [
+          "#090D16",
+          mixHex("#121824", hBot, 0.45),
+          mixHex("#2E3A4E", hBlmR, 0.38)
+        ]);
+
+        setStops("ven-col", [
+          mixHex("#384459", hRim, 0.34),
+          mixHex("#1E2636", hMid, 0.46),
+          mixHex("#121723", hBot, 0.56)
+        ]);
+
+        pltGrad.setAttribute("x1", "0");
+        pltGrad.setAttribute("y1", "0");
+        pltGrad.setAttribute("x2", String(W));
+        pltGrad.setAttribute("y2", String(H));
+        setStops("ven-plt", [
+          mixHex(hTop, hRim, 0.14),
+          mixHex(hTop, hBot, 0.52),
+          mixHex(hBot, "#060910", 0.24)
+        ]);
+
+        setStops("ven-blm", [
+          hRim,
+          mixHex(hTop, hRim, 0.45),
+          hBot
+        ], [0.24, 0.11, 0]);
+
+        var rGrad = svg.querySelector("#ven-blm-r");
+        if (!rGrad) {
+          rGrad = document.createElementNS("http://www.w3.org/2000/svg", "radialGradient");
+          rGrad.setAttribute("id", "ven-blm-r");
+          rGrad.setAttribute("gradientUnits", "userSpaceOnUse");
+          defs.appendChild(rGrad);
+        }
+        var rx = (W * 0.84).toFixed(1), ry = (H * 0.76).toFixed(1), rr = (Math.max(W, H) * 0.66).toFixed(1);
+        rGrad.setAttribute("cx", rx);
+        rGrad.setAttribute("cy", ry);
+        rGrad.setAttribute("r", rr);
+        rGrad.setAttribute("gradientTransform", "translate(" + rx + " " + ry + ") scale(1.25 0.78) translate(-" + rx + " -" + ry + ")");
+        rGrad.innerHTML =
+          '<stop offset="0%" stop-color="' + hBlmR + '" stop-opacity="0.28"/>' +
+          '<stop offset="56%" stop-color="' + mixHex(hBot, hBlmR, 0.45) + '" stop-opacity="0.12"/>' +
+          '<stop offset="100%" stop-color="' + hBot + '" stop-opacity="0"/>';
+
+        var clipGrp = svg.querySelector("g[clip-path]");
+        if (clipGrp) {
+          var rRect = svg.querySelector("#ven-blm-r-rect");
+          if (!rRect) {
+            rRect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+            rRect.setAttribute("id", "ven-blm-r-rect");
+            rRect.setAttribute("x", "0");
+            rRect.setAttribute("y", "0");
+            rRect.setAttribute("fill", "url(#ven-blm-r)");
+            var fc = clipGrp.firstChild;
+            if (fc && fc.nextSibling) clipGrp.insertBefore(rRect, fc.nextSibling);
+            else clipGrp.appendChild(rRect);
+          }
+          rRect.setAttribute("width", String(W));
+          rRect.setAttribute("height", String(H));
+        }
+      } catch (e) {}
+    }
+
+    // Nałożenie kolorów napisu LUCKY CASH, karty Kino, przycisków Edytuj/+Automat/Rozlicz oraz statusów prosto z state.vis
+    function applyUpperStyleFromVis(v) {
+      if (!v) return;
+      var rs = document.documentElement.style;
+      var isFac = (!v.heroCustomOn && !v.buttonsSyncOn && (v.brandMetalId === "gold" || !v.brandMetalId) && v.bgPresetId === "night_sapphire");
+
+      var bTop  = normHex(v.brandTop, "#FFFFFF");
+      var bMid  = normHex(v.brandMid, "#F5DFA6");
+      var bBot  = normHex(v.brandBot, "#C89E52");
+      var bRule = normHex(v.ruleStart, "#F3D58D");
+
+      var thAcc = isFac ? "#38BDF8" : normHex(v.heroCustomOn ? (v.heroBloomR || v.act2) : (v.bgGlowLeft || "#38BDF8"), "#38BDF8");
+      if (!isFac && (v.heroCustomOn || v.buttonsSyncOn)) {
+        rs.setProperty("--theme-accent", thAcc);
+        rs.setProperty("--theme-accent-soft", mixHex(thAcc, "#FFFFFF", 0.44));
+        rs.setProperty("--theme-accent-kicker", mixHex(v.heroRim || thAcc, "#FFFFFF", 0.36));
+        rs.setProperty("--theme-accent-glow", rgbaHex(thAcc, 0.74));
+        rs.setProperty("--theme-accent-fade", rgbaHex(thAcc, 0));
+        rs.setProperty("--theme-accent-line", rgbaHex(thAcc, 0.38));
+      }
+
+      rs.setProperty("--brand-title-grad", "linear-gradient(180deg, " + bTop + " 0%, " + bMid + " 48%, " + bBot + " 100%)");
+      rs.setProperty("--brand-title-fallback", bMid);
+      rs.setProperty("--brand-rule-grad", "linear-gradient(90deg, " + bRule + " 0%, var(--theme-accent) 68%, var(--theme-accent-fade) 100%)");
+
+      var bgT = adjustBriHex(v.bgTopColor || "#090b10", v.bgBri !== undefined ? v.bgBri : 100);
+      var bgB = adjustBriHex(v.bgBotColor || "#070b13", v.bgBri !== undefined ? v.bgBri : 100);
+      var hdrBtnBot = mixHex("#0C111B", bgB, 0.56);
+
+      if (v.heroCustomOn) {
+        var hArr = normHex(v.heroBloomR || thAcc, "#38BDF8");
+        var hRim = normHex(v.heroRim || "#94A3B8", "#94A3B8");
+        var hdrBtnTop = mixHex(mixHex("#1A2334", bgT, 0.52), hRim, 0.20);
+        rs.setProperty("--hdr-btn-bg", "linear-gradient(180deg, " + rgbaHex(hdrBtnTop, 0.92) + " 0%, " + rgbaHex(hdrBtnBot, 0.96) + " 100%)");
+        rs.setProperty("--hdr-btn-bd", rgbaHex(mixHex(hRim, "#CBD5E1", 0.38), 0.38));
+        rs.setProperty("--hdr-bottom-bd", rgbaHex(hRim, 0.16));
+        rs.setProperty("--hdr-bottom-bd-scrolled", rgbaHex(hRim, 0.32));
+
+        rs.setProperty("--hero-arrow-bg", "linear-gradient(180deg, " + rgbaHex(mixHex(v.heroTop || "#1C283D", hArr, 0.30), 0.90) + " 0%, " + rgbaHex(mixHex(v.heroBot || "#0C121E", "#080C14", 0.45), 0.95) + " 100%)");
+        rs.setProperty("--hero-arrow-bd", rgbaHex(mixHex(hArr, "#FFFFFF", 0.26), 0.44));
+        rs.setProperty("--hero-arrow-col", mixHex(hArr, "#FFFFFF", 0.52));
+        rs.setProperty("--hero-arrow-open-bg", "linear-gradient(180deg, " + rgbaHex(hArr, 0.46) + " 0%, rgba(12, 18, 30, 0.96) 100%)");
+        rs.setProperty("--hero-share-bg", rgbaHex(hRim, 0.14));
+        rs.setProperty("--hero-share-bd", rgbaHex(hRim, 0.28));
+        rs.setProperty("--hero-share-col", rgbaHex(mixHex(hRim, "#FFFFFF", 0.56), 0.88));
+      } else {
+        rs.setProperty("--hdr-bottom-bd", "rgba(125, 172, 232, 0.14)");
+        rs.setProperty("--hdr-bottom-bd-scrolled", "rgba(125, 172, 232, 0.28)");
+        rs.setProperty("--hero-arrow-bg", "linear-gradient(180deg, rgba(28, 42, 66, 0.88) 0%, rgba(14, 21, 35, 0.94) 100%)");
+        rs.setProperty("--hero-arrow-bd", "rgba(125, 172, 232, 0.34)");
+        rs.setProperty("--hero-arrow-col", "#BAE6FD");
+        rs.setProperty("--hero-arrow-open-bg", "linear-gradient(180deg, rgba(14, 116, 144, 0.50) 0%, rgba(15, 23, 42, 0.96) 100%)");
+        rs.setProperty("--hero-share-bg", "rgba(148, 163, 184, 0.12)");
+        rs.setProperty("--hero-share-bd", "rgba(148, 163, 184, 0.22)");
+        rs.setProperty("--hero-share-col", "rgba(203, 213, 225, 0.82)");
+      }
+
+      var a1 = v.buttonsSyncOn ? normHex(v.act1, "#60A5FA") : "#60A5FA";
+      var a2 = v.buttonsSyncOn ? normHex(v.act2, "#34D399") : "#34D399";
+      var a3 = v.buttonsSyncOn ? normHex(v.act3, "#FBBF24") : "#FBBF24";
+      var s1 = v.buttonsSyncOn ? normHex(v.stInit, "#94A3B8") : "#94A3B8";
+      var s2 = v.buttonsSyncOn ? normHex(v.stRead, "#FBBF24") : "#FBBF24";
+      var s3 = v.buttonsSyncOn ? normHex(v.stDone, "#34D399") : "#34D399";
+
+      if (v.buttonsSyncOn) {
+        rs.setProperty("--hdr-bkp-col", mixHex(a1, "#FFFFFF", 0.35));
+        rs.setProperty("--hdr-bkp-bd", rgbaHex(a1, 0.40));
+        rs.setProperty("--hdr-fld-col", mixHex(a2, "#FFFFFF", 0.35));
+        rs.setProperty("--hdr-fld-bd", rgbaHex(a2, 0.44));
+        rs.setProperty("--hdr-fld-bg", "linear-gradient(180deg, " + rgbaHex(mixHex(bgT, a2, 0.32), 0.90) + " 0%, " + rgbaHex(hdrBtnBot, 0.95) + " 100%)");
+        rs.setProperty("--hdr-snd-bd", rgbaHex(s3, 0.38));
+        rs.setProperty("--hdr-snd-bg", "linear-gradient(180deg, " + rgbaHex(mixHex(bgT, s3, 0.26), 0.90) + " 0%, " + rgbaHex(hdrBtnBot, 0.95) + " 100%)");
+
+        rs.setProperty("--mbtn1-bg", "linear-gradient(180deg, " + rgbaHex(mixHex(bgT, a1, 0.26), 0.90) + " 0%, " + rgbaHex(mixHex(bgB, a1, 0.10), 0.95) + " 100%)");
+        rs.setProperty("--mbtn1-bd", rgbaHex(a1, 0.40));
+        rs.setProperty("--mbtn1-txt", mixHex(a1, "#FFFFFF", 0.78));
+        rs.setProperty("--mbtn1-ico", mixHex(a1, "#FFFFFF", 0.16));
+        rs.setProperty("--mbtn1-glow", rgbaHex(a1, 0.46));
+
+        rs.setProperty("--mbtn2-bg", "linear-gradient(180deg, " + rgbaHex(mixHex(bgT, a2, 0.28), 0.90) + " 0%, " + rgbaHex(mixHex(bgB, a2, 0.11), 0.95) + " 100%)");
+        rs.setProperty("--mbtn2-bd", rgbaHex(a2, 0.42));
+        rs.setProperty("--mbtn2-txt", mixHex(a2, "#FFFFFF", 0.78));
+        rs.setProperty("--mbtn2-ico", mixHex(a2, "#FFFFFF", 0.14));
+        rs.setProperty("--mbtn2-glow", rgbaHex(a2, 0.48));
+
+        rs.setProperty("--mbtn3-bg", "linear-gradient(180deg, " + rgbaHex(mixHex(bgT, a3, 0.28), 0.90) + " 0%, " + rgbaHex(mixHex(bgB, a3, 0.11), 0.95) + " 100%)");
+        rs.setProperty("--mbtn3-bd", rgbaHex(a3, 0.44));
+        rs.setProperty("--mbtn3-txt", mixHex(a3, "#FFFFFF", 0.72));
+        rs.setProperty("--mbtn3-ico", mixHex(a3, "#FFFFFF", 0.12));
+        rs.setProperty("--mbtn3-glow", rgbaHex(a3, 0.48));
+
+        rs.setProperty("--st1-bg", "linear-gradient(180deg, " + rgbaHex(s1, 0.20) + " 0%, " + rgbaHex(mixHex(bgB, s1, 0.08), 0.92) + " 100%)");
+        rs.setProperty("--st1-bd", rgbaHex(s1, 0.34));
+        rs.setProperty("--st1-on-bg", rgbaHex(s1, 0.34));
+        rs.setProperty("--st1-on-bd", mixHex(s1, "#FFFFFF", 0.36));
+        rs.setProperty("--st1-on-glow", rgbaHex(s1, 0.34));
+        rs.setProperty("--st1-cnt-bg", rgbaHex(s1, 0.20));
+        rs.setProperty("--st1-cnt-txt", mixHex(s1, "#FFFFFF", 0.68));
+
+        rs.setProperty("--st2-bg", "linear-gradient(180deg, " + rgbaHex(s2, 0.22) + " 0%, " + rgbaHex(mixHex(bgB, s2, 0.09), 0.92) + " 100%)");
+        rs.setProperty("--st2-bd", rgbaHex(s2, 0.44));
+        rs.setProperty("--st2-on-bg", rgbaHex(s2, 0.34));
+        rs.setProperty("--st2-on-bd", mixHex(s2, "#FFFFFF", 0.28));
+        rs.setProperty("--st2-on-glow", rgbaHex(s2, 0.36));
+        rs.setProperty("--st2-cnt-bg", rgbaHex(s2, 0.24));
+        rs.setProperty("--st2-cnt-txt", mixHex(s2, "#FFFFFF", 0.62));
+
+        rs.setProperty("--st3-bg", "linear-gradient(180deg, " + rgbaHex(s3, 0.22) + " 0%, " + rgbaHex(mixHex(bgB, s3, 0.09), 0.92) + " 100%)");
+        rs.setProperty("--st3-bd", rgbaHex(s3, 0.44));
+        rs.setProperty("--st3-on-bg", rgbaHex(s3, 0.34));
+        rs.setProperty("--st3-on-bd", mixHex(s3, "#FFFFFF", 0.28));
+        rs.setProperty("--st3-on-glow", rgbaHex(s3, 0.36));
+        rs.setProperty("--st3-cnt-bg", rgbaHex(s3, 0.24));
+        rs.setProperty("--st3-cnt-txt", mixHex(s3, "#FFFFFF", 0.62));
+      } else {
+        rs.setProperty("--hdr-bkp-col", "#7DD3FC");
+        rs.setProperty("--hdr-bkp-bd", "rgba(56, 189, 248, 0.38)");
+        rs.setProperty("--hdr-fld-col", "#6EE7B7");
+        rs.setProperty("--hdr-fld-bd", "rgba(52, 211, 153, 0.42)");
+        rs.setProperty("--hdr-fld-bg", "linear-gradient(180deg, rgba(16, 56, 46, 0.90) 0%, rgba(11, 22, 30, 0.95) 100%)");
+        rs.setProperty("--hdr-snd-bd", "rgba(52, 211, 153, 0.34)");
+        rs.setProperty("--hdr-snd-bg", "linear-gradient(180deg, rgba(22, 42, 54, 0.90) 0%, rgba(13, 21, 33, 0.94) 100%)");
+
+        rs.setProperty("--mbtn1-bg", "linear-gradient(180deg, rgba(24, 36, 58, 0.88) 0%, rgba(14, 21, 35, 0.94) 100%)");
+        rs.setProperty("--mbtn1-bd", "rgba(96, 165, 250, 0.30)");
+        rs.setProperty("--mbtn1-txt", "#F1F5F9");
+        rs.setProperty("--mbtn1-ico", "#60A5FA");
+        rs.setProperty("--mbtn1-glow", "rgba(96, 165, 250, 0.42)");
+
+        rs.setProperty("--mbtn2-bg", "linear-gradient(180deg, rgba(18, 46, 44, 0.86) 0%, rgba(12, 26, 29, 0.94) 100%)");
+        rs.setProperty("--mbtn2-bd", "rgba(52, 211, 153, 0.34)");
+        rs.setProperty("--mbtn2-txt", "#F1F5F9");
+        rs.setProperty("--mbtn2-ico", "#34D399");
+        rs.setProperty("--mbtn2-glow", "rgba(52, 211, 153, 0.45)");
+
+        rs.setProperty("--mbtn3-bg", "linear-gradient(180deg, rgba(54, 39, 18, 0.88) 0%, rgba(27, 20, 11, 0.95) 100%)");
+        rs.setProperty("--mbtn3-bd", "rgba(251, 191, 36, 0.38)");
+        rs.setProperty("--mbtn3-txt", "#FEF3C7");
+        rs.setProperty("--mbtn3-ico", "#FBBF24");
+        rs.setProperty("--mbtn3-glow", "rgba(251, 191, 36, 0.45)");
+
+        rs.setProperty("--st1-bg", "linear-gradient(180deg, rgba(71, 85, 105, 0.22) 0%, rgba(15, 23, 38, 0.90) 100%)");
+        rs.setProperty("--st1-bd", "rgba(148, 163, 184, 0.28)");
+        rs.setProperty("--st1-on-bg", "rgba(100, 116, 139, 0.36)");
+        rs.setProperty("--st1-on-bd", "#CBD5E1");
+        rs.setProperty("--st1-on-glow", "rgba(148, 163, 184, 0.28)");
+        rs.setProperty("--st1-cnt-bg", "rgba(255, 255, 255, 0.10)");
+        rs.setProperty("--st1-cnt-txt", "#F8FAFC");
+
+        rs.setProperty("--st2-bg", "linear-gradient(180deg, rgba(245, 158, 11, 0.18) 0%, rgba(28, 21, 14, 0.90) 100%)");
+        rs.setProperty("--st2-bd", "rgba(251, 191, 36, 0.40)");
+        rs.setProperty("--st2-on-bg", "rgba(245, 158, 11, 0.30)");
+        rs.setProperty("--st2-on-bd", "#FBBF24");
+        rs.setProperty("--st2-on-glow", "rgba(245, 158, 11, 0.32)");
+        rs.setProperty("--st2-cnt-bg", "rgba(251, 191, 36, 0.20)");
+        rs.setProperty("--st2-cnt-txt", "#FDE68A");
+
+        rs.setProperty("--st3-bg", "linear-gradient(180deg, rgba(16, 185, 129, 0.18) 0%, rgba(12, 28, 24, 0.90) 100%)");
+        rs.setProperty("--st3-bd", "rgba(52, 211, 153, 0.42)");
+        rs.setProperty("--st3-on-bg", "rgba(16, 185, 129, 0.30)");
+        rs.setProperty("--st3-on-bd", "#34D399");
+        rs.setProperty("--st3-on-glow", "rgba(16, 185, 129, 0.34)");
+        rs.setProperty("--st3-cnt-bg", "rgba(52, 211, 153, 0.22)");
+        rs.setProperty("--st3-cnt-txt", "#A7F3D0");
+      }
+
+      if (v.buttonsSyncOn && v.dotsSyncOn) {
+        rs.setProperty("--chip-init-dot", s1);
+        rs.setProperty("--chip-init-shadow", "0 0 6px " + rgbaHex(s1, 0.55));
+        rs.setProperty("--chip-read-dot", s2);
+        rs.setProperty("--chip-read-shadow", "0 0 7px " + rgbaHex(s2, 0.72));
+        rs.setProperty("--chip-done-dot", s3);
+        rs.setProperty("--chip-done-shadow", "0 0 7px " + rgbaHex(s3, 0.72));
+
+        rs.setProperty("--ph-seg-done-bg", "linear-gradient(90deg, " + mixHex(s3, "#000000", 0.22) + ", " + s3 + ")");
+        rs.setProperty("--ph-seg-done-glow", rgbaHex(s3, 0.62));
+        rs.setProperty("--ph-seg-read-bg", "linear-gradient(90deg, " + mixHex(s2, "#000000", 0.22) + ", " + s2 + ")");
+        rs.setProperty("--ph-seg-init-bg", rgbaHex(s1, 0.45));
+      } else {
+        rs.setProperty("--ph-seg-done-bg", "linear-gradient(90deg, #10B981, #34D399)");
+        rs.setProperty("--ph-seg-done-glow", "rgba(52, 211, 153, 0.65)");
+        rs.setProperty("--ph-seg-read-bg", "linear-gradient(90deg, #D97706, #FBBF24)");
+        rs.setProperty("--ph-seg-init-bg", "rgba(100, 116, 139, 0.45)");
+      }
+
+      recolorVenueHeroSvgFrameFromVis(v);
+      syncAllRslControlsUi();
+    }
+
+    window.__lcApplyUpperStyleFromVis = applyUpperStyleFromVis;
+    window.__lcRecolorVenueFrameFromVis = recolorVenueHeroSvgFrameFromVis;
+
+    function ensureUpperLivePreviewOpen() {
+      var api = window.__lcStudioApi;
+      var scr = document.getElementById("screenSelect");
+      if (!scr || !scr.classList.contains("is-prefs-open")) return;
+      scr.classList.add("lc-upper-preview");
+      if (api) {
+        var st = api.getState();
+        if (!st.prefsLivePreview) {
+          st.prefsLivePreview = true;
+          scr.classList.add("has-live-preview");
+          var lpBtn = document.getElementById("toggleLivePreviewTopBtn");
+          if (lpBtn) {
+            lpBtn.classList.remove("is-off");
+            lpBtn.textContent = "WIDOCZNY";
+          }
+        }
+      }
+      setTimeout(function () {
+        window.dispatchEvent(new Event("resize"));
+      }, 25);
+    }
+
+    // Natychmiastowe nałożenie wybranego stylu (1 z 18) na state.vis
+    function selectReadyStyleById(styleId, quietPreview) {
+      var api = window.__lcStudioApi;
+      if (!api) return;
+      var p = getReadyStyleById(styleId);
+      var v = api.getVis();
+      var isFac = Boolean(p.isFactory);
+
+      api.playClick(195);
+
+      v.rslStyleId     = p.id;
+      v.bgPresetId     = isFac ? "night_sapphire" : p.id;
+      v.bgBri          = p.bri !== undefined ? p.bri : 100;
+      v.bgTopColor     = p.top;
+      v.bgMidColor     = p.mid;
+      v.bgBotColor     = p.bot;
+      v.bgBaseSwatch   = p.mid;
+      v.bgGradDepth    = 100;
+      v.bgMidPos       = 48;
+      v.bgGlowOn       = Boolean(p.glowOn);
+      v.bgGlowLeft     = p.gL;
+      v.bgGlowRight    = p.gR;
+      v.bgGlowBottom   = p.gB;
+      v.bgSyncLed      = false;
+      v.bgGlowTopPow   = p.glowOn ? p.gTop : 0;
+      v.bgGlowTopReach = p.gReach;
+      v.bgGlowSpread   = 96;
+      v.bgGlowBotPow   = p.glowOn ? p.gBot : 0;
+      v.bgTexture      = p.tex;
+      if (p.tex && p.tex !== "smooth") v.bgLastPattern = p.tex;
+      v.bgTexOpacity   = p.texOp;
+      v.bgTexScale     = p.texSc || 100;
+      v.bgVignette     = p.vig;
+      v.bgTopSheen     = isFac ? 0 : 14;
+      v.bgStageLift    = p.stageLift;
+      v.bgTileShadow   = p.tileShad;
+      v.bgEdgeT        = 0;
+      v.bgHeaderAlpha  = p.hdrA || 80;
+      v.dockPreset     = p.dock || "classic";
+
+      v.brandMetalId   = isFac ? "gold" : "preset";
+      v.brandTop       = p.brandTop;
+      v.brandMid       = p.brandMid;
+      v.brandBot       = p.brandBot;
+      v.ruleStart      = p.ruleStart;
+
+      v.heroCustomOn   = !isFac;
+      v.heroTop        = p.heroTop;
+      v.heroBot        = p.heroBot;
+      v.heroRim        = p.heroRim;
+      v.heroBloomR     = p.heroBloomR;
+
+      v.buttonsSyncOn  = !isFac;
+      v.dotsSyncOn     = !isFac;
+      v.act1           = p.act1;
+      v.act2           = p.act2;
+      v.act3           = p.act3;
+      v.stInit         = p.stInit;
+      v.stRead         = p.stRead;
+      v.stDone         = p.stDone;
+
+      api.applyVisualStudio();
+      api.syncV4DrawerControls();
+      api.renderNumberedStylesUi();
+
+      if (!quietPreview) {
+        ensureUpperLivePreviewOpen();
+        api.showToast("✓ Styl: " + p.name);
+      }
+    }
+
+    function stepReadyStyle(dir) {
+      var api = window.__lcStudioApi;
+      var curId = (api && api.getVis() && api.getVis().rslStyleId) ? api.getVis().rslStyleId : "night_sapphire";
+      var idx = 0;
+      for (var i = 0; i < READY_STYLES.length; i++) {
+        if (READY_STYLES[i].id === curId) { idx = i; break; }
+      }
+      var nextIdx = (idx + dir + READY_STYLES.length) % READY_STYLES.length;
+      selectReadyStyleById(READY_STYLES[nextIdx].id, false);
+    }
+
+    function buildSelectOptionsHtml() {
+      var html = "";
+      for (var g = 0; g < GROUPS_ORDER.length; g++) {
+        var grp = GROUPS_ORDER[g];
+        html += '<optgroup label="' + grp + '">';
+        for (var i = 0; i < READY_STYLES.length; i++) {
+          var s = READY_STYLES[i];
+          if (s.group === grp) {
+            html += '<option value="' + s.id + '">' + s.name + '</option>';
+          }
+        }
+        html += "</optgroup>";
+      }
+      return html;
+    }
+
+    function buildLibraryCardHtml(instanceKey) {
+      var metalBtns = BRAND_METAL_PRESETS.map(function (m) {
+        return '<button type="button" class="rsl-mchip" data-rsl-metal="' + m.id + '">' +
+          '<span class="rsl-mchip-dot" style="background:linear-gradient(180deg,' + m.top + ' 0%,' + m.mid + ' 50%,' + m.bot + ' 100%);"></span>' +
+          '<span>' + m.name + '</span>' +
+        '</button>';
+      }).join("");
+
+      return (
+        '<div class="rsl-lib-card" data-rsl-card="' + instanceKey + '">' +
+          '<div class="rsl-lib-head">' +
+            '<span class="rsl-lib-title">Biblioteka 18 gotowych styli</span>' +
+            '<span class="rsl-lib-count" data-rsl-badge>18 styli • Na żywo</span>' +
+          '</div>' +
+          '<div class="rsl-picker-bar">' +
+            '<button type="button" class="rsl-step-btn" data-rsl-prev title="Poprzedni styl">◀</button>' +
+            '<div class="rsl-select-wrap">' +
+              '<select class="rsl-select" data-rsl-select aria-label="Wybierz gotowy styl z biblioteki">' +
+                buildSelectOptionsHtml() +
+              '</select>' +
+            '</div>' +
+            '<button type="button" class="rsl-step-btn" data-rsl-next title="Następny styl">▶</button>' +
+          '</div>' +
+          '<div class="rsl-sub-preview">' +
+            '<span data-rsl-sub>Wybierz styl z listy lub przełącz strzałkami</span>' +
+            '<span class="rsl-swatches-mini" data-rsl-dots></span>' +
+          '</div>' +
+          '<button type="button" class="rsl-open-tune-btn" data-rsl-toggle-tune>' +
+            '<span>✎ Dostrój napis LUCKY, przejście Kino i przyciski</span>' +
+            '<span data-rsl-tune-arrow>▾</span>' +
+          '</button>' +
+
+          '<div class="rsl-tune-card is-hidden" data-rsl-tune-panel>' +
+            '<div class="rsl-sec-lbl">1. Górny napis LUCKY CASH (szybki szlif lub własny)</div>' +
+            '<div class="rsl-metal-chips">' + metalBtns + '</div>' +
+            '<div class="rsl-pick-grid">' +
+              '<label class="rsl-pick-box"><span>Środek napisu</span><div class="rsl-pick-row"><input type="color" data-rsl-pick="brandMid"><span class="rsl-pick-hex" data-rsl-hex="brandMid"></span></div></label>' +
+              '<label class="rsl-pick-box"><span>Dół szlifu</span><div class="rsl-pick-row"><input type="color" data-rsl-pick="brandBot"><span class="rsl-pick-hex" data-rsl-hex="brandBot"></span></div></label>' +
+              '<label class="rsl-pick-box"><span>Linia pod nim</span><div class="rsl-pick-row"><input type="color" data-rsl-pick="ruleStart"><span class="rsl-pick-hex" data-rsl-hex="ruleStart"></span></div></label>' +
+            '</div>' +
+
+            '<div class="rsl-sec-lbl">2. Przejście tonalne karty „Kino Kołobrzeg” (kolor 1 → 2)</div>' +
+            '<div class="rsl-pick-grid">' +
+              '<label class="rsl-pick-box"><span>Kino: Lewa/Góra</span><div class="rsl-pick-row"><input type="color" data-rsl-pick="heroTop"><span class="rsl-pick-hex" data-rsl-hex="heroTop"></span></div></label>' +
+              '<label class="rsl-pick-box"><span>Kino: Prawa/Dół</span><div class="rsl-pick-row"><input type="color" data-rsl-pick="heroBot"><span class="rsl-pick-hex" data-rsl-hex="heroBot"></span></div></label>' +
+              '<label class="rsl-pick-box"><span>Poświata przejścia</span><div class="rsl-pick-row"><input type="color" data-rsl-pick="heroBloomR"><span class="rsl-pick-hex" data-rsl-hex="heroBloomR"></span></div></label>' +
+            '</div>' +
+
+            '<div class="rsl-sec-lbl">3. Przyciski (Edytuj / + Automat / Rozlicz) i Statusy</div>' +
+            '<div class="rsl-pick-grid">' +
+              '<label class="rsl-pick-box"><span>Przycisk Edytuj</span><div class="rsl-pick-row"><input type="color" data-rsl-pick="act1"><span class="rsl-pick-hex" data-rsl-hex="act1"></span></div></label>' +
+              '<label class="rsl-pick-box"><span>+ Automat</span><div class="rsl-pick-row"><input type="color" data-rsl-pick="act2"><span class="rsl-pick-hex" data-rsl-hex="act2"></span></div></label>' +
+              '<label class="rsl-pick-box"><span>Rozlicz</span><div class="rsl-pick-row"><input type="color" data-rsl-pick="act3"><span class="rsl-pick-hex" data-rsl-hex="act3"></span></div></label>' +
+            '</div>' +
+            '<div class="rsl-pick-grid">' +
+              '<label class="rsl-pick-box"><span>Wpisz start</span><div class="rsl-pick-row"><input type="color" data-rsl-pick="stInit"><span class="rsl-pick-hex" data-rsl-hex="stInit"></span></div></label>' +
+              '<label class="rsl-pick-box"><span>Odczytaj</span><div class="rsl-pick-row"><input type="color" data-rsl-pick="stRead"><span class="rsl-pick-hex" data-rsl-hex="stRead"></span></div></label>' +
+              '<label class="rsl-pick-box"><span>Gotowe</span><div class="rsl-pick-row"><input type="color" data-rsl-pick="stDone"><span class="rsl-pick-hex" data-rsl-hex="stDone"></span></div></label>' +
+            '</div>' +
+
+            '<div class="rsl-toggle-row">' +
+              '<span>Przejście tonalne karty Kino</span>' +
+              '<button type="button" class="rsl-pill-toggle" data-rsl-hero-mode>POD STYL</button>' +
+            '</div>' +
+            '<div class="rsl-toggle-row">' +
+              '<span>Przyciski i pigułki statusów</span>' +
+              '<button type="button" class="rsl-pill-toggle" data-rsl-btn-mode>POD STYL</button>' +
+            '</div>' +
+            '<div class="rsl-toggle-row">' +
+              '<span>Kropki i pasek postępu statusów</span>' +
+              '<button type="button" class="rsl-pill-toggle" data-rsl-dot-mode>POD STYL</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    function wireLibraryCardEvents(rootEl) {
+      if (!rootEl) return;
+      var api = window.__lcStudioApi;
+
+      rootEl.querySelector("[data-rsl-select]").addEventListener("change", function (ev) {
+        selectReadyStyleById(ev.target.value, false);
+      });
+      rootEl.querySelector("[data-rsl-prev]").addEventListener("click", function () { stepReadyStyle(-1); });
+      rootEl.querySelector("[data-rsl-next]").addEventListener("click", function () { stepReadyStyle(1); });
+
+      rootEl.querySelector("[data-rsl-toggle-tune]").addEventListener("click", function () {
+        if (api) api.playClick(180);
+        tunePanelOpen = !tunePanelOpen;
+        if (tunePanelOpen) ensureUpperLivePreviewOpen();
+        syncAllRslControlsUi();
+      });
+
+      rootEl.querySelectorAll("[data-rsl-metal]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (!api) return;
+          var mid = btn.getAttribute("data-rsl-metal");
+          var mp = BRAND_METAL_PRESETS.find(function (x) { return x.id === mid; });
+          if (!mp) return;
+          api.playClick(190);
+          var v = api.getVis();
+          v.brandMetalId = mp.id;
+          v.brandTop = mp.top;
+          v.brandMid = mp.mid;
+          v.brandBot = mp.bot;
+          v.ruleStart = mp.rule;
+          api.applyVisualStudio();
+          ensureUpperLivePreviewOpen();
+        });
+      });
+
+      rootEl.querySelectorAll("[data-rsl-pick]").forEach(function (inp) {
+        inp.addEventListener("input", function () {
+          if (!api) return;
+          var v = api.getVis();
+          var key = inp.getAttribute("data-rsl-pick");
+          var val = normHex(inp.value, "#ffffff");
+          v[key] = val;
+          if (key === "brandMid" || key === "brandBot" || key === "ruleStart") {
+            v.brandMetalId = "custom";
+          }
+          if (key === "heroTop" || key === "heroBot" || key === "heroBloomR") {
+            v.heroCustomOn = true;
+            if (key === "heroTop") v.heroRim = mixHex(val, "#FFFFFF", 0.45);
+          }
+          if (key === "act1" || key === "act2" || key === "act3" || key === "stInit" || key === "stRead" || key === "stDone") {
+            v.buttonsSyncOn = true;
+          }
+          api.applyVisualStudio();
+        });
+      });
+
+      rootEl.querySelector("[data-rsl-hero-mode]").addEventListener("click", function () {
+        if (!api) return;
+        api.playClick(185);
+        var v = api.getVis();
+        v.heroCustomOn = !v.heroCustomOn;
+        api.applyVisualStudio();
+      });
+
+      rootEl.querySelector("[data-rsl-btn-mode]").addEventListener("click", function () {
+        if (!api) return;
+        api.playClick(185);
+        var v = api.getVis();
+        v.buttonsSyncOn = !v.buttonsSyncOn;
+        api.applyVisualStudio();
+      });
+
+      rootEl.querySelector("[data-rsl-dot-mode]").addEventListener("click", function () {
+        if (!api) return;
+        api.playClick(185);
+        var v = api.getVis();
+        v.dotsSyncOn = !v.dotsSyncOn;
+        if (v.dotsSyncOn) v.buttonsSyncOn = true;
+        api.applyVisualStudio();
+      });
+    }
+
+    function syncAllRslControlsUi() {
+      var api = window.__lcStudioApi;
+      if (!api) return;
+      var v = api.getVis();
+      var st = getReadyStyleById(v.rslStyleId || "night_sapphire");
+      var idx = READY_STYLES.indexOf(st);
+      var posTxt = (idx >= 0 ? (idx + 1) : 18) + " / " + READY_STYLES.length;
+
+      document.querySelectorAll("[data-rsl-card]").forEach(function (card) {
+        var sel = card.querySelector("[data-rsl-select]");
+        if (sel && sel.value !== st.id) sel.value = st.id;
+
+        var badge = card.querySelector("[data-rsl-badge]");
+        if (badge) badge.textContent = "Styl " + posTxt;
+
+        var sub = card.querySelector("[data-rsl-sub]");
+        if (sub) sub.textContent = st.sub;
+
+        var dots = card.querySelector("[data-rsl-dots]");
+        if (dots) {
+          dots.innerHTML =
+            '<span class="rsl-sw-dot" title="Tło" style="background:' + normHex(v.bgTopColor, st.top) + '"></span>' +
+            '<span class="rsl-sw-dot" title="Napis LUCKY CASH" style="background:' + normHex(v.brandBot, st.brandBot) + '"></span>' +
+            '<span class="rsl-sw-dot" title="Przejście Kino" style="background:' + normHex(v.heroBloomR, st.heroBloomR) + '"></span>' +
+            '<span class="rsl-sw-dot" title="Przyciski" style="background:' + normHex(v.act2, st.act2) + '"></span>';
+        }
+
+        var tuneBtn = card.querySelector("[data-rsl-toggle-tune]");
+        var tuneArr = card.querySelector("[data-rsl-tune-arrow]");
+        var tunePnl = card.querySelector("[data-rsl-tune-panel]");
+        if (tuneBtn) tuneBtn.classList.toggle("is-open", tunePanelOpen);
+        if (tuneArr) tuneArr.textContent = tunePanelOpen ? "▴" : "▾";
+        if (tunePnl) tunePnl.classList.toggle("is-hidden", !tunePanelOpen);
+
+        card.querySelectorAll("[data-rsl-metal]").forEach(function (mb) {
+          mb.classList.toggle("is-on", mb.getAttribute("data-rsl-metal") === v.brandMetalId);
+        });
+
+        ["brandMid", "brandBot", "ruleStart", "heroTop", "heroBot", "heroBloomR", "act1", "act2", "act3", "stInit", "stRead", "stDone"].forEach(function (k) {
+          var hexVal = normHex(v[k], "#ffffff");
+          var inp = card.querySelector('[data-rsl-pick="' + k + '"]');
+          var txt = card.querySelector('[data-rsl-hex="' + k + '"]');
+          if (inp && document.activeElement !== inp) inp.value = hexVal;
+          if (txt) txt.textContent = hexVal.toUpperCase();
+        });
+
+        var heroMode = card.querySelector("[data-rsl-hero-mode]");
+        if (heroMode) {
+          heroMode.classList.toggle("is-classic", !v.heroCustomOn);
+          heroMode.textContent = v.heroCustomOn ? "POD STYL" : "FABRYCZNE";
+        }
+
+        var btnMode = card.querySelector("[data-rsl-btn-mode]");
+        if (btnMode) {
+          btnMode.classList.toggle("is-classic", !v.buttonsSyncOn);
+          btnMode.textContent = v.buttonsSyncOn ? "POD STYL" : "KLASYCZNE";
+        }
+
+        var dotMode = card.querySelector("[data-rsl-dot-mode]");
+        if (dotMode) {
+          var dotsOn = Boolean(v.buttonsSyncOn && v.dotsSyncOn);
+          dotMode.classList.toggle("is-classic", !dotsOn);
+          dotMode.textContent = dotsOn ? "POD STYL" : "SZARY / ŻÓŁTY / ZIEL.";
+        }
+      });
+
+      augmentExistingThemeSelects();
+    }
+
+    // Dopisuje 18 gotowych styli także do istniejących list „Profile stylów” i „Tylko Tylne Tło”
+    function augmentExistingThemeSelects() {
+      if (isAugmentingSelects) return;
+      isAugmentingSelects = true;
+      ["themeProfileSelect", "tmcSelect_bg"].forEach(function (selId) {
+        var sel = document.getElementById(selId);
+        if (!sel) return;
+        var oldGrp = sel.querySelector('optgroup[data-rsl-optgroup="1"]');
+        if (oldGrp && oldGrp.parentNode) oldGrp.parentNode.removeChild(oldGrp);
+
+        var grp = document.createElement("optgroup");
+        grp.setAttribute("label", "★ Gotowa biblioteka 18 styli (zmienia od razu)");
+        grp.setAttribute("data-rsl-optgroup", "1");
+        READY_STYLES.forEach(function (s) {
+          var opt = document.createElement("option");
+          opt.value = "rsl__" + s.id;
+          opt.textContent = "★ " + s.name;
+          grp.appendChild(opt);
+        });
+        sel.insertBefore(grp, sel.firstChild);
+      });
+      isAugmentingSelects = false;
+    }
+
+    function initReadyStyleLibrary() {
+      // 1. Wstawienie karty Biblioteki 18 Styli na górze pod ⚙ (zaraz pod Style aplikacji 1–5)
+      var numCard = document.getElementById("lcNumberedStylesCard");
+      var prefDrawer = document.getElementById("prefDrawer");
+      if (prefDrawer && !document.querySelector('[data-rsl-card="top"]')) {
+        var wrapTop = document.createElement("div");
+        wrapTop.innerHTML = buildLibraryCardHtml("top");
+        var topCardEl = wrapTop.firstElementChild;
+        if (numCard && numCard.nextSibling) {
+          prefDrawer.insertBefore(topCardEl, numCard.nextSibling);
+        } else {
+          prefDrawer.insertBefore(topCardEl, prefDrawer.firstChild);
+        }
+        wireLibraryCardEvents(topCardEl);
+      }
+
+      // 2. Wstawienie zsynchronizowanej karty na szczycie zakładki 4. Tło
+      var paneBg = document.getElementById("paneBg");
+      var bgShell = paneBg ? paneBg.querySelector(".bg-creator-shell") : null;
+      if (paneBg && !document.querySelector('[data-rsl-card="bgtab"]')) {
+        var wrapBg = document.createElement("div");
+        wrapBg.innerHTML = buildLibraryCardHtml("bgtab");
+        var bgCardEl = wrapBg.firstElementChild;
+        if (bgShell) {
+          paneBg.insertBefore(bgCardEl, bgShell);
+        } else {
+          paneBg.insertBefore(bgCardEl, paneBg.firstChild);
+        }
+        wireLibraryCardEvents(bgCardEl);
+      }
+
+      // 3. Gdy użytkownik przełącza zakładki 1. LED / 2. Poświaty / 3. Ramka / 5. Dół, wracamy do zwięzłego podglądu samych kafelków
+      document.querySelectorAll("#drawerTabs button[data-dtab]").forEach(function (tb) {
+        tb.addEventListener("click", function () {
+          var tab = tb.getAttribute("data-dtab");
+          var scr = document.getElementById("screenSelect");
+          if (!scr) return;
+          if (tab === "bg") {
+            ensureUpperLivePreviewOpen();
+          } else if (!tunePanelOpen) {
+            scr.classList.remove("lc-upper-preview");
+          }
+        });
+      });
+
+      // 4. Natychmiastowa zmiana stylu z istniejących list Profile stylów / Tylko Tylne Tło
+      ["themeProfileSelect", "tmcSelect_bg"].forEach(function (selId) {
+        var sel = document.getElementById(selId);
+        if (!sel) return;
+        sel.addEventListener("change", function (ev) {
+          var val = String(ev.target.value || "");
+          if (val.indexOf("rsl__") === 0) {
+            ev.stopImmediatePropagation();
+            selectReadyStyleById(val.slice(5), false);
+          }
+        }, true);
+
+        new MutationObserver(function () {
+          if (!isAugmentingSelects && !sel.querySelector('optgroup[data-rsl-optgroup="1"]')) {
+            augmentExistingThemeSelects();
+          }
+        }).observe(sel, { childList: true });
+      });
+
+      // 5. Pierwsze nałożenie po starcie aplikacji
+      var api = window.__lcStudioApi;
+      if (api) {
+        applyUpperStyleFromVis(api.getVis());
+      }
+      syncAllRslControlsUi();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initReadyStyleLibrary);
+    } else {
+      initReadyStyleLibrary();
+    }
+  })();
+  </script>
+
 </body>
 </html>
