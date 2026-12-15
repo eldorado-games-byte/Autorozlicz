@@ -75,6 +75,8 @@
       --app-bg-tex-img: none;
       --app-bg-tex-size: 10px 10px;
       --app-bg-tex-op: 0;
+      --tile-float-shadow: drop-shadow(0 3.8px 5px rgba(0, 0, 0, 0.28)) drop-shadow(0 11px 16px rgba(0, 0, 0, 0.42));
+      --hero-float-shadow: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.36));
       --app-hdr-bg: rgba(9, 11, 16, 0.78);
       --app-hdr-bg-scrolled: rgba(9, 12, 20, 0.93);
       --app-entry-hdr-bg: rgba(11, 14, 20, 0.94);
@@ -1100,6 +1102,7 @@
       position: relative;
       width: 100%;
       height: 98px;
+      filter: var(--hero-float-shadow, none);
       padding: 13px 18px 13px 20px;
       border-radius: 17px;
       border: none;
@@ -1713,18 +1716,32 @@
       padding: 4px 15px 6px; border-bottom: 1.5px solid rgba(56, 189, 248, 0.32); background: transparent;
     }
     .screen--select.is-prefs-open.is-tab-bg.has-live-preview .select-scroll {
-      height: 212px;
-      max-height: 218px;
-      padding: 8px 15px 10px;
-      background: transparent;
+      position: relative;
+      height: 158px;
+      max-height: 164px;
+      padding: 18px 15px 26px;
+      background: var(--app-bg-main);
+      border-bottom: 1.5px solid rgba(52, 211, 153, 0.36);
+      box-shadow: inset 0 -10px 22px rgba(0, 0, 0, 0.38);
+    }
+    .screen--select.is-prefs-open.is-tab-bg.has-live-preview .select-scroll::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image: var(--app-bg-tex-img);
+      background-repeat: repeat;
+      background-size: var(--app-bg-tex-size);
+      opacity: var(--app-bg-tex-op);
+    }
+    .screen--select.is-prefs-open.is-tab-bg.has-live-preview .select-scroll .machine-grid {
+      position: relative;
+      z-index: 3;
+      padding-top: 2px;
+      margin-bottom: 14px;
     }
     .screen--select.is-prefs-open.is-tab-bg.has-live-preview .select-top-controls {
-      display: flex;
-      margin-bottom: 8px;
-    }
-    .screen--select.is-prefs-open.is-tab-bg.has-live-preview .select-top-controls .top-action-row,
-    .screen--select.is-prefs-open.is-tab-bg.has-live-preview .select-top-controls .status-strip,
-    .screen--select.is-prefs-open.is-tab-bg.has-live-preview .select-top-controls .point-dropdown-wrap {
       display: none !important;
     }
     .screen--select.is-prefs-open .select-scroll .step-row,
@@ -2003,6 +2020,392 @@
     .v4-color-hex { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: #E2E8F0; text-transform: uppercase; }
     .v4-check-row { display: flex; align-items: center; gap: 9px; font-size: 12px; color: #CBD5E1; padding: 2px; cursor: pointer; }
     .v4-check-row input { width: 18px; height: 18px; accent-color: #38BDF8; }
+
+    /* ===== KREATOR TŁA I BIBLIOTEKA CIENIOWANYCH DESENI 3D (ZAKŁADKA 4. TŁO) ===== */
+    .bg-creator-shell {
+      padding: 12px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(13, 21, 31, 0.96) 0%, rgba(8, 12, 20, 0.99) 100%);
+      border: 1.25px solid rgba(52, 211, 153, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 24px rgba(0, 0, 0, 0.50);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bg-mode-duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .bg-mode-pill {
+      height: 40px;
+      border-radius: 999px;
+      border: 1.25px solid rgba(148, 163, 184, 0.22);
+      background: #0A0F18;
+      color: #94A3B8;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .bg-mode-pill:active { transform: scale(0.97); }
+    .bg-mode-pill.is-on {
+      background: linear-gradient(180deg, rgba(16, 85, 65, 0.55) 0%, rgba(10, 42, 35, 0.85) 100%);
+      border-color: #34D399;
+      color: #ECFDF5;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .bg-color-action-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .bg-master-color-pill {
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1.2px solid rgba(148, 163, 184, 0.26);
+      background: #0A0F18;
+      color: #E2E8F0;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+    .bg-master-color-pill input[type="color"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .bg-master-color-pill input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    .bg-master-color-pill input[type="color"]::-webkit-color-swatch {
+      border: 1.5px solid rgba(255, 255, 255, 0.38);
+      border-radius: 7px;
+    }
+    .bg-add-lib-btn {
+      flex: 1 1 auto;
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1.25px solid rgba(52, 211, 153, 0.58);
+      background: linear-gradient(180deg, rgba(16, 98, 72, 0.72) 0%, rgba(9, 54, 41, 0.92) 100%);
+      color: #ECFDF5;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 12px rgba(0, 0, 0, 0.36);
+    }
+    .bg-add-lib-btn:active { transform: scale(0.97); }
+
+    .bg-swatches-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 3px 2px 5px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .bg-swatches-strip::-webkit-scrollbar { display: none; }
+    .bg-swatch-circle {
+      width: 31px;
+      height: 31px;
+      flex: 0 0 31px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      padding: 0;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.52);
+      transition: transform 0.10s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .bg-swatch-circle:active { transform: scale(0.90); }
+    .bg-swatch-circle.is-on {
+      border-color: #34D399;
+      box-shadow: 0 0 0 2.5px rgba(52, 211, 153, 0.38), 0 4px 10px rgba(0, 0, 0, 0.65);
+      transform: scale(1.07);
+    }
+
+    /* Suwak studyjny z przyciskami [-], [+] oraz złotym resetem [↺] (jak w kreatorze SVG) */
+    .bg-step-card {
+      padding: 10px 11px;
+      border-radius: 13px;
+      background: rgba(11, 16, 26, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bg-step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .bg-step-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #E2E8F0;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bg-step-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex: 0 0 auto;
+    }
+    .bg-step-val {
+      font-size: 12.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #FCD34D;
+      min-width: 44px;
+      text-align: right;
+    }
+    .bg-step-rst {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(250, 204, 21, 0.34);
+      background: rgba(120, 83, 18, 0.25);
+      color: #FDE68A;
+      font-size: 13.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .bg-step-rst:active { transform: scale(0.92); }
+    .bg-step-ctrl {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) 34px;
+      gap: 9px;
+      align-items: center;
+    }
+    .bg-pm-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: #131B2B;
+      color: #E2E8F0;
+      font-size: 16px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .bg-pm-btn:active { transform: scale(0.92); background: #1E293B; }
+
+    /* Siatka wizualna 12 cieniowanych deseni 3D */
+    .bg-pattern-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .bg-pat-card {
+      padding: 5px;
+      border-radius: 11px;
+      border: 1.2px solid rgba(148, 163, 184, 0.18);
+      background: #090D16;
+      color: #CBD5E1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.08s ease;
+    }
+    .bg-pat-card:active { transform: scale(0.96); }
+    .bg-pat-card.is-on {
+      border-color: #34D399;
+      background: rgba(16, 62, 48, 0.36);
+      color: #FFFFFF;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.20);
+    }
+    .bg-pat-preview {
+      position: relative;
+      width: 100%;
+      height: 36px;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.55);
+    }
+    .bg-pat-preview-tex {
+      position: absolute;
+      inset: 0;
+      background-repeat: repeat;
+    }
+    .bg-pat-name {
+      font-size: 10.1px;
+      font-weight: 800;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Zakładki kategorii gotowych teł + karty teł z podglądem desenia i cienia */
+    .bg-cat-strip {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .bg-cat-strip::-webkit-scrollbar { display: none; }
+    .bg-cat-btn {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: #090D16;
+      color: #94A3B8;
+      font-size: 10.6px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+    .bg-cat-btn.is-on {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: rgba(52, 211, 153, 0.58);
+      color: #ECFDF5;
+    }
+    .bg-preset-card {
+      position: relative;
+      padding: 8px 9px;
+      border-radius: 12px;
+      border: 1.2px solid rgba(148, 163, 184, 0.18);
+      background: #090D16;
+      color: #CBD5E1;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-align: left;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .bg-preset-card:active { transform: scale(0.98); }
+    .bg-preset-card.is-on {
+      background: #122230;
+      border-color: #34D399;
+      color: #FFFFFF;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.18);
+    }
+    .bg-preset-thumb {
+      position: relative;
+      width: 38px;
+      height: 28px;
+      flex: 0 0 38px;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1.2px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+    .bg-preset-thumb-tex {
+      position: absolute;
+      inset: 0;
+      background-repeat: repeat;
+    }
+    .bg-preset-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1 1 auto;
+      gap: 1.5px;
+    }
+    .bg-preset-title {
+      font-size: 11.2px;
+      font-weight: 800;
+      color: inherit;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bg-preset-sub {
+      font-size: 9.4px;
+      font-weight: 600;
+      color: #7DD3FC;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bg-preset-del {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 22px;
+      border-radius: 6px;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      background: rgba(127, 29, 29, 0.35);
+      color: #FCA5A5;
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .bg-adv-details {
+      border-radius: 13px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(9, 13, 22, 0.72);
+      padding: 9px 11px;
+    }
+    .bg-adv-details > summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 11.2px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #93C5FD;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .bg-adv-details > summary::-webkit-details-marker { display: none; }
+    .bg-adv-details > summary::after {
+      content: "Rozwiń ▾";
+      font-size: 10px;
+      color: #94A3B8;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .bg-adv-details[open] > summary::after { content: "Zwiń ▴"; }
+    .bg-adv-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
 
     .br-card { padding: 11px 13px 10px; border-radius: 13px; background: #090D16; border: 1px solid rgba(148, 163, 184, 0.15); display: flex; flex-direction: column; gap: 8px; }
     .br-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -2625,7 +3028,8 @@
       aspect-ratio: 210 / 100;
       min-height: 84px;
       overflow: visible;
-      transition: transform 0.09s ease;
+      filter: var(--tile-float-shadow, none);
+      transition: transform 0.09s ease, filter 0.16s ease;
     }
     .machine-tile--top {
       padding: 20px 14px 12px 18px;
@@ -2702,9 +3106,9 @@
       flex: 0 0 auto;
     }
 
-    /* Wybrany (kliknięty) kafelek bazowy — zero zielonej poświaty i zero przebarwień liter */
+    /* Wybrany (kliknięty) kafelek bazowy — zachowuje cień lewitacji 3D bez zewnętrznej zielonej poświaty */
     .machine-tile.is-selected {
-      filter: none;
+      filter: var(--tile-float-shadow, none);
     }
 
     /* Wspólne wzmocnienie kropki statusu i mnożnika na jasnej stali */
@@ -5430,7 +5834,7 @@
           </div>
         </div>
 
-        <!-- ZAKŁADKA 4: TYLNE TŁO CAŁEJ APLIKACJI (PŁYTA BAZOWA 3D, ŁUNY, TEKSTURA I FASKA OBWODOWA) -->
+        <!-- ZAKŁADKA 4: TYLNE TŁO CAŁEJ APLIKACJI — BIBLIOTEKA CIENIOWANYCH DESENI 3D I LEWITACJA KAFELKÓW -->
         <div class="drawer-pane hidden" id="paneBg">
           <div class="tab-mod-card" data-mod-card="bg">
             <div class="tmc-head">
@@ -5449,21 +5853,97 @@
               <button type="button" class="atc-create-btn" data-mod-create="bg">+ Zapisz Tło</button>
             </div>
           </div>
-          <!-- GŁÓWNY ŚCIEMNIACZ / JASNOŚĆ TYLNEGO TŁA (0% OLED – 150%) -->
-          <div class="lc-dimmer-card" id="bgDimmerCard">
-            <div class="br-head">
-              <span class="br-lbl">Jasność tylnego tła aplikacji</span>
-              <span class="br-val" id="valBgBri">100%</span>
+
+          <!-- KREATOR TŁA I DESENI POD CIEŃ LEWITACJI (1:1 ZE STUDIEM SVG) -->
+          <div class="bg-creator-shell">
+            <div class="bg-mode-duo">
+              <button type="button" class="bg-mode-pill is-on" id="bgModeDesenBtn">🎛 Deseń iOS</button>
+              <button type="button" class="bg-mode-pill" id="bgModeSolidBtn">🖌 Własny Kolor</button>
             </div>
-            <input type="range" class="br-slider" id="slBgBri" data-v4="bgBri" min="0" max="150" step="1" value="100">
-            <div class="lc-dimmer-quick" id="bgDimQuick">
-              <button type="button" class="lc-dq-btn" data-bgbri="0">0% OLED</button>
-              <button type="button" class="lc-dq-btn" data-bgbri="45">45%</button>
-              <button type="button" class="lc-dq-btn" data-bgbri="75">75%</button>
-              <button type="button" class="lc-dq-btn is-on" data-bgbri="100">100%</button>
-              <button type="button" class="lc-dq-btn" data-bgbri="130">130%</button>
+
+            <div class="bg-color-action-row">
+              <label class="bg-master-color-pill" title="Wybierz dowolny kolor bazowy tła">
+                <span>Kolor Tła</span>
+                <input type="color" id="pickBgQuickBase" value="#1c3f3a">
+              </label>
+              <button type="button" class="bg-add-lib-btn" id="btnSaveCustomBg">＋ Dodaj to tło</button>
             </div>
-            <div class="lc-dimmer-foot">
+
+            <!-- Szybkie kółka kolorystyczne podbrane pod widoczność dolnego cienia -->
+            <div class="bg-swatches-strip" id="bgQuickSwatchesRow"></div>
+
+            <!-- 1. Jasność Tła (-100% OLED .. 0% Std .. +60% Półton pod cień) -->
+            <div class="bg-step-card">
+              <div class="bg-step-top">
+                <span class="bg-step-title">Jasność Tła (Dostrajanie pod cień)</span>
+                <div class="bg-step-right">
+                  <span class="bg-step-val" id="valBgBri">0%</span>
+                  <button type="button" class="bg-step-rst" id="btnBgBriReset" title="Resetuj jasność do 0% (Std)">↺</button>
+                </div>
+              </div>
+              <div class="bg-step-ctrl">
+                <button type="button" class="bg-pm-btn" id="btnBgBriMinus" aria-label="Przyciemnij tło">−</button>
+                <input type="range" class="br-slider" id="slBgBri" data-v4="bgBri" min="0" max="160" step="1" value="100">
+                <button type="button" class="bg-pm-btn" id="btnBgBriPlus" aria-label="Rozjaśnij tło">+</button>
+              </div>
+              <div class="lc-dimmer-quick" id="bgDimQuick">
+                <button type="button" class="lc-dq-btn" data-bgbri="0">OLED</button>
+                <button type="button" class="lc-dq-btn" data-bgbri="60">-40%</button>
+                <button type="button" class="lc-dq-btn" data-bgbri="80">-20%</button>
+                <button type="button" class="lc-dq-btn is-on" data-bgbri="100">0% Std</button>
+                <button type="button" class="lc-dq-btn" data-bgbri="130">+30%</button>
+              </div>
+            </div>
+
+            <!-- 2. Winieta Studyjna Tła (Krawędzie) -->
+            <div class="bg-step-card">
+              <div class="bg-step-top">
+                <span class="bg-step-title">Winieta Studyjna Tła (Krawędzie)</span>
+                <div class="bg-step-right">
+                  <span class="bg-step-val" id="valV4BgVig">84%</span>
+                  <button type="button" class="bg-step-rst" id="btnBgVigReset" title="Ustaw winietę studyjną 84%">↺</button>
+                </div>
+              </div>
+              <div class="bg-step-ctrl">
+                <button type="button" class="bg-pm-btn" id="btnBgVigMinus" aria-label="Zmniejsz winietę">−</button>
+                <input type="range" class="br-slider" id="slBgVig" data-v4="bgVignette" min="0" max="100" step="1" value="84">
+                <button type="button" class="bg-pm-btn" id="btnBgVigPlus" aria-label="Zwiększ winietę">+</button>
+              </div>
+            </div>
+
+            <!-- 3. Cień lewitacji pod kafelkami (efekt zawieszenia ikonki w powietrzu) -->
+            <div class="bg-step-card">
+              <div class="bg-step-top">
+                <span class="bg-step-title">Cień od spodu kafelków (Lewitacja 3D)</span>
+                <div class="bg-step-right">
+                  <span class="bg-step-val" id="valV4BgTileShadow">85%</span>
+                  <button type="button" class="bg-step-rst" id="btnBgShadReset" title="Ustaw optymalny cień lewitacji 85%">↺</button>
+                </div>
+              </div>
+              <div class="bg-step-ctrl">
+                <button type="button" class="bg-pm-btn" id="btnBgShadMinus" aria-label="Zmniejsz cień kafelków">−</button>
+                <input type="range" class="br-slider" id="slBgTileShadow" data-v4="bgTileShadow" min="0" max="160" step="2" value="85">
+                <button type="button" class="bg-pm-btn" id="btnBgShadPlus" aria-label="Zwiększ cień kafelków">+</button>
+              </div>
+            </div>
+
+            <!-- 4. Podświetlenie środka sceny pod kafelkami (kontrast pod dolny cień) -->
+            <div class="bg-step-card">
+              <div class="bg-step-top">
+                <span class="bg-step-title">Rozjaśnienie środka pod cień (Spotlight)</span>
+                <div class="bg-step-right">
+                  <span class="bg-step-val" id="valV4BgStageLift">48%</span>
+                  <button type="button" class="bg-step-rst" id="btnBgLiftReset" title="Ustaw podświetlenie sceny 48%">↺</button>
+                </div>
+              </div>
+              <div class="bg-step-ctrl">
+                <button type="button" class="bg-pm-btn" id="btnBgLiftMinus" aria-label="Zmniejsz spotlight">−</button>
+                <input type="range" class="br-slider" id="slBgStageLift" data-v4="bgStageLift" min="0" max="100" step="2" value="48">
+                <button type="button" class="bg-pm-btn" id="btnBgLiftPlus" aria-label="Zwiększ spotlight">+</button>
+              </div>
+            </div>
+
+            <div class="lc-dimmer-foot" style="padding-top:2px;">
               <label class="v4-check-row">
                 <input type="checkbox" id="chkBgApplyAll" checked>
                 <span>Cała aplikacja (Ekran 1 + Ekran liczników)</span>
@@ -5472,168 +5952,170 @@
             </div>
           </div>
 
-          <span class="studio-sec-tag">Gotowe motywy tylnego tła</span>
+          <!-- BIBLIOTEKA 12 CIENIOWANYCH DESENI 3D -->
+          <span class="studio-sec-tag studio-sec-tag--green">Biblioteka cieniowanych deseni 3D (dotknij wzoru)</span>
+          <div class="bg-pattern-grid" id="bgTexSeg"></div>
+
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Głębia / cieniowanie desenia</span><span class="br-val" id="valV4BgTexOp">52%</span></div>
+            <input type="range" class="br-slider" id="slBgTexOp" data-v4="bgTexOpacity" min="0" max="100" step="1" value="52">
+          </div>
+          <div class="br-card">
+            <div class="br-head"><span class="br-lbl">Gęstość / rozmiar splotu desenia</span><span class="br-val" id="valV4BgTexSc">100%</span></div>
+            <input type="range" class="br-slider" id="slBgTexSc" data-v4="bgTexScale" min="50" max="200" step="5" value="100">
+          </div>
+
+          <!-- GOTOWE WERSJE TEŁ + MOJE ZAPISANE TŁA -->
+          <span class="studio-sec-tag">Gotowe wersje teł pod cień i lewitację</span>
+          <div class="bg-cat-strip" id="bgPresetCatTabs">
+            <button type="button" class="bg-cat-btn is-on" data-bgcat="all">Wszystkie</button>
+            <button type="button" class="bg-cat-btn" data-bgcat="desen">Desenie 3D</button>
+            <button type="button" class="bg-cat-btn" data-bgcat="light">Jasne Studio</button>
+            <button type="button" class="bg-cat-btn" data-bgcat="classic">Klasyczne</button>
+            <button type="button" class="bg-cat-btn" data-bgcat="custom" id="bgCatCustomBtn">★ Moje tła</button>
+          </div>
           <div class="v4-preset-grid" id="v4BgPresets"></div>
 
-          <span class="studio-sec-tag studio-sec-tag--amber">Płyta bazowa i gradient pionowy tła</span>
-          <div class="v4-color-row">
-            <label class="v4-color-box">
-              <span class="lbl">Tafla góra</span>
-              <div class="v4-color-in">
-                <input type="color" id="pickBgTop" value="#090b10">
-                <span class="v4-color-hex" id="hexBgTop">#090B10</span>
+          <!-- ZAAWANSOWANE STROJENIE 3-PUNKTOWEGO GRADIENTU, ŁUN I FASKI EKRANU -->
+          <details class="bg-adv-details">
+            <summary>Zaawansowane: 3 kolory gradientu, Łuny i Faska 3D</summary>
+            <div class="bg-adv-inner">
+              <span class="studio-sec-tag studio-sec-tag--amber">Płyta bazowa i gradient pionowy tła</span>
+              <div class="v4-color-row">
+                <label class="v4-color-box">
+                  <span class="lbl">Tafla góra</span>
+                  <div class="v4-color-in">
+                    <input type="color" id="pickBgTop" value="#090b10">
+                    <span class="v4-color-hex" id="hexBgTop">#090B10</span>
+                  </div>
+                </label>
+                <label class="v4-color-box">
+                  <span class="lbl">Środek tła</span>
+                  <div class="v4-color-in">
+                    <input type="color" id="pickBgMid" value="#080b12">
+                    <span class="v4-color-hex" id="hexBgMid">#080B12</span>
+                  </div>
+                </label>
+                <label class="v4-color-box">
+                  <span class="lbl">Tafla dół</span>
+                  <div class="v4-color-in">
+                    <input type="color" id="pickBgBot" value="#070b13">
+                    <span class="v4-color-hex" id="hexBgBot">#070B13</span>
+                  </div>
+                </label>
               </div>
-            </label>
-            <label class="v4-color-box">
-              <span class="lbl">Środek tła</span>
-              <div class="v4-color-in">
-                <input type="color" id="pickBgMid" value="#080b12">
-                <span class="v4-color-hex" id="hexBgMid">#080B12</span>
+
+              <div class="br-card">
+                <div class="br-head"><span class="br-lbl">Głębia przejścia (Płaskie ↔ Gradient 3D)</span><span class="br-val" id="valV4BgGradDepth">100%</span></div>
+                <input type="range" class="br-slider" data-v4="bgGradDepth" min="0" max="100" step="1" value="100">
               </div>
-            </label>
-            <label class="v4-color-box">
-              <span class="lbl">Tafla dół</span>
-              <div class="v4-color-in">
-                <input type="color" id="pickBgBot" value="#070b13">
-                <span class="v4-color-hex" id="hexBgBot">#070B13</span>
+              <div class="br-card">
+                <div class="br-head"><span class="br-lbl">Punkt środkowy przejścia (Góra ↔ Dół)</span><span class="br-val" id="valV4BgMidPos">48%</span></div>
+                <input type="range" class="br-slider" data-v4="bgMidPos" min="20" max="80" step="1" value="48">
               </div>
-            </label>
-          </div>
 
-          <div class="br-card">
-            <div class="br-head"><span class="br-lbl">Głębia przejścia (Płaskie ↔ Gradient 3D)</span><span class="br-val" id="valV4BgGradDepth">100%</span></div>
-            <input type="range" class="br-slider" data-v4="bgGradDepth" min="0" max="100" step="1" value="100">
-          </div>
-          <div class="br-card">
-            <div class="br-head"><span class="br-lbl">Punkt środkowy przejścia (Góra ↔ Dół)</span><span class="br-val" id="valV4BgMidPos">48%</span></div>
-            <input type="range" class="br-slider" data-v4="bgMidPos" min="20" max="80" step="1" value="48">
-          </div>
-
-          <div class="st-edit-bar" style="margin-top:2px;">
-            <span class="studio-sec-tag studio-sec-tag--green" style="margin:0;">Poświaty i łuny świetlne w głębi tła</span>
-            <button type="button" class="onoff-pill" id="bgGlowToggleBtn">ŁUNY: WŁ</button>
-          </div>
-
-          <div class="v4-color-row" id="bgGlowColorsRow">
-            <label class="v4-color-box">
-              <span class="lbl">Łuna lewa (G)</span>
-              <div class="v4-color-in">
-                <input type="color" id="pickBgGlowL" value="#2a6ee2">
-                <span class="v4-color-hex" id="hexBgGlowL">#2A6EE2</span>
+              <div class="st-edit-bar" style="margin-top:2px;">
+                <span class="studio-sec-tag studio-sec-tag--green" style="margin:0;">Poświaty i łuny świetlne w głębi tła</span>
+                <button type="button" class="onoff-pill" id="bgGlowToggleBtn">ŁUNY: WŁ</button>
               </div>
-            </label>
-            <label class="v4-color-box">
-              <span class="lbl">Łuna prawa (G)</span>
-              <div class="v4-color-in">
-                <input type="color" id="pickBgGlowR" value="#10b981">
-                <span class="v4-color-hex" id="hexBgGlowR">#10B981</span>
+
+              <div class="v4-color-row" id="bgGlowColorsRow">
+                <label class="v4-color-box">
+                  <span class="lbl">Łuna lewa (G)</span>
+                  <div class="v4-color-in">
+                    <input type="color" id="pickBgGlowL" value="#2a6ee2">
+                    <span class="v4-color-hex" id="hexBgGlowL">#2A6EE2</span>
+                  </div>
+                </label>
+                <label class="v4-color-box">
+                  <span class="lbl">Łuna prawa (G)</span>
+                  <div class="v4-color-in">
+                    <input type="color" id="pickBgGlowR" value="#10b981">
+                    <span class="v4-color-hex" id="hexBgGlowR">#10B981</span>
+                  </div>
+                </label>
+                <label class="v4-color-box">
+                  <span class="lbl">Łuna dół (Dock)</span>
+                  <div class="v4-color-in">
+                    <input type="color" id="pickBgGlowB" value="#0ea5e9">
+                    <span class="v4-color-hex" id="hexBgGlowB">#0EA5E9</span>
+                  </div>
+                </label>
               </div>
-            </label>
-            <label class="v4-color-box">
-              <span class="lbl">Łuna dół (Dock)</span>
-              <div class="v4-color-in">
-                <input type="color" id="pickBgGlowB" value="#0ea5e9">
-                <span class="v4-color-hex" id="hexBgGlowB">#0EA5E9</span>
+
+              <label class="v4-check-row">
+                <input type="checkbox" id="chkBgSyncLed">
+                <span>Synchronizuj łunę tła z kolorem aktywnego LED</span>
+              </label>
+
+              <div class="br-card">
+                <div class="br-head"><span class="br-lbl">Moc poświaty górnej (Lewa + Prawa)</span><span class="br-val" id="valV4BgGlowTop">32%</span></div>
+                <input type="range" class="br-slider" data-v4="bgGlowTopPow" min="0" max="100" step="1" value="32">
               </div>
-            </label>
-          </div>
+              <div class="br-card">
+                <div class="br-head"><span class="br-lbl">Zasięg łuny górnej w dół ekranu</span><span class="br-val" id="valV4BgGlowReach">32%</span></div>
+                <input type="range" class="br-slider" data-v4="bgGlowTopReach" min="12" max="95" step="1" value="32">
+              </div>
+              <div class="br-card">
+                <div class="br-head"><span class="br-lbl">Szerokość / rozwarcie łun</span><span class="br-val" id="valV4BgGlowSpread">92%</span></div>
+                <input type="range" class="br-slider" data-v4="bgGlowSpread" min="40" max="140" step="1" value="92">
+              </div>
+              <div class="br-card">
+                <div class="br-head"><span class="br-lbl">Moc poświaty dolnej (zza Docka)</span><span class="br-val" id="valV4BgGlowBot">0%</span></div>
+                <input type="range" class="br-slider" data-v4="bgGlowBotPow" min="0" max="100" step="1" value="0">
+              </div>
+              <div class="br-card">
+                <div class="br-head"><span class="br-lbl">Szklisty refleks góry ekranu</span><span class="br-val" id="valV4BgSheen">0%</span></div>
+                <input type="range" class="br-slider" data-v4="bgTopSheen" min="0" max="100" step="1" value="0">
+              </div>
 
-          <label class="v4-check-row">
-            <input type="checkbox" id="chkBgSyncLed">
-            <span>Synchronizuj łunę tła z kolorem aktywnego LED</span>
-          </label>
+              <span class="studio-sec-tag studio-sec-tag--amber">Obwodowa ramka / faska 3D krawędzi tła</span>
+              <div class="pref-block">
+                <span class="pref-lbl">Warstwa ramki obwodowej ekranu</span>
+                <div class="mini-seg" id="bgEdgeLayerSeg">
+                  <button type="button" data-bgel="under" class="is-on">W tle (pod kartami)</button>
+                  <button type="button" data-bgel="over">Na obwodzie ekranu</button>
+                </div>
+              </div>
 
-          <div class="br-card">
-            <div class="br-head"><span class="br-lbl">Moc poświaty górnej (Lewa + Prawa)</span><span class="br-val" id="valV4BgGlowTop">32%</span></div>
-            <input type="range" class="br-slider" data-v4="bgGlowTopPow" min="0" max="100" step="1" value="32">
-          </div>
-          <div class="br-card">
-            <div class="br-head"><span class="br-lbl">Zasięg łuny górnej w dół ekranu</span><span class="br-val" id="valV4BgGlowReach">32%</span></div>
-            <input type="range" class="br-slider" data-v4="bgGlowTopReach" min="12" max="95" step="1" value="32">
-          </div>
-          <div class="br-card">
-            <div class="br-head"><span class="br-lbl">Szerokość / rozwarcie łun</span><span class="br-val" id="valV4BgGlowSpread">92%</span></div>
-            <input type="range" class="br-slider" data-v4="bgGlowSpread" min="40" max="140" step="1" value="92">
-          </div>
-          <div class="br-card">
-            <div class="br-head"><span class="br-lbl">Moc poświaty dolnej (zza Docka)</span><span class="br-val" id="valV4BgGlowBot">0%</span></div>
-            <input type="range" class="br-slider" data-v4="bgGlowBotPow" min="0" max="100" step="1" value="0">
-          </div>
+              <div class="v4-color-row">
+                <label class="v4-color-box">
+                  <span class="lbl">Blik faski tła</span>
+                  <div class="v4-color-in">
+                    <input type="color" id="pickBgEdgeHi" value="#d8e6fa">
+                    <span class="v4-color-hex" id="hexBgEdgeHi">#D8E6FA</span>
+                  </div>
+                </label>
+                <label class="v4-color-box">
+                  <span class="lbl">Baza faski tła</span>
+                  <div class="v4-color-in">
+                    <input type="color" id="pickBgEdgeBase" value="#495a74">
+                    <span class="v4-color-hex" id="hexBgEdgeBase">#495A74</span>
+                  </div>
+                </label>
+                <label class="v4-color-box">
+                  <span class="lbl">Cień faski tła</span>
+                  <div class="v4-color-in">
+                    <input type="color" id="pickBgEdgeSh" value="#141d2e">
+                    <span class="v4-color-hex" id="hexBgEdgeSh">#141D2E</span>
+                  </div>
+                </label>
+              </div>
 
-          <span class="studio-sec-tag">Tekstura tafli, winieta 3D i szklisty refleks</span>
-          <div class="pref-block">
-            <span class="pref-lbl">Tekstura powierzchni tylnego tła</span>
-            <div class="mini-seg" id="bgTexSeg">
-              <button type="button" data-bgtx="smooth" class="is-on">Gładka</button>
-              <button type="button" data-bgtx="brushed">Szczotk.</button>
-              <button type="button" data-bgtx="mesh">Siatka</button>
-              <button type="button" data-bgtx="carbon">Karbon</button>
-              <button type="button" data-bgtx="satin">Satyna</button>
+              <div class="br-card">
+                <div class="br-head"><span class="br-lbl">Grubość faski obwodowej tła</span><span class="br-val" id="valV4BgEdgeT">0.0 u</span></div>
+                <input type="range" class="br-slider" data-v4="bgEdgeT" min="0" max="5.0" step="0.2" value="0">
+              </div>
+              <div class="br-card">
+                <div class="br-head"><span class="br-lbl">Promień narożników tła (iPhone)</span><span class="br-val" id="valV4BgEdgeR">26 u</span></div>
+                <input type="range" class="br-slider" data-v4="bgEdgeR" min="0" max="44" step="1" value="26">
+              </div>
+              <div class="br-card">
+                <div class="br-head"><span class="br-lbl">Krycie szkła górnego paska (LUCKY CASH)</span><span class="br-val" id="valV4BgHdrA">78%</span></div>
+                <input type="range" class="br-slider" data-v4="bgHeaderAlpha" min="35" max="98" step="1" value="78">
+              </div>
             </div>
-          </div>
-
-          <div class="br-card">
-            <div class="br-head"><span class="br-lbl">Intensywność tekstury tła</span><span class="br-val" id="valV4BgTexOp">0%</span></div>
-            <input type="range" class="br-slider" data-v4="bgTexOpacity" min="0" max="100" step="1" value="0">
-          </div>
-          <div class="br-card">
-            <div class="br-head"><span class="br-lbl">Skala / gęstość wzoru tekstury</span><span class="br-val" id="valV4BgTexSc">100%</span></div>
-            <input type="range" class="br-slider" data-v4="bgTexScale" min="50" max="200" step="5" value="100">
-          </div>
-          <div class="br-card">
-            <div class="br-head"><span class="br-lbl">Winieta i głębia wcięcia 3D brzegów</span><span class="br-val" id="valV4BgVig">0%</span></div>
-            <input type="range" class="br-slider" data-v4="bgVignette" min="0" max="100" step="1" value="0">
-          </div>
-          <div class="br-card">
-            <div class="br-head"><span class="br-lbl">Szklisty refleks góry ekranu</span><span class="br-val" id="valV4BgSheen">0%</span></div>
-            <input type="range" class="br-slider" data-v4="bgTopSheen" min="0" max="100" step="1" value="0">
-          </div>
-
-          <span class="studio-sec-tag studio-sec-tag--amber">Obwodowa ramka / faska 3D krawędzi tła</span>
-          <div class="pref-block">
-            <span class="pref-lbl">Warstwa ramki obwodowej ekranu</span>
-            <div class="mini-seg" id="bgEdgeLayerSeg">
-              <button type="button" data-bgel="under" class="is-on">W tle (pod kartami)</button>
-              <button type="button" data-bgel="over">Na obwodzie ekranu</button>
-            </div>
-          </div>
-
-          <div class="v4-color-row">
-            <label class="v4-color-box">
-              <span class="lbl">Blik faski tła</span>
-              <div class="v4-color-in">
-                <input type="color" id="pickBgEdgeHi" value="#d8e6fa">
-                <span class="v4-color-hex" id="hexBgEdgeHi">#D8E6FA</span>
-              </div>
-            </label>
-            <label class="v4-color-box">
-              <span class="lbl">Baza faski tła</span>
-              <div class="v4-color-in">
-                <input type="color" id="pickBgEdgeBase" value="#495a74">
-                <span class="v4-color-hex" id="hexBgEdgeBase">#495A74</span>
-              </div>
-            </label>
-            <label class="v4-color-box">
-              <span class="lbl">Cień faski tła</span>
-              <div class="v4-color-in">
-                <input type="color" id="pickBgEdgeSh" value="#141d2e">
-                <span class="v4-color-hex" id="hexBgEdgeSh">#141D2E</span>
-              </div>
-            </label>
-          </div>
-
-          <div class="br-card">
-            <div class="br-head"><span class="br-lbl">Grubość faski obwodowej tła</span><span class="br-val" id="valV4BgEdgeT">0.0 u</span></div>
-            <input type="range" class="br-slider" data-v4="bgEdgeT" min="0" max="5.0" step="0.2" value="0">
-          </div>
-          <div class="br-card">
-            <div class="br-head"><span class="br-lbl">Promień narożników tła (iPhone)</span><span class="br-val" id="valV4BgEdgeR">26 u</span></div>
-            <input type="range" class="br-slider" data-v4="bgEdgeR" min="0" max="44" step="1" value="26">
-          </div>
-          <div class="br-card">
-            <div class="br-head"><span class="br-lbl">Krycie szkła górnego paska (LUCKY CASH)</span><span class="br-val" id="valV4BgHdrA">78%</span></div>
-            <input type="range" class="br-slider" data-v4="bgHeaderAlpha" min="35" max="98" step="1" value="78">
-          </div>
+          </details>
 
           <div class="drawer-actions">
             <button type="button" class="drawer-act-btn drawer-act-btn--sky" id="copyBgCssBtn">Kopiuj CSS tła</button>
@@ -6912,62 +7394,175 @@
         { id: "minimal",  name: "Czysta Tafla",      bezel: "#333b47", top: "#181e27", bot: "#0d1016", c: 0.0, depth: 40, sheen: 18, tex: "mesh" }
       ];
 
+      var BG_PATTERN_CATALOG = [
+        { id: "ios_rib_45",    name: "Deseń iOS (-45°)",  defOp: 52 },
+        { id: "ios_rib_fine",  name: "Szlif CNC (+45°)",  defOp: 46 },
+        { id: "knurl_diamond", name: "Radełko Diament",   defOp: 46 },
+        { id: "chevron_3d",    name: "Jodełka 3D",        defOp: 50 },
+        { id: "hex_honeycomb", name: "Plaster Miodu",     defOp: 54 },
+        { id: "stud_dimple",   name: "Perforacja 3D",     defOp: 56 },
+        { id: "wave_fluted",   name: "Ryflowane Pasy",    defOp: 46 },
+        { id: "leather_grain", name: "Pikowany Romb",     defOp: 52 },
+        { id: "brushed",       name: "Szczotkowany",      defOp: 46 },
+        { id: "carbon",        name: "Karbon 3D",         defOp: 48 },
+        { id: "mesh",          name: "Mikro-Siatka",      defOp: 44 },
+        { id: "satin",         name: "Satyna Ziarno",     defOp: 42 }
+      ];
+
+      // 10 kółek szybkiego wyboru koloru tła (pierwsze 7 odpowiada 1:1 palecie z kreatora SVG)
+      var BG_QUICK_SWATCHES = [
+        { id: "sw_graphite", hex: "#262c36", name: "Grafit Tytan",       light: false },
+        { id: "sw_emerald",  hex: "#1c3f3a", name: "Butelkowy Szmaragd", light: false },
+        { id: "sw_bronze",   hex: "#36291e", name: "Ciepły Brąz",        light: false },
+        { id: "sw_sapphire", hex: "#1b2d48", name: "Głęboki Szafir",     light: false },
+        { id: "sw_crimson",  hex: "#381a26", name: "Ciemny Rubin",       light: false },
+        { id: "sw_platinum", hex: "#d8e0eb", name: "Jasna Platyna",      light: true  },
+        { id: "sw_cream",    hex: "#eae2d3", name: "Ciepły Krem Studio", light: true  },
+        { id: "sw_steel",    hex: "#263644", name: "Stal CNC",           light: false },
+        { id: "sw_amethyst", hex: "#2b233d", name: "Ciemny Ametyst",     light: false },
+        { id: "sw_oled",     hex: "#080b10", name: "Nocny OLED",         light: false }
+      ];
+
       var V4_BG_PRESETS = [
         {
-          id: "night_sapphire", name: "Nocny Szafir (Fabr.)",
+          id: "ios_emerald_studio", cat: "desen", name: "Deseń iOS • Szmaragd", sub: "1:1 Kreator • Winieta 84%",
+          bri: 100, top: "#204740", mid: "#173330", bot: "#0d1b22", gradDepth: 100, midPos: 46,
+          glowOn: true, gL: "#2dd4bf", gR: "#10b981", gB: "#0f766e", gTop: 28, gReach: 38, gSpread: 96, gBot: 10,
+          tex: "ios_rib_45", texOp: 52, texSc: 100, vig: 84, sheen: 12, stageLift: 50, tileShad: 92,
+          edgeT: 0, edgeR: 26, edgeHi: "#6ee7b7", edgeBase: "#1f4e46", edgeSh: "#091716", hdrA: 80
+        },
+        {
+          id: "ios_graphite_cnc", cat: "desen", name: "Deseń iOS • Grafit CNC", sub: "Półton pod dolny cień",
+          bri: 100, top: "#2f3744", mid: "#232934", bot: "#11151d", gradDepth: 100, midPos: 48,
+          glowOn: true, gL: "#64748b", gR: "#38bdf8", gB: "#1e293b", gTop: 22, gReach: 36, gSpread: 94, gBot: 8,
+          tex: "ios_rib_45", texOp: 50, texSc: 100, vig: 84, sheen: 14, stageLift: 52, tileShad: 95,
+          edgeT: 0, edgeR: 26, edgeHi: "#cbd5e1", edgeBase: "#475569", edgeSh: "#0f172a", hdrA: 80
+        },
+        {
+          id: "ios_warm_bronze", cat: "desen", name: "Deseń iOS • Ciepły Brąz", sub: "Mosiądz & Złoty LED",
+          bri: 100, top: "#3d2f22", mid: "#2b2118", bot: "#130f0b", gradDepth: 100, midPos: 48,
+          glowOn: true, gL: "#f59e0b", gR: "#b45309", gB: "#78350f", gTop: 24, gReach: 36, gSpread: 92, gBot: 10,
+          tex: "ios_rib_45", texOp: 48, texSc: 100, vig: 84, sheen: 12, stageLift: 50, tileShad: 95,
+          edgeT: 0, edgeR: 26, edgeHi: "#fde68a", edgeBase: "#785c38", edgeSh: "#1c140c", hdrA: 82
+        },
+        {
+          id: "ios_royal_navy", cat: "desen", name: "Deseń iOS • Szafir 3D", sub: "Głęboki granat studyjny",
+          bri: 100, top: "#203554", mid: "#172740", bot: "#0b1322", gradDepth: 100, midPos: 48,
+          glowOn: true, gL: "#38bdf8", gR: "#2563eb", gB: "#1d4ed8", gTop: 28, gReach: 38, gSpread: 96, gBot: 12,
+          tex: "ios_rib_45", texOp: 50, texSc: 100, vig: 82, sheen: 14, stageLift: 50, tileShad: 92,
+          edgeT: 0, edgeR: 26, edgeHi: "#bae6fd", edgeBase: "#3b5984", edgeSh: "#0b1528", hdrA: 80
+        },
+        {
+          id: "ios_crimson_velvet", cat: "desen", name: "Deseń iOS • Rubin VIP", sub: "Ciemne bordo pod złoto",
+          bri: 100, top: "#421e2d", mid: "#2e1520", bot: "#14090f", gradDepth: 100, midPos: 48,
+          glowOn: true, gL: "#f43f5e", gR: "#be123c", gB: "#881337", gTop: 24, gReach: 36, gSpread: 92, gBot: 10,
+          tex: "ios_rib_45", texOp: 48, texSc: 100, vig: 84, sheen: 12, stageLift: 48, tileShad: 94,
+          edgeT: 0, edgeR: 26, edgeHi: "#fecdd3", edgeBase: "#7a2e46", edgeSh: "#1f0a12", hdrA: 82
+        },
+        {
+          id: "knurl_titanium_3d", cat: "desen", name: "Radełko Diament • Tytan", sub: "Krzyżowy szlif CNC 3D",
+          bri: 100, top: "#333b48", mid: "#242a35", bot: "#11141b", gradDepth: 100, midPos: 48,
+          glowOn: true, gL: "#94a3b8", gR: "#38bdf8", gB: "#334155", gTop: 22, gReach: 36, gSpread: 92, gBot: 10,
+          tex: "knurl_diamond", texOp: 48, texSc: 100, vig: 80, sheen: 16, stageLift: 52, tileShad: 96,
+          edgeT: 0, edgeR: 26, edgeHi: "#e2e8f0", edgeBase: "#475569", edgeSh: "#0f172a", hdrA: 80
+        },
+        {
+          id: "hex_emerald_pro", cat: "desen", name: "Plaster Miodu • Butelka", sub: "Siatka Hex z podcieniem",
+          bri: 100, top: "#1e423d", mid: "#152f2c", bot: "#091617", gradDepth: 100, midPos: 48,
+          glowOn: true, gL: "#10b981", gR: "#34d399", gB: "#047857", gTop: 26, gReach: 36, gSpread: 94, gBot: 10,
+          tex: "hex_honeycomb", texOp: 58, texSc: 100, vig: 82, sheen: 12, stageLift: 50, tileShad: 92,
+          edgeT: 0, edgeR: 26, edgeHi: "#a7f3d0", edgeBase: "#24574e", edgeSh: "#081715", hdrA: 80
+        },
+        {
+          id: "chevron_anthracite", cat: "desen", name: "Jodełka 3D • Antracyt", sub: "Cieniowany parkiet stali",
+          bri: 100, top: "#34322e", mid: "#252320", bot: "#121110", gradDepth: 100, midPos: 48,
+          glowOn: true, gL: "#eab308", gR: "#78716c", gB: "#44403c", gTop: 20, gReach: 34, gSpread: 90, gBot: 8,
+          tex: "chevron_3d", texOp: 54, texSc: 100, vig: 80, sheen: 14, stageLift: 50, tileShad: 94,
+          edgeT: 0, edgeR: 26, edgeHi: "#e7e5e4", edgeBase: "#57534e", edgeSh: "#171615", hdrA: 80
+        },
+        {
+          id: "fluted_smoked_glass", cat: "desen", name: "Ryflowane Pasy • Stal", sub: "Pionowe żebra cylindryczne",
+          bri: 100, top: "#29384a", mid: "#1d2836", bot: "#0e141d", gradDepth: 100, midPos: 48,
+          glowOn: true, gL: "#38bdf8", gR: "#64748b", gB: "#0284c7", gTop: 26, gReach: 36, gSpread: 94, gBot: 10,
+          tex: "wave_fluted", texOp: 46, texSc: 100, vig: 80, sheen: 20, stageLift: 50, tileShad: 92,
+          edgeT: 0, edgeR: 26, edgeHi: "#bae6fd", edgeBase: "#3b526b", edgeSh: "#0c141f", hdrA: 78
+        },
+        {
+          id: "dimple_gunmetal", cat: "desen", name: "Perforacja 3D • Gunmetal", sub: "Wklęsłe gniazda matrycy",
+          bri: 100, top: "#303640", mid: "#222730", bot: "#111419", gradDepth: 100, midPos: 48,
+          glowOn: true, gL: "#94a3b8", gR: "#34d399", gB: "#334155", gTop: 20, gReach: 34, gSpread: 90, gBot: 8,
+          tex: "stud_dimple", texOp: 62, texSc: 100, vig: 78, sheen: 14, stageLift: 52, tileShad: 94,
+          edgeT: 0, edgeR: 26, edgeHi: "#cbd5e1", edgeBase: "#475569", edgeSh: "#0f172a", hdrA: 80
+        },
+        {
+          id: "quilted_vip_gold", cat: "desen", name: "Pikowany Romb • VIP", sub: "Tapicerowany cień El Dorado",
+          bri: 100, top: "#30271e", mid: "#221b15", bot: "#100d0a", gradDepth: 100, midPos: 48,
+          glowOn: true, gL: "#eab308", gR: "#d97706", gB: "#78350f", gTop: 24, gReach: 36, gSpread: 92, gBot: 10,
+          tex: "leather_grain", texOp: 56, texSc: 105, vig: 82, sheen: 12, stageLift: 48, tileShad: 96,
+          edgeT: 0, edgeR: 26, edgeHi: "#fde68a", edgeBase: "#785c38", edgeSh: "#1c140c", hdrA: 82
+        },
+        {
+          id: "studio_platinum_light", cat: "light", name: "Jasna Platyna (Max Cień)", sub: "Srebrna tafla • Mocna lewitacja",
+          bri: 100, top: "#e2e8f0", mid: "#cbd5e1", bot: "#94a3b8", gradDepth: 100, midPos: 52,
+          glowOn: false, gL: "#ffffff", gR: "#cbd5e1", gB: "#64748b", gTop: 0, gReach: 32, gSpread: 90, gBot: 0,
+          tex: "ios_rib_45", texOp: 22, texSc: 100, vig: 46, sheen: 30, stageLift: 35, tileShad: 105,
+          edgeT: 0, edgeR: 26, edgeHi: "#ffffff", edgeBase: "#94a3b8", edgeSh: "#475569", hdrA: 88
+        },
+        {
+          id: "studio_warm_cream", cat: "light", name: "Ciepły Krem (Max Cień)", sub: "Szampańska kość słoniowa",
+          bri: 100, top: "#efe8da", mid: "#dfd5c3", bot: "#b6a891", gradDepth: 100, midPos: 52,
+          glowOn: false, gL: "#fef3c7", gR: "#fde68a", gB: "#a8a29e", gTop: 0, gReach: 32, gSpread: 90, gBot: 0,
+          tex: "ios_rib_fine", texOp: 20, texSc: 100, vig: 44, sheen: 26, stageLift: 35, tileShad: 105,
+          edgeT: 0, edgeR: 26, edgeHi: "#fffbeb", edgeBase: "#bfa988", edgeSh: "#574c3a", hdrA: 88
+        },
+        {
+          id: "studio_pearl_slate", cat: "light", name: "Perłowe Aluminium CNC", sub: "Srebrny półton pod czarny rant",
+          bri: 100, top: "#bac6d6", mid: "#9aa9bd", bot: "#6d7d94", gradDepth: 100, midPos: 50,
+          glowOn: false, gL: "#e0f2fe", gR: "#cbd5e1", gB: "#475569", gTop: 0, gReach: 32, gSpread: 90, gBot: 0,
+          tex: "brushed", texOp: 32, texSc: 100, vig: 54, sheen: 28, stageLift: 40, tileShad: 105,
+          edgeT: 0, edgeR: 26, edgeHi: "#f1f5f9", edgeBase: "#64748b", edgeSh: "#334155", hdrA: 86
+        },
+        {
+          id: "night_sapphire", cat: "classic", name: "Nocny Szafir (Fabr.)", sub: "Domyślne ciemne tło",
           bri: 100, top: "#090b10", mid: "#080b12", bot: "#070b13", gradDepth: 100, midPos: 48,
           glowOn: true, gL: "#2a6ee2", gR: "#10b981", gB: "#0ea5e9", gTop: 32, gReach: 32, gSpread: 92, gBot: 0,
-          tex: "smooth", texOp: 0, texSc: 100, vig: 0, sheen: 0,
+          tex: "smooth", texOp: 0, texSc: 100, vig: 0, sheen: 0, stageLift: 0, tileShad: 65,
           edgeT: 0, edgeR: 26, edgeHi: "#d8e6fa", edgeBase: "#495a74", edgeSh: "#141d2e", hdrA: 78
         },
         {
-          id: "oled_black", name: "Czysta Czerń OLED",
-          bri: 100, top: "#000000", mid: "#000000", bot: "#000000", gradDepth: 100, midPos: 50,
-          glowOn: false, gL: "#1e3a8a", gR: "#065f46", gB: "#0284c7", gTop: 0, gReach: 28, gSpread: 88, gBot: 0,
-          tex: "smooth", texOp: 0, texSc: 100, vig: 0, sheen: 0,
-          edgeT: 0, edgeR: 26, edgeHi: "#94a3b8", edgeBase: "#334155", edgeSh: "#090d16", hdrA: 86
-        },
-        {
-          id: "cool_titanium", name: "Chłodny Tytan 3D",
-          bri: 100, top: "#151e2e", mid: "#0d131f", bot: "#070a11", gradDepth: 100, midPos: 46,
+          id: "cool_titanium", cat: "classic", name: "Chłodny Tytan 3D", sub: "Szczotkowana stal + faska",
+          bri: 100, top: "#1e2a3f", mid: "#151e2e", bot: "#090d16", gradDepth: 100, midPos: 46,
           glowOn: true, gL: "#38bdf8", gR: "#64748b", gB: "#1d4ed8", gTop: 36, gReach: 38, gSpread: 96, gBot: 16,
-          tex: "brushed", texOp: 36, texSc: 100, vig: 42, sheen: 22,
+          tex: "brushed", texOp: 44, texSc: 100, vig: 64, sheen: 22, stageLift: 42, tileShad: 85,
           edgeT: 2.0, edgeR: 26, edgeHi: "#d8e6fa", edgeBase: "#495a74", edgeSh: "#141d2e", hdrA: 76
         },
         {
-          id: "eldorado_gold", name: "Złoto El Dorado",
-          bri: 100, top: "#18130c", mid: "#0f0c09", bot: "#060504", gradDepth: 100, midPos: 46,
-          glowOn: true, gL: "#eab308", gR: "#d97706", gB: "#92400e", gTop: 34, gReach: 36, gSpread: 92, gBot: 14,
-          tex: "satin", texOp: 34, texSc: 100, vig: 48, sheen: 18,
-          edgeT: 2.0, edgeR: 26, edgeHi: "#fff2c6", edgeBase: "#b89656", edgeSh: "#3d2b0d", hdrA: 80
-        },
-        {
-          id: "emerald_vault", name: "Szmaragdowe Kasyno",
-          bri: 100, top: "#0a1d17", mid: "#07120f", bot: "#040908", gradDepth: 100, midPos: 48,
-          glowOn: true, gL: "#10b981", gR: "#34d399", gB: "#059669", gTop: 38, gReach: 38, gSpread: 92, gBot: 18,
-          tex: "mesh", texOp: 28, texSc: 100, vig: 44, sheen: 16,
-          edgeT: 1.8, edgeR: 26, edgeHi: "#b8f5d8", edgeBase: "#2d6a52", edgeSh: "#0e241c", hdrA: 78
-        },
-        {
-          id: "deep_cobalt", name: "Królewski Kobalt",
-          bri: 100, top: "#0d1a33", mid: "#081122", bot: "#040812", gradDepth: 100, midPos: 48,
-          glowOn: true, gL: "#3b82f6", gR: "#38bdf8", gB: "#1d4ed8", gTop: 44, gReach: 42, gSpread: 98, gBot: 22,
-          tex: "smooth", texOp: 0, texSc: 100, vig: 36, sheen: 24,
-          edgeT: 0, edgeR: 26, edgeHi: "#bae6fd", edgeBase: "#2563eb", edgeSh: "#0c1938", hdrA: 74
-        },
-        {
-          id: "carbon_chassis", name: "Karbonowy Grafit 3D",
-          bri: 100, top: "#181c24", mid: "#101319", bot: "#080a0e", gradDepth: 100, midPos: 48,
+          id: "carbon_chassis", cat: "classic", name: "Karbonowy Grafit 3D", sub: "Splot włókna węglowego",
+          bri: 100, top: "#232934", mid: "#181c24", bot: "#0a0d12", gradDepth: 100, midPos: 48,
           glowOn: true, gL: "#475569", gR: "#38bdf8", gB: "#1e293b", gTop: 24, gReach: 32, gSpread: 88, gBot: 12,
-          tex: "carbon", texOp: 46, texSc: 100, vig: 56, sheen: 14,
+          tex: "carbon", texOp: 52, texSc: 100, vig: 72, sheen: 14, stageLift: 45, tileShad: 88,
           edgeT: 2.2, edgeR: 26, edgeHi: "#94a3b8", edgeBase: "#3e434c", edgeSh: "#11141a", hdrA: 80
         },
         {
-          id: "warm_anthracite", name: "Satynowy Antracyt",
-          bri: 100, top: "#1b1a18", mid: "#121210", bot: "#090909", gradDepth: 100, midPos: 50,
-          glowOn: true, gL: "#c89e52", gR: "#64748b", gB: "#475569", gTop: 22, gReach: 30, gSpread: 86, gBot: 0,
-          tex: "satin", texOp: 38, texSc: 100, vig: 44, sheen: 15,
-          edgeT: 1.6, edgeR: 26, edgeHi: "#9c9077", edgeBase: "#3c3933", edgeSh: "#171717", hdrA: 80
+          id: "eldorado_gold", cat: "classic", name: "Złoto El Dorado", sub: "Ciepła satyna + złota faska",
+          bri: 100, top: "#241c12", mid: "#18130c", bot: "#080604", gradDepth: 100, midPos: 46,
+          glowOn: true, gL: "#eab308", gR: "#d97706", gB: "#92400e", gTop: 34, gReach: 36, gSpread: 92, gBot: 14,
+          tex: "satin", texOp: 42, texSc: 100, vig: 68, sheen: 18, stageLift: 44, tileShad: 88,
+          edgeT: 2.0, edgeR: 26, edgeHi: "#fff2c6", edgeBase: "#b89656", edgeSh: "#3d2b0d", hdrA: 80
+        },
+        {
+          id: "emerald_vault", cat: "classic", name: "Szmaragdowe Kasyno", sub: "Mikro-siatka + zielona łuna",
+          bri: 100, top: "#112b23", mid: "#0c1f19", bot: "#050b09", gradDepth: 100, midPos: 48,
+          glowOn: true, gL: "#10b981", gR: "#34d399", gB: "#059669", gTop: 38, gReach: 38, gSpread: 92, gBot: 18,
+          tex: "mesh", texOp: 38, texSc: 100, vig: 66, sheen: 16, stageLift: 42, tileShad: 85,
+          edgeT: 1.8, edgeR: 26, edgeHi: "#b8f5d8", edgeBase: "#2d6a52", edgeSh: "#0e241c", hdrA: 78
+        },
+        {
+          id: "oled_black", cat: "classic", name: "Czysta Czerń OLED", sub: "Maksymalne wygaszenie tła",
+          bri: 100, top: "#000000", mid: "#000000", bot: "#000000", gradDepth: 100, midPos: 50,
+          glowOn: false, gL: "#1e3a8a", gR: "#065f46", gB: "#0284c7", gTop: 0, gReach: 28, gSpread: 88, gBot: 0,
+          tex: "smooth", texOp: 0, texSc: 100, vig: 0, sheen: 0, stageLift: 0, tileShad: 0,
+          edgeT: 0, edgeR: 26, edgeHi: "#94a3b8", edgeBase: "#334155", edgeSh: "#090d16", hdrA: 86
         }
       ];
 
@@ -7158,6 +7753,10 @@
           bgEdgeHi: "#d8e6fa",
           bgEdgeBase: "#495a74",
           bgEdgeSh: "#141d2e",
+          bgStageLift: 0,
+          bgTileShadow: 75,
+          bgLastPattern: "ios_rib_45",
+          bgBaseSwatch: "#1c3f3a",
           bgEdgeT: 0,
           bgEdgeR: 26,
           bgHeaderAlpha: 78
@@ -7288,7 +7887,7 @@
           num: "4",
           title: "4. Tylne tło",
           short: "Tło",
-          keys: ["bgPresetId", "bgBri", "bgApplyAll", "bgTopColor", "bgMidColor", "bgBotColor", "bgGradDepth", "bgMidPos", "bgGlowOn", "bgGlowLeft", "bgGlowRight", "bgGlowBottom", "bgSyncLed", "bgGlowTopPow", "bgGlowTopReach", "bgGlowSpread", "bgGlowBotPow", "bgTexture", "bgTexOpacity", "bgTexScale", "bgVignette", "bgTopSheen", "bgEdgeLayer", "bgEdgeHi", "bgEdgeBase", "bgEdgeSh", "bgEdgeT", "bgEdgeR", "bgHeaderAlpha"]
+          keys: ["bgPresetId", "bgBri", "bgApplyAll", "bgTopColor", "bgMidColor", "bgBotColor", "bgGradDepth", "bgMidPos", "bgGlowOn", "bgGlowLeft", "bgGlowRight", "bgGlowBottom", "bgSyncLed", "bgGlowTopPow", "bgGlowTopReach", "bgGlowSpread", "bgGlowBotPow", "bgTexture", "bgTexOpacity", "bgTexScale", "bgVignette", "bgTopSheen", "bgStageLift", "bgTileShadow", "bgLastPattern", "bgBaseSwatch", "bgEdgeLayer", "bgEdgeHi", "bgEdgeBase", "bgEdgeSh", "bgEdgeT", "bgEdgeR", "bgHeaderAlpha"]
         },
         {
           key: "dock",
@@ -7556,6 +8155,22 @@
       function persistSavedSingleDiodes() {
         try {
           localStorage.setItem("lc_v4_saved_diodes_v1", JSON.stringify(state.savedDiodes || []));
+        } catch (e) {}
+      }
+
+      function loadSavedBgLibrary() {
+        try {
+          var raw = localStorage.getItem("lc_v4_custom_bgs_v1");
+          if (!raw) return [];
+          var arr = JSON.parse(raw);
+          if (Array.isArray(arr)) return arr.filter(function (x) { return x && x.id && x.name; });
+        } catch (e) {}
+        return [];
+      }
+
+      function persistSavedBgLibrary() {
+        try {
+          localStorage.setItem("lc_v4_custom_bgs_v1", JSON.stringify(state.savedBgLibrary || []));
         } catch (e) {}
       }
 
@@ -9513,65 +10128,177 @@
         '</svg>';
       }
 
+      function getHexRelLum(hex) {
+        var c = hexToRgbObj(hex);
+        return 0.299 * c.r + 0.587 * c.g + 0.114 * c.b;
+      }
+
       function scaleBgHexBri(hex, briPct) {
-        var b = Math.max(0, Math.min(150, Number(briPct)));
+        var b = Math.max(0, Math.min(160, Number(briPct)));
         if (b <= 100) return mixHex("#000000", hex, b / 100);
-        return mixHex(hex, "#ffffff", ((b - 100) / 50) * 0.22);
+        var liftT = ((b - 100) / 60) * 0.48;
+        return mixHex(hex, "#d8e2ef", liftT);
+      }
+
+      function svgMarkupToCssUrl(svgStr) {
+        return 'url("data:image/svg+xml,' + svgStr.replace(/#/g, "%23") + '")';
       }
 
       function buildAppBgTextureUri(tex, scalePct) {
         var sc = Math.max(0.5, Math.min(2.0, (Number(scalePct) || 100) / 100));
         var svg = "";
         var sizeCss = "12px 12px";
+
+        if (tex === "ios_rib_45") {
+          var p = (20 * sc).toFixed(2);
+          var p1 = (1.6 * sc).toFixed(2), p2 = (5.5 * sc).toFixed(2), p3 = (10.2 * sc).toFixed(2), p4 = (15.6 * sc).toFixed(2), p5 = (18.4 * sc).toFixed(2);
+          return {
+            img: "repeating-linear-gradient(135deg, rgba(255,255,255,0.20) 0px, rgba(255,255,255,0.05) " + p1 + "px, rgba(255,255,255,0) " + p2 + "px, rgba(0,0,0,0.13) " + p3 + "px, rgba(0,0,0,0.40) " + p4 + "px, rgba(0,0,0,0.50) " + p5 + "px, rgba(255,255,255,0.20) " + p + "px)",
+            size: "100% 100%"
+          };
+        }
+        if (tex === "ios_rib_fine") {
+          var pf = (12 * sc).toFixed(2);
+          var f1 = (1.2 * sc).toFixed(2), f2 = (4.0 * sc).toFixed(2), f3 = (8.5 * sc).toFixed(2), f4 = (10.6 * sc).toFixed(2);
+          return {
+            img: "repeating-linear-gradient(45deg, rgba(255,255,255,0.22) 0px, rgba(255,255,255,0.03) " + f1 + "px, rgba(0,0,0,0) " + f2 + "px, rgba(0,0,0,0.36) " + f3 + "px, rgba(0,0,0,0.48) " + f4 + "px, rgba(255,255,255,0.22) " + pf + "px)",
+            size: "100% 100%"
+          };
+        }
+        if (tex === "knurl_diamond") {
+          var pk = (16 * sc).toFixed(2), hk = (8 * sc).toFixed(2), qk = (3.5 * sc).toFixed(2), dk = (13.2 * sc).toFixed(2);
+          var g1 = "repeating-linear-gradient(135deg, rgba(255,255,255,0.17) 0px, rgba(255,255,255,0) " + qk + "px, rgba(0,0,0,0.28) " + hk + "px, rgba(0,0,0,0.42) " + dk + "px, rgba(255,255,255,0.17) " + pk + "px)";
+          var g2 = "repeating-linear-gradient(45deg, rgba(255,255,255,0.15) 0px, rgba(255,255,255,0) " + qk + "px, rgba(0,0,0,0.26) " + hk + "px, rgba(0,0,0,0.40) " + dk + "px, rgba(255,255,255,0.15) " + pk + "px)";
+          return { img: g1 + ", " + g2, size: "100% 100%" };
+        }
+        if (tex === "wave_fluted") {
+          var pw = (18 * sc).toFixed(2);
+          return {
+            img: "repeating-linear-gradient(90deg, rgba(255,255,255,0.19) 0px, rgba(255,255,255,0.06) " + (3.2 * sc).toFixed(2) + "px, rgba(0,0,0,0.05) " + (7.5 * sc).toFixed(2) + "px, rgba(0,0,0,0.40) " + (13.6 * sc).toFixed(2) + "px, rgba(0,0,0,0.50) " + (16.2 * sc).toFixed(2) + "px, rgba(255,255,255,0.19) " + pw + "px)",
+            size: "100% 100%"
+          };
+        }
+        if (tex === "chevron_3d") {
+          var wCh = Math.max(16, Math.round(28 * sc));
+          var hCh = Math.max(10, Math.round(16 * sc));
+          var hwCh = (wCh * 0.5).toFixed(2), hhCh = (hCh * 0.5).toFixed(2);
+          svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + wCh + "' height='" + hCh + "' viewBox='0 0 " + wCh + " " + hCh + "'>" +
+            "<defs>" +
+              "<linearGradient id='gL' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#ffffff' stop-opacity='0.18'/><stop offset='100%' stop-color='#000000' stop-opacity='0.36'/></linearGradient>" +
+              "<linearGradient id='gR' x1='1' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#000000' stop-opacity='0.10'/><stop offset='100%' stop-color='#000000' stop-opacity='0.46'/></linearGradient>" +
+            "</defs>" +
+            "<polygon points='0,0 " + hwCh + "," + hhCh + " " + hwCh + "," + hCh + " 0," + hhCh + "' fill='url(#gL)'/>" +
+            "<polygon points='" + hwCh + "," + hhCh + " " + wCh + ",0 " + wCh + "," + hhCh + " " + hwCh + "," + hCh + "' fill='url(#gR)'/>" +
+            "<polygon points='0," + hhCh + " " + hwCh + "," + hCh + " 0," + hCh + "' fill='url(#gL)'/>" +
+            "<polygon points='" + hwCh + ",0 " + wCh + ",0 " + hwCh + "," + hhCh + "' fill='url(#gR)'/>" +
+            "<polygon points='0,0 " + hwCh + ",0 " + hwCh + "," + hhCh + "' fill='url(#gL)' opacity='0.65'/>" +
+            "<polygon points='" + wCh + "," + hhCh + " " + wCh + "," + hCh + " " + hwCh + "," + hCh + "' fill='url(#gR)'/>" +
+            "<path d='M0 " + hhCh + " L" + hwCh + " " + hCh + " L" + wCh + " " + hhCh + " M0 0 L" + hwCh + " " + hhCh + " L" + wCh + " 0' fill='none' stroke='#ffffff' stroke-opacity='0.20' stroke-width='0.75'/>" +
+            "<path d='M" + hwCh + " 0 V" + hCh + "' fill='none' stroke='#000000' stroke-opacity='0.44' stroke-width='0.85'/>" +
+          "</svg>";
+          return { img: svgMarkupToCssUrl(svg), size: wCh + "px " + hCh + "px" };
+        }
+        if (tex === "hex_honeycomb") {
+          var wHx = Math.max(16, Math.round(26 * sc));
+          var hHx = Math.max(28, Math.round(45 * sc));
+          var hwHx = (wHx * 0.5).toFixed(2);
+          var hy1 = (hHx / 6.0).toFixed(2), hy2 = (hHx / 2.0).toFixed(2), hy3 = (hHx * 2.0 / 3.0).toFixed(2);
+          svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + wHx + "' height='" + hHx + "' viewBox='0 0 " + wHx + " " + hHx + "'>" +
+            "<defs><linearGradient id='hg' x1='0' y1='0' x2='0' y2='1'>" +
+              "<stop offset='0%' stop-color='#000000' stop-opacity='0.38'/>" +
+              "<stop offset='55%' stop-color='#000000' stop-opacity='0.06'/>" +
+              "<stop offset='100%' stop-color='#ffffff' stop-opacity='0.14'/>" +
+            "</linearGradient></defs>" +
+            "<rect width='" + wHx + "' height='" + hHx + "' fill='url(#hg)' opacity='0.40'/>" +
+            "<path d='M" + hwHx + " 0 L" + wHx + " " + hy1 + " V" + hy2 + " L" + hwHx + " " + hy3 + " L0 " + hy2 + " V" + hy1 + " Z M" + hwHx + " " + hy3 + " V" + hHx + " M0 " + hy2 + " L" + hwHx + " " + hy3 + " L" + wHx + " " + hy2 + "' fill='none' stroke='#000000' stroke-opacity='0.58' stroke-width='1.35'/>" +
+            "<path d='M" + hwHx + " 0.9 L" + (wHx - 0.7).toFixed(2) + " " + (Number(hy1) + 0.5).toFixed(2) + " M0.7 " + (Number(hy2) - 0.4).toFixed(2) + " L" + hwHx + " " + (Number(hy3) - 0.7).toFixed(2) + " L" + (wHx - 0.7).toFixed(2) + " " + (Number(hy2) - 0.4).toFixed(2) + "' fill='none' stroke='#ffffff' stroke-opacity='0.24' stroke-width='0.75'/>" +
+          "</svg>";
+          return { img: svgMarkupToCssUrl(svg), size: wHx + "px " + hHx + "px" };
+        }
+        if (tex === "stud_dimple") {
+          var sDm = Math.max(8, Math.round(14 * sc));
+          var q1 = (sDm * 0.25).toFixed(2), q3 = (sDm * 0.75).toFixed(2), rDm = (sDm * 0.21).toFixed(2);
+          svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + sDm + "' height='" + sDm + "' viewBox='0 0 " + sDm + " " + sDm + "'>" +
+            "<defs><radialGradient id='dg' cx='42%' cy='38%' r='58%'>" +
+              "<stop offset='0%' stop-color='#000000' stop-opacity='0.64'/>" +
+              "<stop offset='72%' stop-color='#000000' stop-opacity='0.28'/>" +
+              "<stop offset='100%' stop-color='#ffffff' stop-opacity='0.24'/>" +
+            "</radialGradient></defs>" +
+            "<circle cx='" + q1 + "' cy='" + q1 + "' r='" + rDm + "' fill='url(#dg)'/>" +
+            "<circle cx='" + q3 + "' cy='" + q3 + "' r='" + rDm + "' fill='url(#dg)'/>" +
+          "</svg>";
+          return { img: svgMarkupToCssUrl(svg), size: sDm + "px " + sDm + "px" };
+        }
+        if (tex === "leather_grain") {
+          var wLq = Math.max(14, Math.round(24 * sc));
+          var hLq = Math.max(14, Math.round(24 * sc));
+          var hwLq = (wLq * 0.5).toFixed(2), hhLq = (hLq * 0.5).toFixed(2);
+          svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + wLq + "' height='" + hLq + "' viewBox='0 0 " + wLq + " " + hLq + "'>" +
+            "<defs><radialGradient id='qg' cx='50%' cy='44%' r='56%'>" +
+              "<stop offset='0%' stop-color='#ffffff' stop-opacity='0.16'/>" +
+              "<stop offset='68%' stop-color='#000000' stop-opacity='0.08'/>" +
+              "<stop offset='100%' stop-color='#000000' stop-opacity='0.44'/>" +
+            "</radialGradient></defs>" +
+            "<polygon points='" + hwLq + ",0 " + wLq + "," + hhLq + " " + hwLq + "," + hLq + " 0," + hhLq + "' fill='url(#qg)'/>" +
+            "<path d='M" + hwLq + " 0 L" + wLq + " " + hhLq + " L" + hwLq + " " + hLq + " L0 " + hhLq + " Z' fill='none' stroke='#000000' stroke-opacity='0.54' stroke-width='1.0'/>" +
+            "<path d='M" + hwLq + " 1.1 L" + (wLq - 1.1).toFixed(2) + " " + hhLq + "' fill='none' stroke='#ffffff' stroke-opacity='0.22' stroke-width='0.7'/>" +
+            "<circle cx='" + hwLq + "' cy='0' r='1.1' fill='#000000' fill-opacity='0.65'/>" +
+            "<circle cx='" + hwLq + "' cy='" + hLq + "' r='1.1' fill='#000000' fill-opacity='0.65'/>" +
+            "<circle cx='0' cy='" + hhLq + "' r='1.1' fill='#000000' fill-opacity='0.65'/>" +
+            "<circle cx='" + wLq + "' cy='" + hhLq + "' r='1.1' fill='#000000' fill-opacity='0.65'/>" +
+          "</svg>";
+          return { img: svgMarkupToCssUrl(svg), size: wLq + "px " + hLq + "px" };
+        }
         if (tex === "brushed") {
           var wB = Math.max(16, Math.round(36 * sc));
-          var hB = Math.max(3, Math.round(4 * sc));
-          var y1 = (hB * 0.25).toFixed(2), y2 = (hB * 0.72).toFixed(2);
+          var hB = Math.max(4, Math.round(5 * sc));
+          var y1 = (hB * 0.24).toFixed(2), y2 = (hB * 0.72).toFixed(2);
           svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + wB + "' height='" + hB + "' viewBox='0 0 " + wB + " " + hB + "'>" +
-            "<line x1='0' y1='" + y1 + "' x2='" + wB + "' y2='" + y1 + "' stroke='%23ffffff' stroke-opacity='0.14' stroke-width='0.65'/>" +
-            "<line x1='0' y1='" + y2 + "' x2='" + wB + "' y2='" + y2 + "' stroke='%23000000' stroke-opacity='0.52' stroke-width='0.85'/>" +
+            "<line x1='0' y1='" + y1 + "' x2='" + wB + "' y2='" + y1 + "' stroke='#ffffff' stroke-opacity='0.18' stroke-width='0.75'/>" +
+            "<line x1='0' y1='" + y2 + "' x2='" + wB + "' y2='" + y2 + "' stroke='#000000' stroke-opacity='0.54' stroke-width='0.95'/>" +
           "</svg>";
           sizeCss = wB + "px " + hB + "px";
         } else if (tex === "mesh") {
           var sM = Math.max(4, Math.round(8 * sc));
           var hM = (sM * 0.5).toFixed(2);
-          var rM = Math.max(0.55, 0.75 * sc).toFixed(2);
+          var rM = Math.max(0.55, 0.78 * sc).toFixed(2);
           svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + sM + "' height='" + sM + "' viewBox='0 0 " + sM + " " + sM + "'>" +
-            "<circle cx='1.4' cy='1.4' r='" + rM + "' fill='%23ffffff' fill-opacity='0.18'/>" +
-            "<circle cx='1.9' cy='1.9' r='" + rM + "' fill='%23000000' fill-opacity='0.55'/>" +
-            "<circle cx='" + hM + "' cy='" + hM + "' r='" + rM + "' fill='%23ffffff' fill-opacity='0.12'/>" +
+            "<circle cx='1.4' cy='1.4' r='" + rM + "' fill='#ffffff' fill-opacity='0.20'/>" +
+            "<circle cx='1.9' cy='1.9' r='" + rM + "' fill='#000000' fill-opacity='0.58'/>" +
+            "<circle cx='" + hM + "' cy='" + hM + "' r='" + rM + "' fill='#ffffff' fill-opacity='0.14'/>" +
           "</svg>";
           sizeCss = sM + "px " + sM + "px";
         } else if (tex === "carbon") {
-          var sC = Math.max(6, Math.round(10 * sc));
+          var sC = Math.max(6, Math.round(12 * sc));
           var hC = (sC * 0.5).toFixed(2);
           svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + sC + "' height='" + sC + "' viewBox='0 0 " + sC + " " + sC + "'>" +
-            "<rect width='" + sC + "' height='" + sC + "' fill='%23000000' fill-opacity='0.24'/>" +
-            "<rect x='0' y='0' width='" + hC + "' height='" + hC + "' fill='%23ffffff' fill-opacity='0.10'/>" +
-            "<rect x='" + hC + "' y='" + hC + "' width='" + hC + "' height='" + hC + "' fill='%23ffffff' fill-opacity='0.10'/>" +
-            "<path d='M0 " + hC + " H" + sC + " M" + hC + " 0 V" + sC + "' stroke='%23000000' stroke-opacity='0.58' stroke-width='0.8'/>" +
-            "<path d='M0 0.5 H" + hC + " M" + hC + " " + hC + " H" + sC + "' stroke='%23ffffff' stroke-opacity='0.16' stroke-width='0.6'/>" +
+            "<defs><linearGradient id='cg1' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#ffffff' stop-opacity='0.18'/><stop offset='100%' stop-color='#000000' stop-opacity='0.36'/></linearGradient></defs>" +
+            "<rect width='" + sC + "' height='" + sC + "' fill='#000000' fill-opacity='0.26'/>" +
+            "<rect x='0' y='0' width='" + hC + "' height='" + hC + "' fill='url(#cg1)'/>" +
+            "<rect x='" + hC + "' y='" + hC + "' width='" + hC + "' height='" + hC + "' fill='url(#cg1)'/>" +
+            "<path d='M0 " + hC + " H" + sC + " M" + hC + " 0 V" + sC + "' stroke='#000000' stroke-opacity='0.62' stroke-width='0.9'/>" +
+            "<path d='M0 0.5 H" + hC + " M" + hC + " " + hC + " H" + sC + "' stroke='#ffffff' stroke-opacity='0.20' stroke-width='0.65'/>" +
           "</svg>";
           sizeCss = sC + "px " + sC + "px";
         } else if (tex === "satin") {
           var sS = Math.max(10, Math.round(16 * sc));
           svg = "<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'>" +
-            "<circle cx='2' cy='3' r='0.65' fill='%23ffffff' fill-opacity='0.16'/>" +
-            "<circle cx='7' cy='2' r='0.70' fill='%23000000' fill-opacity='0.46'/>" +
-            "<circle cx='13' cy='4' r='0.60' fill='%23ffffff' fill-opacity='0.14'/>" +
-            "<circle cx='4' cy='8' r='0.75' fill='%23000000' fill-opacity='0.48'/>" +
-            "<circle cx='10' cy='7' r='0.65' fill='%23ffffff' fill-opacity='0.15'/>" +
-            "<circle cx='14' cy='11' r='0.70' fill='%23000000' fill-opacity='0.46'/>" +
-            "<circle cx='3' cy='13' r='0.60' fill='%23ffffff' fill-opacity='0.13'/>" +
-            "<circle cx='8' cy='12' r='0.70' fill='%23000000' fill-opacity='0.45'/>" +
-            "<circle cx='12' cy='15' r='0.60' fill='%23ffffff' fill-opacity='0.14'/>" +
-            "<circle cx='6' cy='5' r='0.55' fill='%23ffffff' fill-opacity='0.11'/>" +
+            "<circle cx='2' cy='3' r='0.65' fill='#ffffff' fill-opacity='0.18'/>" +
+            "<circle cx='7' cy='2' r='0.70' fill='#000000' fill-opacity='0.48'/>" +
+            "<circle cx='13' cy='4' r='0.60' fill='#ffffff' fill-opacity='0.15'/>" +
+            "<circle cx='4' cy='8' r='0.75' fill='#000000' fill-opacity='0.50'/>" +
+            "<circle cx='10' cy='7' r='0.65' fill='#ffffff' fill-opacity='0.16'/>" +
+            "<circle cx='14' cy='11' r='0.70' fill='#000000' fill-opacity='0.48'/>" +
+            "<circle cx='3' cy='13' r='0.60' fill='#ffffff' fill-opacity='0.14'/>" +
+            "<circle cx='8' cy='12' r='0.70' fill='#000000' fill-opacity='0.46'/>" +
+            "<circle cx='12' cy='15' r='0.60' fill='#ffffff' fill-opacity='0.15'/>" +
+            "<circle cx='6' cy='5' r='0.55' fill='#ffffff' fill-opacity='0.12'/>" +
           "</svg>";
           sizeCss = sS + "px " + sS + "px";
         } else {
           return { img: "none", size: "10px 10px" };
         }
-        return { img: 'url("data:image/svg+xml,' + svg + '")', size: sizeCss };
+        return { img: svgMarkupToCssUrl(svg), size: sizeCss };
       }
 
       function refreshAppBgPerimeterSvgs() {
@@ -9648,21 +10375,31 @@
 
         var layers = [];
 
-        // 1. Winieta wcięcia 3D brzegów ekranu (na spodzie kafelków, nie przyciemnia samych kafelków!)
+        // 1. Winieta studyjna krawędzi ekranu (otwarty środek pod cień kafelków + miękkie przyciemnienie brzegów)
         var vig = Math.max(0, Math.min(100, Number(v.bgVignette) || 0));
         if (vig > 0) {
-          var vigA = ((vig / 100) * 0.76).toFixed(3);
-          layers.push("radial-gradient(76% 66% at 50% 48%, rgba(0,0,0,0) 44%, rgba(0,0,0," + vigA + ") 100%)");
+          var vigA = ((vig / 100) * 0.88).toFixed(3);
+          var vigMidA = ((vig / 100) * 0.42).toFixed(3);
+          layers.push("radial-gradient(80% 68% at 50% 44%, rgba(0,0,0,0) 34%, rgba(0,0,0," + vigMidA + ") 72%, rgba(0,0,0," + vigA + ") 100%)");
         }
 
-        // 2. Szklisty refleks góry ekranu
+        // 2. Spotlight środka sceny pod kafelkami (rozjaśnia podłoże pod siatką, żeby dolny cień lewitacji był wyraźny)
+        var stageLift = Math.max(0, Math.min(100, Number(v.bgStageLift) || 0));
+        if (stageLift > 0 && bri > 0) {
+          var midLum = getHexRelLum(effMid);
+          var liftCol = midLum > 145 ? "#ffffff" : mixHex(effTop, "#94a3b8", 0.38);
+          var liftA = ((stageLift / 100) * (midLum > 145 ? 0.34 : 0.40) * Math.min(1.2, Math.max(0.25, bri / 100))).toFixed(3);
+          layers.push("radial-gradient(86% 54% at 50% 42%, " + rgbaHex(liftCol, Number(liftA)) + " 0%, " + rgbaHex(liftCol, 0) + " 76%)");
+        }
+
+        // 3. Szklisty refleks góry ekranu
         var sheen = Math.max(0, Math.min(100, Number(v.bgTopSheen) || 0));
         if (sheen > 0 && bri > 0) {
           var shA = ((sheen / 100) * 0.16 * Math.min(1.15, bri / 100)).toFixed(3);
           layers.push("radial-gradient(125% 22% at 50% -3%, rgba(255,255,255," + shA + ") 0%, rgba(255,255,255,0) 76%)");
         }
 
-        // 3. Łuny ambientowe tła (Góra-Lewo, Góra-Prawo, Dół-Dock)
+        // 4. Łuny ambientowe tła (Góra-Lewo, Góra-Prawo, Dół-Dock)
         var glowBriFactor = bri <= 100 ? (bri / 100) : Math.min(1.3, 1 + (bri - 100) / 160);
         if (v.bgGlowOn && glowBriFactor > 0.005) {
           var gL = v.bgGlowLeft || "#2a6ee2";
@@ -9696,7 +10433,7 @@
           }
         }
 
-        // 4. Główna tafla bazowa (gradient pionowy 3-punktowy)
+        // 5. Główna tafla bazowa (gradient pionowy 3-punktowy)
         layers.push("linear-gradient(180deg, " + effTop + " 0%, " + effMid + " " + midPos + "%, " + effBot + " 100%)");
 
         return {
@@ -9728,17 +10465,34 @@
         rs.setProperty("--mt-letter-spacing", effTrack);
         rs.setProperty("--mt-text-transform", isUp ? "uppercase" : "none");
 
-        // 0. Tylne tło całej aplikacji (Ekran 1, Ekran 2, nagłówki, tekstura, faska obwodowa i pasek iOS)
+        // 0. Tylne tło całej aplikacji (Ekran 1, Ekran 2, nagłówki, deseń 3D, cień lewitacji kafelków i pasek iOS)
         var bgRes = computeAppBackgroundCssString(v);
+        var isLightBg = getHexRelLum(bgRes.effMid) > 140;
         rs.setProperty("--bg", bgRes.effBot);
         rs.setProperty("--app-bg-main", bgRes.fullCss);
         rs.setProperty("--app-bg-entry", v.bgApplyAll ? bgRes.fullCss : bgRes.flatEntryCss);
 
+        // Wielowarstwowy cień lewitacji pod kafelkami SVG (efekt wiszenia w powietrzu)
+        var shPct = (v.bgTileShadow !== undefined && Number.isFinite(Number(v.bgTileShadow))) ? Math.max(0, Math.min(160, Number(v.bgTileShadow))) : 75;
+        if (shPct <= 1) {
+          rs.setProperty("--tile-float-shadow", "none");
+          rs.setProperty("--hero-float-shadow", "none");
+        } else {
+          var sk = shPct / 100;
+          var y1 = (2.2 + 2.4 * sk).toFixed(1), b1 = (2.8 + 3.0 * sk).toFixed(1), a1 = Math.min(0.86, (isLightBg ? 0.28 : 0.36) * sk).toFixed(3);
+          var y2 = (6.5 + 8.5 * sk).toFixed(1), b2 = (9.5 + 11.5 * sk).toFixed(1), a2 = Math.min(0.90, (isLightBg ? 0.44 : 0.56) * sk).toFixed(3);
+          rs.setProperty("--tile-float-shadow", "drop-shadow(0 " + y1 + "px " + b1 + "px rgba(0,0,0," + a1 + ")) drop-shadow(0 " + y2 + "px " + b2 + "px rgba(0,0,0," + a2 + "))");
+          rs.setProperty("--hero-float-shadow", "drop-shadow(0 " + (Number(y2) * 0.72).toFixed(1) + "px " + (Number(b2) * 0.85).toFixed(1) + "px rgba(0,0,0," + Math.min(0.75, 0.42 * sk).toFixed(3) + "))");
+        }
+
+        // Górny pasek LUCKY CASH zachowuje ciemne przydymione szkło nawet na jasnych tłach studyjnych
+        var hdrBaseHex = isLightBg ? mixHex("#0B101A", bgRes.effTop, 0.22) : bgRes.effTop;
         var hdrA = Math.max(0.35, Math.min(0.98, (Number(v.bgHeaderAlpha) || 78) / 100));
-        var hdrScrollA = Math.min(0.98, hdrA + 0.14);
-        rs.setProperty("--app-hdr-bg", rgbaHex(bgRes.effTop, hdrA));
-        rs.setProperty("--app-hdr-bg-scrolled", rgbaHex(bgRes.effTop, hdrScrollA));
-        rs.setProperty("--app-entry-hdr-bg", rgbaHex(bgRes.effTop, Math.min(0.98, hdrA + 0.16)));
+        var effHdrA = isLightBg ? Math.max(0.86, hdrA) : hdrA;
+        var hdrScrollA = Math.min(0.98, effHdrA + 0.12);
+        rs.setProperty("--app-hdr-bg", rgbaHex(hdrBaseHex, effHdrA));
+        rs.setProperty("--app-hdr-bg-scrolled", rgbaHex(hdrBaseHex, hdrScrollA));
+        rs.setProperty("--app-entry-hdr-bg", rgbaHex(hdrBaseHex, Math.min(0.98, effHdrA + 0.14)));
 
         var texType = v.bgTexture || "smooth";
         var texOp = (texType === "smooth") ? 0 : Math.max(0, Math.min(1, (Number(v.bgTexOpacity) || 0) / 100));
@@ -9750,7 +10504,7 @@
         if (texEntryEl) texEntryEl.style.display = v.bgApplyAll ? "" : "none";
 
         var metaTheme = document.querySelector('meta[name="theme-color"]');
-        if (metaTheme) metaTheme.setAttribute("content", bgRes.effTop);
+        if (metaTheme) metaTheme.setAttribute("content", hdrBaseHex);
 
         refreshAppBgPerimeterSvgs();
 
@@ -9782,18 +10536,18 @@
           } else if (v.bgGlowOn && Number(v.bgGlowTopPow) >= 6) {
             thAcc = v.bgGlowLeft || "#38BDF8";
           } else {
-            thAcc = mixHex(v.bgTopColor || "#1E293B", "#94A3B8", 0.45);
+            thAcc = isLightBg ? "#0F172A" : mixHex(v.bgTopColor || "#1E293B", "#94A3B8", 0.45);
           }
-          var btnTop = mixHex(mixHex("#1A2232", bgRes.effTop, 0.50), thAcc, 0.18);
-          var btnBot = mixHex("#0D121C", bgRes.effBot, 0.55);
-          rs.setProperty("--theme-accent", thAcc);
-          rs.setProperty("--theme-accent-soft", mixHex(thAcc, "#FFFFFF", 0.44));
-          rs.setProperty("--theme-accent-kicker", mixHex(thAcc, "#FFFFFF", 0.34));
-          rs.setProperty("--theme-accent-glow", rgbaHex(thAcc, 0.76));
+          var btnTop = mixHex(mixHex("#1A2232", hdrBaseHex, 0.50), isLightBg ? "#38BDF8" : thAcc, 0.18);
+          var btnBot = mixHex("#0D121C", isLightBg ? "#090D16" : bgRes.effBot, 0.55);
+          rs.setProperty("--theme-accent", isLightBg ? "#38BDF8" : thAcc);
+          rs.setProperty("--theme-accent-soft", isLightBg ? "#BAE6FD" : mixHex(thAcc, "#FFFFFF", 0.44));
+          rs.setProperty("--theme-accent-kicker", isLightBg ? "#1E293B" : mixHex(thAcc, "#FFFFFF", 0.34));
+          rs.setProperty("--theme-accent-glow", rgbaHex(isLightBg ? "#38BDF8" : thAcc, 0.76));
           rs.setProperty("--theme-accent-fade", rgbaHex(thAcc, 0));
-          rs.setProperty("--theme-accent-line", rgbaHex(thAcc, 0.38));
+          rs.setProperty("--theme-accent-line", isLightBg ? "rgba(15, 23, 42, 0.30)" : rgbaHex(thAcc, 0.38));
           rs.setProperty("--hdr-btn-bg", "linear-gradient(180deg, " + rgbaHex(btnTop, 0.92) + " 0%, " + rgbaHex(btnBot, 0.95) + " 100%)");
-          rs.setProperty("--hdr-btn-bd", rgbaHex(mixHex(thAcc, "#CBD5E1", 0.40), 0.38));
+          rs.setProperty("--hdr-btn-bd", rgbaHex(mixHex(isLightBg ? "#38BDF8" : thAcc, "#CBD5E1", 0.40), 0.38));
         }
 
         // 1. Ramka 3D karty Kino Kołobrzeg
@@ -10022,6 +10776,8 @@
         pendingDeleteProfile: false,
         inTabNewMode: {},
         savedDiodes: loadSavedSingleDiodes(),
+        savedBgLibrary: loadSavedBgLibrary(),
+        bgPresetCat: "all",
         selectedDiodePresetId: "custom_dio_green_dyn",
         saveDiodeBoxOpen: false,
         prefsOpen: false,
@@ -11509,41 +12265,156 @@
           b.classList.toggle("is-on", b.getAttribute("data-view") === state.view);
         });
 
-        // Zakładka 4: Tylne tło całej aplikacji
+        // Zakładka 4: Tylne tło całej aplikacji — Kreator Deseni 3D i Cienia Lewitacji
         var curBgBri = (v.bgBri !== undefined && Number.isFinite(Number(v.bgBri))) ? Math.round(Number(v.bgBri)) : 100;
+        var briDelta = curBgBri - 100;
+        var briTxt = curBgBri === 0 ? "OLED" : (briDelta > 0 ? ("+" + briDelta + "%") : (briDelta === 0 ? "0% Std" : (briDelta + "%")));
         setIn("slBgBri", String(curBgBri));
-        setTx("valBgBri", curBgBri === 0 ? "OLED 0%" : (curBgBri + "%"));
+        setTx("valBgBri", briTxt);
         document.querySelectorAll("#bgDimQuick .lc-dq-btn").forEach(function (qb) {
           qb.classList.toggle("is-on", Number(qb.getAttribute("data-bgbri")) === curBgBri);
         });
         var chkBgAll = document.getElementById("chkBgApplyAll");
         if (chkBgAll) chkBgAll.checked = v.bgApplyAll !== false;
 
-        var bgGrid = document.getElementById("v4BgPresets");
-        if (bgGrid) {
-          bgGrid.innerHTML = V4_BG_PRESETS.map(function (bp) {
-            var act = v.bgPresetId === bp.id;
-            var glowCss = bp.glowOn && bp.gTop > 0
-              ? ("radial-gradient(85% 55% at 22% 0%, " + rgbaHex(bp.gL, 0.55) + " 0%, transparent 72%), radial-gradient(80% 50% at 85% 10%, " + rgbaHex(bp.gR, 0.42) + " 0%, transparent 70%), ")
-              : "";
-            var bdCol = bp.edgeT > 0 ? bp.edgeHi : (bp.glowOn ? rgbaHex(bp.gL, 0.55) : "rgba(255,255,255,0.22)");
-            return '<button type="button" class="v4-preset-btn' + (act ? " is-on" : "") + '" data-v4-bgp="' + bp.id + '">' +
-              '<span class="v4-preset-sq" style="background:' + glowCss + 'linear-gradient(180deg,' + bp.top + ' 0%,' + bp.bot + ' 100%);border-color:' + bdCol + ';"></span>' +
-              '<span>' + esc(bp.name) + '</span>' +
-            '</button>';
+        var isDesenOn = (v.bgTexture && v.bgTexture !== "smooth" && Number(v.bgTexOpacity) > 0);
+        var btnDesen = document.getElementById("bgModeDesenBtn");
+        var btnSolid = document.getElementById("bgModeSolidBtn");
+        if (btnDesen) btnDesen.classList.toggle("is-on", Boolean(isDesenOn));
+        if (btnSolid) btnSolid.classList.toggle("is-on", !isDesenOn);
+
+        var baseHex = v.bgMidColor || "#173330";
+        setIn("pickBgQuickBase", baseHex);
+
+        // 10 kółek szybkich kolorów tła
+        var swRow = document.getElementById("bgQuickSwatchesRow");
+        if (swRow) {
+          var lowMid = String(v.bgMidColor || "").toLowerCase();
+          var lowSw = String(v.bgBaseSwatch || "").toLowerCase();
+          swRow.innerHTML = BG_QUICK_SWATCHES.map(function (sw) {
+            var isAct = (lowSw === sw.hex.toLowerCase()) || (lowMid === sw.hex.toLowerCase());
+            return '<button type="button" class="bg-swatch-circle' + (isAct ? " is-on" : "") + '" data-bg-swatch="' + sw.hex + '" data-bg-light="' + (sw.light ? "1" : "0") + '" title="' + esc(sw.name) + '" style="background:' + sw.hex + ';"></button>';
           }).join("");
-          bgGrid.querySelectorAll("[data-v4-bgp]").forEach(function (b) {
-            b.addEventListener("click", function () {
-              var id = b.getAttribute("data-v4-bgp");
-              var bp = V4_BG_PRESETS.find(function (x) { return x.id === id; });
-              if (!bp) return;
-              playClick(195);
-              applyBgPresetToVis(bp);
-              applyVisualStudio();
-              syncV4DrawerControls();
-              showToast("Tło: " + bp.name);
+          swRow.querySelectorAll("[data-bg-swatch]").forEach(function (sb) {
+            sb.addEventListener("click", function () {
+              playClick(190);
+              var hx = sb.getAttribute("data-bg-swatch");
+              var isLt = sb.getAttribute("data-bg-light") === "1";
+              applyQuickBaseColorToBg(hx, isLt);
             });
           });
+        }
+
+        // Siatka 12 cieniowanych deseni 3D z podglądem na żywo na aktualnym kolorze tła
+        var patGrid = document.getElementById("bgTexSeg");
+        if (patGrid) {
+          var previewBase = scaleBgHexBri(v.bgMidColor || "#1b3330", Math.max(45, curBgBri));
+          var previewTop  = scaleBgHexBri(v.bgTopColor || "#244740", Math.max(45, curBgBri));
+          patGrid.innerHTML = BG_PATTERN_CATALOG.map(function (pt) {
+            var act = (v.bgTexture === pt.id && Number(v.bgTexOpacity) > 0);
+            var tInfo = buildAppBgTextureUri(pt.id, 90);
+            var opPrev = getHexRelLum(previewBase) > 140 ? "0.30" : "0.68";
+            return '<button type="button" class="bg-pat-card' + (act ? " is-on" : "") + '" data-bgtx="' + pt.id + '">' +
+              '<span class="bg-pat-preview" style="background:linear-gradient(180deg,' + previewTop + ' 0%,' + previewBase + ' 100%);">' +
+                '<span class="bg-pat-preview-tex" style="background-image:' + tInfo.img.replace(/"/g, "'") + ';background-size:' + tInfo.size + ';opacity:' + opPrev + ';"></span>' +
+              '</span>' +
+              '<span class="bg-pat-name">' + esc(pt.name) + '</span>' +
+            '</button>';
+          }).join("");
+          patGrid.querySelectorAll("[data-bgtx]").forEach(function (b) {
+            b.addEventListener("click", function () {
+              playClick(190);
+              var tx = b.getAttribute("data-bgtx");
+              var catObj = BG_PATTERN_CATALOG.find(function (x) { return x.id === tx; });
+              state.vis.bgTexture = tx;
+              state.vis.bgLastPattern = tx;
+              if (Number(state.vis.bgTexOpacity) < 8) {
+                var isLt = getHexRelLum(state.vis.bgMidColor || "#173330") > 140;
+                state.vis.bgTexOpacity = isLt ? 24 : ((catObj && catObj.defOp) || 50);
+              }
+              state.vis.bgPresetId = "custom";
+              applyVisualStudio();
+              syncV4DrawerControls();
+            });
+          });
+        }
+
+        // Zakładki kategorii gotowych teł
+        var customCount = (state.savedBgLibrary || []).length;
+        var catCustomBtn = document.getElementById("bgCatCustomBtn");
+        if (catCustomBtn) catCustomBtn.textContent = "★ Moje tła (" + customCount + ")";
+        document.querySelectorAll("#bgPresetCatTabs [data-bgcat]").forEach(function (cb) {
+          cb.classList.toggle("is-on", cb.getAttribute("data-bgcat") === (state.bgPresetCat || "all"));
+        });
+
+        // Karty gotowych teł + własnych zapisanych teł z miniaturką desenia i winiety
+        var bgGrid = document.getElementById("v4BgPresets");
+        if (bgGrid) {
+          var allPresets = (state.savedBgLibrary || []).map(function (cp) {
+            return Object.assign({}, cp, { cat: "custom", isCustom: true });
+          }).concat(V4_BG_PRESETS);
+
+          var activeCat = state.bgPresetCat || "all";
+          var visiblePresets = allPresets.filter(function (bp) {
+            if (activeCat === "all") return true;
+            return bp.cat === activeCat;
+          });
+
+          if (!visiblePresets.length) {
+            bgGrid.innerHTML = '<div style="grid-column:1 / -1;padding:12px;border-radius:11px;background:#090D16;border:1px dashed rgba(148,163,184,0.25);color:#94A3B8;font-size:11.2px;text-align:center;">Brak zapisanych własnych teł. Ustaw kolor oraz deseń powyżej i kliknij <strong>＋ Dodaj to tło</strong>.</div>';
+          } else {
+            bgGrid.innerHTML = visiblePresets.map(function (bp) {
+              var act = v.bgPresetId === bp.id;
+              var tInf = (bp.tex && bp.tex !== "smooth") ? buildAppBgTextureUri(bp.tex, 75) : { img: "none", size: "10px 10px" };
+              var vigCss = (bp.vig && bp.vig > 0) ? ("radial-gradient(75% 70% at 50% 46%, rgba(0,0,0,0) 32%, rgba(0,0,0," + ((bp.vig / 100) * 0.78).toFixed(2) + ") 100%), ") : "";
+              var glowCss = (bp.glowOn && bp.gTop > 0)
+                ? ("radial-gradient(85% 55% at 22% 0%, " + rgbaHex(bp.gL, 0.45) + " 0%, transparent 72%), ")
+                : "";
+              var opT = bp.texOp ? Math.min(0.85, (bp.texOp / 100) * 1.15).toFixed(2) : "0";
+              var patNamesMap = {};
+              BG_PATTERN_CATALOG.forEach(function (p) { patNamesMap[p.id] = p.name; });
+              var subTxt = bp.sub || (bp.tex && bp.tex !== "smooth" ? (patNamesMap[bp.tex] || bp.tex) : "Gładka tafla");
+
+              return '<div class="bg-preset-card' + (act ? " is-on" : "") + '" data-v4-bgp="' + esc(bp.id) + '" role="button" tabindex="0">' +
+                '<span class="bg-preset-thumb" style="background:' + vigCss + glowCss + 'linear-gradient(180deg,' + bp.top + ' 0%,' + bp.bot + ' 100%);">' +
+                  (tInf.img !== "none" ? ('<span class="bg-preset-thumb-tex" style="background-image:' + tInf.img.replace(/"/g, "'") + ';background-size:' + tInf.size + ';opacity:' + opT + ';"></span>') : '') +
+                '</span>' +
+                '<span class="bg-preset-meta">' +
+                  '<span class="bg-preset-title">' + esc(bp.name) + '</span>' +
+                  '<span class="bg-preset-sub">' + esc(subTxt) + '</span>' +
+                '</span>' +
+                (bp.isCustom ? ('<button type="button" class="bg-preset-del" data-del-cbg="' + esc(bp.id) + '" title="Usuń to zapisane tło">✕</button>') : '') +
+              '</div>';
+            }).join("");
+
+            bgGrid.querySelectorAll("[data-v4-bgp]").forEach(function (card) {
+              card.addEventListener("click", function (ev) {
+                if (ev.target && ev.target.closest && ev.target.closest("[data-del-cbg]")) return;
+                var id = card.getAttribute("data-v4-bgp");
+                var bp = allPresets.find(function (x) { return x.id === id; });
+                if (!bp) return;
+                playClick(195);
+                applyBgPresetToVis(bp);
+                applyVisualStudio();
+                syncV4DrawerControls();
+                showToast("Tło: " + bp.name);
+              });
+            });
+
+            bgGrid.querySelectorAll("[data-del-cbg]").forEach(function (delBtn) {
+              delBtn.addEventListener("click", function (ev) {
+                ev.stopPropagation();
+                var id = delBtn.getAttribute("data-del-cbg");
+                var idx = (state.savedBgLibrary || []).findIndex(function (x) { return x.id === id; });
+                if (idx === -1) return;
+                var rem = state.savedBgLibrary.splice(idx, 1)[0];
+                persistSavedBgLibrary();
+                playClick(165);
+                syncV4DrawerControls();
+                showToast("Usunięto tło: " + rem.name);
+              });
+            });
+          }
         }
 
         setIn("pickBgTop", v.bgTopColor); setTx("hexBgTop", String(v.bgTopColor || "#090B10").toUpperCase());
@@ -11563,9 +12434,6 @@
         var bgGlowRow = document.getElementById("bgGlowColorsRow");
         if (bgGlowRow) bgGlowRow.style.opacity = (!v.bgGlowOn || v.bgSyncLed) ? "0.52" : "1";
 
-        document.querySelectorAll("#bgTexSeg button").forEach(function (b) {
-          b.classList.toggle("is-on", b.getAttribute("data-bgtx") === (v.bgTexture || "smooth"));
-        });
         document.querySelectorAll("#bgEdgeLayerSeg button").forEach(function (b) {
           b.classList.toggle("is-on", b.getAttribute("data-bgel") === (v.bgEdgeLayer || "under"));
         });
@@ -11577,35 +12445,72 @@
         if (typeof renderSingleDiodeLibrary === "function") renderSingleDiodeLibrary();
       }
 
+      function applyQuickBaseColorToBg(baseHex, forceLightMode) {
+        var v = state.vis;
+        var isLt = forceLightMode !== undefined ? Boolean(forceLightMode) : (getHexRelLum(baseHex) > 140);
+        v.bgBaseSwatch = baseHex;
+        v.bgMidColor = baseHex;
+        if (isLt) {
+          v.bgTopColor = mixHex(baseHex, "#ffffff", 0.34);
+          v.bgBotColor = mixHex(baseHex, "#334155", 0.34);
+          v.bgGlowOn = false;
+          if (Number(v.bgVignette) > 58 || Number(v.bgVignette) === 0) v.bgVignette = 46;
+          if (v.bgTexture !== "smooth" && Number(v.bgTexOpacity) > 34) v.bgTexOpacity = 22;
+          v.bgStageLift = 35;
+          if (Number(v.bgTileShadow) < 85) v.bgTileShadow = 102;
+        } else {
+          var isUltraDark = getHexRelLum(baseHex) < 16;
+          v.bgTopColor = isUltraDark ? mixHex(baseHex, "#1e293b", 0.16) : mixHex(baseHex, "#ffffff", 0.13);
+          v.bgBotColor = mixHex(baseHex, "#04060a", 0.52);
+          v.bgGlowLeft = mixHex(baseHex, "#ffffff", 0.32);
+          v.bgGlowRight = mixHex(baseHex, "#38bdf8", 0.25);
+          v.bgGlowBottom = baseHex;
+          if (!isUltraDark) {
+            if (Number(v.bgVignette) < 40) v.bgVignette = 82;
+            if (Number(v.bgStageLift) < 25) v.bgStageLift = 48;
+            if (Number(v.bgTileShadow) < 75) v.bgTileShadow = 92;
+            if (v.bgTexture !== "smooth" && Number(v.bgTexOpacity) < 30) v.bgTexOpacity = 50;
+          }
+        }
+        v.bgBri = 100;
+        v.bgPresetId = "custom";
+        applyVisualStudio();
+        syncV4DrawerControls();
+      }
+
       function applyBgPresetToVis(bp) {
         var v = state.vis;
         v.bgPresetId = bp.id;
-        v.bgBri = bp.bri;
+        v.bgBri = bp.bri !== undefined ? bp.bri : 100;
         v.bgTopColor = bp.top;
         v.bgMidColor = bp.mid;
         v.bgBotColor = bp.bot;
-        v.bgGradDepth = bp.gradDepth;
-        v.bgMidPos = bp.midPos;
-        v.bgGlowOn = bp.glowOn;
-        v.bgGlowLeft = bp.gL;
-        v.bgGlowRight = bp.gR;
-        v.bgGlowBottom = bp.gB;
+        v.bgBaseSwatch = bp.mid;
+        v.bgGradDepth = bp.gradDepth !== undefined ? bp.gradDepth : 100;
+        v.bgMidPos = bp.midPos !== undefined ? bp.midPos : 48;
+        v.bgGlowOn = Boolean(bp.glowOn);
+        v.bgGlowLeft = bp.gL || "#2a6ee2";
+        v.bgGlowRight = bp.gR || "#10b981";
+        v.bgGlowBottom = bp.gB || "#0ea5e9";
         v.bgSyncLed = false;
-        v.bgGlowTopPow = bp.gTop;
-        v.bgGlowTopReach = bp.gReach;
-        v.bgGlowSpread = bp.gSpread;
-        v.bgGlowBotPow = bp.gBot;
-        v.bgTexture = bp.tex;
-        v.bgTexOpacity = bp.texOp;
-        v.bgTexScale = bp.texSc;
-        v.bgVignette = bp.vig;
-        v.bgTopSheen = bp.sheen;
-        v.bgEdgeT = bp.edgeT;
-        v.bgEdgeR = bp.edgeR;
-        v.bgEdgeHi = bp.edgeHi;
-        v.bgEdgeBase = bp.edgeBase;
-        v.bgEdgeSh = bp.edgeSh;
-        v.bgHeaderAlpha = bp.hdrA;
+        v.bgGlowTopPow = bp.gTop !== undefined ? bp.gTop : 28;
+        v.bgGlowTopReach = bp.gReach !== undefined ? bp.gReach : 34;
+        v.bgGlowSpread = bp.gSpread !== undefined ? bp.gSpread : 92;
+        v.bgGlowBotPow = bp.gBot !== undefined ? bp.gBot : 0;
+        v.bgTexture = bp.tex || "smooth";
+        if (v.bgTexture !== "smooth") v.bgLastPattern = v.bgTexture;
+        v.bgTexOpacity = bp.texOp !== undefined ? bp.texOp : 0;
+        v.bgTexScale = bp.texSc !== undefined ? bp.texSc : 100;
+        v.bgVignette = bp.vig !== undefined ? bp.vig : 0;
+        v.bgTopSheen = bp.sheen !== undefined ? bp.sheen : 0;
+        v.bgStageLift = bp.stageLift !== undefined ? bp.stageLift : 0;
+        v.bgTileShadow = bp.tileShad !== undefined ? bp.tileShad : 80;
+        v.bgEdgeT = bp.edgeT !== undefined ? bp.edgeT : 0;
+        v.bgEdgeR = bp.edgeR !== undefined ? bp.edgeR : 26;
+        v.bgEdgeHi = bp.edgeHi || "#d8e6fa";
+        v.bgEdgeBase = bp.edgeBase || "#495a74";
+        v.bgEdgeSh = bp.edgeSh || "#141d2e";
+        v.bgHeaderAlpha = bp.hdrA !== undefined ? bp.hdrA : 80;
       }
 
       function syncV4SliderReadouts() {
@@ -11641,7 +12546,11 @@
         setT("valV4InC", Number(v.innerBezelC).toFixed(1) + " u");
         setT("valV4InDepth", v.innerRecessDepth + "%");
         setT("valV4InSheen", v.innerGlassSheen + "%");
-        setT("valBgBri", Number(v.bgBri) === 0 ? "OLED 0%" : (v.bgBri + "%"));
+        var bNum = Math.round(Number(v.bgBri) || 0);
+        var bDel = bNum - 100;
+        setT("valBgBri", bNum === 0 ? "OLED" : (bDel > 0 ? ("+" + bDel + "%") : (bDel === 0 ? "0% Std" : (bDel + "%"))));
+        setT("valV4BgStageLift", (v.bgStageLift !== undefined ? v.bgStageLift : 0) + "%");
+        setT("valV4BgTileShadow", (v.bgTileShadow !== undefined ? v.bgTileShadow : 75) + "%");
         setT("valV4BgGradDepth", v.bgGradDepth + "%");
         setT("valV4BgMidPos", v.bgMidPos + "%");
         setT("valV4BgGlowTop", v.bgGlowTopPow + "%");
@@ -13800,7 +14709,144 @@
       document.getElementById("pickInTop").addEventListener("input", function (ev) { onPickInnerColor("innerTopColor", ev.target.value); });
       document.getElementById("pickInBot").addEventListener("input", function (ev) { onPickInnerColor("innerBotColor", ev.target.value); });
 
-      // Zdarzenia Zakładki 4: Tylne tło całej aplikacji
+      // Zdarzenia Zakładki 4: Tylne tło całej aplikacji — Kreator Deseni 3D, Kolorów i Cienia Lewitacji
+      document.getElementById("bgModeDesenBtn").addEventListener("click", function () {
+        playClick(195);
+        var v = state.vis;
+        var pat = (v.bgTexture && v.bgTexture !== "smooth") ? v.bgTexture : (v.bgLastPattern || "ios_rib_45");
+        v.bgTexture = pat;
+        v.bgLastPattern = pat;
+        if (Number(v.bgTexOpacity) < 10) {
+          var isLt = getHexRelLum(v.bgMidColor || "#173330") > 140;
+          v.bgTexOpacity = isLt ? 24 : 52;
+        }
+        // Jeśli tło było całkiem czarne (np. OLED / #080b12), podnieś na szmaragdowy lub grafitowy półton pod cień
+        if (getHexRelLum(v.bgMidColor || "#080b12") < 16) {
+          applyQuickBaseColorToBg(v.bgBaseSwatch || "#1c3f3a");
+          showToast("🎛 Włączono Deseń iOS z półtonem pod cień");
+          return;
+        }
+        if (Number(v.bgVignette) < 25) v.bgVignette = 82;
+        if (Number(v.bgStageLift) < 20) v.bgStageLift = 48;
+        if (Number(v.bgTileShadow) < 70) v.bgTileShadow = 90;
+        v.bgPresetId = "custom";
+        applyVisualStudio();
+        syncV4DrawerControls();
+      });
+
+      document.getElementById("bgModeSolidBtn").addEventListener("click", function () {
+        playClick(190);
+        var v = state.vis;
+        if (v.bgTexture && v.bgTexture !== "smooth") v.bgLastPattern = v.bgTexture;
+        v.bgTexture = "smooth";
+        v.bgTexOpacity = 0;
+        v.bgPresetId = "custom";
+        applyVisualStudio();
+        syncV4DrawerControls();
+        showToast("🖌 Gładka tafla (bez desenia)");
+      });
+
+      document.getElementById("pickBgQuickBase").addEventListener("input", function (ev) {
+        applyQuickBaseColorToBg(ev.target.value);
+      });
+
+      document.getElementById("btnSaveCustomBg").addEventListener("click", function () {
+        playClick(220);
+        var v = state.vis;
+        var patNames = {};
+        BG_PATTERN_CATALOG.forEach(function (p) { patNames[p.id] = p.name; });
+        var patLbl = (v.bgTexture && v.bgTexture !== "smooth" && Number(v.bgTexOpacity) > 0)
+          ? (patNames[v.bgTexture] || v.bgTexture)
+          : "Gładkie";
+        var nextNum = (state.savedBgLibrary ? state.savedBgLibrary.length : 0) + 1;
+        var newId = "cbg_" + Date.now();
+        var item = {
+          id: newId,
+          cat: "custom",
+          isCustom: true,
+          name: "Moje Tło #" + nextNum,
+          sub: patLbl + " • Winieta " + Math.round(Number(v.bgVignette) || 0) + "%",
+          bri: v.bgBri,
+          top: v.bgTopColor,
+          mid: v.bgMidColor,
+          bot: v.bgBotColor,
+          gradDepth: v.bgGradDepth,
+          midPos: v.bgMidPos,
+          glowOn: v.bgGlowOn,
+          gL: v.bgGlowLeft,
+          gR: v.bgGlowRight,
+          gB: v.bgGlowBottom,
+          gTop: v.bgGlowTopPow,
+          gReach: v.bgGlowTopReach,
+          gSpread: v.bgGlowSpread,
+          gBot: v.bgGlowBotPow,
+          tex: v.bgTexture,
+          texOp: v.bgTexOpacity,
+          texSc: v.bgTexScale,
+          vig: v.bgVignette,
+          sheen: v.bgTopSheen,
+          stageLift: v.bgStageLift,
+          tileShad: v.bgTileShadow,
+          edgeT: v.bgEdgeT,
+          edgeR: v.bgEdgeR,
+          edgeHi: v.bgEdgeHi,
+          edgeBase: v.bgEdgeBase,
+          edgeSh: v.bgEdgeSh,
+          hdrA: v.bgHeaderAlpha
+        };
+        if (!state.savedBgLibrary) state.savedBgLibrary = [];
+        state.savedBgLibrary.unshift(item);
+        v.bgPresetId = newId;
+        state.bgPresetCat = "all";
+        persistSavedBgLibrary();
+        syncV4DrawerControls();
+        showToast("✓ Dodano do biblioteki: " + item.name + " (" + patLbl + ")");
+      });
+
+      document.querySelectorAll("#bgPresetCatTabs [data-bgcat]").forEach(function (cb) {
+        cb.addEventListener("click", function () {
+          playClick(185);
+          state.bgPresetCat = cb.getAttribute("data-bgcat") || "all";
+          syncV4DrawerControls();
+        });
+      });
+
+      function bindBgStepperRow(minusId, plusId, resetId, propKey, minV, maxV, stepV, resetVal) {
+        var mBtn = document.getElementById(minusId);
+        var pBtn = document.getElementById(plusId);
+        var rBtn = document.getElementById(resetId);
+        if (mBtn) {
+          mBtn.addEventListener("click", function () {
+            playClick(180);
+            var cur = Number(state.vis[propKey]) || 0;
+            state.vis[propKey] = Math.max(minV, Math.min(maxV, cur - stepV));
+            applyVisualStudio();
+            syncV4DrawerControls();
+          });
+        }
+        if (pBtn) {
+          pBtn.addEventListener("click", function () {
+            playClick(180);
+            var cur = Number(state.vis[propKey]) || 0;
+            state.vis[propKey] = Math.max(minV, Math.min(maxV, cur + stepV));
+            applyVisualStudio();
+            syncV4DrawerControls();
+          });
+        }
+        if (rBtn) {
+          rBtn.addEventListener("click", function () {
+            playClick(190);
+            state.vis[propKey] = resetVal;
+            applyVisualStudio();
+            syncV4DrawerControls();
+          });
+        }
+      }
+      bindBgStepperRow("btnBgBriMinus",  "btnBgBriPlus",  "btnBgBriReset",  "bgBri",        0, 160, 5, 100);
+      bindBgStepperRow("btnBgVigMinus",  "btnBgVigPlus",  "btnBgVigReset",  "bgVignette",   0, 100, 4, 84);
+      bindBgStepperRow("btnBgShadMinus", "btnBgShadPlus", "btnBgShadReset", "bgTileShadow", 0, 160, 6, 85);
+      bindBgStepperRow("btnBgLiftMinus", "btnBgLiftPlus", "btnBgLiftReset", "bgStageLift",  0, 100, 5, 48);
+
       document.querySelectorAll("#bgDimQuick .lc-dq-btn").forEach(function (qb) {
         qb.addEventListener("click", function () {
           playClick(185);
@@ -13818,7 +14864,8 @@
 
       function resetOnlyBackgroundToFactory() {
         playClick(180);
-        applyBgPresetToVis(V4_BG_PRESETS[0]);
+        var facBg = V4_BG_PRESETS.find(function (x) { return x.id === "night_sapphire"; }) || V4_BG_PRESETS[0];
+        applyBgPresetToVis(facBg);
         state.vis.bgApplyAll = true;
         state.vis.bgEdgeLayer = "under";
         applyVisualStudio();
@@ -13871,20 +14918,6 @@
         syncV4DrawerControls();
       });
 
-      document.querySelectorAll("#bgTexSeg button").forEach(function (b) {
-        b.addEventListener("click", function () {
-          playClick(185);
-          var tx = b.getAttribute("data-bgtx");
-          state.vis.bgTexture = tx;
-          if (tx !== "smooth" && Number(state.vis.bgTexOpacity) === 0) {
-            state.vis.bgTexOpacity = 36;
-          }
-          state.vis.bgPresetId = "custom";
-          applyVisualStudio();
-          syncV4DrawerControls();
-        });
-      });
-
       document.querySelectorAll("#bgEdgeLayerSeg button").forEach(function (b) {
         b.addEventListener("click", function () {
           playClick(185);
@@ -13911,8 +14944,10 @@
       document.getElementById("copyBgCssBtn").addEventListener("click", function () {
         playClick(210);
         var res = computeAppBackgroundCssString(state.vis);
-        var cssTxt = "/* Lucky Cash — CSS tylnego tła aplikacji */\nbackground: " + res.fullCss + ";\nbackground-color: " + res.effBot + ";";
-        copyTextSafe(cssTxt, "✓ Skopiowano gotowy kod CSS tylnego tła");
+        var tInf = buildAppBgTextureUri(state.vis.bgTexture || "smooth", state.vis.bgTexScale || 100);
+        var cssTxt = "/* Lucky Cash — CSS tylnego tła i desenia 3D */\nbackground: " + res.fullCss + ";\nbackground-color: " + res.effBot + ";" +
+          (tInf.img !== "none" ? ("\n/* Warstwa desenia (" + state.vis.bgTexture + ", krycie " + state.vis.bgTexOpacity + "%) */\nbackground-image: " + tInf.img + ";\nbackground-size: " + tInf.size + ";") : "");
+        copyTextSafe(cssTxt, "✓ Skopiowano gotowy kod CSS tła i desenia");
       });
 
       document.getElementById("slDockPlate").addEventListener("input", function (ev) {
@@ -14911,7 +15946,8 @@
           selectedProfileId: state.selectedProfileId,
           vis: state.vis,
           savedThemes: state.savedThemes,
-          savedDiodes: state.savedDiodes
+          savedDiodes: state.savedDiodes,
+          savedBgLibrary: state.savedBgLibrary
         };
         copyTextSafe("Lucky Cash v4 — JSON ustawień i profili modułowych:\n" + JSON.stringify(exportBundle, null, 2), "✓ Skopiowano parametry i zapisane profile");
       });
