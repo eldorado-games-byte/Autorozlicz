@@ -75,6 +75,10 @@
       --app-bg-tex-img: none;
       --app-bg-tex-size: 10px 10px;
       --app-bg-tex-op: 0;
+      --app-bg-tex-rep: repeat;
+      --app-bg-tex-pos: 50% 0%;
+      --app-bg-tex-blend: normal;
+      --app-bg-tex-filter: none;
       --tile-float-shadow: drop-shadow(0 3.8px 5px rgba(0, 0, 0, 0.28)) drop-shadow(0 11px 16px rgba(0, 0, 0, 0.42));
       --hero-float-shadow: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.36));
       --app-hdr-bg: rgba(9, 11, 16, 0.78);
@@ -262,9 +266,12 @@
       pointer-events: none;
       z-index: 1;
       background-image: var(--app-bg-tex-img);
-      background-repeat: repeat;
+      background-repeat: var(--app-bg-tex-rep, repeat);
+      background-position: var(--app-bg-tex-pos, 50% 0%);
       background-size: var(--app-bg-tex-size);
       opacity: var(--app-bg-tex-op);
+      mix-blend-mode: var(--app-bg-tex-blend, normal);
+      filter: var(--app-bg-tex-filter, none);
     }
     .app-bg-perimeter-svg {
       position: absolute;
@@ -1609,84 +1616,212 @@
       filter: drop-shadow(0 0 5px rgba(251, 191, 36, 0.45));
     }
 
-    /* 3 kolorowe kapsułki statusów z żywymi licznikami: Wpisz start · Odczytaj · Gotowe */
+    /* 3 wyśrodkowane kafelki akcji/statusów z ikonami i licznikami: Wpisz start · Odczytaj · Gotowe */
+    .select-top-controls {
+      margin-bottom: 9px;
+    }
+    .status-strip-sticky {
+      position: sticky;
+      top: -8px;
+      z-index: 24;
+      margin: 0 -6px 6px;
+      padding: 2px 6px 10px;
+      border-bottom: 1px solid rgba(148, 174, 214, 0.13);
+      transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .status-strip-sticky.is-stuck {
+      background: var(--app-hdr-bg-scrolled);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: rgba(125, 172, 232, 0.22);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.46);
+      padding-top: 7px;
+    }
     .status-strip {
-      display: flex;
-      align-items: stretch;
-      gap: 6px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
     }
     .st-chip {
       position: relative;
-      flex: 1 1 auto;
       min-width: 0;
-      height: 36px;
-      border-radius: 11px;
-      padding: 0 7px;
-      display: inline-flex;
+      height: 58px;
+      border-radius: 13.5px;
+      padding: 8px 6px 6px;
+      display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4.5px;
       cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 5px 14px rgba(0, 0, 0, 0.34);
       transition: transform 0.08s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     }
-    .st-chip:active { transform: scale(0.96); }
+    .st-chip:active { transform: scale(0.965); }
     .st-chip[data-filter="to_init"] {
-      background: linear-gradient(180deg, rgba(71, 85, 105, 0.22) 0%, rgba(15, 23, 38, 0.90) 100%);
-      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: linear-gradient(180deg, rgba(71, 85, 105, 0.24) 0%, rgba(15, 23, 38, 0.92) 100%);
+      border: 1.15px solid rgba(148, 163, 184, 0.30);
     }
     .st-chip[data-filter="to_read"] {
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.18) 0%, rgba(28, 21, 14, 0.90) 100%);
-      border: 1px solid rgba(251, 191, 36, 0.40);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.20) 0%, rgba(28, 21, 14, 0.92) 100%);
+      border: 1.15px solid rgba(251, 191, 36, 0.42);
     }
     .st-chip[data-filter="read_done"] {
-      background: linear-gradient(180deg, rgba(16, 185, 129, 0.18) 0%, rgba(12, 28, 24, 0.90) 100%);
-      border: 1px solid rgba(52, 211, 153, 0.42);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.20) 0%, rgba(12, 28, 24, 0.92) 100%);
+      border: 1.15px solid rgba(52, 211, 153, 0.44);
     }
-    .st-chip.is-filter-on[data-filter="to_init"] {
+    .st-chip.is-filter-on[data-filter="to_init"],
+    .st-chip.is-target-hint[data-filter="to_init"] {
       background: rgba(100, 116, 139, 0.36);
       border-color: #CBD5E1;
-      box-shadow: 0 0 12px rgba(148, 163, 184, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 14px rgba(148, 163, 184, 0.30);
     }
-    .st-chip.is-filter-on[data-filter="to_read"] {
+    .st-chip.is-filter-on[data-filter="to_read"],
+    .st-chip.is-target-hint[data-filter="to_read"] {
       background: rgba(245, 158, 11, 0.30);
       border-color: #FBBF24;
-      box-shadow: 0 0 12px rgba(245, 158, 11, 0.32);
+      box-shadow: inset 0 1px 0 rgba(255, 248, 220, 0.18), 0 0 14px rgba(245, 158, 11, 0.34);
     }
     .st-chip.is-filter-on[data-filter="read_done"] {
       background: rgba(16, 185, 129, 0.30);
       border-color: #34D399;
-      box-shadow: 0 0 12px rgba(16, 185, 129, 0.34);
+      box-shadow: inset 0 1px 0 rgba(236, 253, 245, 0.18), 0 0 14px rgba(16, 185, 129, 0.36);
     }
-    .st-bar {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex: 0 0 7px;
+    .st-chip svg.st-ico {
+      width: 19.5px;
+      height: 19.5px;
+      fill: none;
+      stroke-width: 1.95;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: 0 0 19.5px;
     }
-    .st-bar--to_init { background: var(--chip-init-dot); box-shadow: var(--chip-init-shadow); }
-    .st-bar--to_read { background: var(--chip-read-dot); box-shadow: var(--chip-read-shadow); }
-    .st-bar--read_done { background: var(--chip-done-dot); box-shadow: var(--chip-done-shadow); }
+    .st-chip[data-filter="to_init"] svg.st-ico {
+      stroke: var(--chip-init-dot);
+      filter: drop-shadow(0 0 4px rgba(148, 163, 184, 0.35));
+    }
+    .st-chip[data-filter="to_read"] svg.st-ico {
+      stroke: var(--chip-read-dot);
+      filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.52));
+    }
+    .st-chip[data-filter="read_done"] svg.st-ico {
+      stroke: var(--chip-done-dot);
+      filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.52));
+    }
     .st-chip-lbl {
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 11px;
+      font-size: 11.6px;
       font-weight: 700;
-      color: #E2E8F0;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      color: #F1F5F9;
+      text-align: center;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      max-width: 100%;
     }
-    .st-chip.is-filter-on .st-chip-lbl { color: #FFFFFF; }
+    .st-chip.is-filter-on .st-chip-lbl,
+    .st-chip.is-target-hint .st-chip-lbl { color: #FFFFFF; }
     .st-cnt {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 1px 5.5px;
+      position: absolute;
+      top: 5px;
+      right: 5.5px;
+      min-width: 21px;
+      height: 17.5px;
+      padding: 0 5.5px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.09);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9.8px;
+      font-weight: 800;
+      background: rgba(148, 163, 184, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.10);
       color: #F8FAFC;
       font-variant-numeric: tabular-nums;
+      line-height: 1;
     }
-    .st-chip[data-filter="to_read"] .st-cnt { background: rgba(251, 191, 36, 0.20); color: #FDE68A; }
-    .st-chip[data-filter="read_done"] .st-cnt { background: rgba(52, 211, 153, 0.22); color: #A7F3D0; }
+    .st-chip[data-filter="to_read"] .st-cnt { background: rgba(251, 191, 36, 0.22); border-color: rgba(251, 191, 36, 0.30); color: #FDE68A; }
+    .st-chip[data-filter="read_done"] .st-cnt { background: rgba(52, 211, 153, 0.24); border-color: rgba(52, 211, 153, 0.32); color: #A7F3D0; }
+
+    /* Arkusz Zarządzaj punktem i flotą (#sheetManage) */
+    .mng-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+    .mng-card-btn {
+      min-height: 62px;
+      padding: 10px 11px;
+      border-radius: 14px;
+      border: 1.15px solid rgba(125, 172, 232, 0.28);
+      background: linear-gradient(180deg, rgba(24, 35, 56, 0.92) 0%, rgba(13, 19, 32, 0.97) 100%);
+      color: #F8FAFC;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 14px rgba(0, 0, 0, 0.36);
+      transition: transform 0.08s ease, filter 0.12s ease;
+    }
+    .mng-card-btn:active { transform: scale(0.975); filter: brightness(1.1); }
+    .mng-card-btn--add {
+      border-color: rgba(52, 211, 153, 0.42);
+      background: linear-gradient(180deg, rgba(16, 56, 46, 0.90) 0%, rgba(11, 24, 24, 0.97) 100%);
+    }
+    .mng-card-btn--amber {
+      border-color: rgba(251, 191, 36, 0.40);
+      background: linear-gradient(180deg, rgba(56, 40, 18, 0.90) 0%, rgba(25, 19, 11, 0.97) 100%);
+    }
+    .mng-card-btn--wide {
+      width: 100%;
+      min-height: 54px;
+      margin-bottom: 8px;
+    }
+    .mng-ico-wrap {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #7DD3FC;
+    }
+    .mng-card-btn--add .mng-ico-wrap { color: #34D399; background: rgba(16, 185, 129, 0.14); border-color: rgba(52, 211, 153, 0.28); }
+    .mng-card-btn--amber .mng-ico-wrap { color: #FBBF24; background: rgba(245, 158, 11, 0.14); border-color: rgba(251, 191, 36, 0.28); }
+    .mng-ico-wrap svg {
+      width: 18.5px;
+      height: 18.5px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .mng-btn-txt {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .mng-btn-title {
+      font-size: 13.2px;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.18;
+    }
+    .mng-btn-sub {
+      font-size: 10.6px;
+      font-weight: 600;
+      color: #94A3B8;
+      line-height: 1.2;
+    }
 
     /* ===== KOMPLETNE STUDIO SVG v4 POD ⚙ (PODGLĄD NA ŻYWO + SZEROKIE SUWAKI) ===== */
     .pref-drawer {
@@ -1708,7 +1843,7 @@
     .pref-drawer.hidden { display: none; }
 
     .screen--select.is-prefs-open .select-header { order: 1; padding-bottom: 8px; }
-    .screen--select.is-prefs-open .select-top-controls { display: none; }
+    .screen--select.is-prefs-open .select-top-controls, .screen--select.is-prefs-open .status-strip-sticky { display: none; }
     .screen--select.is-prefs-open .select-scroll { display: none; }
     .screen--select.is-prefs-open.has-live-preview .select-scroll {
       display: block;
@@ -1731,9 +1866,12 @@
       pointer-events: none;
       z-index: 1;
       background-image: var(--app-bg-tex-img);
-      background-repeat: repeat;
+      background-repeat: var(--app-bg-tex-rep, repeat);
+      background-position: var(--app-bg-tex-pos, 50% 0%);
       background-size: var(--app-bg-tex-size);
       opacity: var(--app-bg-tex-op);
+      mix-blend-mode: var(--app-bg-tex-blend, normal);
+      filter: var(--app-bg-tex-filter, none);
     }
     .screen--select.is-prefs-open.is-tab-bg.has-live-preview .select-scroll .machine-grid {
       position: relative;
@@ -2032,25 +2170,210 @@
       flex-direction: column;
       gap: 10px;
     }
-    .bg-mode-duo {
+    .bg-mode-trio {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
     }
     .bg-mode-pill {
       height: 40px;
+      padding: 0 6px;
       border-radius: 999px;
       border: 1.25px solid rgba(148, 163, 184, 0.22);
       background: #0A0F18;
       color: #94A3B8;
-      font-size: 12px;
+      font-size: 11.3px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4.5px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .bg-ext-card {
+      padding: 10px 11px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(14, 24, 38, 0.94) 0%, rgba(8, 13, 22, 0.98) 100%);
+      border: 1.2px solid rgba(56, 189, 248, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .bg-ext-card.is-ext-active {
+      border-color: rgba(52, 211, 153, 0.62);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 0 16px rgba(16, 185, 129, 0.16);
+    }
+    .bg-ext-import-row {
+      display: grid;
+      grid-template-columns: 1.42fr 0.92fr;
+      gap: 7px;
+    }
+    .bg-ext-up-btn {
+      height: 40px;
+      padding: 0 10px;
+      border-radius: 11px;
+      border: 1.2px solid rgba(52, 211, 153, 0.58);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.28) 0%, rgba(6, 78, 59, 0.54) 100%);
+      color: #ECFDF5;
+      font-size: 11.6px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       cursor: pointer;
-      transition: all 0.14s ease;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    .bg-ext-up-btn:active { transform: scale(0.97); }
+    .bg-ext-gh-toggle {
+      height: 40px;
+      padding: 0 9px;
+      border-radius: 11px;
+      border: 1.15px solid rgba(56, 189, 248, 0.42);
+      background: linear-gradient(180deg, rgba(14, 116, 144, 0.28) 0%, rgba(15, 23, 42, 0.92) 100%);
+      color: #E0F2FE;
+      font-size: 11.2px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .bg-ext-gh-toggle:active { transform: scale(0.97); }
+    .bg-ext-gh-toggle.is-on {
+      border-color: #38BDF8;
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.34) 0%, rgba(12, 74, 110, 0.65) 100%);
+      color: #FFFFFF;
+    }
+    .bg-ext-gh-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 9px;
+      border-radius: 11px;
+      background: rgba(5, 9, 16, 0.90);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+    .bg-ext-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 3px;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+    }
+    .bg-ext-gal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .bg-ext-sec-lbl {
+      font-size: 10.4px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #7DD3FC;
+    }
+    .bg-ext-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .bg-ext-empty {
+      grid-column: 1 / -1;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(7, 11, 19, 0.85);
+      border: 1px dashed rgba(148, 163, 184, 0.24);
+      color: #94A3B8;
+      font-size: 10.8px;
+      font-weight: 600;
+      line-height: 1.35;
+      text-align: center;
+    }
+    .bg-ext-item {
+      position: relative;
+      padding: 6px 7px;
+      border-radius: 11px;
+      border: 1.2px solid rgba(148, 163, 184, 0.20);
+      background: rgba(9, 14, 24, 0.94);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      min-width: 0;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.08s ease;
+    }
+    .bg-ext-item:active { transform: scale(0.98); }
+    .bg-ext-item.is-on {
+      border-color: #34D399;
+      background: rgba(14, 48, 40, 0.56);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.20);
+    }
+    .bg-ext-thumb {
+      width: 38px;
+      height: 32px;
+      flex: 0 0 38px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background-color: #070B13;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+    .bg-ext-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .bg-ext-name {
+      font-size: 10.9px;
+      font-weight: 800;
+      color: #F8FAFC;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bg-ext-item.is-on .bg-ext-name {
+      color: #A7F3D0;
+    }
+    .bg-ext-sub {
+      font-size: 9.3px;
+      font-weight: 600;
+      color: #94A3B8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bg-ext-del {
+      height: 23px;
+      min-width: 23px;
+      padding: 0 5px;
+      flex: 0 0 auto;
+      border-radius: 6.5px;
+      border: 1px solid rgba(248, 113, 113, 0.32);
+      background: rgba(127, 29, 29, 0.28);
+      color: #FCA5A5;
+      font-size: 9.8px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .bg-ext-del.is-confirm {
+      background: #DC2626;
+      border-color: #FCA5A5;
+      color: #FFFFFF;
     }
     .bg-mode-pill:active { transform: scale(0.97); }
     .bg-mode-pill.is-on {
@@ -6172,9 +6495,78 @@
               </div>
               <button type="button" class="lns-bg-tab-save" id="lnsBgTabSaveBtn">💾 Zapisz Domyślny</button>
             </div>
-            <div class="bg-mode-duo">
-              <button type="button" class="bg-mode-pill is-on" id="bgModeDesenBtn">🎛 Deseń iOS</button>
-              <button type="button" class="bg-mode-pill" id="bgModeSolidBtn">🖌 Własny Kolor</button>
+            <div class="bg-mode-trio">
+              <button type="button" class="bg-mode-pill is-on" id="bgModeDesenBtn">🎛 Deseń 3D</button>
+              <button type="button" class="bg-mode-pill" id="bgModeExtTexBtn">🖼 Tekstura</button>
+              <button type="button" class="bg-mode-pill" id="bgModeSolidBtn">🖌 Kolor</button>
+            </div>
+
+            <!-- WŁASNA TEKSTURA / OBRAZ TŁA Z ZEWNĄTRZ (Z PLIKU LUB Z GITHUBA) -->
+            <div class="bg-ext-card" id="bgExtTexCard">
+              <input type="file" id="bgExtFileInput" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif,image/avif,.png,.jpg,.jpeg,.webp,.svg,.gif,.avif" multiple class="hidden">
+              <div class="bg-ext-import-row">
+                <button type="button" class="bg-ext-up-btn" id="btnUploadExtBgTex" title="Wgraj plik tekstury lub tapety z telefonu albo dysku (PNG, JPG, WEBP, SVG)">📁 Wgraj teksturę z pliku</button>
+                <button type="button" class="bg-ext-gh-toggle" id="btnToggleExtGhBox" title="Wczytaj plik obrazu bezpośrednio z repozytorium GitHub obok index.html">🌐 Z GitHuba</button>
+              </div>
+
+              <div class="bg-ext-gh-box hidden" id="bgExtGhBox">
+                <div class="gh-fname-row">
+                  <input type="text" class="gh-fname-input" id="bgExtGhFileInput" placeholder="Plik na GitHubie (np. tlo.png, karbon.jpg)..." maxlength="90" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Nazwa pliku tekstury tła na GitHubie">
+                  <button type="button" class="gh-fname-btn" id="btnApplyExtGhFile">Wczytaj</button>
+                  <button type="button" class="gh-fname-btn gh-fname-btn--reset" id="btnReloadExtGhFile" title="Pobierz najnowszą wersję pliku z GitHuba z pominięciem cache">↻</button>
+                </div>
+                <div class="gh-file-status-row">
+                  <span class="gh-file-status-txt" id="bgExtGhStatus">Podaj nazwę pliku obrazu wrzuconego obok index.html na GitHubie</span>
+                </div>
+              </div>
+
+              <div class="bg-ext-controls hidden" id="bgExtControlsWrap">
+                <div class="bg-ext-gal-head">
+                  <span class="bg-ext-sec-lbl" id="bgExtGalTitle">Moje wgrane tekstury (0)</span>
+                  <button type="button" class="bps-mini-btn" id="btnDisableExtBgTex">Wyłącz teksturę</button>
+                </div>
+                <div class="bg-ext-gallery" id="bgExtGalleryGrid"></div>
+
+                <div class="sfg-opt-row">
+                  <span class="sfg-opt-lbl">Ułożenie tekstury na ekranie</span>
+                  <div class="mini-seg" id="bgExtFitSeg">
+                    <button type="button" data-bgfit="tile" class="is-on">Kafelki (Powtarzaj)</button>
+                    <button type="button" data-bgfit="cover">Pełny ekran</button>
+                    <button type="button" data-bgfit="fit_w">Szerokość 100%</button>
+                  </div>
+                </div>
+
+                <div class="sfg-opt-row">
+                  <span class="sfg-opt-lbl">Mieszanie z kolorem i poświatą stylu</span>
+                  <div class="mini-seg" id="bgExtBlendSeg">
+                    <button type="button" data-bgblend="normal" class="is-on">1:1 Oryginał</button>
+                    <button type="button" data-bgblend="overlay">Barwienie</button>
+                    <button type="button" data-bgblend="soft-light">Miękkie</button>
+                    <button type="button" data-bgblend="multiply">Cień</button>
+                  </div>
+                </div>
+
+                <div class="bps-row">
+                  <div class="bps-row-top">
+                    <span class="bps-lbl">Widoczność / krycie tekstury</span>
+                    <span class="bps-val" id="valBgExtOp">100%</span>
+                  </div>
+                  <input type="range" class="bps-slider" id="slBgExtOp" min="0" max="100" step="1" value="100">
+                </div>
+
+                <div class="bps-row" id="bgExtScaleRow">
+                  <div class="bps-row-top">
+                    <span class="bps-lbl" id="lblBgExtSc">Rozmiar kafelka / skala wzoru</span>
+                    <span class="bps-val" id="valBgExtSc">100%</span>
+                  </div>
+                  <input type="range" class="bps-slider" id="slBgExtSc" min="20" max="250" step="5" value="100">
+                </div>
+
+                <label class="v4-check-row" style="font-size:11.2px;padding-top:1px;">
+                  <input type="checkbox" id="chkBgExtLockStyle" style="width:16px;height:16px;">
+                  <span>Zachowaj wgraną teksturę przy zmianie gotowych styli (1–18)</span>
+                </label>
+              </div>
             </div>
 
             <div class="bg-color-action-row">
@@ -6278,7 +6670,7 @@
           </div>
           <div class="br-card">
             <div class="br-head"><span class="br-lbl">Gęstość / rozmiar splotu desenia</span><span class="br-val" id="valV4BgTexSc">100%</span></div>
-            <input type="range" class="br-slider" id="slBgTexSc" data-v4="bgTexScale" min="50" max="200" step="5" value="100">
+            <input type="range" class="br-slider" id="slBgTexSc" data-v4="bgTexScale" min="20" max="250" step="5" value="100">
           </div>
 
           <!-- GOTOWE WERSJE TEŁ + MOJE ZAPISANE TŁA -->
@@ -6565,52 +6957,36 @@
             </div>
           </div>
 
-          <div class="top-action-row">
-            <button type="button" class="metal-btn" id="openEditMachineBtn">
-              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"></path>
-                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-              </svg>
-              <span>Edytuj</span>
-            </button>
-            <button type="button" class="metal-btn metal-btn--add" id="openAddMachineBtn">
-              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
-                <line x1="12" y1="5" x2="12" y2="19"></line>
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-              </svg>
-              <span>Automat</span>
-            </button>
-            <button type="button" class="metal-btn metal-btn--settle" id="openSettleBtn">
-              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
-                <line x1="18" y1="20" x2="18" y2="10"></line>
-                <line x1="12" y1="20" x2="12" y2="4"></line>
-                <line x1="6" y1="20" x2="6" y2="14"></line>
-              </svg>
-              <span>Rozlicz</span>
-            </button>
-          </div>
-
-          <div class="status-strip" id="statusStrip">
-            <button type="button" class="st-chip" data-filter="to_init">
-              <span class="st-bar st-bar--to_init"></span>
-              <span class="st-chip-lbl">Wpisz start</span>
-              <span class="st-cnt" id="cntInit">11</span>
-            </button>
-            <button type="button" class="st-chip" data-filter="to_read">
-              <span class="st-bar st-bar--to_read"></span>
-              <span class="st-chip-lbl">Odczytaj</span>
-              <span class="st-cnt" id="cntRead">5</span>
-            </button>
-            <button type="button" class="st-chip" data-filter="read_done">
-              <span class="st-bar st-bar--read_done"></span>
-              <span class="st-chip-lbl">Gotowe</span>
-              <span class="st-cnt" id="cntDone">3</span>
-            </button>
-          </div>
         </div>
 
-        <div class="step-row">
-          <span class="step-kicker" id="gridKicker">KINO KOŁOBRZEG • 19 AUTOMATÓW</span>
+        <div class="status-strip-sticky" id="statusStripWrap">
+          <div class="status-strip" id="statusStrip">
+            <button type="button" class="st-chip" data-filter="to_init">
+              <span class="st-cnt" id="cntInit">11</span>
+              <svg class="st-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+              <span class="st-chip-lbl">Wpisz start</span>
+            </button>
+            <button type="button" class="st-chip" data-filter="to_read">
+              <span class="st-cnt" id="cntRead">5</span>
+              <svg class="st-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"></path>
+                <path d="M12 12l3.4-3.4"></path>
+                <path d="M4.9 19.1a10 10 0 1 1 14.2 0"></path>
+              </svg>
+              <span class="st-chip-lbl">Odczytaj</span>
+            </button>
+            <button type="button" class="st-chip" data-filter="read_done">
+              <span class="st-cnt" id="cntDone">3</span>
+              <svg class="st-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polyline points="8.5 12.3 11 14.8 15.8 9.8"></polyline>
+              </svg>
+              <span class="st-chip-lbl">Gotowe</span>
+            </button>
+          </div>
         </div>
         <div class="machine-grid" id="machineGrid"></div>
 
@@ -6766,36 +7142,9 @@
         </div>
       </div>
 
-      <!-- Stały dolny dock — zaokrąglona szklana tacka z 3 barwionymi przyciskami (100% IMG_2725) -->
+      <!-- Stały dolny dock: Lewo = Nagrody i serwis · Środek = Zarządzaj · Prawo = Podsumowanie -->
       <footer class="select-dock-footer">
         <div class="lc-mode-dock">
-          <button type="button" class="lc-mode-btn green" id="launchStartBtn">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="4.5" width="18" height="16" rx="2.5"></rect>
-              <line x1="16" y1="2.5" x2="16" y2="6.5"></line>
-              <line x1="8" y1="2.5" x2="8" y2="6.5"></line>
-              <line x1="3" y1="10" x2="21" y2="10"></line>
-              <circle cx="8.5" cy="14" r="0.9" fill="currentColor" stroke="none"></circle>
-              <circle cx="12" cy="14" r="0.9" fill="currentColor" stroke="none"></circle>
-              <circle cx="15.5" cy="14" r="0.9" fill="currentColor" stroke="none"></circle>
-              <circle cx="8.5" cy="17.2" r="0.9" fill="currentColor" stroke="none"></circle>
-              <circle cx="12" cy="17.2" r="0.9" fill="currentColor" stroke="none"></circle>
-            </svg>
-            <span class="lbl">Początek<br>sezonu</span>
-          </button>
-
-          <button type="button" class="lc-mode-btn amber" id="launchEndBtn">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="9"></circle>
-              <path d="M12 12l3.8-3.8"></path>
-              <circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"></circle>
-              <line x1="12" y1="5.5" x2="12" y2="7"></line>
-              <line x1="6.5" y1="12" x2="8" y2="12"></line>
-              <line x1="16" y1="12" x2="17.5" y2="12"></line>
-            </svg>
-            <span class="lbl">Odczyt<br>liczników</span>
-          </button>
-
           <button type="button" class="lc-mode-btn blue" id="launchServiceBtn">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <rect x="3" y="8" width="18" height="4" rx="1"></rect>
@@ -6804,6 +7153,24 @@
               <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
             </svg>
             <span class="lbl">Nagrody<br>i serwis</span>
+          </button>
+
+          <button type="button" class="lc-mode-btn amber" id="openManageBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+            </svg>
+            <span class="lbl">Zarządzaj</span>
+          </button>
+
+          <button type="button" class="lc-mode-btn green" id="openSettleBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+              <rect x="8" y="2" width="8" height="4" rx="1"></rect>
+              <line x1="9" y1="17" x2="9" y2="13"></line>
+              <line x1="12" y1="17" x2="12" y2="10"></line>
+              <line x1="15" y1="17" x2="15" y2="14"></line>
+            </svg>
+            <span class="lbl">Podsumowanie</span>
           </button>
         </div>
       </footer>
@@ -6864,6 +7231,127 @@
         </div>
       </section>
     </section>
+
+    <!-- ===================================================================
+         OKNO MODALNE 0: ZARZĄDZAJ PUNKTEM I FLOTĄ AUTOMATÓW
+         =================================================================== -->
+    <div class="ios-sheet-backdrop hidden" id="sheetManage" aria-hidden="true">
+      <div class="ios-sheet" role="dialog" aria-modal="true" aria-label="Zarządzaj punktem i flotą">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <h3 class="sheet-title" id="mngSheetTitle">Zarządzaj • Kino Kołobrzeg</h3>
+          <button type="button" class="sheet-close" data-close-sheet="sheetManage" aria-label="Zamknij">✕</button>
+        </div>
+
+        <div class="sheet-sec-lbl">Wybrany automat na punkcie</div>
+        <div class="sheet-field">
+          <select id="mngMachineSelect" class="sheet-select" aria-label="Wybierz automat do edycji lub odczytu"></select>
+        </div>
+
+        <div class="mng-grid-2">
+          <button type="button" class="mng-card-btn" id="openEditMachineBtn">
+            <span class="mng-ico-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+            </span>
+            <span class="mng-btn-txt">
+              <span class="mng-btn-title">Edytuj automat</span>
+              <span class="mng-btn-sub">Nazwa, SN, mnożnik, Nayax</span>
+            </span>
+          </button>
+
+          <button type="button" class="mng-card-btn mng-card-btn--add" id="openAddMachineBtn">
+            <span class="mng-ico-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </span>
+            <span class="mng-btn-txt">
+              <span class="mng-btn-title">+ Dodaj automat</span>
+              <span class="mng-btn-sub">Wybierz z 23 modeli</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="sheet-sec-lbl">Szybkie wejście w liczniki wybranego automatu</div>
+        <div class="mng-grid-2">
+          <button type="button" class="mng-card-btn" id="launchStartBtn">
+            <span class="mng-ico-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4.5" width="18" height="16" rx="2.5"></rect>
+                <line x1="16" y1="2.5" x2="16" y2="6.5"></line>
+                <line x1="8" y1="2.5" x2="8" y2="6.5"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </span>
+            <span class="mng-btn-txt">
+              <span class="mng-btn-title">Wpisz start</span>
+              <span class="mng-btn-sub">Stany początkowe</span>
+            </span>
+          </button>
+
+          <button type="button" class="mng-card-btn mng-card-btn--amber" id="launchEndBtn">
+            <span class="mng-ico-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 12l3.8-3.8"></path>
+                <circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </span>
+            <span class="mng-btn-txt">
+              <span class="mng-btn-title">Odczytaj</span>
+              <span class="mng-btn-sub">Liczniki końcowe</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="sheet-divider"></div>
+        <div class="sheet-sec-lbl">Ustawienia punktu, okresu i kopii danych</div>
+
+        <button type="button" class="mng-card-btn mng-card-btn--wide" id="mngOpenPointBtn">
+          <span class="mng-ico-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </span>
+          <span class="mng-btn-txt">
+            <span class="mng-btn-title">Punkt, układ rozliczenia i data</span>
+            <span class="mng-btn-sub" id="mngPointMetaSub">Zmień datę wpisu, dodaj nowy punkt lub usuń bieżący</span>
+          </span>
+        </button>
+
+        <button type="button" class="mng-card-btn mng-card-btn--wide mng-card-btn--amber" id="mngNewPeriodBtn">
+          <span class="mng-ico-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+          </span>
+          <span class="mng-btn-txt">
+            <span class="mng-btn-title">Nowy okres odczytów na punkcie</span>
+            <span class="mng-btn-sub">Przełącz wszystkie automaty ze statusu Gotowe → Odczytaj</span>
+          </span>
+        </button>
+
+        <button type="button" class="mng-card-btn mng-card-btn--wide" id="mngOpenBackupBtn">
+          <span class="mng-ico-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+          </span>
+          <span class="mng-btn-txt">
+            <span class="mng-btn-title">Kopia zapasowa, CSV / JSON i Nayax</span>
+            <span class="mng-btn-sub">Eksport tabeli 43 punktów, auto-migawki i raporty kartowe</span>
+          </span>
+        </button>
+      </div>
+    </div>
 
     <!-- ===================================================================
          OKNO MODALNE 1: WYBÓR PUNKTU, DATY I DODAWANIE PUNKTU
@@ -8076,6 +8564,12 @@
           bgEdgeT: 0,
           bgEdgeR: 26,
           bgHeaderAlpha: 78,
+          bgExtSrcMode: "local",
+          bgExtId: "",
+          bgExtGhFile: "",
+          bgExtFit: "tile",
+          bgExtBlend: "normal",
+          bgExtLockOnStyle: false,
           rslStyleId: "night_sapphire",
           brandMetalId: "gold",
           brandTop: "#FFFFFF",
@@ -8222,7 +8716,7 @@
           num: "4",
           title: "4. Tylne tło",
           short: "Tło",
-          keys: ["rslStyleId", "brandMetalId", "brandTop", "brandMid", "brandBot", "ruleStart", "heroCustomOn", "heroTop", "heroBot", "heroRim", "heroBloomR", "buttonsSyncOn", "dotsSyncOn", "act1", "act2", "act3", "stInit", "stRead", "stDone", "bgPresetId", "bgBri", "bgApplyAll", "bgTopColor", "bgMidColor", "bgBotColor", "bgGradDepth", "bgMidPos", "bgGlowOn", "bgGlowLeft", "bgGlowRight", "bgGlowBottom", "bgSyncLed", "bgGlowTopPow", "bgGlowTopReach", "bgGlowSpread", "bgGlowBotPow", "bgTexture", "bgTexOpacity", "bgTexScale", "bgVignette", "bgTopSheen", "bgStageLift", "bgTileShadow", "bgLastPattern", "bgBaseSwatch", "bgEdgeLayer", "bgEdgeHi", "bgEdgeBase", "bgEdgeSh", "bgEdgeT", "bgEdgeR", "bgHeaderAlpha"]
+          keys: ["rslStyleId", "brandMetalId", "brandTop", "brandMid", "brandBot", "ruleStart", "heroCustomOn", "heroTop", "heroBot", "heroRim", "heroBloomR", "buttonsSyncOn", "dotsSyncOn", "act1", "act2", "act3", "stInit", "stRead", "stDone", "bgPresetId", "bgBri", "bgApplyAll", "bgTopColor", "bgMidColor", "bgBotColor", "bgGradDepth", "bgMidPos", "bgGlowOn", "bgGlowLeft", "bgGlowRight", "bgGlowBottom", "bgSyncLed", "bgGlowTopPow", "bgGlowTopReach", "bgGlowSpread", "bgGlowBotPow", "bgTexture", "bgTexOpacity", "bgTexScale", "bgVignette", "bgTopSheen", "bgStageLift", "bgTileShadow", "bgLastPattern", "bgBaseSwatch", "bgEdgeLayer", "bgEdgeHi", "bgEdgeBase", "bgEdgeSh", "bgEdgeT", "bgEdgeR", "bgHeaderAlpha", "bgExtSrcMode", "bgExtId", "bgExtGhFile", "bgExtFit", "bgExtBlend", "bgExtLockOnStyle"]
         },
         {
           key: "dock",
@@ -8264,7 +8758,7 @@
             targetVis[k] = Object.assign({}, base[k], sourceVis[k] ? JSON.parse(JSON.stringify(sourceVis[k])) : {});
           } else if (sourceVis[k] !== undefined && typeof sourceVis[k] === typeof base[k]) {
             targetVis[k] = sourceVis[k];
-          } else if (base[k] !== undefined && (k === "rslStyleId" || k === "brandMetalId" || k === "brandTop" || k === "brandMid" || k === "brandBot" || k === "ruleStart" || k === "heroCustomOn" || k === "heroTop" || k === "heroBot" || k === "heroRim" || k === "heroBloomR" || k === "buttonsSyncOn" || k === "dotsSyncOn" || k === "act1" || k === "act2" || k === "act3" || k === "stInit" || k === "stRead" || k === "stDone")) {
+          } else if (base[k] !== undefined && (k === "rslStyleId" || k === "brandMetalId" || k === "brandTop" || k === "brandMid" || k === "brandBot" || k === "ruleStart" || k === "heroCustomOn" || k === "heroTop" || k === "heroBot" || k === "heroRim" || k === "heroBloomR" || k === "buttonsSyncOn" || k === "dotsSyncOn" || k === "act1" || k === "act2" || k === "act3" || k === "stInit" || k === "stRead" || k === "stDone" || k === "bgExtSrcMode" || k === "bgExtId" || k === "bgExtGhFile" || k === "bgExtFit" || k === "bgExtBlend" || k === "bgExtLockOnStyle")) {
             targetVis[k] = base[k];
           }
         });
@@ -10525,8 +11019,463 @@
         return 'url("data:image/svg+xml,' + svgStr.replace(/#/g, "%23") + '")';
       }
 
-      function buildAppBgTextureUri(tex, scalePct) {
-        var sc = Math.max(0.5, Math.min(2.0, (Number(scalePct) || 100) / 100));
+      /* ===== ZEWNĘTRZNE TEKSTURY I OBRAZY TŁA (BAZA INDEXEDDB + PLIKI Z GITHUBA) ===== */
+      var BG_TEX_ITEMS = [];
+      var BG_TEX_IDB_NAME = "lc_bg_textures_db_v1";
+      var BG_TEX_IDB_STORE = "bg_textures";
+      var bgTexIdbInstance = null;
+      var BG_GH_TEX_CACHE = {};
+
+      function openBgTexIdb(cb) {
+        if (bgTexIdbInstance) { cb(bgTexIdbInstance); return; }
+        if (typeof indexedDB === "undefined") { cb(null); return; }
+        try {
+          var req = indexedDB.open(BG_TEX_IDB_NAME, 1);
+          req.onupgradeneeded = function (ev) {
+            var db = ev.target.result;
+            if (!db.objectStoreNames.contains(BG_TEX_IDB_STORE)) {
+              db.createObjectStore(BG_TEX_IDB_STORE, { keyPath: "id" });
+            }
+          };
+          req.onsuccess = function (ev) {
+            bgTexIdbInstance = ev.target.result;
+            cb(bgTexIdbInstance);
+          };
+          req.onerror = function () { cb(null); };
+        } catch (e) { cb(null); }
+      }
+
+      function idbPutBgTexItem(item) {
+        openBgTexIdb(function (db) {
+          if (!db) return;
+          try {
+            var tx = db.transaction(BG_TEX_IDB_STORE, "readwrite");
+            tx.objectStore(BG_TEX_IDB_STORE).put(item);
+          } catch (e) {}
+        });
+      }
+
+      function idbDeleteBgTexItem(id) {
+        openBgTexIdb(function (db) {
+          if (!db) return;
+          try {
+            var tx = db.transaction(BG_TEX_IDB_STORE, "readwrite");
+            tx.objectStore(BG_TEX_IDB_STORE).delete(id);
+          } catch (e) {}
+        });
+      }
+
+      function getBgTexItemById(id) {
+        if (!id) return null;
+        for (var i = 0; i < BG_TEX_ITEMS.length; i++) {
+          if (BG_TEX_ITEMS[i].id === id) return BG_TEX_ITEMS[i];
+        }
+        return null;
+      }
+
+      function getBgTexItemByName(name) {
+        var low = String(name || "").trim().toLowerCase();
+        if (!low) return null;
+        for (var i = 0; i < BG_TEX_ITEMS.length; i++) {
+          if (String(BG_TEX_ITEMS[i].name || "").trim().toLowerCase() === low) return BG_TEX_ITEMS[i];
+        }
+        return null;
+      }
+
+      function sortBgTexItems() {
+        BG_TEX_ITEMS.sort(function (a, b) {
+          return (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0);
+        });
+      }
+
+      function loadAllBgTexturesFromIdb() {
+        openBgTexIdb(function (db) {
+          if (!db) return;
+          try {
+            var tx = db.transaction(BG_TEX_IDB_STORE, "readonly");
+            var req = tx.objectStore(BG_TEX_IDB_STORE).getAll();
+            req.onsuccess = function (ev) {
+              var rows = (ev && ev.target && ev.target.result) || [];
+              if (Array.isArray(rows) && rows.length) {
+                rows.forEach(function (r) {
+                  if (!r || !r.id || !r.dataUri) return;
+                  var ex = getBgTexItemById(r.id);
+                  if (ex) {
+                    Object.assign(ex, r);
+                  } else {
+                    BG_TEX_ITEMS.push(r);
+                  }
+                });
+                sortBgTexItems();
+                if (state && state.vis) {
+                  if (state.vis.bgTexture === "external" && state.vis.bgExtSrcMode !== "github" && !getBgTexItemById(state.vis.bgExtId) && BG_TEX_ITEMS[0]) {
+                    state.vis.bgExtId = BG_TEX_ITEMS[0].id;
+                  }
+                  applyVisualStudio();
+                  syncV4DrawerControls();
+                }
+              }
+            };
+          } catch (e) {}
+        });
+      }
+
+      function cleanGithubBgFilename(raw) {
+        return String(raw || "").trim().replace(/^\.\/+/, "").replace(/^\/+/, "");
+      }
+
+      function verifyGithubBgTexture(rawName, forceBust) {
+        var clean = cleanGithubBgFilename(rawName);
+        if (!clean) return;
+        var prev = BG_GH_TEX_CACHE[clean];
+        if (!forceBust && prev && (prev.status === "ok" || prev.status === "loading")) return;
+
+        var bustSuffix = forceBust ? ((clean.indexOf("?") === -1 ? "?" : "&") + "t=" + Date.now()) : "";
+        var url = encodeURI("./" + clean) + bustSuffix;
+        BG_GH_TEX_CACHE[clean] = { status: "loading", url: url, w: 0, h: 0 };
+        syncExtBgGhStatusUi();
+
+        var im = new Image();
+        im.onload = function () {
+          BG_GH_TEX_CACHE[clean] = {
+            status: "ok",
+            url: url,
+            w: im.naturalWidth || 0,
+            h: im.naturalHeight || 0
+          };
+          applyVisualStudio();
+          syncV4DrawerControls();
+        };
+        im.onerror = function () {
+          BG_GH_TEX_CACHE[clean] = {
+            status: "error",
+            url: encodeURI("./" + clean),
+            w: 0,
+            h: 0
+          };
+          syncExtBgGhStatusUi();
+        };
+        im.src = url;
+      }
+
+      function syncExtBgGhStatusUi() {
+        var stEl = document.getElementById("bgExtGhStatus");
+        if (!stEl || !state || !state.vis) return;
+        var v = state.vis;
+        var clean = cleanGithubBgFilename(v.bgExtGhFile);
+        stEl.classList.remove("is-ok", "is-err", "is-local");
+        if (!clean) {
+          stEl.textContent = "Podaj nazwę pliku obrazu wrzuconego obok index.html na GitHubie (np. tlo.png)";
+          return;
+        }
+        var info = BG_GH_TEX_CACHE[clean];
+        if (!info || info.status === "loading") {
+          stEl.textContent = "⏳ Sprawdzanie pliku " + clean + " na GitHubie...";
+          return;
+        }
+        if (info.status === "ok") {
+          var dims = (info.w && info.h) ? (" (" + info.w + "×" + info.h + " px)") : "";
+          var actTag = (v.bgTexture === "external" && v.bgExtSrcMode === "github") ? "✓ Aktywna z GitHuba: " : "✓ Dostępna na GitHubie: ";
+          stEl.textContent = actTag + clean + dims;
+          stEl.classList.add("is-ok");
+        } else {
+          stEl.textContent = "⚠ Nie znaleziono ./" + clean + " — wrzuć plik obok index.html na GitHuba i kliknij ↻";
+          stEl.classList.add("is-err");
+        }
+      }
+
+      function resolveExternalBgTextureSource(vObj, presetOverride) {
+        var srcMode = presetOverride ? (presetOverride.extSrcMode || "local") : ((vObj && vObj.bgExtSrcMode) || "local");
+        var extId   = presetOverride ? (presetOverride.extId || "")           : ((vObj && vObj.bgExtId) || "");
+        var ghFile  = cleanGithubBgFilename(presetOverride ? (presetOverride.extGhFile || "") : ((vObj && vObj.bgExtGhFile) || ""));
+
+        if (srcMode === "github" && ghFile) {
+          var ghInfo = BG_GH_TEX_CACHE[ghFile];
+          if (!ghInfo) {
+            verifyGithubBgTexture(ghFile, false);
+            ghInfo = BG_GH_TEX_CACHE[ghFile];
+          }
+          var ghUrl = (ghInfo && ghInfo.url) ? ghInfo.url : encodeURI("./" + ghFile);
+          return {
+            ready: true,
+            isGithub: true,
+            url: ghUrl,
+            thumbUrl: ghUrl,
+            name: ghFile,
+            width: (ghInfo && ghInfo.w) || 0,
+            height: (ghInfo && ghInfo.h) || 0
+          };
+        }
+
+        var item = getBgTexItemById(extId) || BG_TEX_ITEMS[0] || null;
+        if (item && item.dataUri) {
+          return {
+            ready: true,
+            isGithub: false,
+            id: item.id,
+            url: item.dataUri,
+            thumbUrl: item.thumbUri || item.dataUri,
+            name: item.name || "tekstura",
+            width: item.width || 0,
+            height: item.height || 0
+          };
+        }
+
+        if (ghFile) {
+          var fbUrl = (BG_GH_TEX_CACHE[ghFile] && BG_GH_TEX_CACHE[ghFile].url) || encodeURI("./" + ghFile);
+          return {
+            ready: true,
+            isGithub: true,
+            url: fbUrl,
+            thumbUrl: fbUrl,
+            name: ghFile,
+            width: 0,
+            height: 0
+          };
+        }
+        return { ready: false };
+      }
+
+      function upsertUploadedBgTextureRecord(rec) {
+        var existing = getBgTexItemByName(rec.name);
+        var item;
+        if (existing) {
+          existing.dataUri = rec.dataUri;
+          existing.thumbUri = rec.thumbUri || rec.dataUri;
+          existing.width = rec.width || 0;
+          existing.height = rec.height || 0;
+          existing.sizeKb = rec.sizeKb || 1;
+          existing.mime = rec.mime || "image/png";
+          existing.updatedAt = Date.now();
+          item = existing;
+        } else {
+          item = {
+            id: "bgtex_" + Date.now() + "_" + Math.floor(Math.random() * 9999),
+            name: rec.name,
+            dataUri: rec.dataUri,
+            thumbUri: rec.thumbUri || rec.dataUri,
+            width: rec.width || 0,
+            height: rec.height || 0,
+            sizeKb: rec.sizeKb || 1,
+            mime: rec.mime || "image/png",
+            updatedAt: Date.now()
+          };
+          BG_TEX_ITEMS.unshift(item);
+        }
+        sortBgTexItems();
+        idbPutBgTexItem(item);
+        return item;
+      }
+
+      function processAndImportBgTextureFiles(fileList) {
+        if (!fileList || !fileList.length) return;
+        var validFiles = Array.from(fileList).filter(function (f) {
+          var nm = String(f.name || "").toLowerCase();
+          var tp = String(f.type || "").toLowerCase();
+          return tp.indexOf("image/") === 0 || /\.(png|jpe?g|webp|svg|gif|avif|bmp)$/i.test(nm);
+        });
+        if (!validFiles.length) {
+          playClick(140);
+          showToast("⚠ Wybierz plik graficzny (PNG, JPG, WEBP, SVG lub GIF)");
+          return;
+        }
+
+        var imported = [];
+        var remaining = validFiles.length;
+
+        function finishOne() {
+          remaining--;
+          if (remaining > 0) return;
+          if (!imported.length) {
+            playClick(140);
+            showToast("⚠ Nie udało się odczytać wybranego pliku obrazu");
+            return;
+          }
+          playClick(225);
+          var first = imported[0];
+          var wasExternal = (state.vis.bgTexture === "external");
+          if (!wasExternal && state.vis.bgTexture && state.vis.bgTexture !== "smooth") {
+            state.vis.bgLastPattern = state.vis.bgTexture;
+          }
+          state.vis.bgTexture = "external";
+          state.vis.bgExtSrcMode = "local";
+          state.vis.bgExtId = first.id;
+          state.vis.bgPresetId = "custom";
+          state.extTexPanelOpen = true;
+          if (!wasExternal || Number(state.vis.bgTexOpacity) < 12) {
+            state.vis.bgTexOpacity = (state.vis.bgExtBlend || "normal") === "normal" ? 100 : 72;
+          }
+          // Jeśli wgrany obraz jest wyraźnie pionową tapetą (wysokość >= 1.35 * szerokość i szerokość >= 500 px), ustaw domyślnie Pełny ekran, a dla kwadratowych/poziomych tekstur Kafelki
+          if (!wasExternal && first.width >= 500 && first.height >= first.width * 1.35) {
+            state.vis.bgExtFit = "cover";
+          }
+          applyVisualStudio();
+          syncV4DrawerControls();
+          if (imported.length === 1) {
+            showToast("✓ Wgrano teksturę tła: " + first.name);
+          } else {
+            showToast("✓ Wgrano " + imported.length + " tekstury tła (aktywna: " + first.name + ")");
+          }
+        }
+
+        validFiles.forEach(function (file) {
+          var fname = String(file.name || ("tekstura_" + Date.now() + ".png")).trim();
+          var isSvg = /\.svg$/i.test(fname) || String(file.type || "").indexOf("svg") !== -1;
+          var isGif = /\.gif$/i.test(fname) || String(file.type || "").indexOf("gif") !== -1;
+
+          if (isSvg) {
+            var rdrSvg = new FileReader();
+            rdrSvg.onload = function (ev) {
+              try {
+                var txt = String((ev && ev.target && ev.target.result) || "");
+                if (txt.indexOf("<svg") === -1) { finishOne(); return; }
+                var b64 = btoa(unescape(encodeURIComponent(txt)));
+                var uri = "data:image/svg+xml;base64," + b64;
+                var rec = upsertUploadedBgTextureRecord({
+                  name: fname,
+                  dataUri: uri,
+                  thumbUri: uri,
+                  width: 0,
+                  height: 0,
+                  sizeKb: Math.max(1, Math.round(txt.length / 1024)),
+                  mime: "image/svg+xml"
+                });
+                imported.push(rec);
+              } catch (e) {}
+              finishOne();
+            };
+            rdrSvg.onerror = finishOne;
+            rdrSvg.readAsText(file);
+            return;
+          }
+
+          var rdrImg = new FileReader();
+          rdrImg.onload = function (ev) {
+            var rawUri = String((ev && ev.target && ev.target.result) || "");
+            if (!rawUri) { finishOne(); return; }
+            var im = new Image();
+            im.onload = function () {
+              var nw = im.naturalWidth || 0;
+              var nh = im.naturalHeight || 0;
+              var finalUri = rawUri;
+              var thumbUri = rawUri;
+              var mime = String(file.type || "image/png").toLowerCase();
+              var keepAlpha = mime.indexOf("png") !== -1 || mime.indexOf("webp") !== -1 || mime.indexOf("avif") !== -1;
+
+              try {
+                // Miniaturka 140 px do szybkiej galerii
+                if (nw > 160 || nh > 160) {
+                  var tsc = 140 / Math.max(nw, nh);
+                  var tw = Math.max(16, Math.round(nw * tsc));
+                  var th = Math.max(16, Math.round(nh * tsc));
+                  var tc = document.createElement("canvas");
+                  tc.width = tw; tc.height = th;
+                  var tctx = tc.getContext("2d");
+                  tctx.drawImage(im, 0, 0, tw, th);
+                  thumbUri = tc.toDataURL(keepAlpha ? "image/png" : "image/jpeg", 0.82);
+                }
+                // Optymalizacja bardzo dużych zdjęć (>1600 px lub >1.8 MB) pod Retina HD bez utraty ostrości
+                var MAX_DIM = 1600;
+                if (!isGif && (nw > MAX_DIM || nh > MAX_DIM || rawUri.length > 2400000)) {
+                  var sc = Math.min(1, MAX_DIM / Math.max(nw || 1, nh || 1));
+                  var cw = Math.max(32, Math.round(nw * sc));
+                  var ch = Math.max(32, Math.round(nh * sc));
+                  var oc = document.createElement("canvas");
+                  oc.width = cw; oc.height = ch;
+                  var octx = oc.getContext("2d");
+                  octx.imageSmoothingEnabled = true;
+                  if ("imageSmoothingQuality" in octx) octx.imageSmoothingQuality = "high";
+                  octx.drawImage(im, 0, 0, cw, ch);
+                  var outMime = keepAlpha ? "image/webp" : "image/jpeg";
+                  var cand = oc.toDataURL(outMime, 0.90);
+                  if (keepAlpha && cand.indexOf("data:image/webp") !== 0) {
+                    cand = oc.toDataURL("image/png");
+                  }
+                  if (cand && cand.length < rawUri.length) {
+                    finalUri = cand;
+                    nw = cw; nh = ch;
+                  }
+                }
+              } catch (ce) {}
+
+              var estKb = Math.max(1, Math.round((finalUri.length * 0.75) / 1024));
+              var rec = upsertUploadedBgTextureRecord({
+                name: fname,
+                dataUri: finalUri,
+                thumbUri: thumbUri,
+                width: nw,
+                height: nh,
+                sizeKb: estKb,
+                mime: mime
+              });
+              imported.push(rec);
+              finishOne();
+            };
+            im.onerror = finishOne;
+            im.src = rawUri;
+          };
+          rdrImg.onerror = finishOne;
+          rdrImg.readAsDataURL(file);
+        });
+      }
+
+      function buildAppBgTextureUri(tex, scalePct, opts) {
+        var o = opts || {};
+        if (tex === "external") {
+          var vRef = o.vis || (state && state.vis) || {};
+          var pRef = o.preset || null;
+          var resolved = resolveExternalBgTextureSource(vRef, pRef);
+          if (!resolved || !resolved.ready) {
+            return { img: "none", size: "10px 10px", rep: "repeat", pos: "50% 0%", blend: "normal" };
+          }
+          var fit = pRef ? (pRef.extFit || "tile") : (vRef.bgExtFit || "tile");
+          var blend = pRef ? (pRef.extBlend || "normal") : (vRef.bgExtBlend || "normal");
+          var rawUrl = o.forThumb ? (resolved.thumbUrl || resolved.url) : resolved.url;
+          var safeUrl = String(rawUrl || "").replace(/"/g, "%22");
+          var cssUrl = o.forCssExport && !resolved.isGithub
+            ? 'url("./' + String(resolved.name || "tekstura.png").replace(/"/g, "") + '")'
+            : 'url("' + safeUrl + '")';
+
+          if (o.forThumb) {
+            return {
+              img: cssUrl,
+              size: fit === "cover" ? "cover" : "38px auto",
+              rep: fit === "cover" ? "no-repeat" : "repeat",
+              pos: "50% 50%",
+              blend: blend
+            };
+          }
+
+          var scNum = Math.max(20, Math.min(250, Number(scalePct) || 100));
+          var sizeVal = "200px auto";
+          var repVal = "repeat";
+          var posVal = "50% 0%";
+
+          if (fit === "cover") {
+            sizeVal = "cover";
+            repVal = "no-repeat";
+            posVal = "50% 50%";
+          } else if (fit === "fit_w") {
+            sizeVal = scNum.toFixed(0) + "% auto";
+            repVal = "repeat";
+            posVal = "50% 0%";
+          } else {
+            var pxW = Math.max(24, Math.round(200 * (scNum / 100)));
+            sizeVal = pxW + "px auto";
+            repVal = "repeat";
+            posVal = "50% 0%";
+          }
+          return {
+            img: cssUrl,
+            size: sizeVal,
+            rep: repVal,
+            pos: posVal,
+            blend: blend,
+            extName: resolved.name
+          };
+        }
+
+        var sc = Math.max(0.2, Math.min(2.5, (Number(scalePct) || 100) / 100));
         var svg = "";
         var sizeCss = "12px 12px";
 
@@ -10877,9 +11826,57 @@
 
         var texType = v.bgTexture || "smooth";
         var texOp = (texType === "smooth") ? 0 : Math.max(0, Math.min(1, (Number(v.bgTexOpacity) || 0) / 100));
-        var texInfo = buildAppBgTextureUri(texType, v.bgTexScale || 100);
-        rs.setProperty("--app-bg-tex-img", texInfo.img);
-        rs.setProperty("--app-bg-tex-size", texInfo.size);
+        var texInfo = buildAppBgTextureUri(texType, v.bgTexScale || 100, { vis: v });
+        var finalTexImg = texInfo.img;
+        var finalTexSize = texInfo.size || "10px 10px";
+        var finalTexRep = texInfo.rep || "repeat";
+        var finalTexPos = texInfo.pos || "50% 0%";
+        var finalTexBlend = (texType === "external") ? (texInfo.blend || "normal") : "normal";
+        var finalTexFilter = "none";
+
+        if (texType === "external" && finalTexImg !== "none" && finalTexBlend === "normal") {
+          var extBri = (v.bgBri !== undefined && Number.isFinite(Number(v.bgBri))) ? Number(v.bgBri) : 100;
+          if (Math.abs(extBri - 100) > 0.5) {
+            finalTexFilter = "brightness(" + Math.max(0, extBri / 100).toFixed(3) + ")";
+          }
+          var overImgs = [], overSizes = [], overReps = [], overPos = [];
+          var extVig = Math.max(0, Math.min(100, Number(v.bgVignette) || 0));
+          if (extVig > 0) {
+            var evA = ((extVig / 100) * 0.88).toFixed(3);
+            var evM = ((extVig / 100) * 0.42).toFixed(3);
+            overImgs.push("radial-gradient(80% 68% at 50% 44%, rgba(0,0,0,0) 34%, rgba(0,0,0," + evM + ") 72%, rgba(0,0,0," + evA + ") 100%)");
+            overSizes.push("100% 100%");
+            overReps.push("no-repeat");
+            overPos.push("50% 50%");
+          }
+          var extLift = Math.max(0, Math.min(100, Number(v.bgStageLift) || 0));
+          if (extLift > 0 && extBri > 0) {
+            var elA = ((extLift / 100) * 0.24 * Math.min(1.2, Math.max(0.25, extBri / 100))).toFixed(3);
+            overImgs.push("radial-gradient(86% 54% at 50% 42%, rgba(255,255,255," + elA + ") 0%, rgba(255,255,255,0) 76%)");
+            overSizes.push("100% 100%");
+            overReps.push("no-repeat");
+            overPos.push("50% 50%");
+          }
+          if (overImgs.length) {
+            overImgs.push(finalTexImg);
+            overSizes.push(finalTexSize);
+            overReps.push(finalTexRep);
+            overPos.push(finalTexPos);
+            finalTexImg = overImgs.join(", ");
+            finalTexSize = overSizes.join(", ");
+            finalTexRep = overReps.join(", ");
+            finalTexPos = overPos.join(", ");
+          }
+        } else if (texInfo.img === "none") {
+          texOp = 0;
+        }
+
+        rs.setProperty("--app-bg-tex-img", finalTexImg);
+        rs.setProperty("--app-bg-tex-size", finalTexSize);
+        rs.setProperty("--app-bg-tex-rep", finalTexRep);
+        rs.setProperty("--app-bg-tex-pos", finalTexPos);
+        rs.setProperty("--app-bg-tex-blend", finalTexBlend);
+        rs.setProperty("--app-bg-tex-filter", finalTexFilter);
         rs.setProperty("--app-bg-tex-op", texOp.toFixed(3));
         var texEntryEl = document.getElementById("appBgTexEntry");
         if (texEntryEl) texEntryEl.style.display = v.bgApplyAll ? "" : "none";
@@ -11167,6 +12164,9 @@
         savedDiodes: loadSavedSingleDiodes(),
         savedBgLibrary: loadSavedBgLibrary(),
         bgPresetCat: "all",
+        extTexPanelOpen: false,
+        extTexGhOpen: false,
+        bgExtConfirmDelId: "",
         selectedDiodePresetId: "custom_dio_green_dyn",
         saveDiodeBoxOpen: false,
         prefsOpen: false,
@@ -12643,7 +13643,7 @@
         var dpRow = document.getElementById("dockPresetRow");
         if (dpRow) {
           dpRow.innerHTML = DOCK_PRESETS.map(function (dp) {
-            var dots = dp.dots.map(function (c) { return '<span class="dp-mini" style="background:' + c + ';"></span>'; }).join("");
+            var orderedDots = [dp.dots[2], dp.dots[1], dp.dots[0]]; var dots = orderedDots.map(function (c) { return '<span class="dp-mini" style="background:' + c + ';"></span>'; }).join("");
             return '<button type="button" class="dp-btn' + (dp.id === v.dockPreset ? " is-on" : "") + '" data-dp="' + dp.id + '" title="' + esc(dp.name) + '">' + dots + '</button>';
           }).join("");
           dpRow.querySelectorAll(".dp-btn").forEach(function (btn) {
@@ -12672,11 +13672,140 @@
         var chkBgAll = document.getElementById("chkBgApplyAll");
         if (chkBgAll) chkBgAll.checked = v.bgApplyAll !== false;
 
-        var isDesenOn = (v.bgTexture && v.bgTexture !== "smooth" && Number(v.bgTexOpacity) > 0);
+        var isExtOn = (v.bgTexture === "external" && Number(v.bgTexOpacity) > 0);
+        var isDesenOn = (v.bgTexture && v.bgTexture !== "smooth" && v.bgTexture !== "external" && Number(v.bgTexOpacity) > 0);
+        var isSolidOn = (!isExtOn && !isDesenOn);
         var btnDesen = document.getElementById("bgModeDesenBtn");
+        var btnExt   = document.getElementById("bgModeExtTexBtn");
         var btnSolid = document.getElementById("bgModeSolidBtn");
         if (btnDesen) btnDesen.classList.toggle("is-on", Boolean(isDesenOn));
-        if (btnSolid) btnSolid.classList.toggle("is-on", !isDesenOn);
+        if (btnExt)   btnExt.classList.toggle("is-on", Boolean(isExtOn));
+        if (btnSolid) btnSolid.classList.toggle("is-on", Boolean(isSolidOn));
+
+        // Synchronizacja karty Własnej Tekstury Tła (#bgExtTexCard)
+        var extCard = document.getElementById("bgExtTexCard");
+        if (extCard) extCard.classList.toggle("is-ext-active", Boolean(isExtOn));
+
+        var showGhBox = Boolean(state.extTexGhOpen || (v.bgTexture === "external" && v.bgExtSrcMode === "github") || cleanGithubBgFilename(v.bgExtGhFile));
+        var ghToggleBtn = document.getElementById("btnToggleExtGhBox");
+        var ghBoxEl = document.getElementById("bgExtGhBox");
+        if (ghToggleBtn) ghToggleBtn.classList.toggle("is-on", showGhBox);
+        if (ghBoxEl) ghBoxEl.classList.toggle("hidden", !showGhBox);
+
+        var ghInp = document.getElementById("bgExtGhFileInput");
+        if (ghInp && document.activeElement !== ghInp) {
+          ghInp.value = cleanGithubBgFilename(v.bgExtGhFile);
+        }
+        syncExtBgGhStatusUi();
+
+        var showExtControls = Boolean(isExtOn || state.extTexPanelOpen || BG_TEX_ITEMS.length > 0 || (v.bgTexture === "external"));
+        var extCtrlWrap = document.getElementById("bgExtControlsWrap");
+        if (extCtrlWrap) extCtrlWrap.classList.toggle("hidden", !showExtControls);
+
+        var extGalTitle = document.getElementById("bgExtGalTitle");
+        if (extGalTitle) extGalTitle.textContent = "Moje wgrane tekstury (" + BG_TEX_ITEMS.length + ")";
+
+        var disExtBtn = document.getElementById("btnDisableExtBgTex");
+        if (disExtBtn) disExtBtn.classList.toggle("hidden", !isExtOn);
+
+        var extGal = document.getElementById("bgExtGalleryGrid");
+        if (extGal && showExtControls) {
+          if (!BG_TEX_ITEMS.length) {
+            extGal.innerHTML = '<div class="bg-ext-empty">Brak wgranych plików. Dotknij <strong>📁 Wgraj teksturę z pliku</strong> powyżej (PNG, JPG, WEBP, SVG) lub podaj nazwę pliku z <strong>GitHuba</strong>.</div>';
+          } else {
+            var activeExtId = (v.bgTexture === "external" && v.bgExtSrcMode !== "github") ? (v.bgExtId || (BG_TEX_ITEMS[0] && BG_TEX_ITEMS[0].id)) : "";
+            extGal.innerHTML = BG_TEX_ITEMS.map(function (it) {
+              var act = (it.id === activeExtId);
+              var safeThumb = String(it.thumbUri || it.dataUri || "").replace(/"/g, "%22").replace(/'/g, "%27");
+              var dimTxt = (it.width && it.height) ? (it.width + "×" + it.height + " • " + it.sizeKb + " KB") : ("SVG • " + it.sizeKb + " KB");
+              var isConf = (state.bgExtConfirmDelId === it.id);
+              return '<div class="bg-ext-item' + (act ? " is-on" : "") + '" data-bgext-pick="' + esc(it.id) + '" role="button" tabindex="0">' +
+                '<span class="bg-ext-thumb" style="background-image:url('' + safeThumb + '');"></span>' +
+                '<span class="bg-ext-meta">' +
+                  '<span class="bg-ext-name">' + esc((act ? "✓ " : "") + it.name) + '</span>' +
+                  '<span class="bg-ext-sub">' + esc(dimTxt) + '</span>' +
+                '</span>' +
+                '<button type="button" class="bg-ext-del' + (isConf ? " is-confirm" : "") + '" data-bgext-del="' + esc(it.id) + '" title="Usuń teksturę">' + (isConf ? "Usuń?" : "🗑") + '</button>' +
+              '</div>';
+            }).join("");
+
+            extGal.querySelectorAll("[data-bgext-pick]").forEach(function (card) {
+              card.addEventListener("click", function (ev) {
+                if (ev.target && ev.target.closest && ev.target.closest("[data-bgext-del]")) return;
+                var pid = card.getAttribute("data-bgext-pick");
+                var item = getBgTexItemById(pid);
+                if (!item) return;
+                playClick(195);
+                state.bgExtConfirmDelId = "";
+                if (state.vis.bgTexture && state.vis.bgTexture !== "smooth" && state.vis.bgTexture !== "external") {
+                  state.vis.bgLastPattern = state.vis.bgTexture;
+                }
+                var wasExt = (state.vis.bgTexture === "external");
+                state.vis.bgTexture = "external";
+                state.vis.bgExtSrcMode = "local";
+                state.vis.bgExtId = item.id;
+                state.vis.bgPresetId = "custom";
+                if (!wasExt || Number(state.vis.bgTexOpacity) < 10) {
+                  state.vis.bgTexOpacity = (state.vis.bgExtBlend || "normal") === "normal" ? 100 : 72;
+                }
+                applyVisualStudio();
+                syncV4DrawerControls();
+                showToast("🖼 Tekstura tła: " + item.name);
+              });
+            });
+
+            extGal.querySelectorAll("[data-bgext-del]").forEach(function (delBtn) {
+              delBtn.addEventListener("click", function (ev) {
+                ev.stopPropagation();
+                var did = delBtn.getAttribute("data-bgext-del");
+                if (state.bgExtConfirmDelId !== did) {
+                  playClick(150);
+                  state.bgExtConfirmDelId = did;
+                  syncV4DrawerControls();
+                  return;
+                }
+                var idx = BG_TEX_ITEMS.findIndex(function (x) { return x.id === did; });
+                if (idx === -1) return;
+                var rem = BG_TEX_ITEMS.splice(idx, 1)[0];
+                idbDeleteBgTexItem(rem.id);
+                state.bgExtConfirmDelId = "";
+                if (state.vis.bgExtId === rem.id) {
+                  if (BG_TEX_ITEMS[0]) {
+                    state.vis.bgExtId = BG_TEX_ITEMS[0].id;
+                  } else {
+                    state.vis.bgExtId = "";
+                    if (state.vis.bgTexture === "external" && state.vis.bgExtSrcMode !== "github") {
+                      state.vis.bgTexture = state.vis.bgLastPattern || "ios_rib_45";
+                      state.vis.bgTexOpacity = 50;
+                    }
+                  }
+                }
+                playClick(165);
+                applyVisualStudio();
+                syncV4DrawerControls();
+                showToast("Usunięto teksturę: " + rem.name);
+              });
+            });
+          }
+        }
+
+        document.querySelectorAll("#bgExtFitSeg button").forEach(function (b) {
+          b.classList.toggle("is-on", b.getAttribute("data-bgfit") === (v.bgExtFit || "tile"));
+        });
+        document.querySelectorAll("#bgExtBlendSeg button").forEach(function (b) {
+          b.classList.toggle("is-on", b.getAttribute("data-bgblend") === (v.bgExtBlend || "normal"));
+        });
+        var chkLock = document.getElementById("chkBgExtLockStyle");
+        if (chkLock) chkLock.checked = Boolean(v.bgExtLockOnStyle);
+
+        var scRow = document.getElementById("bgExtScaleRow");
+        var scLbl = document.getElementById("lblBgExtSc");
+        if (scRow) scRow.style.opacity = (v.bgExtFit === "cover") ? "0.45" : "1";
+        if (scLbl) {
+          scLbl.textContent = (v.bgExtFit === "cover")
+            ? "Skala wzoru (w Pełnym ekranie auto-cover)"
+            : (v.bgExtFit === "fit_w" ? "Szerokość pasma tekstury (%)" : "Rozmiar kafelka / gęstość tekstury");
+        }
 
         var baseHex = v.bgMidColor || "#173330";
         setIn("pickBgQuickBase", baseHex);
@@ -12760,19 +13889,19 @@
           } else {
             bgGrid.innerHTML = visiblePresets.map(function (bp) {
               var act = v.bgPresetId === bp.id;
-              var tInf = (bp.tex && bp.tex !== "smooth") ? buildAppBgTextureUri(bp.tex, 75) : { img: "none", size: "10px 10px" };
+              var tInf = (bp.tex && bp.tex !== "smooth") ? buildAppBgTextureUri(bp.tex, 75, { forThumb: true, preset: bp, vis: v }) : { img: "none", size: "10px 10px", rep: "repeat" };
               var vigCss = (bp.vig && bp.vig > 0) ? ("radial-gradient(75% 70% at 50% 46%, rgba(0,0,0,0) 32%, rgba(0,0,0," + ((bp.vig / 100) * 0.78).toFixed(2) + ") 100%), ") : "";
               var glowCss = (bp.glowOn && bp.gTop > 0)
                 ? ("radial-gradient(85% 55% at 22% 0%, " + rgbaHex(bp.gL, 0.45) + " 0%, transparent 72%), ")
                 : "";
-              var opT = bp.texOp ? Math.min(0.85, (bp.texOp / 100) * 1.15).toFixed(2) : "0";
+              var opT = bp.texOp ? (bp.tex === "external" ? Math.min(1, bp.texOp / 100).toFixed(2) : Math.min(0.85, (bp.texOp / 100) * 1.15).toFixed(2)) : "0";
               var patNamesMap = {};
               BG_PATTERN_CATALOG.forEach(function (p) { patNamesMap[p.id] = p.name; });
               var subTxt = bp.sub || (bp.tex && bp.tex !== "smooth" ? (patNamesMap[bp.tex] || bp.tex) : "Gładka tafla");
 
               return '<div class="bg-preset-card' + (act ? " is-on" : "") + '" data-v4-bgp="' + esc(bp.id) + '" role="button" tabindex="0">' +
                 '<span class="bg-preset-thumb" style="background:' + vigCss + glowCss + 'linear-gradient(180deg,' + bp.top + ' 0%,' + bp.bot + ' 100%);">' +
-                  (tInf.img !== "none" ? ('<span class="bg-preset-thumb-tex" style="background-image:' + tInf.img.replace(/"/g, "'") + ';background-size:' + tInf.size + ';opacity:' + opT + ';"></span>') : '') +
+                  (tInf.img !== "none" ? ('<span class="bg-preset-thumb-tex" style="background-image:' + tInf.img.replace(/"/g, "'") + ';background-size:' + tInf.size + ';background-repeat:' + (tInf.rep || "repeat") + ';background-position:center;opacity:' + opT + ';"></span>') : '') +
                 '</span>' +
                 '<span class="bg-preset-meta">' +
                   '<span class="bg-preset-title">' + esc(bp.name) + '</span>' +
@@ -12893,7 +14022,15 @@
         v.bgGlowSpread = bp.gSpread !== undefined ? bp.gSpread : 92;
         v.bgGlowBotPow = bp.gBot !== undefined ? bp.gBot : 0;
         v.bgTexture = bp.tex || "smooth";
-        if (v.bgTexture !== "smooth") v.bgLastPattern = v.bgTexture;
+        if (v.bgTexture !== "smooth" && v.bgTexture !== "external") v.bgLastPattern = v.bgTexture;
+        if (bp.tex === "external") {
+          v.bgExtSrcMode = bp.extSrcMode || "local";
+          v.bgExtId = bp.extId || v.bgExtId || "";
+          v.bgExtGhFile = bp.extGhFile || v.bgExtGhFile || "";
+          v.bgExtFit = bp.extFit || "tile";
+          v.bgExtBlend = bp.extBlend || "normal";
+          if (v.bgExtSrcMode === "github" && v.bgExtGhFile) verifyGithubBgTexture(v.bgExtGhFile, false);
+        }
         v.bgTexOpacity = bp.texOp !== undefined ? bp.texOp : 0;
         v.bgTexScale = bp.texSc !== undefined ? bp.texSc : 100;
         v.bgVignette = bp.vig !== undefined ? bp.vig : 0;
@@ -12954,6 +14091,12 @@
         setT("valV4BgGlowBot", v.bgGlowBotPow + "%");
         setT("valV4BgTexOp", v.bgTexOpacity + "%");
         setT("valV4BgTexSc", v.bgTexScale + "%");
+        setT("valBgExtOp", v.bgTexOpacity + "%");
+        setT("valBgExtSc", (v.bgTexture === "external" && v.bgExtFit === "cover") ? "Auto" : (v.bgTexScale + "%"));
+        var slEOp = document.getElementById("slBgExtOp");
+        if (slEOp && document.activeElement !== slEOp) slEOp.value = String(v.bgTexOpacity);
+        var slESc = document.getElementById("slBgExtSc");
+        if (slESc && document.activeElement !== slESc) slESc.value = String(v.bgTexScale);
         setT("valV4BgVig", v.bgVignette + "%");
         setT("valV4BgSheen", v.bgTopSheen + "%");
         setT("valV4BgEdgeT", Number(v.bgEdgeT).toFixed(1) + " u");
@@ -13012,8 +14155,12 @@
         setCnt("cntRead", cRead);
         setCnt("cntDone", cDone);
 
+        var selMachine = (state.machineIdx >= 0 && MACHINES[state.machineIdx]) ? MACHINES[state.machineIdx] : null;
+        var suggestedAction = selMachine ? (selMachine.status === "to_init" ? "to_init" : "to_read") : null;
         document.querySelectorAll("#statusStrip .st-chip").forEach(function (chip) {
-          chip.classList.toggle("is-filter-on", chip.getAttribute("data-filter") === state.statusFilter);
+          var cf = chip.getAttribute("data-filter");
+          chip.classList.toggle("is-filter-on", !selMachine && cf === state.statusFilter);
+          chip.classList.toggle("is-target-hint", Boolean(selMachine && cf === suggestedAction));
         });
 
         var filtered = [];
@@ -13032,7 +14179,7 @@
 
         var grid = document.getElementById("machineGrid");
         if (!MACHINES.length) {
-          grid.innerHTML = '<div class="grid-empty-note">Brak automatów w tym punkcie. Dotknij <strong>+ Automat</strong> u góry, aby dodać pierwsze urządzenie.</div>';
+          grid.innerHTML = '<div class="grid-empty-note">Brak automatów w tym punkcie. Dotknij <strong>Zarządzaj</strong> na dole → <strong>+ Dodaj automat</strong>, aby dodać pierwsze urządzenie.</div>';
         } else if (!filtered.length) {
           grid.innerHTML = '<div class="grid-empty-note">Brak automatów w tym statusie. Dotknij aktywnego filtra powyżej, aby wrócić do pełnej listy.</div>';
         } else {
@@ -13060,8 +14207,14 @@
 
         grid.querySelectorAll(".machine-tile").forEach(function (btn) {
           btn.addEventListener("click", function () {
-            playClick(190);
-            state.machineIdx = Number(btn.getAttribute("data-midx"));
+            var clickedIdx = Number(btn.getAttribute("data-midx"));
+            if (state.machineIdx === clickedIdx) {
+              playClick(165);
+              state.machineIdx = -1;
+            } else {
+              playClick(195);
+              state.machineIdx = clickedIdx;
+            }
             renderSelectScreen();
           });
         });
@@ -13884,6 +15037,7 @@
       function closeEntryScreen() {
         closeKeypad();
         state.screen = "select";
+        state.machineIdx = -1;
         document.body.classList.remove("in-entry");
         document.getElementById("screenEntry").setAttribute("aria-hidden", "true");
         renderSelectScreen();
@@ -15108,17 +16262,19 @@
       document.getElementById("bgModeDesenBtn").addEventListener("click", function () {
         playClick(195);
         var v = state.vis;
-        var pat = (v.bgTexture && v.bgTexture !== "smooth") ? v.bgTexture : (v.bgLastPattern || "ios_rib_45");
+        var pat = (v.bgTexture && v.bgTexture !== "smooth" && v.bgTexture !== "external")
+          ? v.bgTexture
+          : ((v.bgLastPattern && v.bgLastPattern !== "external") ? v.bgLastPattern : "ios_rib_45");
         v.bgTexture = pat;
         v.bgLastPattern = pat;
-        if (Number(v.bgTexOpacity) < 10) {
+        if (Number(v.bgTexOpacity) < 10 || Number(v.bgTexOpacity) > 85) {
           var isLt = getHexRelLum(v.bgMidColor || "#173330") > 140;
           v.bgTexOpacity = isLt ? 24 : 52;
         }
         // Jeśli tło było całkiem czarne (np. OLED / #080b12), podnieś na szmaragdowy lub grafitowy półton pod cień
         if (getHexRelLum(v.bgMidColor || "#080b12") < 16) {
           applyQuickBaseColorToBg(v.bgBaseSwatch || "#1c3f3a");
-          showToast("🎛 Włączono Deseń iOS z półtonem pod cień");
+          showToast("🎛 Włączono Deseń 3D z półtonem pod cień");
           return;
         }
         if (Number(v.bgVignette) < 25) v.bgVignette = 82;
@@ -15129,16 +16285,170 @@
         syncV4DrawerControls();
       });
 
+      document.getElementById("bgModeExtTexBtn").addEventListener("click", function () {
+        playClick(195);
+        var v = state.vis;
+        state.extTexPanelOpen = true;
+        var resolved = resolveExternalBgTextureSource(v, null);
+        if (resolved && resolved.ready) {
+          if (v.bgTexture && v.bgTexture !== "smooth" && v.bgTexture !== "external") {
+            v.bgLastPattern = v.bgTexture;
+          }
+          v.bgTexture = "external";
+          if (!resolved.isGithub && resolved.id) v.bgExtId = resolved.id;
+          if (Number(v.bgTexOpacity) < 12) {
+            v.bgTexOpacity = (v.bgExtBlend || "normal") === "normal" ? 100 : 72;
+          }
+          v.bgPresetId = "custom";
+          applyVisualStudio();
+          syncV4DrawerControls();
+          showToast("🖼 Aktywna tekstura: " + resolved.name);
+        } else {
+          syncV4DrawerControls();
+          showToast("📁 Wgraj plik tekstury przyciskiem poniżej lub podaj plik z GitHuba");
+        }
+      });
+
       document.getElementById("bgModeSolidBtn").addEventListener("click", function () {
         playClick(190);
         var v = state.vis;
-        if (v.bgTexture && v.bgTexture !== "smooth") v.bgLastPattern = v.bgTexture;
+        if (v.bgTexture && v.bgTexture !== "smooth" && v.bgTexture !== "external") {
+          v.bgLastPattern = v.bgTexture;
+        }
         v.bgTexture = "smooth";
         v.bgTexOpacity = 0;
         v.bgPresetId = "custom";
         applyVisualStudio();
         syncV4DrawerControls();
-        showToast("🖌 Gładka tafla (bez desenia)");
+        showToast("🖌 Gładka tafla (bez desenia i tekstury)");
+      });
+
+      document.getElementById("btnUploadExtBgTex").addEventListener("click", function () {
+        playClick(195);
+        state.extTexPanelOpen = true;
+        var inp = document.getElementById("bgExtFileInput");
+        if (inp) {
+          inp.value = "";
+          inp.click();
+        }
+      });
+
+      document.getElementById("bgExtFileInput").addEventListener("change", function (ev) {
+        processAndImportBgTextureFiles(ev.target.files);
+      });
+
+      document.getElementById("btnToggleExtGhBox").addEventListener("click", function () {
+        playClick(185);
+        state.extTexGhOpen = !state.extTexGhOpen;
+        if (state.extTexGhOpen) state.extTexPanelOpen = true;
+        syncV4DrawerControls();
+        if (state.extTexGhOpen) {
+          var inp = document.getElementById("bgExtGhFileInput");
+          if (inp) { try { inp.focus(); } catch (e) {} }
+        }
+      });
+
+      function applyGithubBgTextureFromInput(forceReload) {
+        var inp = document.getElementById("bgExtGhFileInput");
+        if (!inp) return;
+        var clean = cleanGithubBgFilename(inp.value);
+        if (!clean) {
+          playClick(145);
+          showToast("Wpisz nazwę pliku obrazu na GitHubie (np. tlo.png)");
+          inp.focus();
+          return;
+        }
+        inp.blur();
+        playClick(205);
+        if (state.vis.bgTexture && state.vis.bgTexture !== "smooth" && state.vis.bgTexture !== "external") {
+          state.vis.bgLastPattern = state.vis.bgTexture;
+        }
+        var wasExt = (state.vis.bgTexture === "external");
+        state.vis.bgTexture = "external";
+        state.vis.bgExtSrcMode = "github";
+        state.vis.bgExtGhFile = clean;
+        state.vis.bgPresetId = "custom";
+        state.extTexPanelOpen = true;
+        state.extTexGhOpen = true;
+        if (!wasExt || Number(state.vis.bgTexOpacity) < 12) {
+          state.vis.bgTexOpacity = (state.vis.bgExtBlend || "normal") === "normal" ? 100 : 72;
+        }
+        verifyGithubBgTexture(clean, Boolean(forceReload));
+        applyVisualStudio();
+        syncV4DrawerControls();
+        showToast("🌐 Tło z GitHuba → ./" + clean);
+      }
+
+      document.getElementById("btnApplyExtGhFile").addEventListener("click", function () {
+        applyGithubBgTextureFromInput(false);
+      });
+      document.getElementById("btnReloadExtGhFile").addEventListener("click", function () {
+        applyGithubBgTextureFromInput(true);
+      });
+      document.getElementById("bgExtGhFileInput").addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          applyGithubBgTextureFromInput(false);
+        }
+      });
+
+      document.getElementById("btnDisableExtBgTex").addEventListener("click", function () {
+        playClick(185);
+        var pat = (state.vis.bgLastPattern && state.vis.bgLastPattern !== "external") ? state.vis.bgLastPattern : "ios_rib_45";
+        state.vis.bgTexture = pat;
+        if (Number(state.vis.bgTexOpacity) > 80) state.vis.bgTexOpacity = 50;
+        applyVisualStudio();
+        syncV4DrawerControls();
+        showToast("Wyłączono zewnętrzną teksturę (powrót do desenia)");
+      });
+
+      document.querySelectorAll("#bgExtFitSeg button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          playClick(190);
+          state.vis.bgExtFit = b.getAttribute("data-bgfit") || "tile";
+          if (resolveExternalBgTextureSource(state.vis, null).ready) {
+            state.vis.bgTexture = "external";
+          }
+          applyVisualStudio();
+          syncV4DrawerControls();
+        });
+      });
+
+      document.querySelectorAll("#bgExtBlendSeg button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          playClick(190);
+          var nextBlend = b.getAttribute("data-bgblend") || "normal";
+          state.vis.bgExtBlend = nextBlend;
+          if (resolveExternalBgTextureSource(state.vis, null).ready) {
+            state.vis.bgTexture = "external";
+          }
+          if (nextBlend !== "normal" && Number(state.vis.bgTexOpacity) === 100) {
+            state.vis.bgTexOpacity = 76;
+          }
+          applyVisualStudio();
+          syncV4DrawerControls();
+        });
+      });
+
+      document.getElementById("slBgExtOp").addEventListener("input", function (ev) {
+        state.vis.bgTexOpacity = Number(ev.target.value);
+        syncV4SliderReadouts();
+        applyVisualStudio();
+      });
+
+      document.getElementById("slBgExtSc").addEventListener("input", function (ev) {
+        state.vis.bgTexScale = Number(ev.target.value);
+        syncV4SliderReadouts();
+        applyVisualStudio();
+      });
+
+      document.getElementById("chkBgExtLockStyle").addEventListener("change", function (ev) {
+        playClick(185);
+        state.vis.bgExtLockOnStyle = Boolean(ev.target.checked);
+        applyVisualStudio();
+        showToast(state.vis.bgExtLockOnStyle
+          ? "🔒 Tekstura pozostanie aktywna przy zmianie gotowych styli (1–18)"
+          : "Odblokowano zmianę desenia przez gotowe style");
       });
 
       document.getElementById("pickBgQuickBase").addEventListener("input", function (ev) {
@@ -15150,9 +16460,12 @@
         var v = state.vis;
         var patNames = {};
         BG_PATTERN_CATALOG.forEach(function (p) { patNames[p.id] = p.name; });
-        var patLbl = (v.bgTexture && v.bgTexture !== "smooth" && Number(v.bgTexOpacity) > 0)
-          ? (patNames[v.bgTexture] || v.bgTexture)
-          : "Gładkie";
+        var extResolved = (v.bgTexture === "external") ? resolveExternalBgTextureSource(v, null) : null;
+        var patLbl = (v.bgTexture === "external" && Number(v.bgTexOpacity) > 0 && extResolved && extResolved.ready)
+          ? ("Plik: " + extResolved.name)
+          : ((v.bgTexture && v.bgTexture !== "smooth" && Number(v.bgTexOpacity) > 0)
+              ? (patNames[v.bgTexture] || v.bgTexture)
+              : "Gładkie");
         var nextNum = (state.savedBgLibrary ? state.savedBgLibrary.length : 0) + 1;
         var newId = "cbg_" + Date.now();
         var item = {
@@ -15161,6 +16474,11 @@
           isCustom: true,
           name: "Moje Tło #" + nextNum,
           sub: patLbl + " • Winieta " + Math.round(Number(v.bgVignette) || 0) + "%",
+          extSrcMode: v.bgExtSrcMode || "local",
+          extId: v.bgExtId || "",
+          extGhFile: v.bgExtGhFile || "",
+          extFit: v.bgExtFit || "tile",
+          extBlend: v.bgExtBlend || "normal",
           bri: v.bgBri,
           top: v.bgTopColor,
           mid: v.bgMidColor,
@@ -15339,10 +16657,11 @@
       document.getElementById("copyBgCssBtn").addEventListener("click", function () {
         playClick(210);
         var res = computeAppBackgroundCssString(state.vis);
-        var tInf = buildAppBgTextureUri(state.vis.bgTexture || "smooth", state.vis.bgTexScale || 100);
-        var cssTxt = "/* Lucky Cash — CSS tylnego tła i desenia 3D */\nbackground: " + res.fullCss + ";\nbackground-color: " + res.effBot + ";" +
-          (tInf.img !== "none" ? ("\n/* Warstwa desenia (" + state.vis.bgTexture + ", krycie " + state.vis.bgTexOpacity + "%) */\nbackground-image: " + tInf.img + ";\nbackground-size: " + tInf.size + ";") : "");
-        copyTextSafe(cssTxt, "✓ Skopiowano gotowy kod CSS tła i desenia");
+        var tInf = buildAppBgTextureUri(state.vis.bgTexture || "smooth", state.vis.bgTexScale || 100, { vis: state.vis, forCssExport: true });
+        var texComment = state.vis.bgTexture === "external" ? ("tekstura zewnętrzna: " + (tInf.extName || "plik")) : state.vis.bgTexture;
+        var cssTxt = "/* Lucky Cash — CSS tylnego tła i tekstury */\nbackground: " + res.fullCss + ";\nbackground-color: " + res.effBot + ";" +
+          (tInf.img !== "none" ? ("\n/* Warstwa tekstury (" + texComment + ", krycie " + state.vis.bgTexOpacity + "%) */\nbackground-image: " + tInf.img + ";\nbackground-size: " + tInf.size + ";\nbackground-repeat: " + (tInf.rep || "repeat") + ";\nbackground-position: " + (tInf.pos || "50% 0%") + ";\nmix-blend-mode: " + (tInf.blend || "normal") + ";") : "");
+        copyTextSafe(cssTxt, "✓ Skopiowano gotowy kod CSS tła i tekstury");
       });
 
       document.getElementById("slDockPlate").addEventListener("input", function (ev) {
@@ -15717,7 +17036,12 @@
           return "Zapisane • Ramka 3D + wnętrze";
         }
         if (modKey === "bg") {
-          return isLocked ? "Zapisane • Nocny Szafir" : ("Zapisane • " + (tv.bgGlowOn ? "Tło z łuną" : "Czysta tafla"));
+          if (isLocked) return "Zapisane • Nocny Szafir";
+          if (tv.bgTexture === "external" && Number(tv.bgTexOpacity) > 0) {
+            var rEx = resolveExternalBgTextureSource(tv, null);
+            return "Zapisane • Tekstura: " + ((rEx && rEx.name) ? rEx.name : "własny plik");
+          }
+          return "Zapisane • " + (tv.bgGlowOn ? "Tło z łuną" : "Czysta tafla");
         }
         return "Zapisane • " + getDockPreset(tv.dockPreset || "classic").name.split(" ")[0];
       }
@@ -16422,13 +17746,81 @@
         renderSelectScreen();
       });
 
+      function openManageSheet() {
+        state.prefsOpen = false;
+        state.pointDropdownOpen = false;
+        syncActivePointFleet();
+        var pt = getActivePoint();
+        var titleEl = document.getElementById("mngSheetTitle");
+        if (titleEl) titleEl.textContent = "Zarządzaj • " + pt.name;
+        var metaSub = document.getElementById("mngPointMetaSub");
+        if (metaSub) {
+          metaSub.textContent = pt.name + " • układ " + (pt.share === 100 ? "100% El Dorado" : "50 / 50") + " • " + formatDatePl(state.entryDate);
+        }
+        var mSel = document.getElementById("mngMachineSelect");
+        if (mSel) {
+          if (!MACHINES.length) {
+            mSel.innerHTML = '<option value="-1">Brak automatów w tym punkcie</option>';
+            mSel.disabled = true;
+          } else {
+            mSel.disabled = false;
+            var effIdx = (state.machineIdx >= 0 && MACHINES[state.machineIdx]) ? state.machineIdx : 0;
+            mSel.innerHTML = MACHINES.map(function (m, idx) {
+              var stLbl = STATUS_META[m.status] ? STATUS_META[m.status].short : "Start";
+              return '<option value="' + idx + '">' + esc(m.name + " [" + m.sn + "] • " + stLbl) + '</option>';
+            }).join("");
+            mSel.value = String(effIdx);
+          }
+        }
+        renderSelectScreen();
+        openSheet("sheetManage");
+      }
+
+      document.getElementById("openManageBtn").addEventListener("click", function () {
+        playClick(195);
+        openManageSheet();
+      });
+
+      document.getElementById("mngMachineSelect").addEventListener("change", function (ev) {
+        playClick(180);
+        var idx = Number(ev.target.value);
+        if (idx >= 0 && MACHINES[idx]) {
+          state.machineIdx = idx;
+          renderSelectScreen();
+        }
+      });
+
+      document.getElementById("mngOpenPointBtn").addEventListener("click", function () {
+        playClick(195);
+        closeSheet("sheetManage");
+        openPointSheet(false);
+      });
+
+      document.getElementById("mngNewPeriodBtn").addEventListener("click", function () {
+        playClick(205);
+        closeSheet("sheetManage");
+        startNewReadingRound();
+      });
+
+      document.getElementById("mngOpenBackupBtn").addEventListener("click", function () {
+        playClick(195);
+        closeSheet("sheetManage");
+        openBackupSheet();
+      });
+
       document.getElementById("openEditMachineBtn").addEventListener("click", function () {
         playClick(195);
+        var mSel = document.getElementById("mngMachineSelect");
+        if (mSel && !mSel.disabled && Number(mSel.value) >= 0) {
+          state.machineIdx = Number(mSel.value);
+        }
+        closeSheet("sheetManage");
         openEditMachineSheet();
       });
 
       document.getElementById("openAddMachineBtn").addEventListener("click", function () {
         playClick(195);
+        closeSheet("sheetManage");
         openAddMachineSheet();
       });
 
@@ -16613,8 +18005,27 @@
 
       document.querySelectorAll("#statusStrip .st-chip").forEach(function (chip) {
         chip.addEventListener("click", function () {
-          playClick(185);
           var f = chip.getAttribute("data-filter");
+          var hasSel = (state.machineIdx >= 0 && Boolean(MACHINES[state.machineIdx]));
+          if (hasSel) {
+            if (f === "to_init") {
+              playClick(210);
+              openEntryScreen("start");
+              return;
+            }
+            if (f === "to_read") {
+              playClick(210);
+              openEntryScreen("end");
+              return;
+            }
+            // Gotowe przy zaznaczonym automacie: odznacza kafelek i przełącza podgląd listy (Gotowe / wszystkie niepogrupowane)
+            playClick(185);
+            state.machineIdx = -1;
+            state.statusFilter = (state.statusFilter === "read_done") ? null : "read_done";
+            renderSelectScreen();
+            return;
+          }
+          playClick(185);
           state.statusFilter = (state.statusFilter === f) ? null : f;
           renderSelectScreen();
         });
@@ -16638,15 +18049,40 @@
 
       document.getElementById("launchStartBtn").addEventListener("click", function () {
         playClick(210);
+        var mSel = document.getElementById("mngMachineSelect");
+        if (mSel && !mSel.disabled && Number(mSel.value) >= 0) {
+          state.machineIdx = Number(mSel.value);
+        }
+        closeSheet("sheetManage");
         openEntryScreen("start");
       });
 
       document.getElementById("launchEndBtn").addEventListener("click", function () {
         playClick(210);
+        var mSel = document.getElementById("mngMachineSelect");
+        if (mSel && !mSel.disabled && Number(mSel.value) >= 0) {
+          state.machineIdx = Number(mSel.value);
+        }
+        closeSheet("sheetManage");
         openEntryScreen("end");
       });
 
       document.getElementById("launchServiceBtn").addEventListener("click", function () {
+        syncActivePointFleet();
+        if (!MACHINES.length) {
+          playClick(145);
+          showToast("Najpierw dodaj automat (Zarządzaj → + Dodaj automat)");
+          return;
+        }
+        if (state.machineIdx < 0 || !MACHINES[state.machineIdx]) {
+          if (MACHINES.length === 1) {
+            state.machineIdx = 0;
+          } else {
+            playClick(150);
+            showToast("Najpierw dotknij automatu na liście");
+            return;
+          }
+        }
         playClick(210);
         openEntryScreen("service");
       });
@@ -16743,9 +18179,12 @@
 
       var selScrollEl = document.getElementById("selectScroll");
       var selHeaderEl = document.getElementById("selectHeader");
+      var statusStripWrapEl = document.getElementById("statusStripWrap");
       if (selScrollEl && selHeaderEl) {
         selScrollEl.addEventListener("scroll", function () {
-          selHeaderEl.classList.toggle("is-scrolled", selScrollEl.scrollTop > 4);
+          var scrolled = selScrollEl.scrollTop > 4;
+          selHeaderEl.classList.toggle("is-scrolled", scrolled);
+          if (statusStripWrapEl) statusStripWrapEl.classList.toggle("is-stuck", selScrollEl.scrollTop > 96);
         }, { passive: true });
       }
 
@@ -17869,7 +19308,16 @@
           bgSel.value = previewNumberedSlotId;
         }
 
-        // Szybki podgląd koloru tła w karcie
+        // Szybki podgląd koloru i tekstury tła w karcie Style aplikacji (1–5)
+        var lnsBgLblEl = document.querySelector("#lcNumberedStylesCard .lns-bg-lbl");
+        if (lnsBgLblEl) {
+          if (state.vis.bgTexture === "external" && Number(state.vis.bgTexOpacity) > 0) {
+            var rTex = resolveExternalBgTextureSource(state.vis, null);
+            lnsBgLblEl.textContent = "Tło + 🖼 " + ((rTex && rTex.name) ? rTex.name : "własna tekstura");
+          } else {
+            lnsBgLblEl.textContent = "Kolor tła stylu";
+          }
+        }
         var curHex = state.vis.bgMidColor || "#080b12";
         var pickEl = document.getElementById("lnsQuickBgPicker");
         var hexEl  = document.getElementById("lnsQuickBgHex");
@@ -17951,6 +19399,7 @@
       initNumberedStylesOnBoot();
 
       loadAllSvgFolderItemsFromIdb();
+      loadAllBgTexturesFromIdb();
 
       initInitialSnapshot();
       syncBackupAndUndoUi();
@@ -18186,6 +19635,16 @@
       background: var(--st3-cnt-bg) !important;
       color: var(--st3-cnt-txt) !important;
     }
+    .st-chip.is-target-hint[data-filter="to_init"] {
+      background: var(--st1-on-bg) !important;
+      border-color: var(--st1-on-bd) !important;
+      box-shadow: 0 0 12px var(--st1-on-glow) !important;
+    }
+    .st-chip.is-target-hint[data-filter="to_read"] {
+      background: var(--st2-on-bg) !important;
+      border-color: var(--st2-on-bd) !important;
+      box-shadow: 0 0 12px var(--st2-on-glow) !important;
+    }
 
     /* Pełny podgląd góry ekranu (LUCKY CASH + Kino Kołobrzeg + Przyciski + Statusy + Kafelki) w 4. Tło i przy przeglądaniu styli */
     .screen--select.is-prefs-open.is-tab-bg.has-live-preview .select-scroll,
@@ -18207,9 +19666,12 @@
       pointer-events: none;
       z-index: 1;
       background-image: var(--app-bg-tex-img);
-      background-repeat: repeat;
+      background-repeat: var(--app-bg-tex-rep, repeat);
+      background-position: var(--app-bg-tex-pos, 50% 0%);
       background-size: var(--app-bg-tex-size);
       opacity: var(--app-bg-tex-op);
+      mix-blend-mode: var(--app-bg-tex-blend, normal);
+      filter: var(--app-bg-tex-filter, none);
     }
     .screen--select.is-prefs-open.lc-upper-preview.has-live-preview .select-scroll .machine-grid {
       position: relative;
@@ -18222,7 +19684,15 @@
       display: flex !important;
       position: relative;
       z-index: 4;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+    }
+    .screen--select.is-prefs-open.is-tab-bg.has-live-preview .status-strip-sticky,
+    .screen--select.is-prefs-open.lc-upper-preview.has-live-preview .status-strip-sticky {
+      display: block !important;
+      position: relative;
+      top: 0;
+      z-index: 4;
+      margin-bottom: 8px;
     }
 
     /* Karty UI Biblioteki 18 Styli i Edytora Góry */
@@ -19116,10 +20586,14 @@
       v.bgGlowTopReach = p.gReach;
       v.bgGlowSpread   = 96;
       v.bgGlowBotPow   = p.glowOn ? p.gBot : 0;
-      v.bgTexture      = p.tex;
-      if (p.tex && p.tex !== "smooth") v.bgLastPattern = p.tex;
-      v.bgTexOpacity   = p.texOp;
-      v.bgTexScale     = p.texSc || 100;
+      if (!(v.bgTexture === "external" && v.bgExtLockOnStyle)) {
+        v.bgTexture    = p.tex;
+        if (p.tex && p.tex !== "smooth") v.bgLastPattern = p.tex;
+        v.bgTexOpacity = p.texOp;
+        v.bgTexScale   = p.texSc || 100;
+      } else if (p.tex && p.tex !== "smooth") {
+        v.bgLastPattern = p.tex;
+      }
       v.bgVignette     = p.vig;
       v.bgTopSheen     = isFac ? 0 : 14;
       v.bgStageLift    = p.stageLift;
