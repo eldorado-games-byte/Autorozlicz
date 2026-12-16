@@ -13720,7 +13720,7 @@
               var dimTxt = (it.width && it.height) ? (it.width + "×" + it.height + " • " + it.sizeKb + " KB") : ("SVG • " + it.sizeKb + " KB");
               var isConf = (state.bgExtConfirmDelId === it.id);
               return '<div class="bg-ext-item' + (act ? " is-on" : "") + '" data-bgext-pick="' + esc(it.id) + '" role="button" tabindex="0">' +
-                '<span class="bg-ext-thumb" style="background-image:url('' + safeThumb + '');"></span>' +
+                '<span class="bg-ext-thumb" style="background-image:url(' + safeThumb + ');"></span>' +
                 '<span class="bg-ext-meta">' +
                   '<span class="bg-ext-name">' + esc((act ? "✓ " : "") + it.name) + '</span>' +
                   '<span class="bg-ext-sub">' + esc(dimTxt) + '</span>' +
